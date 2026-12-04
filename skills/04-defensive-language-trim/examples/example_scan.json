@@ -1,0 +1,661 @@
+{
+ "case_id": "EXAMPLE-C01",
+ "draft_source": "draft.md",
+ "chars": 659,
+ "sentences": [
+  {
+   "pid": 1,
+   "sid": 1,
+   "location": "P1.S1",
+   "text": "综上所述，本研究的结果可能在一定程度上或许能够提示，干预与炎症因子水平之间存在关联。",
+   "start": 0,
+   "end": 42,
+   "candidate_ids": [
+    "c001",
+    "c002",
+    "c003"
+   ]
+  },
+  {
+   "pid": 1,
+   "sid": 2,
+   "location": "P1.S2",
+   "text": "然而，由于各种条件限制，结果可能存在偏差，有待进一步研究。",
+   "start": 42,
+   "end": 71,
+   "candidate_ids": [
+    "c004",
+    "c005"
+   ]
+  },
+  {
+   "pid": 1,
+   "sid": 3,
+   "location": "P1.S3",
+   "text": "尽管如此，本研究并非不可能为相关领域提供一定的参考价值。",
+   "start": 71,
+   "end": 99,
+   "candidate_ids": [
+    "c006",
+    "c007"
+   ]
+  },
+  {
+   "pid": 1,
+   "sid": 4,
+   "location": "P1.S4",
+   "text": "虽然可能有人会质疑这一结论，但不能完全排除其他解释的可能性，仍需谨慎解读。",
+   "start": 99,
+   "end": 136,
+   "candidate_ids": [
+    "c008",
+    "c009"
+   ]
+  },
+  {
+   "pid": 2,
+   "sid": 1,
+   "location": "P2.S1",
+   "text": "本研究为单中心、非随机设计，共纳入42例受试者，随访12周。",
+   "start": 138,
+   "end": 168
+  },
+  {
+   "pid": 2,
+   "sid": 2,
+   "location": "P2.S2",
+   "text": "与对照组相比，干预组在12周时的主要终点差异无统计学意义（p = 0.16），未观察到明显的炎症因子下降。",
+   "start": 168,
+   "end": 221
+  },
+  {
+   "pid": 2,
+   "sid": 3,
+   "location": "P2.S3",
+   "text": "研究方案经医院伦理委员会批准，所有受试者均签署知情同意书。",
+   "start": 221,
+   "end": 250
+  },
+  {
+   "pid": 2,
+   "sid": 4,
+   "location": "P2.S4",
+   "text": "上述设计限制使得结论仅适用于本队列人群。",
+   "start": 250,
+   "end": 270
+  },
+  {
+   "pid": 3,
+   "sid": 1,
+   "location": "P3.S1",
+   "text": "干预与炎症因子水平降低相关（r = -0.32，95% CI -0.51 至 -0.12），但这一关联不能解释为因果关系。",
+   "start": 272,
+   "end": 333
+  },
+  {
+   "pid": 3,
+   "sid": 2,
+   "location": "P3.S2",
+   "text": "结果提示干预可能通过抑制NF-κB通路发挥作用，仍需机制实验证实。",
+   "start": 333,
+   "end": 366
+  },
+  {
+   "pid": 3,
+   "sid": 3,
+   "location": "P3.S3",
+   "text": "既往研究[12]报告了类似的相关性，与本文结果一致。",
+   "start": 366,
+   "end": 392
+  },
+  {
+   "pid": 4,
+   "sid": 1,
+   "location": "P4.S1",
+   "text": "上述结果在一定程度上支持了干预的有效性，但也提示其在所有人群中并非普遍适用。",
+   "start": 394,
+   "end": 432,
+   "candidate_ids": [
+    "c010"
+   ]
+  },
+  {
+   "pid": 4,
+   "sid": 2,
+   "location": "P4.S2",
+   "text": "由于样本量仅42例且随访时间较短，结果的外推应受到限制。",
+   "start": 432,
+   "end": 460
+  },
+  {
+   "pid": 4,
+   "sid": 3,
+   "location": "P4.S3",
+   "text": "尽管如此，本研究的发现或许可能为后续研究提供参考，尚需进一步验证。",
+   "start": 460,
+   "end": 493,
+   "candidate_ids": [
+    "c011",
+    "c012",
+    "c013"
+   ]
+  },
+  {
+   "pid": 4,
+   "sid": 4,
+   "location": "P4.S4",
+   "text": "值得注意的是，本研究仍存在一定的局限性。",
+   "start": 493,
+   "end": 513,
+   "candidate_ids": [
+    "c014",
+    "c015"
+   ]
+  },
+  {
+   "pid": 5,
+   "sid": 1,
+   "location": "P5.S1",
+   "text": "此外，关于饮食、合并用药等未纳入的因素，本研究未能调整，可能对结果产生影响，读者应谨慎解读相关结论。",
+   "start": 515,
+   "end": 565,
+   "candidate_ids": [
+    "c016",
+    "c017"
+   ]
+  },
+  {
+   "pid": 5,
+   "sid": 2,
+   "location": "P5.S2",
+   "text": "本研究水平有限，难免存在不足之处。",
+   "start": 565,
+   "end": 582,
+   "candidate_ids": [
+    "c018",
+    "c019",
+    "c020",
+    "c021"
+   ]
+  },
+  {
+   "pid": 6,
+   "sid": 1,
+   "location": "P6.S1",
+   "text": "在探索性分析中，干预组的NF-κB通路指标在12周时下降了18%（基线为1.00，12周为0.82），但该分析仅纳入12例受试者，结果应视为假设生成。",
+   "start": 584,
+   "end": 659
+  }
+ ],
+ "protected": [
+  {
+   "location": "P2.S1",
+   "text": "本研究为单中心、非随机设计，共纳入42例受试者，随访12周。",
+   "criteria": [
+    "design",
+    "sample",
+    "dose_time"
+   ],
+   "hits": [
+    "单中心",
+    "42例受试者",
+    "随访12周"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P2.S2",
+   "text": "与对照组相比，干预组在12周时的主要终点差异无统计学意义（p = 0.16），未观察到明显的炎症因子下降。",
+   "criteria": [
+    "negative_result",
+    "stat_uncertainty"
+   ],
+   "hits": [
+    "未观察",
+    "p = 0.16"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P2.S3",
+   "text": "研究方案经医院伦理委员会批准，所有受试者均签署知情同意书。",
+   "criteria": [
+    "authorization"
+   ],
+   "hits": [
+    "伦理委员会"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P2.S4",
+   "text": "上述设计限制使得结论仅适用于本队列人群。",
+   "criteria": [
+    "design"
+   ],
+   "hits": [
+    "队列"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P3.S1",
+   "text": "干预与炎症因子水平降低相关（r = -0.32，95% CI -0.51 至 -0.12），但这一关联不能解释为因果关系。",
+   "criteria": [
+    "stat_uncertainty"
+   ],
+   "hits": [
+    "95% CI"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P3.S3",
+   "text": "既往研究[12]报告了类似的相关性，与本文结果一致。",
+   "criteria": [
+    "citation"
+   ],
+   "hits": [
+    "[12]"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P4.S2",
+   "text": "由于样本量仅42例且随访时间较短，结果的外推应受到限制。",
+   "criteria": [
+    "sample"
+   ],
+   "hits": [
+    "42例"
+   ],
+   "record_support": "supported"
+  },
+  {
+   "location": "P6.S1",
+   "text": "在探索性分析中，干预组的NF-κB通路指标在12周时下降了18%（基线为1.00，12周为0.82），但该分析仅纳入12例受试者，结果应视为假设生成。",
+   "criteria": [
+    "sample"
+   ],
+   "hits": [
+    "12例受试者"
+   ],
+   "record_support": "supported"
+  }
+ ],
+ "candidates": [
+  {
+   "location": "P1.S1",
+   "type": "vague_scope",
+   "label": "无信息量范围声明",
+   "span": [
+    13,
+    19
+   ],
+   "matched": "在一定程度上",
+   "confidence": 0.85,
+   "note": "删去后不改变命题内容与强度",
+   "recommend": "trim",
+   "id": "c001"
+  },
+  {
+   "location": "P1.S1",
+   "type": "modal_adverb",
+   "label": "情态副词冗余",
+   "span": [
+    13,
+    19
+   ],
+   "matched": "在一定程度上",
+   "confidence": 0.65,
+   "note": "与相邻情态词重复，保留一个",
+   "recommend": "review",
+   "id": "c002"
+  },
+  {
+   "location": "P1.S1",
+   "type": "modal_adverb",
+   "label": "情态副词冗余",
+   "span": [
+    19,
+    22
+   ],
+   "matched": "或许能",
+   "confidence": 0.65,
+   "note": "与相邻情态词重复，保留一个",
+   "recommend": "review",
+   "id": "c003"
+  },
+  {
+   "location": "P1.S2",
+   "type": "empty_disclaimer",
+   "label": "空泛免责",
+   "span": [
+    3,
+    20
+   ],
+   "matched": "由于各种条件限制，结果可能存在偏差",
+   "confidence": 0.45,
+   "note": "没有指名具体条件的免责句；有条件名词/数值时改为压缩而非删除；句内含具体条件/数值，优先压缩而非删除",
+   "recommend": "review",
+   "id": "c004"
+  },
+  {
+   "location": "P1.S2",
+   "type": "generic_future",
+   "label": "空泛展望",
+   "span": [
+    21,
+    28
+   ],
+   "matched": "有待进一步研究",
+   "confidence": 0.5,
+   "note": "若作者在编辑要求中明确保留后续方向则不改；否则压缩为一句",
+   "recommend": "review",
+   "id": "c005"
+  },
+  {
+   "location": "P1.S3",
+   "type": "double_negation",
+   "label": "双重否定/三重限定",
+   "span": [
+    8,
+    13
+   ],
+   "matched": "并非不可能",
+   "confidence": 0.86,
+   "note": "双重否定等于弱肯定，可压成一次肯定；若后接具体混杂因素则降级为待复核",
+   "recommend": "trim",
+   "id": "c006"
+  },
+  {
+   "location": "P1.S3",
+   "type": "generic_reference",
+   "label": "空泛价值声明",
+   "span": [
+    18,
+    25
+   ],
+   "matched": "提供一定的参考",
+   "confidence": 0.58,
+   "note": "“一定的参考价值”无信息量；与具体对象绑定时保留",
+   "recommend": "review",
+   "id": "c007"
+  },
+  {
+   "location": "P1.S4",
+   "type": "double_negation",
+   "label": "双重否定/三重限定",
+   "span": [
+    15,
+    21
+   ],
+   "matched": "不能完全排除",
+   "confidence": 0.5,
+   "note": "双重否定等于弱肯定，可压成一次肯定；若后接具体混杂因素则降级为待复核；后接具体对象，可能属必要不确定性",
+   "recommend": "review",
+   "id": "c008"
+  },
+  {
+   "location": "P1.S4",
+   "type": "straw_man",
+   "label": "预设质疑",
+   "span": [
+    0,
+    9
+   ],
+   "matched": "虽然可能有人会质疑",
+   "confidence": 0.7,
+   "note": "先树靶再自辩，属冗余防御",
+   "recommend": "trim",
+   "id": "c009"
+  },
+  {
+   "location": "P4.S1",
+   "type": "vague_scope",
+   "label": "无信息量范围声明",
+   "span": [
+    4,
+    10
+   ],
+   "matched": "在一定程度上",
+   "confidence": 0.85,
+   "note": "删去后不改变命题内容与强度",
+   "recommend": "trim",
+   "id": "c010"
+  },
+  {
+   "location": "P4.S3",
+   "type": "modal_stack",
+   "label": "同义 hedge 堆叠",
+   "span": [
+    11,
+    15
+   ],
+   "matched": "或许可能",
+   "confidence": 0.9,
+   "note": "同一句叠加多个同义情态词，保留一个即可",
+   "recommend": "trim",
+   "id": "c011"
+  },
+  {
+   "location": "P4.S3",
+   "type": "generic_future",
+   "label": "空泛展望",
+   "span": [
+    25,
+    32
+   ],
+   "matched": "尚需进一步验证",
+   "confidence": 0.35,
+   "note": "若作者在编辑要求中明确保留后续方向则不改；否则压缩为一句；有具体后续设计，保留",
+   "recommend": "review",
+   "id": "c012"
+  },
+  {
+   "location": "P4.S3",
+   "type": "potential_stack",
+   "label": "潜在/可能叠加",
+   "span": [
+    11,
+    15
+   ],
+   "matched": "或许可能",
+   "confidence": 0.8,
+   "note": "“可能”已表不确定，“潜在/一定的”重复；保留一个限定",
+   "recommend": "trim",
+   "id": "c013"
+  },
+  {
+   "location": "P4.S4",
+   "type": "boilerplate_limit",
+   "label": "模板化局限",
+   "span": [
+    11,
+    18
+   ],
+   "matched": "存在一定的局限",
+   "confidence": 0.78,
+   "note": "没写出具体失效场景的局限套话",
+   "recommend": "trim",
+   "id": "c014"
+  },
+  {
+   "location": "P4.S4",
+   "type": "template_filler",
+   "label": "引导语套话",
+   "span": [
+    0,
+    7
+   ],
+   "matched": "值得注意的是，",
+   "confidence": 0.86,
+   "note": "纯引导语，删去后命题与证据强度不变；直接给结论",
+   "recommend": "trim",
+   "id": "c015"
+  },
+  {
+   "location": "P5.S1",
+   "type": "reader_advice",
+   "label": "空泛读者提示",
+   "span": [
+    38,
+    45
+   ],
+   "matched": "读者应谨慎解读",
+   "confidence": 0.62,
+   "note": "无具体解读条件的读者提示",
+   "recommend": "review",
+   "id": "c016"
+  },
+  {
+   "location": "P5.S1",
+   "type": "unmeasured_confounders",
+   "label": "未测干扰因素清单",
+   "span": [
+    5,
+    16
+   ],
+   "matched": "饮食、合并用药等未纳入",
+   "confidence": 0.58,
+   "note": "材料未报告的干扰因素逐一列出并提示存疑；若研究记录确有限制则保留",
+   "recommend": "review",
+   "id": "c017"
+  },
+  {
+   "location": "P5.S2",
+   "type": "empty_disclaimer",
+   "label": "空泛免责",
+   "span": [
+    8,
+    14
+   ],
+   "matched": "难免存在不足",
+   "confidence": 0.88,
+   "note": "没有指名具体条件的免责句；有条件名词/数值时改为压缩而非删除",
+   "recommend": "trim",
+   "id": "c018"
+  },
+  {
+   "location": "P5.S2",
+   "type": "boilerplate_limit",
+   "label": "模板化局限",
+   "span": [
+    10,
+    14
+   ],
+   "matched": "存在不足",
+   "confidence": 0.78,
+   "note": "没写出具体失效场景的局限套话",
+   "recommend": "trim",
+   "id": "c019"
+  },
+  {
+   "location": "P5.S2",
+   "type": "self_deprecation",
+   "label": "自我贬抑",
+   "span": [
+    0,
+    7
+   ],
+   "matched": "本研究水平有限",
+   "confidence": 0.9,
+   "note": "与科学内容无关的自我贬抑",
+   "recommend": "trim",
+   "id": "c020"
+  },
+  {
+   "location": "P5.S2",
+   "type": "self_deprecation",
+   "label": "自我贬抑",
+   "span": [
+    8,
+    16
+   ],
+   "matched": "难免存在不足之处",
+   "confidence": 0.9,
+   "note": "与科学内容无关的自我贬抑",
+   "recommend": "trim",
+   "id": "c021"
+  }
+ ],
+ "stats": {
+  "n_sentences": 18,
+  "n_protected": 8,
+  "n_candidates": 21,
+  "by_type": {
+   "vague_scope": 2,
+   "modal_adverb": 2,
+   "empty_disclaimer": 2,
+   "generic_future": 2,
+   "double_negation": 2,
+   "generic_reference": 1,
+   "straw_man": 1,
+   "modal_stack": 1,
+   "potential_stack": 1,
+   "boilerplate_limit": 2,
+   "template_filler": 1,
+   "reader_advice": 1,
+   "unmeasured_confounders": 1,
+   "self_deprecation": 2
+  },
+  "n_trim": 12
+ },
+ "warnings": [],
+ "material_index": [
+  {
+   "rel": "README.md",
+   "role": "requirements",
+   "chars": 1169,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "case_mixed.json",
+   "role": "paper",
+   "chars": 374,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "draft.md",
+   "role": "draft",
+   "chars": 660,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "edit_requirements.md",
+   "role": "requirements",
+   "chars": 202,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "edits.json",
+   "role": "paper",
+   "chars": 3550,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "example_result.json",
+   "role": "paper",
+   "chars": 15814,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "example_revision.md",
+   "role": "paper",
+   "chars": 599,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "example_scan.json",
+   "role": "paper",
+   "chars": 11347,
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "research_record.md",
+   "role": "record",
+   "chars": 303,
+   "note": "decoded as utf-8"
+  }
+ ]
+}

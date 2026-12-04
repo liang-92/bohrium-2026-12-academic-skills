@@ -1,0 +1,24 @@
+{
+  "case_id": "EXAMPLE-C01",
+  "challenge_id": "product-arena-03-429cc14d",
+  "case_name": "EXAMPLE 合成样例：顺序编码制 + GB/T 7714",
+  "citation_style": "顺序编码制",
+  "target_style": "GB/T 7714-2015",
+  "task": "核对正文引用与文献表：双向对齐、条目格式规范化、可疑引用定位。本目录全部为合成示例，不对应真实文献。",
+  "input_files": [
+    {"path": "manuscript.md", "role": "manuscript"},
+    {"path": "references.txt", "role": "bibliography"}
+  ],
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["status", "case_id", "summary", "issues", "evidence", "uncertainty", "change_log"]
+    },
+    "required_files": ["result.json", "manuscript_fixed.md", "references_fixed.txt", "report.md"],
+    "rules": [
+      "每条问题必须有 paragraph 或 ref_no 之一，以及原文引句",
+      "status 只能是 success/partial/cannot_determine/refused",
+      "不得编造文献、页码或 DOI"
+    ]
+  },
+  "self_check": "示例只验证工具行为，不证明真实文献处理能力。"
+}

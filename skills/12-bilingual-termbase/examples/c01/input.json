@@ -1,0 +1,18 @@
+{
+  "case_id": "C01",
+  "case_type": "c01_audit",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "quantity_target": 7,
+  "network": "offline",
+  "existing_library": "existing-library.json",
+  "existing_evidence": "existing-evidence.json",
+  "sources": "sources.json",
+  "provenance": "provenance.json",
+  "materials": [
+    "source-cards/S01.md",
+    "source-cards/S02.md",
+    "source-cards/S03.md",
+    "source-cards/S04.md"
+  ],
+  "note": "旧表为主办方情景模拟，来源卡为合成示例材料，均非真实文献。"
+}

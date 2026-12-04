@@ -1,0 +1,138 @@
+# lit-knowledge-graph — 使用说明
+
+## 这是什么
+
+一个可被 Agent 加载的文献知识图谱 Skill：从两篇（或多篇）论文材料抽取实体与带类型关系，每个节点/边绑定 `source_id + paragraph_id + quote`，支持合并决策留痕、冲突边分组与真实可执行查询。
+
+纯 Python 标准库，无网络依赖，可直接在离线评测环境运行。
+
+## 安装
+
+把整个目录放到（或软链到）Agent 的 Skill 搜索路径。评测环境安装位置为：
+
+```
+/skills/weekly-skill/
+├── SKILL.md
+├── references/
+├── scripts/
+└── examples/
+```
+
+`SKILL.md` 的 frontmatter 只有 `name` 与 `description` 两个字段，符合平台要求。脚本按自身所在目录定位，不依赖当前工作目录。
+
+要求 Python ≥3.8。没有第三方包。
+
+## 快速开始
+
+```bash
+SKILL_DIR=/skills/weekly-skill
+cd "$SKILL_DIR"
+
+# 1) 建段落索引（自适应 JSON/文本材料）
+python3 scripts/build_graph.py index --case /input/case.json --input-dir /input \
+  --out /app/work/paragraph-index.json
+
+# 2) 列规则候选（不是节点，必须逐条回原文确认）
+python3 scripts/build_graph.py seed --index /app/work/paragraph-index.json \
+  --out /app/work/entity-candidates.json
+
+# 3) Agent 写节点/边草稿（分批写 app/work/draft-parts/，再合并为 graph-draft.json）
+
+# 4) 列跨篇合并候选
+python3 scripts/build_graph.py align --index /app/work/paragraph-index.json \
+  --graph /app/work/graph-draft.json --out /app/work/merge-candidates.json
+
+# 5) 跑查询（≥3 条，记录原样并入 queries[]）
+python3 scripts/query_graph.py --graph /app/work/graph-draft.json \
+  --path "Method>uses>Material" --save /app/work/query-records.json
+
+# 6) 校验并组包（失败非 0，不写结果）
+python3 scripts/build_graph.py pack --index /app/work/paragraph-index.json \
+  --draft /app/work/graph-draft.json --queries /app/work/query-records.json \
+  --out /app/output/result.json
+
+# 6.5) 导出可读图谱（Mermaid + CSV）
+python3 scripts/build_graph.py export --result /app/output/result.json \
+  --out /app/output/graph --format both
+
+# 7) 自检
+python3 scripts/selfcheck.py --result /app/output/result.json \
+  --index /app/work/paragraph-index.json
+```
+
+增量更新：给 `pack` 加 `--base /app/output/result-v1.json`，旧节点沿用原 `id` 并标 `carried_over: true`，边端点自动重映射，只给新对象发新编号。
+
+## 输入
+
+| 文件 | 用途 | 是否必需 |
+|---|---|---|
+| `/input/task.md` | 任务说明与范围 | 是 |
+| `/input/case.json` | `case_id`、`output_contract`、材料路径 | 是 |
+| `primary-material.json` | 第一篇论文（DOI/标题/作者属于它） | 是（题面给定） |
+| `secondary-material.json` | 第二篇论文 | 是（题面给定） |
+| `material.json` | 两篇正文段落的汇总索引 | 视题包 |
+| `corpus-manifest.json` | DOI、作者、来源哈希、许可证 | 视题包 |
+
+`index` 不假设固定 schema：它递归识别含 `text/content/body/paragraph_text/full_text` 的字典，也识别 `{段号: 正文}` 映射（键按 `P01/S1/sec-2` 形式保留为 `paragraph_id`）；JSON 里塞 JATS/HTML 全文时按 `<p id="...">` 拆段，长纯文本按空行/句号切成 ≤1200 字段落。无法识别的文件会写 warning，不会静默跳过。段落 ID 缺失时会生成 `源-pNNN` 并标 `synthetic_id: true`，`status_reason` 必须说明"这是自建段号，不是组织方 JATS ID"。
+
+## 输出
+
+`/app/output/result.json`，字段见 `references/output-schema.md`。
+
+核心不变量：
+
+- 每个节点/边都能回到 `paragraph_id` 与一句**该段的连续子串**；
+- `coverage` 与图内实际计数一致（由 `pack` 计算，含 `paragraphs` 覆盖）；
+- `queries[]` ≥3，且来自 `query_graph.py` 的真实输出；
+- 冲突边成组存在，不合并、不改写数值。
+
+可选附加产物：`/app/output/selfcheck.json`、`/app/output/result.md`（人工阅读版）。
+
+## 脚本
+
+| 脚本 | 作用 | 关键断言/行为 |
+|---|---|---|
+| `build_graph.py index` | 段落索引、来源元信息、重复 ID/自建 ID 警告 | 0 段落不报错，写 warning |
+| `build_graph.py seed` | 6 类规则候选（缩写、指标、数据集、方法句、数值、局限/冲突线索） | 明确标注"候选不是节点" |
+| `build_graph.py align` | 跨篇精确同名 + 模糊候选 + 缩写定义配对 | 只列候选，默认 `keep_separate` |
+| `build_graph.py pack` | 截断超长引句、校验证据、重算覆盖率与缺口清单、`--base` 增量沿用编号、组包 | 任一校验失败 → exit 2，不写结果 |
+| `build_graph.py export` | Mermaid `.mmd` + 节点/边 CSV | 只读，不改 `result.json` |
+| `query_graph.py` | 类型/来源/关键词过滤、1–2 跳路径、邻域查询 | 输出可直接并入 `queries[]` |
+| `selfcheck.py` | 契约 + 证据 + 查询 + 合并 + 冲突组校验 | exit 0 才算通过；`--selftest` 跑 8 个边界夹具 |
+
+## 自检
+
+```bash
+python3 scripts/selfcheck.py --result examples/example_result.json   # 期望 exit 0
+python3 scripts/selfcheck.py --selftest                              # 期望 all 8 fixtures pass
+```
+
+示例目录中的 `paragraph-index.json` 会自动被发现；正式运行时请显式传 `--index`。
+
+## 限制
+
+1. 只处理文本/JSON 材料；PDF 图像、扫描页、补充附件不在范围，遇到应写 `partial/cannot_determine`。
+2. 不推断未报告的数值；`not_reported` 是合法结论。
+3. 实体/关系语义判断由执行 Agent 完成，脚本只校验"是否绑到了原文"，不判断"这个关系类型选得对不对"。
+4. 中文/英文混合材料可索引，但段落 ID 的可靠性取决于输入是否给 ID。
+5. `align` 的精确/模糊/缩写候选都不做语义判定；`abbreviation_pairs` 只指出"同缩写不同全称"或"同缩写同全称"，合并仍须按 `merge-policy.md` 三条门槛完成。
+6. `--base` 增量按 `(type, label, source_id, paragraph_id)` 匹配旧节点；若旧节点是合并节点（一个节点带多个 `merged_from`），第二篇的锚点键可能对不上，会当成新节点处理——合并节点建议手工核对一次编号。
+
+## 复用与改造
+
+- 换学科：只改 `references/entity-relation-schema.md` 的类型表与反例，脚本无需改。
+- 换语言：`quote`/`label` 保持原文语言；`answer` 可按任务语言生成。
+- 增量更新：把新论文按同一 `index` 流程加入，保留既有节点 id；新节点用新前缀（如 `n-t3-…`），合并/冲突照 `merges[]` 记录。
+- 导出：`result.json` 的 `graph` 可直接被 Neo4j/Cytoscape 类工具读取（nodes/edges 均为扁平结构）。
+
+## 对照（A/B）怎么证明增益
+
+同一输入、同一预算，只切换"是否加载本 Skill"：
+
+1. 基础 Agent 通常给"一段总结 + 少量实体"，无段落锚点、无查询、无合并记录；
+2. 本 Skill 强制产出带 `paragraph_id + quote` 的节点/边、覆盖率、≥3 条真实查询、合并决策账本；
+3. 可比指标：节点证据绑定率、关系方向正确率、跨篇错误合并数、查询可执行率。逐项计数，不写"显著提升"。
+
+## 示例声明
+
+`examples/` 下所有材料均为**合成虚拟材料**（DOI 前缀 `10.0000/example.*`），仅用于演示接口；`examples/example_result.json` 是**示例，不是正式案例结果**，带 `"EXAMPLE": true`。

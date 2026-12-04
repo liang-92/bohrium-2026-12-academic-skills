@@ -1,0 +1,86 @@
+{
+  "version": "v0.1",
+  "compiled_at": "2026-12-01",
+  "note": "主办方情景模拟旧表，用于统一核验流程，不是真实选手成果。",
+  "terms": [
+    {
+      "id": "R01",
+      "zh": "比表面积",
+      "en": "specific surface area",
+      "abbr": "SSA",
+      "domain": "孔结构",
+      "definition": "单位质量固体的总表面积。",
+      "boundary": "必须写“比”，否则可能被理解为总表面积。",
+      "source": "S01",
+      "evidence_ids": ["E01"],
+      "status": "collected"
+    },
+    {
+      "id": "R02",
+      "zh": "孔容",
+      "en": "pore diameter",
+      "abbr": "",
+      "domain": "孔结构",
+      "definition": "单位质量固体的孔道体积。",
+      "source": "S01",
+      "evidence_ids": ["E02"],
+      "status": "collected"
+    },
+    {
+      "id": "R03",
+      "zh": "孔体积",
+      "en": "pore volume",
+      "abbr": "",
+      "domain": "孔结构",
+      "definition": "",
+      "source": "S01",
+      "evidence_ids": ["E03"],
+      "status": "collected"
+    },
+    {
+      "id": "R04",
+      "zh": "孔宽",
+      "en": "pore diameter",
+      "abbr": "",
+      "domain": "孔结构",
+      "definition": "狭缝形孔两壁之间的距离。",
+      "source": "S04",
+      "evidence_ids": ["E04"],
+      "status": "collected"
+    },
+    {
+      "id": "R05",
+      "zh": "回滞环",
+      "en": "hysteresis loop",
+      "abbr": "",
+      "domain": "吸附基础",
+      "definition": "吸附与脱附分支不重合形成的环。",
+      "source": "实验记录本（无文献）",
+      "evidence_ids": [],
+      "status": "collected",
+      "note": "旧笔记，未标文献"
+    },
+    {
+      "id": "R06",
+      "zh": "孔径分布",
+      "en": "pore size distribution",
+      "abbr": "PSD",
+      "domain": "孔结构",
+      "definition": "孔体积随孔径变化的分布。",
+      "source": "S02",
+      "evidence_ids": ["E05"],
+      "status": "collected"
+    },
+    {
+      "id": "R07",
+      "zh": "微孔孔容",
+      "en": "micropore volume",
+      "abbr": "",
+      "domain": "孔结构",
+      "definition": "微孔贡献的孔容。",
+      "source": "S01",
+      "evidence_ids": ["E06"],
+      "status": "collected"
+    }
+  ]
+}

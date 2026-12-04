@@ -1,0 +1,550 @@
+{
+  "case_id": "EXAMPLE-C11",
+  "case_path": "examples/case_article.json",
+  "files": [
+    {
+      "rel": "case.json",
+      "role": "other",
+      "chars": 450,
+      "line_count": 22,
+      "text": "{\n  \"case_id\": \"EXAMPLE-C11\",\n  \"task_title\": \"复方颗粒对2型糖尿病患者血清IL-6与TNF-α的影响\",\n  \"language\": \"zh\",\n  \"genre\": \"original research article\",\n  \"materials_dir\": \"materials\",\n  \"output_contract\": {\n    \"fields\": [\n      \"case_id\",\n      \"status\",\n      \"status_reason\",\n      \"result.manuscript\",\n      \"result.argument_map\",\n      \"result.evidence\",\n      \"result.fact_check\",\n      \"result.limitations\",\n      \"uncertainties\",\n      \"checks\"\n    ]\n  }\n}\n",
+      "note": "decoded as utf-8"
+    },
+    {
+      "rel": "task.md",
+      "role": "requirements",
+      "chars": 220,
+      "line_count": 13,
+      "text": "# 任务（EXAMPLE）\n\n写一篇中文原创研究论文，主题：复方颗粒对 2 型糖尿病患者血清 IL-6 与 TNF-α 的影响。\n\n要求：\n\n- 结构：摘要、引言、材料与方法、结果、讨论、结论、参考文献。\n- 正文 800–1200 字。\n- 参考文献用 [1] 顺序编码制，正文引用与文末条目一一对应。\n- 必须写伦理批准与知情同意。\n- 局限必须落到具体失效场景，不要只写“样本量有限”。\n- 不得编造材料中不存在的数值、文献或结论。\n",
+      "note": "decoded as utf-8"
+    },
+    {
+      "rel": "materials/protocol.md",
+      "role": "protocol",
+      "chars": 282,
+      "line_count": 10,
+      "text": "# 研究方案（EXAMPLE）\n设计：单中心、非随机对照研究。\n对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。\n排除标准：近 3 个月使用免疫抑制剂或糖皮质激素者。\n样本：干预组 21 例，对照组 21 例，共 42 例。\n干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。\n主要终点：12 周血清 IL-6 相对基线的变化；次要终点：TNF-α。\n统计：组间比较采用 t 检验，显著性水平 0.05。\n伦理：本研究经示例医院伦理委员会批准（批号 EXAMPLE-2024-01），所有受试者签署知情同意书。\n",
+      "note": "decoded as utf-8"
+    },
+    {
+      "rel": "materials/references.md",
+      "role": "reference",
+      "chars": 276,
+      "line_count": 4,
+      "text": "以下文献条目为 EXAMPLE，仅用于演示顺序编码制与字段完整性，不代表真实研究。\n[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152.\n[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97.\n",
+      "note": "decoded as utf-8"
+    },
+    {
+      "rel": "materials/results.csv",
+      "role": "data",
+      "chars": 108,
+      "line_count": 4,
+      "text": "指标,干预组基线,干预组12周,对照组基线,对照组12周,p\nIL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16\nTNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21\n",
+      "note": "decoded as utf-8"
+    }
+  ],
+  "number_index": {
+    "2": [
+      {
+        "rel": "case.json",
+        "line": 3,
+        "quote": "\"task_title\": \"复方颗粒对2型糖尿病患者血清IL-6与TNF-α的影响\","
+      },
+      {
+        "rel": "task.md",
+        "line": 3,
+        "quote": "写一篇中文原创研究论文，主题：复方颗粒对 2 型糖尿病患者血清 IL-6 与 TNF-α 的影响。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 3,
+        "quote": "对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 6,
+        "quote": "干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。"
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      }
+    ],
+    "6": [
+      {
+        "rel": "case.json",
+        "line": 3,
+        "quote": "\"task_title\": \"复方颗粒对2型糖尿病患者血清IL-6与TNF-α的影响\","
+      },
+      {
+        "rel": "task.md",
+        "line": 3,
+        "quote": "写一篇中文原创研究论文，主题：复方颗粒对 2 型糖尿病患者血清 IL-6 与 TNF-α 的影响。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 7,
+        "quote": "主要终点：12 周血清 IL-6 相对基线的变化；次要终点：TNF-α。"
+      },
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "800": [
+      {
+        "rel": "task.md",
+        "line": 8,
+        "quote": "- 正文 800–1200 字。"
+      }
+    ],
+    "1200": [
+      {
+        "rel": "task.md",
+        "line": 8,
+        "quote": "- 正文 800–1200 字。"
+      }
+    ],
+    "1": [
+      {
+        "rel": "task.md",
+        "line": 9,
+        "quote": "- 参考文献用 [1] 顺序编码制，正文引用与文末条目一一对应。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 9,
+        "quote": "伦理：本研究经示例医院伦理委员会批准（批号 EXAMPLE-2024-01），所有受试者签署知情同意书。"
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      }
+    ],
+    "40": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 3,
+        "quote": "对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。"
+      }
+    ],
+    "70": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 3,
+        "quote": "对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。"
+      }
+    ],
+    "7": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 3,
+        "quote": "对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。"
+      }
+    ],
+    "9": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 3,
+        "quote": "对象：2型糖尿病患者，年龄 40–70 岁，HbA1c 7.0–9.0%。"
+      }
+    ],
+    "3": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 4,
+        "quote": "排除标准：近 3 个月使用免疫抑制剂或糖皮质激素者。"
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      }
+    ],
+    "21": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 5,
+        "quote": "样本：干预组 21 例，对照组 21 例，共 42 例。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 5,
+        "quote": "样本：干预组 21 例，对照组 21 例，共 42 例。"
+      }
+    ],
+    "42": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 5,
+        "quote": "样本：干预组 21 例，对照组 21 例，共 42 例。"
+      }
+    ],
+    "10": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 6,
+        "quote": "干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。"
+      }
+    ],
+    "12": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 6,
+        "quote": "干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。"
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 7,
+        "quote": "主要终点：12 周血清 IL-6 相对基线的变化；次要终点：TNF-α。"
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      },
+      {
+        "rel": "materials/results.csv",
+        "line": 1,
+        "quote": "指标,干预组基线,干预组12周,对照组基线,对照组12周,p"
+      },
+      {
+        "rel": "materials/results.csv",
+        "line": 1,
+        "quote": "指标,干预组基线,干预组12周,对照组基线,对照组12周,p"
+      }
+    ],
+    "0.05": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 8,
+        "quote": "统计：组间比较采用 t 检验，显著性水平 0.05。"
+      }
+    ],
+    "2024": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 9,
+        "quote": "伦理：本研究经示例医院伦理委员会批准（批号 EXAMPLE-2024-01），所有受试者签署知情同意书。"
+      }
+    ],
+    "2020": [
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      }
+    ],
+    "145": [
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      }
+    ],
+    "152": [
+      {
+        "rel": "materials/references.md",
+        "line": 2,
+        "quote": "[1] Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort study. J Metab Res. 2020;12(3):145-152."
+      }
+    ],
+    "2021": [
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      }
+    ],
+    "95": [
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      }
+    ],
+    "88": [
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      }
+    ],
+    "97": [
+      {
+        "rel": "materials/references.md",
+        "line": 3,
+        "quote": "[2] Liu M, Chen X. Anti-inflammatory interventions in type 2 diabetes: a meta-analysis. Clin Endocrinol. 2021;95(2):88-97."
+      }
+    ],
+    "32.4": [
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "24.1": [
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "31.8": [
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "29.6": [
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "0.16": [
+      {
+        "rel": "materials/results.csv",
+        "line": 2,
+        "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+      }
+    ],
+    "18.7": [
+      {
+        "rel": "materials/results.csv",
+        "line": 3,
+        "quote": "TNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21"
+      }
+    ],
+    "15.2": [
+      {
+        "rel": "materials/results.csv",
+        "line": 3,
+        "quote": "TNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21"
+      }
+    ],
+    "18.9": [
+      {
+        "rel": "materials/results.csv",
+        "line": 3,
+        "quote": "TNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21"
+      }
+    ],
+    "17.4": [
+      {
+        "rel": "materials/results.csv",
+        "line": 3,
+        "quote": "TNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21"
+      }
+    ],
+    "0.21": [
+      {
+        "rel": "materials/results.csv",
+        "line": 3,
+        "quote": "TNF-α (pg/mL),18.7,15.2,18.9,17.4,0.21"
+      }
+    ]
+  },
+  "unit_index": {
+    "9.0%": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 3
+      }
+    ],
+    "21例": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 5
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 5
+      }
+    ],
+    "42例": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 5
+      }
+    ],
+    "10g": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 6
+      }
+    ],
+    "2次": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 6
+      }
+    ],
+    "12周": [
+      {
+        "rel": "materials/protocol.md",
+        "line": 6
+      },
+      {
+        "rel": "materials/protocol.md",
+        "line": 7
+      },
+      {
+        "rel": "materials/results.csv",
+        "line": 1
+      },
+      {
+        "rel": "materials/results.csv",
+        "line": 1
+      }
+    ],
+    "2d": [
+      {
+        "rel": "materials/references.md",
+        "line": 2
+      },
+      {
+        "rel": "materials/references.md",
+        "line": 3
+      }
+    ]
+  },
+  "dois": [],
+  "figures": [],
+  "tables": [],
+  "headings": [
+    {
+      "rel": "task.md",
+      "line": 1,
+      "text": "任务（EXAMPLE）"
+    },
+    {
+      "rel": "materials/protocol.md",
+      "line": 1,
+      "text": "研究方案（EXAMPLE）"
+    }
+  ],
+  "warnings": [],
+  "stats": {
+    "files": 5,
+    "chars": 1336,
+    "numbers": 33,
+    "units": 7,
+    "dois": 0,
+    "figures": 0,
+    "tables": 0,
+    "facts": 9
+  },
+  "facts": {
+    "design": {
+      "label": "设计",
+      "items": [
+        {
+          "value": "单中心",
+          "rel": "materials/protocol.md",
+          "line": 2,
+          "quote": "设计：单中心、非随机对照研究。"
+        },
+        {
+          "value": "非随机",
+          "rel": "materials/protocol.md",
+          "line": 2,
+          "quote": "设计：单中心、非随机对照研究。"
+        }
+      ]
+    },
+    "sample": {
+      "label": "样本量",
+      "items": [
+        {
+          "value": "42 例",
+          "rel": "materials/protocol.md",
+          "line": 5,
+          "quote": "样本：干预组 21 例，对照组 21 例，共 42 例。"
+        }
+      ]
+    },
+    "groups": {
+      "label": "分组",
+      "items": [
+        {
+          "value": "样本：干预组 21 例，对照组 21 例，共 42 例",
+          "rel": "materials/protocol.md",
+          "line": 5,
+          "quote": "样本：干预组 21 例，对照组 21 例，共 42 例。"
+        }
+      ]
+    },
+    "duration": {
+      "label": "疗程/随访",
+      "items": [
+        {
+          "value": "12 周",
+          "rel": "materials/protocol.md",
+          "line": 6,
+          "quote": "干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。"
+        }
+      ]
+    },
+    "dose": {
+      "label": "剂量",
+      "items": [
+        {
+          "value": "10 g",
+          "rel": "materials/protocol.md",
+          "line": 6,
+          "quote": "干预：复方颗粒 10 g，每日 2 次，连续 12 周；对照组接受常规治疗。"
+        }
+      ]
+    },
+    "endpoint": {
+      "label": "终点",
+      "items": [
+        {
+          "value": "主要终点",
+          "rel": "materials/protocol.md",
+          "line": 7,
+          "quote": "主要终点：12 周血清 IL-6 相对基线的变化；次要终点：TNF-α。"
+        },
+        {
+          "value": "次要终点",
+          "rel": "materials/protocol.md",
+          "line": 7,
+          "quote": "主要终点：12 周血清 IL-6 相对基线的变化；次要终点：TNF-α。"
+        }
+      ]
+    },
+    "ethics": {
+      "label": "伦理",
+      "items": [
+        {
+          "value": "伦理：本研究经示例医院伦理委员会批准（批号 EXAMPLE-2024-01），所有受试者签署知情同意书",
+          "rel": "materials/protocol.md",
+          "line": 9,
+          "quote": "伦理：本研究经示例医院伦理委员会批准（批号 EXAMPLE-2024-01），所有受试者签署知情同意书。"
+        }
+      ]
+    }
+  }
+}

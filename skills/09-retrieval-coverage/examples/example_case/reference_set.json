@@ -1,0 +1,313 @@
+[
+ {
+  "ref_id": "REF001",
+  "title": "Nanocrystals of cesium lead halide perovskites: bright emission with wide color gamut",
+  "year": 2015,
+  "authors": [
+   "Protesescu L"
+  ],
+  "venue": "Nano Letters",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2015.001"
+ },
+ {
+  "ref_id": "REF002",
+  "title": "Quantum dot light-emitting diodes based on inorganic perovskite cesium lead halides",
+  "year": 2016,
+  "authors": [
+   "Swarnkar A"
+  ],
+  "venue": "Science",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2016.002"
+ },
+ {
+  "ref_id": "REF003",
+  "title": "Nontemplate synthesis of CH3NH3PbBr3 perovskite nanoparticles",
+  "year": 2014,
+  "authors": [
+   "Schmidt L"
+  ],
+  "venue": "Journal of the American Chemical Society",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2014.003"
+ },
+ {
+  "ref_id": "REF004",
+  "title": "Bright light-emitting diodes based on organometal halide perovskite",
+  "year": 2014,
+  "authors": [
+   "Tan Z"
+  ],
+  "venue": "Nature Nanotechnology",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2014.004"
+ },
+ {
+  "ref_id": "REF005",
+  "title": "Electron-hole diffusion lengths exceeding one micrometer in an organometal trihalide perovskite absorber",
+  "year": 2014,
+  "authors": [
+   "Stranks S"
+  ],
+  "venue": "Science",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2014.005"
+ },
+ {
+  "ref_id": "REF006",
+  "title": "Tuning the optical properties of cesium lead halide perovskite nanocrystals by anion exchange reactions",
+  "year": 2015,
+  "authors": [
+   "Akkerman Q"
+  ],
+  "venue": "Journal of the American Chemical Society",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2015.006"
+ },
+ {
+  "ref_id": "REF007",
+  "title": "Fast anion-exchange in highly luminescent nanocrystals of cesium lead halide perovskites",
+  "year": 2015,
+  "authors": [
+   "Nedelcu G"
+  ],
+  "venue": "Nano Letters",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2015.007"
+ },
+ {
+  "ref_id": "REF008",
+  "title": "Ligand-assisted synthesis of CsPbBr3 nanocrystals for stable green emission",
+  "year": 2016,
+  "authors": [
+   "Li X"
+  ],
+  "venue": "Advanced Materials",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2016.008"
+ },
+ {
+  "ref_id": "REF009",
+  "title": "Ligand engineering of perovskite nanocrystals for stable and efficient light-emitting diodes",
+  "year": 2017,
+  "authors": [
+   "Pan J"
+  ],
+  "venue": "ACS Nano",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2017.009"
+ },
+ {
+  "ref_id": "REF010",
+  "title": "Oleic acid and oleylamine passivation of CsPbBr3 nanocrystals",
+  "year": 2018,
+  "authors": [
+   "Yang D"
+  ],
+  "venue": "Chemistry of Materials",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2018.010"
+ },
+ {
+  "ref_id": "REF011",
+  "title": "Photo-oxidation and stability of cesium lead halide perovskite nanocrystals",
+  "year": 2019,
+  "authors": [
+   "Zhang Y"
+  ],
+  "venue": "Journal of Physical Chemistry Letters",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2019.011"
+ },
+ {
+  "ref_id": "REF012",
+  "title": "Improved stability of CsPbI3 quantum dots via surface passivation",
+  "year": 2020,
+  "authors": [
+   "Wang H"
+  ],
+  "venue": "Nano Energy",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2020.012"
+ },
+ {
+  "ref_id": "REF013",
+  "title": "Ligand density controls the stability of perovskite nanocrystal films",
+  "year": 2021,
+  "authors": [
+   "Liu Q"
+  ],
+  "venue": "ACS Applied Materials & Interfaces",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2021.013"
+ },
+ {
+  "ref_id": "REF014",
+  "title": "Ambient stability of CsPbBr3 nanocrystals: the role of surface ligands",
+  "year": 2022,
+  "authors": [
+   "Chen M"
+  ],
+  "venue": "Advanced Functional Materials",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2022.014"
+ },
+ {
+  "ref_id": "REF015",
+  "title": "Moisture-induced degradation of perovskite nanocrystals",
+  "year": 2023,
+  "authors": [
+   "Kim S"
+  ],
+  "venue": "Journal of Materials Chemistry C",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2023.015"
+ },
+ {
+  "ref_id": "REF016",
+  "title": "钙钛矿纳米晶的配体钝化与稳定性",
+  "year": 2019,
+  "authors": [
+   "陈伟"
+  ],
+  "venue": "物理化学学报",
+  "language": "zh",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2019.016"
+ },
+ {
+  "ref_id": "REF017",
+  "title": "Precursor route",
+  "year": 2018,
+  "authors": [
+   "Anonymous"
+  ],
+  "venue": "Conference Abstract",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）"
+ },
+ {
+  "ref_id": "REF018",
+  "title": "Surface passivation of CsPbBr3 nanocrystals with didodecyldimethylammonium bromide",
+  "year": 2017,
+  "authors": [
+   "Zhao K"
+  ],
+  "venue": "Langmuir",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2017.018"
+ },
+ {
+  "ref_id": "REF019",
+  "title": "Stability of perovskite nanocrystals under continuous illumination",
+  "year": 2019,
+  "authors": [
+   "Gao F"
+  ],
+  "venue": "Solar RRL",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2019.019"
+ },
+ {
+  "ref_id": "REF020",
+  "title": "Ligand exchange with thiols improves quantum yield of CsPbBr3 nanocrystals",
+  "year": 2020,
+  "authors": [
+   "Huang R"
+  ],
+  "venue": "Journal of Colloid and Interface Science",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2020.020"
+ },
+ {
+  "ref_id": "REF021",
+  "title": "Machine learning guided discovery of stable perovskite nanocrystals",
+  "year": 2024,
+  "authors": [
+   "Park J"
+  ],
+  "venue": "Nature Computational Science",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2024.021"
+ },
+ {
+  "ref_id": "REF022",
+  "title": "Anion exchange kinetics in cesium lead halide nanocrystals",
+  "year": 2016,
+  "authors": [
+   "Brovelli S"
+  ],
+  "venue": "ACS Nano",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2016.022"
+ },
+ {
+  "ref_id": "REF023",
+  "title": "Ligand passivation mechanisms in cesium lead halide nanocrystals",
+  "year": 2019,
+  "authors": [
+   "Muller T"
+  ],
+  "venue": "arXiv preprint",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.preprint.023"
+ },
+ {
+  "ref_id": "REF024",
+  "title": "Colloidal stability of perovskite nanocrystal inks",
+  "year": 2021,
+  "authors": [
+   "Rossi P"
+  ],
+  "venue": "Langmuir",
+  "language": "en",
+  "status": "active",
+  "inclusion_reason": "种子文献参考文献（示例）",
+  "doi": "10.0000/ex.2021.024"
+ }
+]

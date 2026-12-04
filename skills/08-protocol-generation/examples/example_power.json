@@ -1,0 +1,37 @@
+{
+  "design": "k_group",
+  "k": 4,
+  "inputs": {
+    "delta": 0.35,
+    "sd": 0.12,
+    "alpha": 0.05,
+    "power": 0.8,
+    "seed": 20261204,
+    "min_n": 3
+  },
+  "alpha": 0.05,
+  "alpha_used": 0.008333333333333333,
+  "power_target": 0.8,
+  "analytic_n_per_group": 3,
+  "n_per_group": 6,
+  "n_total": 24,
+  "achieved_power": 0.88,
+  "ci95": [
+    0.8755,
+    0.8845
+  ],
+  "reps": 20000,
+  "critical_value": 3.627,
+  "seed": 20261204,
+  "method": "零分布校准的固定种子蒙特卡洛（双侧）",
+  "formula": "k=4 组按 Bonferroni α'=α/(k(k-1)/2) 校正到两两比较，再用两组 t 蒙特卡洛确认",
+  "assumptions": [
+    "两组独立、近似正态、方差齐（two_sample 用 Welch 统计量，方差不齐也近似成立）",
+    "效应量 Δ 与标准差 σ 来自文献/预实验；缺失时应标 assumption 并在 uncertainties 说明",
+    "功效目标默认 0.80、α 默认 0.05（双侧）；多组用 Bonferroni 校正，偏保守"
+  ],
+  "sufficient": true,
+  "given_n": false,
+  "ok": true,
+  "interpretation": "每组 n=6，达到功效 0.88（目标 0.8）；可作为方案样本量依据。"
+}

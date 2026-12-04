@@ -1,0 +1,17 @@
+Photocatalytic degradation of methylene blue by TiO2 P25
+
+Abstract
+
+We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm. The degradation rate reached 95% after 60 min at pH 7 and 25 °C.
+
+2. Methods
+
+0.5 g/L TiO2 P25 was suspended in 20 mg/L MB solution at pH 7 and 25 °C. The suspension was irradiated with UV 365 nm for 60 min. Aliquots were taken every 10 min and measured at 664 nm.
+
+3. Results
+
+The degradation rate was 95% at 60 min. The reaction followed pseudo-first-order kinetics with k = 0.05 min^-1.
+
+4. Conclusion
+
+TiO2 P25 photocatalysis degraded 95% of MB within 60 min under UV 365 nm.

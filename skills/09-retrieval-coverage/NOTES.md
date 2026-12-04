@@ -1,0 +1,84 @@
+# 自测记录与已知风险
+
+## 环境
+
+Windows 11 + PowerShell 7.6.4，Python 3.13.18，仅标准库；评测环境为 Linux 时脚本路径按 `os.path.dirname(__file__)` 解析，不依赖当前工作目录。
+
+## 自测 1：示例全流程
+
+```bash
+python scripts/make_example.py --out examples/example_case --run
+python scripts/run.py --input examples/example_case --out <tmp>/ex09
+```
+
+输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 9 条，覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`。`result.json` 约 206KB（含顶层与 `result` 封装、契约回显）。
+
+## 自测 2：selfcheck
+
+```bash
+python scripts/selfcheck.py --result examples/example_result.json
+# 自检通过：status=success，refs=24，records=19，gaps=7，0 项告警
+
+python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
+# 自检通过，同时校验 7 个派生文件存在且非空
+```
+
+## 自测 3：确定性
+
+用 `PYTHONHASHSEED=0/1/2/12345` 各跑一次，去掉 `run.seconds` 后对 `result.json` 取 SHA-256：四次一致。说明记录顺序、缺口分组、稳定 ID 不依赖集合迭代顺序。
+
+## 自测 4：契约回填
+
+把 `case.json` 的 `output_contract.required_fields` 换成 11 个不存在的字段名后重跑：11 个字段全部非空，`field_status` 记录 11 条映射（`alias:report` / `builtin`），`result.json` 与 7 个派生文件齐备。
+
+## 自测 5：降级路径
+
+| 输入 | status | status_reason 摘要 |
+| --- | --- | --- |
+| 空目录 | `refused` | 没有检索式、检索结果或参考集 |
+| 只有参考集 | `cannot_determine` | 只有参考集，没有检索式或检索结果，无法计算覆盖率 |
+| 只有一条检索结果、没有参考集 | `cannot_determine` | 没有参考集/种子文献参考文献，覆盖率没有分母 |
+| 只有检索式、没有响应 | `partial` | 覆盖率 0，3 个来源无响应，缺口逐条归因 |
+| 嵌套未知结构（`case.json` 的 `data.search` 下） | `partial` | 识别出 1 条检索式、2 条记录、2 条参考，覆盖率 1.0；缺 publisher/europepmc 响应 |
+
+五种情况都没有退化成“用检索结果当分母”。
+
+## 自测 6：分支覆盖（示例内）
+
+- 空命中检索式：`Q6` 返回 0 条，矩阵 `reported_hits=0`、`binding=reported_only`。
+- 同 DOI 年份冲突：`REF003` 在 Crossref 记 2014、EuropePMC 记 2015，合并后 `conflict_fields.year.values=[2014,2015]`，`quality.verification=conflict`。
+- 引用图孤立节点：`X34` 无任何边，进入 `isolated`。
+- 仅出版社命中：`REF020` 只出现在 `publisher_q9`，产生 `publisher_only` 区域缺口。
+- 版本差异：`REF023` 预印本 DOI 与正式版 DOI 不同，`match_status=version_match`，产生 `version` 区域缺口。
+- 本地导入时差：`REF024` 在 `pending_dois`，归因 `local_import_lag`，不记为数据库缺失。
+- 语言缺口：中文参考 `REF016` 归因 `language`。
+- 元数据缺口：无 DOI 且标题仅 2 个实词的 `REF017` 归因 `metadata_missing`，同时被排除出可匹配分母。
+- 时间窗：2023/2024 的 `REF015` / `REF021` 归因 `time_window`。
+- 检索词缺口：阴离子交换主题的 `REF006` / `REF007` / `REF022` 归因 `query_term_gap`。
+
+## 自测 7：响应绑定与未执行检索式
+
+构造 `queries.json`（Q1 不写 source，Q2 写 crossref）+ `crossref_q1.json`（Crossref `message.items`，不含 query_id）+ `reference_set.json`：
+
+- Q1 从文件名补出 `source=crossref`，从 `message.total-results` 补出 `hits=1`，记录按文件名 Q1 绑定，矩阵 `binding=query_id`。
+- Q2 无响应，`executed=false` 且带 `executed_note`；与 Q2 词覆盖更高的参考记录归因 `query_not_executed`，不再误判成 `query_term_gap`。
+- 无 europepmc/publisher 响应时，`by_source` 的对应 `value=null` 且 `available=false`，报告写“未检索（无响应）”，不写 0%。
+
+## 已修缺陷（本轮实测发现）
+
+1. **参考编号冲突会死循环**：`dedupe.py` 重新编号时写成 `while rid in used: rid = base + "b"`，一旦 `base+"b"` 也被占用就永远不改值。现已改为 `b → b2 → b3` 递增，必收敛。触发条件很常见：多个来源文件各自带 `REF001` 这类同号记录。
+2. **输入目录里的旧结果会被当成材料**：`harvest()` 原来收所有 `.json/.csv`，把上一轮的 `result.json` / `example_result.json` 也读进来，参考集从 24 条虚增到 166 条、覆盖率被算歪。现跳过 `result.json`、`example_result.json`、`run.json`、`selfcheck.json` 等产物文件，以及 `output/`、`out/`、`work/` 目录。
+3. **引用图输出不稳定**：`refgraph.py` 的邻接表用 `set`，遍历顺序随 `PYTHONHASHSEED` 变，`bridges` 顺序与目标编号每次都不同。现改为排序后的列表，重复跑与换种子逐字节一致（md5 稳定）。
+
+## 已知风险
+
+1. 来源靠文件名、响应键与前缀推断（`crossref_*`、`europepmc_*`、`publisher_*`）。若案例用完全无前缀的文件名且记录不带 `source`，记录会归到 `unknown`，来源维度的覆盖分析会变粗，但不会伪造来源。
+2. 标题近似匹配依赖实词与年份。中文或非拉丁标题的近似能力弱于英文，可能多报 `not_found`；此时应看 `needs_review` 与 `language` 缺口，而不是直接下结论。
+3. `query_term_gap` / `field_scope_narrow` 基于检索式文本与参考标题的词重合；同义改写多时会偏保守，落到 `unexplained` 并把状态降为 `partial`。
+4. 真实案例若响应既无 `query_id`、文件名也无 `q\d` 线索，且同来源又有多条检索式，矩阵仍可能出现 `binding=unresolved`；此时只把报告命中数用于矩阵，不计入分子，并写入 `uncertainties`。
+5. 不联网、不调用数据库，输入必须已包含检索结果；PDF 只登记为种子文献，不做全文阅读。
+6. `publisher_only` 依赖 `publisher_venues` 或“记录只出现在 publisher 来源”；两者都没有时只能记为 `unexplained`。
+
+## 示例声明
+
+`examples/` 下所有文献、DOI、检索式与来源响应均为构造数据（`case.json` 中 `EXAMPLE: true`，DOI 以 `10.0000/` 开头），用于演示接口与完整流程，不代表真实检索结果，也不得当作正式案例答案。

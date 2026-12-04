@@ -1,0 +1,93 @@
+[
+ {
+  "id": "Q1",
+  "query_string": "TI:\"stable perovskite nanocrystals\"",
+  "source": "crossref",
+  "executed": true,
+  "hits": 7,
+  "iteration": 1,
+  "purpose": "初始检索：稳定性主题 + 材料同义词",
+  "year_from": 2010,
+  "year_to": 2021
+ },
+ {
+  "id": "Q2",
+  "query_string": "TI:\"ligand passivation\" AND perovskite",
+  "source": "crossref",
+  "executed": true,
+  "hits": 6,
+  "iteration": 1,
+  "purpose": "初始检索：配体钝化主线",
+  "year_from": 2010,
+  "year_to": 2021
+ },
+ {
+  "id": "Q3",
+  "query_string": "cesium lead halide nanocrystal photoluminescence",
+  "source": "europepmc",
+  "executed": true,
+  "hits": 5,
+  "iteration": 1,
+  "purpose": "初始检索：发光性能与材料体系",
+  "year_from": 2010,
+  "year_to": 2021
+ },
+ {
+  "id": "Q4",
+  "query_string": "(CsPbBr3 OR CsPbI3) AND (ligand OR passivation)",
+  "source": "europepmc",
+  "executed": true,
+  "hits": 6,
+  "iteration": 1,
+  "purpose": "初始检索：按具体化学式扩展",
+  "year_from": 2010,
+  "year_to": 2021
+ },
+ {
+  "id": "Q5",
+  "query_string": "\"perovskite nanocrystal stability\"",
+  "source": "publisher",
+  "executed": true,
+  "hits": 3,
+  "iteration": 1,
+  "purpose": "初始检索：出版社站点精确短语",
+  "year_from": 2010,
+  "year_to": 2021
+ },
+ {
+  "id": "Q6",
+  "query_string": "\"quantum dot\" AND \"ligand engineering\" AND thermal stability AND 2024",
+  "source": "crossref",
+  "executed": true,
+  "hits": 0,
+  "iteration": 1,
+  "purpose": "初始检索：预期高相关但实际空命中（检验空结果处理）"
+ },
+ {
+  "id": "Q7",
+  "query_string": "TI:\"Ambient stability of CsPbBr3 nanocrystals: the role of surface ligands\"",
+  "source": "crossref",
+  "executed": true,
+  "hits": 1,
+  "iteration": 2,
+  "purpose": "补检：对 2022 年遗漏按精确标题回查（含时间窗外记录）"
+ },
+ {
+  "id": "Q8",
+  "query_string": "\"photo-oxidation\" AND perovskite",
+  "source": "europepmc",
+  "executed": true,
+  "hits": 1,
+  "iteration": 2,
+  "purpose": "补检：换用光氧化同义术语"
+ },
+ {
+  "id": "Q9",
+  "query_string": "TI:\"Ligand exchange with thiols improves quantum yield of CsPbBr3 nanocrystals\"",
+  "source": "publisher",
+  "executed": true,
+  "hits": 1,
+  "iteration": 2,
+  "purpose": "补检：出版社站点按精确标题找仅出版社收录文献"
+ }
+]

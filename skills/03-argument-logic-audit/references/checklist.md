@@ -1,0 +1,55 @@
+# 论证审查检查清单（四项，逐项打勾）
+
+## 1. 主张台账 claims
+
+- [ ] 摘要、引言末段、结果首段、讨论首段、结论各抽 1–2 条核心主张
+- [ ] 每条标 `kind`：author（作者自己的）/ cited（引述他人）/ hypothetical（假设句）/ background（背景常识）
+- [ ] 每条标 `strength`：descriptive / associative / causal / absolute（四档，absolute 才叫"证明/消除/治愈"）
+- [ ] 每条挂证据：`result`（本文结果/表/图）、`citation`（引用编号）、`none`
+- [ ] `support` 四档：direct / partial / background / none
+
+判断口径：
+- "X causes Y" → causal；"X is associated with Y" → associative；"X was 12% higher" → descriptive
+- 只有本文结果能支撑 direct；引用只能算 background/partial，除非引用原文被完整核过
+- 摘要主张必须能在结果中找到对应数据，否则 support=none
+
+## 2. 证据对齐 evidence
+
+- [ ] 逐条 claim 找本文证据（句/表/图/统计量）
+- [ ] 检查证据强度是否支撑措辞：相关数据不能支撑因果句；单组前后比较不能支撑"优于"
+- [ ] 检查样本范围：n=8、单中心不能支撑"all patients / 普适"
+- [ ] 检查时间范围：4 周不能支撑"长期"
+- [ ] 证据为 `none` 的 claim 一律进 findings（claim_overreach 或 reasoning_gap）
+
+## 3. 推理链 reasoning
+
+- [ ] 把核心论证写成「前提 P1…Pn → 结论 C」
+- [ ] 找断点：缺前提、隐含假设未说明、替代解释未排除、必要/充分条件混淆
+- [ ] 常见断点：
+  - 相关→因果
+  - 组内前后变化→疗效（缺对照）
+  - 替代指标改善→临床获益
+  - 动物/体外→人体
+  - 亚组显著→全体有效
+  - 无差异→无效（缺功效）
+- [ ] 每条断点给"补哪一步/排除哪个替代解释"
+
+## 4. 章节一致性 cross_section
+
+- [ ] 引言承诺（aim/hypothesis/we will）→ 结果交付：delivered / missing / weakened
+- [ ] 摘要数值 → 结果/表：逐字核对（脚本已查 L4）
+- [ ] 方法口径（n、剂量、时长、终点）→ 结果口径：是否一致
+- [ ] 讨论是否引入结果中没有的新数据/新结论
+- [ ] 图表编号：正文引用 vs 实际图表（脚本 L6）
+- [ ] 引用编号：正文 [n] vs 参考文献列表（脚本 L2）
+
+## 六类审查面覆盖
+
+| 审查面 | 最小动作 |
+|---|---|
+| 事实核验 | 关键数值、表号、图号逐一回查 |
+| 引用支持 | 编号存在性 + 引用句与主张方向是否一致 |
+| 方法设计 | 设计与主张强度是否匹配 |
+| 统计报告 | 只查"结论所依赖的统计是否报告完整"，细节交统计审查 Skill |
+| 论证链 | 见第 3 项 |
+| 学术规范 | 局限性、伦理、数据可得性是否与结论强度匹配 |

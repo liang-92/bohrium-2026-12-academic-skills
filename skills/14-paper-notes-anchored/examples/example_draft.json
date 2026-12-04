@@ -1,0 +1,668 @@
+{
+  "case_id": "C01-example",
+  "case_path": "../examples/example-case/case.json",
+  "paper": {
+    "title": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
+    "authors": "L. Chen; M. Ortiz; R. Patel",
+    "year": 2024,
+    "venue": "Journal of Occupational Health Examples",
+    "doi": "not_reported",
+    "source_id": "SRC-001"
+  },
+  "summary": "本材料是一项单中心、两臂平行组随机对照试验（132 名办公室职员，12 周），检验身高可调站立桌对工作时段久坐时间的影响。正文与 Table 2 报告组间差 −28.4 min/day（95% CI −41.2 至 −15.6；p=0.002），摘要则写 31.0 min/day，二者冲突已并列记录；站立时间增加 19.7 min/day，MVPA 与腰围变化较小。结论对短期久坐行为有因果方向的证据，但因单中心、12 周、未盲法与佩戴不完整，长期和心血管代谢获益仍不确定。",
+  "notes": {
+    "question": {
+      "text": "身高可调站立桌干预能否减少办公室职员的工作时段久坐时间？",
+      "location": {
+        "paragraph": "P0011",
+        "page": "not_reported",
+        "section": "S03",
+        "quote": "We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers."
+      }
+    },
+    "design": {
+      "type": "随机对照试验（RCT，两臂平行组）",
+      "text": "单中心大学校园、2023 年春季至秋季；1:1 计算机生成序列随机，区组大小为四，分配隐藏至基线评估。",
+      "location": {
+        "paragraph": "P0014",
+        "page": "not_reported",
+        "section": "S05",
+        "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
+      }
+    },
+    "sample": {
+      "n": "132",
+      "population": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者",
+      "setting": "单中心大学校园，2023 年 3–9 月",
+      "source": "作者在校园内招募并随机分组",
+      "location": {
+        "paragraph": "P0016",
+        "page": "not_reported",
+        "section": "S06",
+        "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
+      }
+    },
+    "methods": {
+      "summary": "主要结局为工作时段久坐时间（min/day），用大腿佩戴的 activPAL 连续 7 天测量，基线与 12 周各一次；组间差用线性混合模型校正基线值与办公室聚类，按 ITT 分析，双侧 p<0.05。",
+      "conditions": [
+        {
+          "text": "干预组获得身高可调办公桌与 30 分钟人体工学咨询，被鼓励每 30 分钟坐站交替、每日累计站立至少 2 小时；对照组留在 waitlist 并维持原有工作方式。",
+          "location": {
+            "paragraph": "P0018",
+            "page": "not_reported",
+            "section": "S07",
+            "quote": "The intervention group received a height-adjustable desk and a 30-minute ergonomics consultation at baseline. Participants were encouraged to alternate between sitting and standing every 30 minutes and to accumulate at least 2 hours of standing per workday. The control group remained on the waitlist and continued usual work practices."
+          }
+        }
+      ],
+      "measurements": [
+        {
+          "text": "主要结局：工作时段久坐时间（min/day），activPAL 大腿佩戴连续 7 天，基线与 12 周测量。",
+          "location": {
+            "paragraph": "P0020",
+            "page": "not_reported",
+            "section": "S08",
+            "quote": "The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks."
+          }
+        },
+        {
+          "text": "次要结局：站立时间、中等至剧烈身体活动（MVPA）与腰围。",
+          "location": {
+            "paragraph": "P0020",
+            "page": "not_reported",
+            "section": "S08",
+            "quote": "Secondary outcomes were standing time, moderate-to-vigorous physical activity (MVPA), and waist circumference."
+          }
+        }
+      ],
+      "statistics": {
+        "text": "线性混合模型估计组间差，校正基线值与办公室聚类；意向性治疗（ITT）分析；双侧 p<0.05 视为统计显著。",
+        "location": {
+          "paragraph": "P0020",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": "Between-group differences were estimated using linear mixed models adjusted for baseline values and office cluster. Analyses followed the intention-to-treat principle. A two-sided p value below 0.05 was considered statistically significant."
+        }
+      },
+      "location": {
+        "paragraph": "P0020",
+        "page": "not_reported",
+        "section": "S08",
+        "quote": "The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks. Secondary outcomes were standing time, moderate-to-vigorous physical activity (MVPA), and waist circumference. Between-group differences were estimated using linear mixed models adjusted for baseline values and office cluster. Analyses followed the intention-to-treat principle. A two-sided p value below 0.05 was considered statistically significant."
+      }
+    },
+    "results": [
+      {
+        "id": "R1",
+        "claim": "干预组相对对照组的久坐时间组间差为 −28.4 min/day（95% CI −41.2 to −15.6；p=0.002）。",
+        "value": "-28.4",
+        "unit": "min/day",
+        "direction": "decrease",
+        "location": {
+          "paragraph": "P0025",
+          "page": "not_reported",
+          "section": "S11",
+          "quote": "corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002)"
+        }
+      },
+      {
+        "id": "R2",
+        "claim": "站立时间组间增加 19.7 min/day（95% CI 8.9 to 30.5）。",
+        "value": "19.7",
+        "unit": "min/day",
+        "direction": "increase",
+        "location": {
+          "paragraph": "P0027",
+          "page": "not_reported",
+          "section": "S12",
+          "quote": "Standing time increased by 19.7 min/day (95% CI 8.9 to 30.5) in the intervention group relative to the control group."
+        }
+      },
+      {
+        "id": "R3",
+        "claim": "MVPA 组间变化为 +4.1 min/day（95% CI −2.3 to 10.5；p=0.21），置信区间包含负值与正值，未观察到显著变化。",
+        "value": "4.1",
+        "unit": "min/day",
+        "direction": "no_change",
+        "location": {
+          "paragraph": "P0027",
+          "page": "not_reported",
+          "section": "S12",
+          "quote": "MVPA changed by 4.1 min/day (95% CI −2.3 to 10.5; p=0.21), which was not statistically significant."
+        }
+      },
+      {
+        "id": "R4",
+        "claim": "腰围：干预组 −2.0 cm、对照组 −0.8 cm，组间差 −1.2 cm（CI −2.4 to −0.1；p=0.032）。",
+        "value": "-1.2",
+        "unit": "cm",
+        "direction": "decrease",
+        "location": {
+          "paragraph": "P0033",
+          "page": "not_reported",
+          "section": "S12",
+          "object": "Table 2",
+          "quote": "Waist circumference, cm | −2.0 | −0.8 | −1.2 (−2.4 to −0.1) | 0.032"
+        }
+      },
+      {
+        "id": "R5",
+        "claim": "完成 12 周随访 108 人（随机 132 人）。",
+        "value": "108",
+        "unit": "participants",
+        "direction": "not_applicable",
+        "note": "描述性计数；分母为随机化的 132 人。",
+        "location": {
+          "paragraph": "P0023",
+          "page": "not_reported",
+          "section": "S10",
+          "quote": "Of 132 randomized participants, 108 completed the 12-week assessment"
+        }
+      }
+    ],
+    "conclusion": {
+      "text": "站立桌干预降低了工作时段久坐时间（组间差 −28.4 min/day，95% CI −41.2 to −15.6；p=0.002），短期行为效应有随机化支持；但材料明确表示对心血管代谢风险的影响仍不确定，不能把行为改变外推为临床获益。",
+      "strength": "causal",
+      "strength_scope": "仅限 12 周内、工作时段久坐时间这一行为结局；不扩展到心血管代谢风险、长期依从性或其它职业人群。",
+      "location": {
+        "paragraph": "P0025",
+        "page": "not_reported",
+        "section": "S11",
+        "quote": "corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002)"
+      }
+    },
+    "limits": [
+      {
+        "id": "L1",
+        "origin": "author_stated",
+        "text": "单中心大学校园开展，限制向其他职业场景的外推。",
+        "basis": "作者在 Limitations 首条自述。",
+        "impact": "外部有效性受限。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "First, it was conducted at a single university campus, which limits generalizability to other occupational settings."
+        }
+      },
+      {
+        "id": "L2",
+        "origin": "author_stated",
+        "text": "随访仅 12 周，三个月之后的持续性未知。",
+        "basis": "作者在 Limitations 第二条自述。",
+        "impact": "无法判断长期维持效果。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown."
+        }
+      },
+      {
+        "id": "L3",
+        "origin": "author_stated",
+        "text": "大腿佩戴监测器的佩戴时间在 14 名参与者中不完整。",
+        "basis": "作者在 Limitations 第三条自述。",
+        "impact": "久坐时间测量可能存在缺失与误差。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants."
+        }
+      },
+      {
+        "id": "L4",
+        "origin": "author_stated",
+        "text": "参与者未对分组设盲，waitlist 对照可能带来失望效应。",
+        "basis": "作者在 Limitations 第四条自述。",
+        "impact": "行为结局可能受期待效应影响。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects."
+        }
+      },
+      {
+        "id": "L5",
+        "origin": "author_stated",
+        "text": "未单独测量轻强度活动，无法判断站立是替代了久坐还是挤占了其他活动。",
+        "basis": "作者在 Limitations 末条自述。",
+        "impact": "行为替代机制不明确。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities."
+        }
+      },
+      {
+        "id": "L6",
+        "origin": "reviewer_identified",
+        "text": "完成 12 周随访 108/132；材料未报告缺失数据处理方法或敏感性分析。",
+        "basis": "按随机化 132 人与完成 108 人可算得缺失 24 人（18.2%），但 Methods 只写 ITT，未说明缺失值处理； attrition 可能影响组间估计。",
+        "impact": "主要结果对缺失假设的稳健性无法评估。",
+        "absence_check": {
+          "terms": [
+            "multiple imputation",
+            "sensitivity analysis",
+            "missing data",
+            "多重插补",
+            "敏感性分析"
+          ],
+          "scope": "full_text",
+          "hits": 0
+        }
+      },
+      {
+        "id": "L7",
+        "origin": "reviewer_identified",
+        "text": "材料未报告样本量计算或检验效能。",
+        "basis": "全文检索不到 sample size / power 相关描述；在 132 人、主要结局 CI 宽达 25.6 min/day 的情况下，阳性结果的精确度与效能仍不透明。",
+        "impact": "无法判断研究是否对主要结局有足够把握度。",
+        "absence_check": {
+          "terms": [
+            "sample size",
+            "power calculation",
+            "power analysis",
+            "样本量计算",
+            "检验效能"
+          ],
+          "scope": "full_text",
+          "hits": 0
+        }
+      }
+    ],
+    "reuse": [
+      {
+        "type": "method",
+        "item": "身高可调办公桌 + 30 分钟人体工学咨询 + 每 30 分钟坐站交替 + 每日至少 2 小时站立的干预组合。",
+        "note": "可复用于职业人群久坐干预设计；需保留 waitlist 对照以分离设备与咨询效应。",
+        "location": {
+          "paragraph": "P0018",
+          "page": "not_reported",
+          "section": "S07",
+          "quote": "The intervention group received a height-adjustable desk and a 30-minute ergonomics consultation at baseline. Participants were encouraged to alternate between sitting and standing every 30 minutes and to accumulate at least 2 hours of standing per workday."
+        }
+      },
+      {
+        "type": "measure",
+        "item": "大腿佩戴 activPAL 连续 7 天测量工作时段久坐时间（min/day），基线与 12 周两个时点。",
+        "note": "客观测量可减少自报偏差；需同时报告佩戴时长与有效天数。",
+        "location": {
+          "paragraph": "P0020",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": "The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks."
+        }
+      },
+      {
+        "type": "analysis",
+        "item": "线性混合模型校正基线值与办公室聚类，并按 ITT 分析。",
+        "note": "适合有办公室层级聚类的多中心或单中心试验；需核对是否报告聚类数与 ICC。",
+        "location": {
+          "paragraph": "P0020",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": "Between-group differences were estimated using linear mixed models adjusted for baseline values and office cluster. Analyses followed the intention-to-treat principle."
+        }
+      },
+      {
+        "type": "material",
+        "item": "单中心大学校园、2023 年、两臂平行组设计。",
+        "note": "作为外部有效性边界条件复用，不宜直接外推到工厂、医院等其他职业场景。",
+        "location": {
+          "paragraph": "P0014",
+          "page": "not_reported",
+          "section": "S05",
+          "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023."
+        }
+      }
+    ],
+    "uncertainty": [
+      {
+        "item": "摘要与正文主要结局数值冲突",
+        "why": "摘要报告 31.0 min/day（95% CI −43.8 to −18.2; p=0.001），正文与 Table 2 报告 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；无法从材料判断哪一版是最终分析。",
+        "next": "以正文与 Table 2 为准做笔记，同时保留冲突条目；如用于二次分析，向作者核对最终数据集。"
+      },
+      {
+        "item": "基线特征无法逐项核对",
+        "why": "正文称基线相似并引用 Table 1，但材料没有 Table 1 的表体或题注。",
+        "next": "向作者索取 Table 1；在获得前不引用具体基线数值。"
+      },
+      {
+        "item": "受试者流程无法核对",
+        "why": "Fig. 1 仅有图题，没有图像内容，筛选、排除与失访人数无法逐项核对。",
+        "next": "获取原始 Fig. 1 或流程图数据后再补。"
+      },
+      {
+        "item": "统计效能不透明",
+        "why": "材料未报告样本量计算或检验效能，主要结局置信区间较宽。",
+        "next": "按主要结局 SD 与 132 人做事后效能估算，或向作者索取原始方案。"
+      }
+    ],
+    "structure": [
+      {
+        "section": "S02",
+        "heading": "Abstract",
+        "purpose": "摘要：概述背景、方法、主要结果与结论",
+        "gist": "报告随机对照试验及主要行为结局；摘要数值与正文不一致，需与正文对账。",
+        "location": {
+          "paragraph": "P0005",
+          "page": "not_reported",
+          "section": "S02",
+          "quote": "Abstract"
+        }
+      },
+      {
+        "section": "S03",
+        "heading": "1 Introduction",
+        "purpose": "引言：建立研究缺口与试验目的",
+        "gist": "久坐与心血管代谢风险相关，办公室人群久坐普遍，随机证据有限，故开展本试验。",
+        "location": {
+          "paragraph": "P0010",
+          "page": "not_reported",
+          "section": "S03",
+          "quote": "1 Introduction"
+        }
+      },
+      {
+        "section": "S05",
+        "heading": "2.1 Design and setting",
+        "purpose": "设计：说明试验类型、场所、随机与分配隐藏",
+        "gist": "单中心两臂平行组 RCT，计算机随机、区组随机、分配隐藏。",
+        "location": {
+          "paragraph": "P0013",
+          "page": "not_reported",
+          "section": "S05",
+          "quote": "2.1 Design and setting"
+        }
+      },
+      {
+        "section": "S06",
+        "heading": "2.2 Participants",
+        "purpose": "对象：纳入排除标准与样本量",
+        "gist": "全职办公室职员，按久坐时长纳入，排除特定人群，随机分为两组。",
+        "location": {
+          "paragraph": "P0015",
+          "page": "not_reported",
+          "section": "S06",
+          "quote": "2.2 Participants"
+        }
+      },
+      {
+        "section": "S07",
+        "heading": "2.3 Intervention",
+        "purpose": "干预：描述干预组成与对照条件",
+        "gist": "身高可调桌加人体工学咨询，鼓励坐站交替与每日站立；对照为 waitlist。",
+        "location": {
+          "paragraph": "P0017",
+          "page": "not_reported",
+          "section": "S07",
+          "quote": "2.3 Intervention"
+        }
+      },
+      {
+        "section": "S08",
+        "heading": "2.4 Outcomes and statistical analysis",
+        "purpose": "结局与统计：定义主要/次要结局及分析模型",
+        "gist": "主要结局为 activPAL 测量的工作时段久坐时间；线性混合模型、ITT、双侧检验。",
+        "location": {
+          "paragraph": "P0019",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": "2.4 Outcomes and statistical analysis"
+        }
+      },
+      {
+        "section": "S10",
+        "heading": "3.1 Participant flow",
+        "purpose": "样本流程：报告随机、随访完成与基线可比性",
+        "gist": "报告随机人数、随访完成率与组间流失比较；基线比较依赖缺失的 Table 1。",
+        "location": {
+          "paragraph": "P0022",
+          "page": "not_reported",
+          "section": "S10",
+          "quote": "3.1 Participant flow"
+        }
+      },
+      {
+        "section": "S11",
+        "heading": "3.2 Primary outcome",
+        "purpose": "主要结局：报告主要行为结局的组间差",
+        "gist": "正文报告组间久坐时间下降，数值与摘要不一致，是全文核心冲突点。",
+        "location": {
+          "paragraph": "P0024",
+          "page": "not_reported",
+          "section": "S11",
+          "quote": "3.2 Primary outcome"
+        }
+      },
+      {
+        "section": "S12",
+        "heading": "3.3 Secondary outcomes",
+        "purpose": "次要结局：报告站立、MVPA、腰围及 Table 2",
+        "gist": "站立时间增加，MVPA 无显著变化，腰围小幅下降；Table 2 提供逐行数值。",
+        "location": {
+          "paragraph": "P0026",
+          "page": "not_reported",
+          "section": "S12",
+          "quote": "3.3 Secondary outcomes"
+        }
+      },
+      {
+        "section": "S14",
+        "heading": "4.1 Principal findings",
+        "purpose": "讨论：解释主要发现并与既有研究比较",
+        "gist": "作者强调组间久坐时间下降，方向与较小规模职场研究一致。",
+        "location": {
+          "paragraph": "P0036",
+          "page": "not_reported",
+          "section": "S14",
+          "quote": "4.1 Principal findings"
+        }
+      },
+      {
+        "section": "S15",
+        "heading": "4.2 Limitations",
+        "purpose": "局限：作者自述研究边界",
+        "gist": "单中心、短期随访、佩戴不完整、未盲法与未测轻强度活动。",
+        "location": {
+          "paragraph": "P0038",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "4.2 Limitations"
+        }
+      },
+      {
+        "section": "S16",
+        "heading": "5 Conclusion",
+        "purpose": "结论：概括行为效应与不确定性",
+        "gist": "站立桌降低久坐时间，但短期、单中心使心血管代谢获益仍不确定。",
+        "location": {
+          "paragraph": "P0040",
+          "page": "not_reported",
+          "section": "S16",
+          "quote": "5 Conclusion"
+        }
+      }
+    ],
+    "unread_sections": [
+      {
+        "section": "S04",
+        "reason": "纯容器标题（2 Methods），无独立正文，内容由 2.1–2.4 覆盖"
+      },
+      {
+        "section": "S09",
+        "reason": "纯容器标题（3 Results），无独立正文，内容由 3.1–3.3 覆盖"
+      },
+      {
+        "section": "S13",
+        "reason": "纯容器标题（4 Discussion），无独立正文，内容由 4.1–4.2 覆盖"
+      }
+    ],
+    "conflicts": [
+      {
+        "topic": "12 周久坐时间组间变化（摘要 vs 正文/Table 2）",
+        "abstract": {
+          "text": "摘要报告干预组相对对照组减少 31.0 min/day（95% CI −43.8 to −18.2; p=0.001）。",
+          "location": {
+            "paragraph": "P0008",
+            "page": "not_reported",
+            "section": "S02",
+            "quote": "At 12 weeks, the intervention group reduced sitting time by 31.0 min/day compared with the control group (95% CI −43.8 to −18.2; p=0.001)."
+          }
+        },
+        "body": {
+          "text": "正文与 Table 2 报告组间差 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002），且可由干预组下降 30.5 与对照组下降 2.1 复算。",
+          "location": {
+            "paragraph": "P0025",
+            "page": "not_reported",
+            "section": "S11",
+            "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002) (Table 2)."
+          }
+        },
+        "status": "unresolved",
+        "resolution_basis": "正文数值与 Table 2 表行一致，并可由两组变化复算；摘要数值无法由正文复现。笔记暂以正文为准，但仍保留冲突，不擅自判定摘要错误。"
+      }
+    ],
+    "tables_figures": [
+      {
+        "id": "Table 2",
+        "readable": "readable",
+        "reason": "",
+        "impact": "none",
+        "location": {
+          "paragraph": "P0028",
+          "page": "not_reported",
+          "section": "S12",
+          "object": "Table 2",
+          "quote": "Table 2. Primary and secondary outcomes at 12 weeks."
+        }
+      },
+      {
+        "id": "Fig. 1",
+        "readable": "unable_to_read",
+        "reason": "材料只提供图题，没有图像内容，无法读取受试者流程与各阶段人数。",
+        "impact": "minor",
+        "location": {
+          "paragraph": "P0034",
+          "page": "not_reported",
+          "section": "S12",
+          "object": "Fig. 1",
+          "quote": "Fig. 1. Participant flow diagram."
+        }
+      },
+      {
+        "id": "Table 1",
+        "readable": "unable_to_read",
+        "reason": "正文引用 Table 1 说明基线可比，但材料没有表体或题注，无法逐项核对基线特征。",
+        "impact": "minor",
+        "referenced_at": {
+          "location": {
+            "paragraph": "P0023",
+            "page": "not_reported",
+            "section": "S10",
+            "object": "Table 1",
+            "quote": "Baseline characteristics were similar between groups (Table 1)."
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "qid": "Q1",
+        "question": "这项研究的设计类型是什么？",
+        "answer": "单中心、两臂平行组随机对照试验；2023 年春季至秋季在某大学校园开展，采用 1:1 计算机生成序列随机、区组随机与分配隐藏。",
+        "status": "answered",
+        "location": {
+          "paragraph": "P0014",
+          "page": "not_reported",
+          "section": "S05",
+          "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
+        }
+      },
+      {
+        "qid": "Q2",
+        "question": "研究对象是谁，样本量多大？",
+        "answer": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者。共 132 人入组并随机（干预 66、对照 66）。",
+        "status": "answered",
+        "location": {
+          "paragraph": "P0016",
+          "page": "not_reported",
+          "section": "S06",
+          "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
+        }
+      },
+      {
+        "qid": "Q3",
+        "question": "主要结局是什么，如何测量？",
+        "answer": "工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
+        "status": "answered",
+        "location": {
+          "paragraph": "P0020",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": "The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks."
+        }
+      },
+      {
+        "qid": "Q4",
+        "question": "主要结局的结果是什么？",
+        "answer": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
+        "status": "answered",
+        "location": {
+          "paragraph": "P0025",
+          "page": "not_reported",
+          "section": "S11",
+          "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002) (Table 2)."
+        }
+      },
+      {
+        "qid": "Q5",
+        "question": "作者结论与主要局限是什么？",
+        "answer": "12 周站立桌干预降低了办公室职员的久坐时间；但因试验周期短、单中心，心血管代谢风险方面的效果仍不确定，需要更大规模、更长随访的试验。",
+        "status": "answered",
+        "location": {
+          "paragraph": "P0041",
+          "page": "not_reported",
+          "section": "S16",
+          "quote": "A 12-week standing desk intervention reduced sitting time among office workers. Because the trial was short and conducted at a single site, the effects on cardiometabolic risk remain uncertain. Larger trials with longer follow-up are needed."
+        }
+      }
+    ]
+  },
+  "change_log": [
+    {
+      "step": "read",
+      "action": "read_substantive_sections",
+      "detail": "通读摘要、引言、方法 2.1–2.4、结果 3.1–3.3、讨论 4.1–4.2、结论，共 12 个实质章节",
+      "at": "2026-12-04T10:00:00+08:00"
+    },
+    {
+      "step": "scan",
+      "action": "scan_candidates",
+      "detail": "扫描到 59 个数字候选、6 条局限线索、10 条强度线索与 1 条摘要/正文冲突候选",
+      "at": "2026-12-04T10:05:00+08:00"
+    },
+    {
+      "step": "conflict",
+      "action": "record_conflict",
+      "detail": "摘要 31.0 与正文/Table 2 −28.4 并列记录，status=unresolved，暂以正文为准但不判定摘要错误",
+      "at": "2026-12-04T10:10:00+08:00"
+    },
+    {
+      "step": "downgrade",
+      "action": "mark_unreadable_objects",
+      "detail": "Fig. 1 仅有图题、Table 1 仅被正文引用，均标 unable_to_read 并写明影响",
+      "at": "2026-12-04T10:12:00+08:00"
+    },
+    {
+      "step": "limits",
+      "action": "separate_limit_origins",
+      "detail": "作者自述 5 条与复核者识别 2 条分开记录；复核者条目用 absence_check 证明全文未报告",
+      "at": "2026-12-04T10:15:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "query_id": "Q8",
+ "query": "\"photo-oxidation\" AND perovskite",
+ "source": "europepmc",
+ "resultList": {
+  "result": [
+   {
+    "doi": "10.0000/ex.2019.011",
+    "title": "Photo-oxidation and stability of cesium lead halide perovskite nanocrystals",
+    "authorString": "Zhang Y",
+    "pubYear": "2019",
+    "journalTitle": "Journal of Physical Chemistry Letters",
+    "abstractText": ""
+   }
+  ]
+ }
+}

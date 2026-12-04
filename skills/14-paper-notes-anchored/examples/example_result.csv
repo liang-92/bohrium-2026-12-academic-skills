@@ -1,0 +1,29 @@
+kind,id,claim,value,unit,direction,section,page,paragraph,object,quote
+result,R1,干预组相对对照组的久坐时间组间差为 −28.4 min/day（95% CI −41.2 to −15.6；p=0.002）。,-28.4,min/day,decrease,S11,not_reported,P0025,,corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002)
+result,R2,站立时间组间增加 19.7 min/day（95% CI 8.9 to 30.5）。,19.7,min/day,increase,S12,not_reported,P0027,,Standing time increased by 19.7 min/day (95% CI 8.9 to 30.5) in the intervention group relative to the control group.
+result,R3,MVPA 组间变化为 +4.1 min/day（95% CI −2.3 to 10.5；p=0.21），置信区间包含负值与正值，未观察到显著变化。,4.1,min/day,no_change,S12,not_reported,P0027,,"MVPA changed by 4.1 min/day (95% CI −2.3 to 10.5; p=0.21), which was not statistically significant."
+result,R4,腰围：干预组 −2.0 cm、对照组 −0.8 cm，组间差 −1.2 cm（CI −2.4 to −0.1；p=0.032）。,-1.2,cm,decrease,S12,not_reported,P0033,Table 2,"Waist circumference, cm | −2.0 | −0.8 | −1.2 (−2.4 to −0.1) | 0.032"
+result,R5,完成 12 周随访 108 人（随机 132 人）。,108,participants,not_applicable,S10,not_reported,P0023,,"Of 132 randomized participants, 108 completed the 12-week assessment"
+limit:author_stated,L1,单中心大学校园开展，限制向其他职业场景的外推。,,,,S15,not_reported,P0039,,"First, it was conducted at a single university campus, which limits generalizability to other occupational settings."
+limit:author_stated,L2,随访仅 12 周，三个月之后的持续性未知。,,,,S15,not_reported,P0039,,"Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown."
+limit:author_stated,L3,大腿佩戴监测器的佩戴时间在 14 名参与者中不完整。,,,,S15,not_reported,P0039,,"Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants."
+limit:author_stated,L4,参与者未对分组设盲，waitlist 对照可能带来失望效应。,,,,S15,not_reported,P0039,,"Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects."
+limit:author_stated,L5,未单独测量轻强度活动，无法判断站立是替代了久坐还是挤占了其他活动。,,,,S15,not_reported,P0039,,"Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities."
+limit:reviewer_identified,L6,完成 12 周随访 108/132；材料未报告缺失数据处理方法或敏感性分析。,,,,,,,,
+limit:reviewer_identified,L7,材料未报告样本量计算或检验效能。,,,,,,,,
+reuse,method,身高可调办公桌 + 30 分钟人体工学咨询 + 每 30 分钟坐站交替 + 每日至少 2 小时站立的干预组合。,,,,S07,not_reported,P0018,,The intervention group received a height-adjustable desk and a 30-minute ergonomics consultation at baseline. Participants were encouraged to alternate between sitting and standing every 30 minutes and to accumulate at least 2 hours of standing per workday.
+reuse,measure,大腿佩戴 activPAL 连续 7 天测量工作时段久坐时间（min/day），基线与 12 周两个时点。,,,,S08,not_reported,P0020,,"The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks."
+reuse,analysis,线性混合模型校正基线值与办公室聚类，并按 ITT 分析。,,,,S08,not_reported,P0020,,Between-group differences were estimated using linear mixed models adjusted for baseline values and office cluster. Analyses followed the intention-to-treat principle.
+reuse,material,单中心大学校园、2023 年、两臂平行组设计。,,,,S05,not_reported,P0014,,"This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023."
+section,S02,报告随机对照试验及主要行为结局；摘要数值与正文不一致，需与正文对账。,,,,S02,not_reported,P0005,,Abstract
+section,S03,久坐与心血管代谢风险相关，办公室人群久坐普遍，随机证据有限，故开展本试验。,,,,S03,not_reported,P0010,,1 Introduction
+section,S05,单中心两臂平行组 RCT，计算机随机、区组随机、分配隐藏。,,,,S05,not_reported,P0013,,2.1 Design and setting
+section,S06,全职办公室职员，按久坐时长纳入，排除特定人群，随机分为两组。,,,,S06,not_reported,P0015,,2.2 Participants
+section,S07,身高可调桌加人体工学咨询，鼓励坐站交替与每日站立；对照为 waitlist。,,,,S07,not_reported,P0017,,2.3 Intervention
+section,S08,主要结局为 activPAL 测量的工作时段久坐时间；线性混合模型、ITT、双侧检验。,,,,S08,not_reported,P0019,,2.4 Outcomes and statistical analysis
+section,S10,报告随机人数、随访完成率与组间流失比较；基线比较依赖缺失的 Table 1。,,,,S10,not_reported,P0022,,3.1 Participant flow
+section,S11,正文报告组间久坐时间下降，数值与摘要不一致，是全文核心冲突点。,,,,S11,not_reported,P0024,,3.2 Primary outcome
+section,S12,站立时间增加，MVPA 无显著变化，腰围小幅下降；Table 2 提供逐行数值。,,,,S12,not_reported,P0026,,3.3 Secondary outcomes
+section,S14,作者强调组间久坐时间下降，方向与较小规模职场研究一致。,,,,S14,not_reported,P0036,,4.1 Principal findings
+section,S15,单中心、短期随访、佩戴不完整、未盲法与未测轻强度活动。,,,,S15,not_reported,P0038,,4.2 Limitations
+section,S16,站立桌降低久坐时间，但短期、单中心使心血管代谢获益仍不确定。,,,,S16,not_reported,P0040,,5 Conclusion

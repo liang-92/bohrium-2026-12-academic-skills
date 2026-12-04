@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "note": "FICTIONAL EXAMPLE MATERIAL, written only to demonstrate the interface. It is not a real publication and must not be cited.",
+  "case_id": "EXAMPLE-KG-01",
+  "doi": "10.0000/example.primary",
+  "title": "Zinc-Rich Epoxy Primer on AA2024: A Synthetic Demonstrator",
+  "authors": ["Example Author A", "Example Author B"],
+  "license": "CC0-1.0 (synthetic example)",
+  "paragraphs": [
+    {"paragraph_id": "PRI-P01", "section": "Abstract",
+     "text": "We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels. The primer uses a zinc dust filler at 80 wt%. After 720 h of salt-spray exposure, the coating retained a barrier resistance of 1.2 GPa cm and showed no blistering."},
+    {"paragraph_id": "PRI-P02", "section": "2. Methods",
+     "text": "The primer was applied by brush to degreased AA2024 panels. The dry coating thickness was 45 um. Electrochemical impedance spectroscopy (EIS) measured the barrier resistance every 120 h."},
+    {"paragraph_id": "PRI-P03", "section": "3. Results",
+     "text": "After 720 h, the barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm. The zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h compared with a zinc-free control."},
+    {"paragraph_id": "PRI-P04", "section": "4. Limitations",
+     "text": "A limitation of this study is that only one substrate alloy (AA2024) was tested. The primer was not evaluated under cyclic ultraviolet exposure."}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "query_id": "Q6",
+ "query": "\"quantum dot\" AND \"ligand engineering\" AND thermal stability AND 2024",
+ "source": "crossref",
+ "message": {
+  "total-results": 0,
+  "items": []
+ }
+}

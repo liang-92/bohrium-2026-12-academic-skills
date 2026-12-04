@@ -1,0 +1,11 @@
+{
+  "case_id": "C03",
+  "requests": [
+    {"id": "RQ01", "type": "check", "target": "R02", "request": "核对孔容的中英对应是否正确，若错请改正"},
+    {"id": "RQ02", "type": "merge", "request": "合并重复词形（孔容与孔体积），保留稳定 ID"},
+    {"id": "RQ03", "type": "source", "request": "同一论文的不同入口只保留一个来源 ID，并说明别名"},
+    {"id": "RQ04", "type": "boundary", "target": "R04", "request": "核对孔宽的边界：2 nm 以内用孔宽还是孔径"},
+    {"id": "RQ05", "type": "extend", "request": "尝试新增回滞环条目，若材料不足请进待补证"},
+    {"id": "RQ06", "type": "access", "request": "说明未取得全文对结论的影响"}
+  ]
+}

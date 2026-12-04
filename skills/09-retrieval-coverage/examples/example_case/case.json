@@ -1,0 +1,39 @@
+{
+ "case_id": "EXAMPLE-COV-001",
+ "EXAMPLE": true,
+ "example_note": "合成示例：文献、DOI、检索式与响应均为构造数据，不是真实检索结果，不得当作真实案例。",
+ "research_question": "How do ligand passivation strategies affect the ambient stability of cesium lead halide perovskite nanocrystals?",
+ "topic": "ligand passivation; cesium lead halide perovskite nanocrystals; ambient stability",
+ "documents_file": "documents.json",
+ "reference_set_file": "reference_set.json",
+ "queries_file": "queries.json",
+ "citation_graph_file": "citation_graph.json",
+ "import_state_file": "import_state.json",
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "status_reason",
+   "queries",
+   "records",
+   "coverage",
+   "citation_graph",
+   "iterations",
+   "quality",
+   "uncertainties",
+   "checks"
+  ],
+  "required_files": [
+   "result.json",
+   "coverage-report.md",
+   "gap-report.md"
+  ],
+  "gap_types": [
+   "not_indexed",
+   "version",
+   "language",
+   "publisher_only",
+   "metadata_missing"
+  ]
+ }
+}

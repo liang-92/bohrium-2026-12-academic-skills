@@ -1,0 +1,140 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "EXAMPLE": true,
+  "status": "partial",
+  "status_reason": "20 of 21 segments translated; page 2 is a scanned page without a text layer and is reported as untranslated.",
+  "translations": {
+    "S0001": {
+      "target_text": "沸石负载 Pd 催化剂用于乙炔半加氢",
+      "notes": "标题直译；保留 Pd 与半加氢的专业表述。",
+      "locked_terms": ["catalyst", "Acetylene", "semi-hydrogenation"]
+    },
+    "S0002": {
+      "target_text": "合成示例——非真实出版物。所有数值均为接口测试而虚构。",
+      "notes": "否定语气按原文保留（NOT -> 非）。",
+      "locked_terms": []
+    },
+    "S0003": {
+      "target_text": "摘要",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0004": {
+      "target_text": "本合成演示考察了 Pd/沸石催化剂上的乙炔半加氢反应。运行 200 h 后，乙炔转化率保持在 98.2%，而乙烯选择性降至 86.5%。碳质沉积物在 Pd 表面积累。空气再生恢复了初始活性的 72%。",
+      "notes": "保留 200 h、98.2%、86.5%、72%；conversion 统一译作转化率，selectivity 统一译作选择性。",
+      "locked_terms": ["Acetylene", "semi-hydrogenation", "catalyst", "conversion", "selectivity", "ethylene", "carbonaceous deposit", "Regeneration"]
+    },
+    "S0005": {
+      "target_text": "2. 方法",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0006": {
+      "target_text": "程序升温氧化（TPO）定量了碳质沉积物；本研究未使用电化学阻抗谱（EIS）。催化剂含 2.1 wt% Pd，并在 H2 气氛下于 300 °C 还原 2 h。",
+      "notes": "保留 2.1 wt%、300 °C、2 h；否定句 was not used 译作未使用。",
+      "locked_terms": ["Temperature-programmed oxidation", "TPO", "carbonaceous deposit", "electrochemical impedance spectroscopy", "EIS", "catalyst"]
+    },
+    "S0007": {
+      "target_text": "3. 结果",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0008": {
+      "target_text": "积碳烧除的速率常数 k = 2.5×10-3 s-1（1）。如先前报道 [12,14]，表观活化能为 85 kJ mol-1。运行 200 h 后，碳质沉积物含 4.8 wt% 碳。",
+      "notes": "公式与编号 (1) 原样保留（中文全角括号仅作排版），引用标记 [12,14] 原样保留；保留 2.5×10-3、85 kJ mol-1、4.8 wt%、200 h。",
+      "locked_terms": ["rate constant", "coke", "activation energy", "carbonaceous deposit"]
+    },
+    "S0009": {
+      "target_text": "表 1. BET 比表面积与积碳含量",
+      "notes": "表题直译；BET 作为标准缩写保留。",
+      "locked_terms": ["BET surface area", "coke"]
+    },
+    "S0010": {
+      "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
+      "notes": "表头逐项对应；单位 m2 g-1、wt% 原样保留。",
+      "locked_terms": ["BET surface area", "coke"]
+    },
+    "S0011": {
+      "target_text": "| 新鲜 | 312 | 0.0 |",
+      "notes": "表格行直译；数值 312、0.0 未改动。",
+      "locked_terms": []
+    },
+    "S0012": {
+      "target_text": "| 失活后 | 187 | 4.8 |",
+      "notes": "表格行直译；数值 187、4.8 未改动。",
+      "locked_terms": []
+    },
+    "S0013": {
+      "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
+      "notes": "图注直译；图号 1 保留。",
+      "locked_terms": ["acetylene conversion", "ethylene selectivity"]
+    },
+    "S0014": {
+      "target_text": "4. 讨论",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0015": {
+      "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
+      "notes": "保留 480 h 与表号 1；blistering 统一译作起泡。",
+      "locked_terms": ["Blistering", "catalyst", "BET surface area", "Regeneration"]
+    },
+    "S0016": {
+      "target_text": "5. 结论",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0017": {
+      "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
+      "notes": "only partial 译作仅为部分恢复，保留限定语气。",
+      "locked_terms": ["catalyst", "coke", "Regeneration"]
+    },
+    "S0018": {
+      "target_text": "参考文献",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0019": {
+      "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+      "locked_terms": []
+    },
+    "S0020": {
+      "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+      "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
+      "locked_terms": []
+    },
+    "S0021": {
+      "target_text": "",
+      "notes": "扫描页无文字层，未生成译文，避免编造内容。",
+      "locked_terms": []
+    }
+  },
+  "glossary_targets": {
+    "acetylene conversion": "乙炔转化率",
+    "ethylene selectivity": "乙烯选择性",
+    "TPO": "TPO",
+    "EIS": "EIS",
+    "BET": "BET",
+    "BET surface area": "BET 比表面积",
+    "carbonaceous deposit": "积碳沉积物"
+  },
+  "untranslated": [
+    {
+      "seg_id": "S0021",
+      "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "page 2 scanned appendix",
+      "why": "no text layer, so no source text can be cited",
+      "next": "supply a text-layer PDF or OCR output before translating this page"
+    },
+    {
+      "item": "carbonaceous deposit",
+      "why": "two Chinese renderings were proposed (碳质沉积物 vs 积碳沉积物)",
+      "next": "locked to 碳质沉积物 for every segment; 积碳沉积物 rejected"
+    }
+  ]
+}

@@ -1,0 +1,599 @@
+{
+ "case_id": "EXAMPLE-LOGIC-NOT-A-REAL-CASE",
+ "status": "success",
+ "main_result": {
+  "review_scope": "摘要、引言、方法、结果、讨论、参考文献（块 P0001–P0006）",
+  "summary": "核心问题是无对照的 8 人开放标签试验被写成「消除炎症、优于标准治疗」的确定性结论；引言承诺的剂量优化与 12 个月安全性在结果中完全没有交付，另有悬空引用与不存在的表 2。",
+  "claims": [
+   {
+    "id": "C1",
+    "claim": "We prove that compound X eliminates inflammation in all patients",
+    "pid": "P0001",
+    "section": "Abstract",
+    "kind": "author",
+    "strength": "absolute",
+    "evidence": [
+     {
+      "type": "result",
+      "ref": "n=8, median 7→3, p=0.04",
+      "pid": "P0004"
+     }
+    ],
+    "support": "none"
+   },
+   {
+    "id": "C2",
+    "claim": "X is superior to standard care",
+    "pid": "P0001",
+    "section": "Abstract",
+    "kind": "author",
+    "strength": "absolute",
+    "evidence": [
+     {
+      "type": "none",
+      "ref": "no comparator",
+      "pid": "P0003"
+     }
+    ],
+    "support": "none"
+   },
+   {
+    "id": "C3",
+    "claim": "median symptom score fell from 7 to 3, a 57% reduction",
+    "pid": "P0001",
+    "section": "Abstract",
+    "kind": "author",
+    "strength": "descriptive",
+    "evidence": [
+     {
+      "type": "result",
+      "ref": "P0004",
+      "pid": "P0004"
+     }
+    ],
+    "support": "partial"
+   },
+   {
+    "id": "C4",
+    "claim": "These findings establish that X is superior to standard care",
+    "pid": "P0006",
+    "section": "Discussion",
+    "kind": "author",
+    "strength": "absolute",
+    "evidence": [
+     {
+      "type": "none",
+      "ref": "uncontrolled pilot",
+      "pid": "P0003"
+     }
+    ],
+    "support": "none"
+   },
+   {
+    "id": "C5",
+    "claim": "The reduction in symptom score demonstrates a disease-modifying effect",
+    "pid": "P0006",
+    "section": "Discussion",
+    "kind": "author",
+    "strength": "absolute",
+    "evidence": [
+     {
+      "type": "result",
+      "ref": "symptom score only",
+      "pid": "P0004"
+     }
+    ],
+    "support": "none"
+   }
+  ],
+  "state_summary": {
+   "passed": [
+    "methods"
+   ],
+   "problems": [
+    "F001",
+    "F003",
+    "F004",
+    "F005",
+    "F006",
+    "F007",
+    "F009",
+    "F010"
+   ],
+   "to_verify": [
+    "F002"
+   ],
+   "suggestions": [],
+   "not_checked": [],
+   "label": {
+    "passed": "通过",
+    "problems": "问题",
+    "to_verify": "待复核",
+    "suggestions": "建议",
+    "not_checked": "未检查"
+   }
+  },
+  "findings": [
+   {
+    "id": "F001",
+    "facet": "claim_overreach",
+    "type": "error",
+    "severity": "critical",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "Abstract / P0001",
+     "quote": "We prove that compound X eliminates inflammation in all patients"
+    },
+    "finding": "8 人、无对照、4 周的开放标签试验，摘要却用 prove 与 in all patients，结论远超设计与样本所能支持的范围。",
+    "basis": "无对照、无随机、n=8；claim strength=causal 而 evidence support=none",
+    "fix": "摘要首句改为「In this uncontrolled pilot (n=8), X was associated with a reduction in symptom score」；删去 all patients 与 prove。",
+    "confidence": 0.95,
+    "source": "agent",
+    "related_locations": [
+     {
+      "pid": "P0005",
+      "quote": "Because the study was small, results should be interpreted with caution."
+     }
+    ],
+    "face": "argument"
+   },
+   {
+    "id": "F002",
+    "facet": "fact_error",
+    "type": "insufficient_evidence",
+    "severity": "major",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "pNone / Abstract / P0001",
+     "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04)."
+    },
+    "finding": "摘要中的数值在结果/讨论中找不到对应：0.04, 57%。",
+    "basis": "规则 L4：摘要数值应能在结果正文或表中复现",
+    "fix": "核对数值来源：若结果漏报，补进结果表；若摘要写错，按结果修正。",
+    "confidence": 0.8,
+    "source": "rule",
+    "related_locations": [],
+    "face": "facts"
+   },
+   {
+    "id": "F003",
+    "facet": "section_mismatch",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0002",
+     "section": "1 Introduction",
+     "page": null,
+     "anchor": "1 Introduction / P0002",
+     "quote": "We aim to determine the optimal dose of X and its long-term safety over twelve months"
+    },
+    "finding": "引言承诺剂量优化与 12 个月长期安全性，结果只给单一剂量 200 mg、4 周随访，承诺项三项全部未交付。",
+    "basis": "cross_section 表：promise_pid=P0002，delivery=none",
+    "fix": "二选一：补剂量梯度组与 12 个月随访；或把引言目标收窄为「评估 200 mg、4 周的短期变化」，并在讨论说明未评估长期安全性。",
+    "confidence": 0.9,
+    "source": "agent",
+    "related_locations": [],
+    "face": "argument"
+   },
+   {
+    "id": "F004",
+    "facet": "reasoning_gap",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0004",
+     "section": "3 Results",
+     "page": null,
+     "anchor": "3 Results / P0004",
+     "quote": "The median symptom score decreased from 7 to 3 after four weeks."
+    },
+    "finding": "症状评分下降没有对照与自然史参照，无法排除回归均值、安慰剂效应与同期治疗，不能归因于 X。",
+    "basis": "单组前后比较缺少反事实；文中自述 No comparator group was included",
+    "fix": "补同期标准治疗或历史对照，或用中断时间序列；若无法补，讨论中明确列出回归均值与安慰剂效应两个替代解释。",
+    "confidence": 0.9,
+    "source": "agent",
+    "related_locations": [],
+    "face": "argument"
+   },
+   {
+    "id": "F005",
+    "facet": "claim_overreach",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0005",
+     "section": "4 Discussion",
+     "page": null,
+     "anchor": "pNone / 4 Discussion / P0005",
+     "quote": "The reduction in symptom score demonstrates a disease-modifying effect."
+    },
+    "finding": "观察性/单中心设计却使用「demonstrates」这类强断言，结论强度超出设计。",
+    "basis": "规则 L1：设计类型（observation）与主张强度不匹配",
+    "fix": "把因果/绝对措辞改为关联措辞（associated with / consistent with），并把强断言降级为“preliminary evidence suggests”。",
+    "confidence": 0.9,
+    "source": "rule",
+    "related_locations": [],
+    "face": "argument"
+   },
+   {
+    "id": "F006",
+    "facet": "citation_unsupported",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0005",
+     "section": "4 Discussion",
+     "page": null,
+     "anchor": "pNone / 4 Discussion / P0005",
+     "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment [7]."
+    },
+    "finding": "正文引用编号 [7] 超出参考文献列表（列表最大 [4]），存在悬空引用。",
+    "basis": "规则 L2：引用编号必须落在参考文献条目范围内",
+    "fix": "补齐缺失条目或修正编号；同时核对被引文献是否真的支持该句主张。",
+    "confidence": 0.9,
+    "source": "rule",
+    "related_locations": [],
+    "face": "citation"
+   },
+   {
+    "id": "F007",
+    "facet": "argument_jump",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0006",
+     "section": "References",
+     "page": null,
+     "anchor": "References / P0006",
+     "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment"
+    },
+    "finding": "从「单组症状评分下降」直接跳到「优于标准治疗并应替代一线」，中间缺少与标准治疗的比较数据，是充分性误判。",
+    "basis": "结论需要组间比较证据，现有证据只支持组内前后变化",
+    "fix": "删去 superior 与 should replace；改为「X merits a randomised comparison against standard care」，并把它写进 future work。",
+    "confidence": 0.92,
+    "source": "agent",
+    "related_locations": [],
+    "face": "argument"
+   },
+   {
+    "id": "F008",
+    "facet": "stats_report",
+    "type": "reporting_gap",
+    "severity": "minor",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "pNone / Abstract / P0001",
+     "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04)."
+    },
+    "finding": "统计报告不完整：未给效应量、未给置信区间。",
+    "basis": "规则 L9：结果需给效应量与 95% CI，并尽量报告精确 p 值",
+    "fix": "在结果首段补效应量（OR/HR/β/均值差）与 95% CI，把 p<0.05 改为精确 p 值。",
+    "confidence": 0.8,
+    "source": "rule",
+    "related_locations": [],
+    "face": "statistics"
+   },
+   {
+    "id": "F009",
+    "facet": "norm",
+    "type": "norm_violation",
+    "severity": "minor",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "Abstract / P0001",
+     "quote": "We prove that compound X eliminates inflammation in all patients and is superior to standard care."
+    },
+    "finding": "摘要未标注研究类型与样本量，读者会按确定性证据解读；与正文的单中心开放标签设计不一致。",
+    "basis": "摘要应可独立读出设计、样本、对照与局限",
+    "fix": "摘要方法句补「single-centre, uncontrolled pilot, n=8, 4 weeks」，并在结论句加 preliminary 限定。",
+    "confidence": 0.8,
+    "source": "agent",
+    "related_locations": [],
+    "face": "norms"
+   },
+   {
+    "id": "F010",
+    "facet": "fact_error",
+    "type": "error",
+    "severity": "minor",
+    "location": {
+     "pid": "P0004",
+     "section": "3 Results",
+     "page": null,
+     "anchor": "3 Results / P0004",
+     "quote": "Table 2 summarises the individual responses."
+    },
+    "finding": "正文引用表 2，但材料中没有表 2（既无表题也无表格内容），读者无法核对个体响应。",
+    "basis": "全篇仅检出该处提及 Table 2，无对应表题/表体",
+    "fix": "补表 2（个体基线、4 周值、变化、不良事件），或删除该引用并把个体数据写进补充材料。",
+    "confidence": 0.85,
+    "source": "agent",
+    "related_locations": [],
+    "face": "facts"
+   }
+  ],
+  "cross_section": [
+   {
+    "promise": "We aim to determine the optimal dose of X",
+    "promise_pid": "P0002",
+    "delivery": "none",
+    "delivery_pid": null,
+    "status": "missing"
+   },
+   {
+    "promise": "its long-term safety over twelve months",
+    "promise_pid": "P0002",
+    "delivery": "none（仅 4 周、1 例恶心退出）",
+    "delivery_pid": null,
+    "status": "missing"
+   },
+   {
+    "promise": "compare relapse rates with standard care",
+    "promise_pid": "P0002",
+    "delivery": "none（无对照）",
+    "delivery_pid": null,
+    "status": "missing"
+   }
+  ],
+  "coverage": {
+   "facts": {
+    "label": "事实核验",
+    "checked": true,
+    "findings": 2,
+    "items_reviewed": 4
+   },
+   "citation": {
+    "label": "引用支持",
+    "checked": true,
+    "findings": 1,
+    "items_reviewed": 6
+   },
+   "methods": {
+    "label": "方法设计",
+    "checked": true,
+    "findings": 0,
+    "items_reviewed": 3
+   },
+   "statistics": {
+    "label": "统计报告",
+    "checked": true,
+    "findings": 1,
+    "items_reviewed": 3
+   },
+   "argument": {
+    "label": "论证链",
+    "checked": true,
+    "findings": 5,
+    "items_reviewed": 5
+   },
+   "norms": {
+    "label": "学术规范",
+    "checked": true,
+    "findings": 1,
+    "items_reviewed": 3
+   }
+  },
+  "checked_notes": {
+   "facts": "摘要与结果数值已对照",
+   "methods": "设计强度与措辞已核对",
+   "norms": "图表与文献编号已核对"
+  },
+  "facet_ledger": [
+   {
+    "face": "facts",
+    "label": "事实核验",
+    "checked": true,
+    "findings": 2
+   },
+   {
+    "face": "citation",
+    "label": "引用支持",
+    "checked": true,
+    "findings": 1
+   },
+   {
+    "face": "methods",
+    "label": "方法设计",
+    "checked": true,
+    "findings": 0
+   },
+   {
+    "face": "statistics",
+    "label": "统计报告",
+    "checked": true,
+    "findings": 1
+   },
+   {
+    "face": "argument",
+    "label": "论证链",
+    "checked": true,
+    "findings": 5
+   },
+   {
+    "face": "norms",
+    "label": "学术规范",
+    "checked": true,
+    "findings": 1
+   }
+  ],
+  "unchecked": [],
+  "severity_counts": {
+   "critical": 1,
+   "major": 6,
+   "minor": 3,
+   "info": 0
+  },
+  "next_actions": [
+   "先把摘要与讨论的强断言降级为关联措辞",
+   "补齐或收窄引言承诺的三项目标",
+   "补对照或明确写出替代解释",
+   "补表 2 或删除引用，修正 [7] 悬空引用"
+  ]
+ },
+ "evidence": [
+  {
+   "anchor": "Abstract / P0001",
+   "quote": "We prove that compound X eliminates inflammation in all patients",
+   "note": "F001｜claim_overreach｜8 人、无对照、4 周的开放标签试验，摘要却用 prove 与 in all patients，结论远超设计与样本所能支"
+  },
+  {
+   "anchor": "pNone / Abstract / P0001",
+   "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04).",
+   "note": "F002｜fact_error｜摘要中的数值在结果/讨论中找不到对应：0.04, 57%。"
+  },
+  {
+   "anchor": "1 Introduction / P0002",
+   "quote": "We aim to determine the optimal dose of X and its long-term safety over twelve months",
+   "note": "F003｜section_mismatch｜引言承诺剂量优化与 12 个月长期安全性，结果只给单一剂量 200 mg、4 周随访，承诺项三项全部未交付。"
+  },
+  {
+   "anchor": "3 Results / P0004",
+   "quote": "The median symptom score decreased from 7 to 3 after four weeks.",
+   "note": "F004｜reasoning_gap｜症状评分下降没有对照与自然史参照，无法排除回归均值、安慰剂效应与同期治疗，不能归因于 X。"
+  },
+  {
+   "anchor": "pNone / 4 Discussion / P0005",
+   "quote": "The reduction in symptom score demonstrates a disease-modifying effect.",
+   "note": "F005｜claim_overreach｜观察性/单中心设计却使用「demonstrates」这类强断言，结论强度超出设计。"
+  },
+  {
+   "anchor": "pNone / 4 Discussion / P0005",
+   "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment [7].",
+   "note": "F006｜citation_unsupported｜正文引用编号 [7] 超出参考文献列表（列表最大 [4]），存在悬空引用。"
+  },
+  {
+   "anchor": "References / P0006",
+   "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment",
+   "note": "F007｜argument_jump｜从「单组症状评分下降」直接跳到「优于标准治疗并应替代一线」，中间缺少与标准治疗的比较数据，是充分性误判。"
+  },
+  {
+   "anchor": "pNone / Abstract / P0001",
+   "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04).",
+   "note": "F008｜stats_report｜统计报告不完整：未给效应量、未给置信区间。"
+  },
+  {
+   "anchor": "Abstract / P0001",
+   "quote": "We prove that compound X eliminates inflammation in all patients and is superior to standard care.",
+   "note": "F009｜norm｜摘要未标注研究类型与样本量，读者会按确定性证据解读；与正文的单中心开放标签设计不一致。"
+  },
+  {
+   "anchor": "3 Results / P0004",
+   "quote": "Table 2 summarises the individual responses.",
+   "note": "F010｜fact_error｜正文引用表 2，但材料中没有表 2（既无表题也无表格内容），读者无法核对个体响应。"
+  }
+ ],
+ "uncertainty": [
+  {
+   "item": "是否另有补充材料中的表 2",
+   "why": "输入材料只给正文",
+   "next": "确认补充文件是否随稿提交"
+  },
+  {
+   "item": "炎症的客观指标",
+   "why": "仅报告症状评分，无炎症标志物",
+   "next": "确认是否有 CRP/细胞因子数据未报告"
+  }
+ ],
+ "change_log": [
+  {
+   "step": "1",
+   "action": "build_index",
+   "detail": "6 blocks"
+  },
+  {
+   "step": "2",
+   "action": "check_logic",
+   "detail": "7 rule findings"
+  },
+  {
+   "step": "3",
+   "action": "agent_review",
+   "detail": "6 agent findings"
+  },
+  {
+   "step": "4",
+   "action": "compose",
+   "detail": "10 merged, 0 dropped"
+  }
+ ],
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "main_result",
+   "evidence",
+   "uncertainty",
+   "change_log"
+  ],
+  "echo": {
+   "result_json": {
+    "required_fields": [
+     "case_id",
+     "status",
+     "main_result",
+     "evidence",
+     "uncertainty",
+     "change_log"
+    ]
+   }
+  }
+ },
+ "field_status": [
+  {
+   "field": "case_id",
+   "mapped_to": "case_id",
+   "source": "builtin"
+  },
+  {
+   "field": "status",
+   "mapped_to": "status",
+   "source": "builtin"
+  },
+  {
+   "field": "main_result",
+   "mapped_to": "main_result",
+   "source": "payload"
+  },
+  {
+   "field": "evidence",
+   "mapped_to": "evidence",
+   "source": "payload"
+  },
+  {
+   "field": "uncertainty",
+   "mapped_to": "uncertainty",
+   "source": "payload"
+  },
+  {
+   "field": "change_log",
+   "mapped_to": "change_log",
+   "source": "payload"
+  }
+ ],
+ "checks": {
+  "blocks": 6,
+  "findings": 10,
+  "dropped": 0,
+  "unchecked": [],
+  "contract_filled": 6
+ },
+ "provenance": {
+  "inputs": [
+   "case.manuscript"
+  ],
+  "scripts": [
+   "build_index.py",
+   "check_logic.py",
+   "claims_seed.py",
+   "compose.py"
+  ]
+ }
+}

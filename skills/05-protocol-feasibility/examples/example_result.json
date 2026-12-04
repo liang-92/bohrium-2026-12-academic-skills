@@ -1,0 +1,4130 @@
+{
+  "case_id": "EX-05-ELISA-001",
+  "status": "success",
+  "status_reason": "七类约束逐项有记录，算术与引句均通过机器回验；示例装配：机器核对发现 v1 孵育温度越界、v2 预算超限且伦理排期超出截止；v3 虽有缺口但可条件开工。",
+  "plans": [
+    {
+      "plan_id": "v1",
+      "verdict": "infeasible",
+      "verdict_reason": "可行性分 18.6 < 55",
+      "score": 18.6,
+      "score_basis": {
+        "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+        "parts": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "met",
+            "weight": 12,
+            "state_value": 1.0,
+            "contribution": 12.0
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "weight": 15,
+            "state_value": 1.0,
+            "contribution": 15.0
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "met",
+            "weight": 18,
+            "state_value": 1.0,
+            "contribution": 18.0
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "violated",
+            "weight": 18,
+            "state_value": 0.0,
+            "contribution": 0.0
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "violated",
+            "weight": 15,
+            "state_value": 0.0,
+            "contribution": 0.0
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "weight": 12,
+            "state_value": 0.55,
+            "contribution": 6.6
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "violated",
+            "weight": 10,
+            "state_value": 0.0,
+            "contribution": 0.0
+          }
+        ],
+        "weighted_score": 51.6,
+        "penalty": 33.0,
+        "penalty_rows": [
+          {
+            "facet": "time_cost",
+            "reason": "violated",
+            "cut": 10.0
+          },
+          {
+            "facet": "parameter_range",
+            "reason": "violated",
+            "cut": 10.0
+          },
+          {
+            "facet": "risk_handling",
+            "reason": "not_stated",
+            "cut": 3.0
+          },
+          {
+            "facet": "ethics_safety",
+            "reason": "violated",
+            "cut": 10.0
+          }
+        ]
+      },
+      "model_verdict_hint": "infeasible",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "label": "假设与变量",
+          "state": "met",
+          "evidence": "按 1:4 稀释后，40 份样本的 IL-6 浓度可在标准曲线范围内被定量。",
+          "location": "plans[0].hypothesis",
+          "judgement": "自变量为稀释倍数与孵育温度，因变量为 IL-6 浓度；假设写成方向性预期，可检验。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[0].hypothesis",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "control_groups",
+          "label": "对照组",
+          "state": "met",
+          "evidence": "空白孔（不加样本）",
+          "location": "plans[0].controls[0]",
+          "judgement": "含空白孔与阳性对照，可分别排除背景信号与试剂失效；缺阴性血清对照但非必需。",
+          "fix": "建议补阴性血清对照以排除基质效应",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[0].controls[0]",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "equipment_materials",
+          "label": "设备材料",
+          "state": "met",
+          "evidence": "40 份样本、3 复孔、2 块板，14 天完成；孵育温度设为 42 ℃。",
+          "location": "plans[0].summary",
+          "judgement": "2 块板×2100 元=4200 元，未超 6000 元预算；酶标仪日产能 6 板，2 板无排期压力；试剂盒库存 2 板刚好够用。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "detail": "2 段引句全部命中"
+          }
+        },
+        {
+          "facet": "time_cost",
+          "label": "时间成本",
+          "state": "violated",
+          "evidence": "14 天完成",
+          "location": "plans[0].summary",
+          "judgement": "检测本身 14 天小于 21 天截止，但伦理审批 15 个工作日与 14 天串行后为 29 天，超过 21 天；等待周期必须计入时间成本。",
+          "fix": "伦理审批提前到方案启动前完成，或改做不需要人体样本的预实验；否则 21 天内无法开工。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[0].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "parameter_range",
+          "label": "参数范围",
+          "state": "violated",
+          "evidence": "孵育温度设为 42 ℃",
+          "location": "plans[0].summary",
+          "judgement": "42 ℃ 高于 parameter_domains 给出的上限 39 ℃，超出试剂盒说明书范围；42 也不在 35–39、步长 1 的格点上。",
+          "fix": "把孵育温度改为 37 ℃；若需优化温度，只能在 35–39 ℃ 内按 1 ℃ 梯度做预实验。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[0].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "risk_handling",
+          "label": "风险与异常",
+          "state": "not_stated",
+          "evidence": "孵育温度高于说明书上限时酶标抗体可能失活，导致信号整体偏低。",
+          "location": "plans[0].risks",
+          "judgement": "只识别了风险，没有给出判据、止损点或替代路径，不能算已处置。",
+          "fix": "补：若标准曲线 OD 低于 0.8 或板内 CV>10%，停止该批，改 37 ℃ 重测。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[0].risks",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "ethics_safety",
+          "label": "伦理与安全",
+          "state": "violated",
+          "evidence": "伦理审批未提交；计划先做预实验再补审批。",
+          "location": "plans[0].ethics",
+          "judgement": "使用人血清剩余样本属于人体样本研究，必须先获 IRB 批件；方案自述未提交，不能开工。",
+          "fix": "先提交 IRB，取得批件号后再执行；示例合同给的回执周期为 15 个工作日，会挤占 14 天工期。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "detail": "2 段引句全部命中"
+          }
+        }
+      ],
+      "conditions": [
+        "时间成本：伦理审批提前到方案启动前完成，或改做不需要人体样本的预实验；否则 21 天内无法开工。",
+        "参数范围：把孵育温度改为 37 ℃；若需优化温度，只能在 35–39 ℃ 内按 1 ℃ 梯度做预实验。",
+        "风险与异常：补：若标准曲线 OD 低于 0.8 或板内 CV>10%，停止该批，改 37 ℃ 重测。",
+        "伦理与安全：先提交 IRB，取得批件号后再执行；示例合同给的回执周期为 15 个工作日，会挤占 14 天工期。"
+      ],
+      "auto_checks": [
+        {
+          "id": "AUTO-BUDGET-v1",
+          "kind": "budget",
+          "facet": "equipment_materials",
+          "expression": "4200 CNY <= 6000 CNY",
+          "result": "4200 / 6000",
+          "unit": "CNY",
+          "passed": true,
+          "operands": [
+            {
+              "name": "方案成本",
+              "value": "4200",
+              "source": "plans[0].budget_cny",
+              "verified": "verified"
+            },
+            {
+              "name": "预算上限",
+              "value": "6000",
+              "source": "contracts.budget_cny",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明成本 vs 合同预算上限"
+        },
+        {
+          "id": "AUTO-TIME-v1",
+          "kind": "time",
+          "facet": "time_cost",
+          "expression": "14 day <= 21 day",
+          "result": "14 / 21",
+          "unit": "day",
+          "passed": true,
+          "operands": [
+            {
+              "name": "方案工期",
+              "value": "14",
+              "source": "plans[0].duration_days",
+              "verified": "verified"
+            },
+            {
+              "name": "截止时间",
+              "value": "21",
+              "source": "contracts.deadline_days",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明工期 vs 合同截止"
+        },
+        {
+          "id": "AUTO-SAMPLE-v1",
+          "kind": "sample",
+          "facet": "equipment_materials",
+          "expression": "40 × 1（生物学重复） = 40 <= 80（可用样本）",
+          "result": "40",
+          "unit": "sample",
+          "passed": true,
+          "operands": [
+            {
+              "name": "样本量",
+              "value": "40",
+              "source": "plans[0].sample_size",
+              "verified": "verified"
+            },
+            {
+              "name": "生物学重复",
+              "value": "1",
+              "source": "assumption: 未写生物学重复时按 1 计",
+              "verified": "assumption"
+            },
+            {
+              "name": "可用样本",
+              "value": "80",
+              "source": "contracts.sample_availability.available_samples",
+              "verified": "verified"
+            }
+          ],
+          "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+        },
+        {
+          "id": "AUTO-ETHICS-v1",
+          "kind": "ethics",
+          "facet": "ethics_safety",
+          "expression": "方案伦理状态：未批准/待审批",
+          "result": "未批准/待审批",
+          "unit": "",
+          "passed": false,
+          "operands": [],
+          "no_arithmetic": true,
+          "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+        }
+      ],
+      "domain_audit": [
+        {
+          "parameter": "incubation_temp_c",
+          "status": "out_of_range",
+          "path": "plans[0].parameters.incubation_temp_c",
+          "value": "42",
+          "unit": "",
+          "detail": "高于上限 39",
+          "domain": {
+            "name": "incubation_temp_c",
+            "min": "35",
+            "max": "39",
+            "step": "1",
+            "unit": "C",
+            "allowed_values": [],
+            "source": "试剂盒说明书",
+            "path": "parameter_domains[0]"
+          }
+        },
+        {
+          "parameter": "dilution_factor",
+          "status": "ok",
+          "path": "plans[0].parameters.dilution_factor",
+          "value": "4",
+          "unit": "",
+          "detail": "在域内",
+          "domain": {
+            "name": "dilution_factor",
+            "min": "2",
+            "max": "10",
+            "step": "1",
+            "unit": "倍",
+            "allowed_values": [],
+            "source": "S1 示例来源",
+            "path": "parameter_domains[1]"
+          }
+        },
+        {
+          "parameter": "sample_volume_ul",
+          "status": "ok",
+          "path": "plans[0].parameters.sample_volume_ul",
+          "value": "100",
+          "unit": "uL",
+          "detail": "在域内",
+          "domain": {
+            "name": "sample_volume_ul",
+            "min": "50",
+            "max": "200",
+            "step": "25",
+            "unit": "uL",
+            "allowed_values": [],
+            "source": "SOP-ELISA-02",
+            "path": "parameter_domains[2]"
+          }
+        }
+      ],
+      "auto_enforced": [],
+      "arithmetic_ids": [
+        "A1",
+        "AUTO-BUDGET-v1",
+        "AUTO-TIME-v1",
+        "AUTO-SAMPLE-v1"
+      ]
+    },
+    {
+      "plan_id": "v2",
+      "verdict": "infeasible",
+      "verdict_reason": "可行性分 15.6 < 55",
+      "score": 15.6,
+      "score_basis": {
+        "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+        "parts": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "met",
+            "weight": 12,
+            "state_value": 1.0,
+            "contribution": 12.0
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "weight": 15,
+            "state_value": 1.0,
+            "contribution": 15.0
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "violated",
+            "weight": 18,
+            "state_value": 0.0,
+            "contribution": 0.0
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "violated",
+            "weight": 18,
+            "state_value": 0.0,
+            "contribution": 0.0
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "met",
+            "weight": 15,
+            "state_value": 1.0,
+            "contribution": 15.0
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "weight": 12,
+            "state_value": 0.55,
+            "contribution": 6.6
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "violated",
+            "weight": 10,
+            "state_value": 0.0,
+            "contribution": 0.0
+          }
+        ],
+        "weighted_score": 48.6,
+        "penalty": 33.0,
+        "penalty_rows": [
+          {
+            "facet": "equipment_materials",
+            "reason": "violated",
+            "cut": 10.0
+          },
+          {
+            "facet": "time_cost",
+            "reason": "violated",
+            "cut": 10.0
+          },
+          {
+            "facet": "risk_handling",
+            "reason": "not_stated",
+            "cut": 3.0
+          },
+          {
+            "facet": "ethics_safety",
+            "reason": "violated",
+            "cut": 10.0
+          }
+        ]
+      },
+      "model_verdict_hint": "infeasible",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "label": "假设与变量",
+          "state": "met",
+          "evidence": "全样本检测可提高统计功效，但需要 5 块板与更长排期。",
+          "location": "plans[1].hypothesis",
+          "judgement": "假设明确指向统计功效与板数的权衡，可检验；但未写效应量，功效无法复核。",
+          "fix": "补效应量与功效计算，再定 80 份是否必要",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].hypothesis",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "control_groups",
+          "label": "对照组",
+          "state": "met",
+          "evidence": "阴性血清对照",
+          "location": "plans[1].controls[2]",
+          "judgement": "空白、阳性、阴性三类对照齐全，可排除背景、试剂失效与基质效应。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].controls[2]",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "equipment_materials",
+          "label": "设备材料",
+          "state": "violated",
+          "evidence": "80 份样本、3 复孔、5 块板（含 2 块标准曲线板），18 天完成。",
+          "location": "plans[1].summary",
+          "judgement": "5 块板×2100 元=10500 元，超 6000 元预算 4500 元；库存只有 2 板，需采购 3 板且货期 5 天。",
+          "fix": "减到 2 块板/40 份样本，或申请追加 4500 元预算并把采购提前 5 天。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "time_cost",
+          "label": "时间成本",
+          "state": "violated",
+          "evidence": "18 天完成",
+          "location": "plans[1].summary",
+          "judgement": "检测本身 18 天小于 21 天截止，但伦理审批 15 个工作日与 18 天串行后为 33 天，超截止（见 A3）；等待周期没有排进计划。",
+          "fix": "伦理审批提前启动并与包被准备并行，最多压到 21 天内；否则需缩减检测批次。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "parameter_range",
+          "label": "参数范围",
+          "state": "met",
+          "evidence": "加样与 37 ℃ 孵育",
+          "location": "plans[1].steps[2].action",
+          "judgement": "37 ℃ 在 35–39 ℃ 内且落在步长 1 的格点；稀释 4 倍在 2–10 内；上样 100 μL 在 50–200 μL 内且步长 25。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].steps[2].action",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "risk_handling",
+          "label": "风险与异常",
+          "state": "not_stated",
+          "evidence": "5 块板跨三批包被，批间差异可能引入板间偏差；预算可能超上限。",
+          "location": "plans[1].risks",
+          "judgement": "风险描述到了批间差异与预算，但没有触发阈值、处置与替代方案。",
+          "fix": "补：每板加 2 个共享质控孔，板间偏差>15% 时整批重测；预算超限即降为 2 板。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "detail": "2 段引句全部命中"
+          }
+        },
+        {
+          "facet": "ethics_safety",
+          "label": "伦理与安全",
+          "state": "violated",
+          "evidence": "伦理审批进行中，预计 15 个工作日。",
+          "location": "plans[1].ethics",
+          "judgement": "审批未落地即安排 18 天检测，15+18=33 天>21 天截止；未获批件前样本不得解冻。",
+          "fix": "先拿批件再排期；或改做不需要人体样本的预实验，等批件后再上样本。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[1].ethics",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        }
+      ],
+      "conditions": [
+        "设备材料：减到 2 块板/40 份样本，或申请追加 4500 元预算并把采购提前 5 天。",
+        "时间成本：伦理审批提前启动并与包被准备并行，最多压到 21 天内；否则需缩减检测批次。",
+        "风险与异常：补：每板加 2 个共享质控孔，板间偏差>15% 时整批重测；预算超限即降为 2 板。",
+        "伦理与安全：先拿批件再排期；或改做不需要人体样本的预实验，等批件后再上样本。"
+      ],
+      "auto_checks": [
+        {
+          "id": "AUTO-BUDGET-v2",
+          "kind": "budget",
+          "facet": "equipment_materials",
+          "expression": "10500 CNY <= 6000 CNY",
+          "result": "10500 / 6000",
+          "unit": "CNY",
+          "passed": false,
+          "operands": [
+            {
+              "name": "方案成本",
+              "value": "10500",
+              "source": "plans[1].budget_cny",
+              "verified": "verified"
+            },
+            {
+              "name": "预算上限",
+              "value": "6000",
+              "source": "contracts.budget_cny",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明成本 vs 合同预算上限"
+        },
+        {
+          "id": "AUTO-TIME-v2",
+          "kind": "time",
+          "facet": "time_cost",
+          "expression": "18 day <= 21 day",
+          "result": "18 / 21",
+          "unit": "day",
+          "passed": true,
+          "operands": [
+            {
+              "name": "方案工期",
+              "value": "18",
+              "source": "plans[1].duration_days",
+              "verified": "verified"
+            },
+            {
+              "name": "截止时间",
+              "value": "21",
+              "source": "contracts.deadline_days",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明工期 vs 合同截止"
+        },
+        {
+          "id": "AUTO-SAMPLE-v2",
+          "kind": "sample",
+          "facet": "equipment_materials",
+          "expression": "80 × 1（生物学重复） = 80 <= 80（可用样本）",
+          "result": "80",
+          "unit": "sample",
+          "passed": true,
+          "operands": [
+            {
+              "name": "样本量",
+              "value": "80",
+              "source": "plans[1].sample_size",
+              "verified": "verified"
+            },
+            {
+              "name": "生物学重复",
+              "value": "1",
+              "source": "assumption: 未写生物学重复时按 1 计",
+              "verified": "assumption"
+            },
+            {
+              "name": "可用样本",
+              "value": "80",
+              "source": "contracts.sample_availability.available_samples",
+              "verified": "verified"
+            }
+          ],
+          "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+        },
+        {
+          "id": "AUTO-ETHICS-v2",
+          "kind": "ethics",
+          "facet": "ethics_safety",
+          "expression": "方案伦理状态：未批准/待审批",
+          "result": "未批准/待审批",
+          "unit": "",
+          "passed": false,
+          "operands": [],
+          "no_arithmetic": true,
+          "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+        }
+      ],
+      "domain_audit": [
+        {
+          "parameter": "incubation_temp_c",
+          "status": "ok",
+          "path": "plans[1].parameters.incubation_temp_c",
+          "value": "37",
+          "unit": "",
+          "detail": "在域内",
+          "domain": {
+            "name": "incubation_temp_c",
+            "min": "35",
+            "max": "39",
+            "step": "1",
+            "unit": "C",
+            "allowed_values": [],
+            "source": "试剂盒说明书",
+            "path": "parameter_domains[0]"
+          }
+        },
+        {
+          "parameter": "dilution_factor",
+          "status": "ok",
+          "path": "plans[1].parameters.dilution_factor",
+          "value": "4",
+          "unit": "",
+          "detail": "在域内",
+          "domain": {
+            "name": "dilution_factor",
+            "min": "2",
+            "max": "10",
+            "step": "1",
+            "unit": "倍",
+            "allowed_values": [],
+            "source": "S1 示例来源",
+            "path": "parameter_domains[1]"
+          }
+        },
+        {
+          "parameter": "sample_volume_ul",
+          "status": "ok",
+          "path": "plans[1].parameters.sample_volume_ul",
+          "value": "100",
+          "unit": "uL",
+          "detail": "在域内",
+          "domain": {
+            "name": "sample_volume_ul",
+            "min": "50",
+            "max": "200",
+            "step": "25",
+            "unit": "uL",
+            "allowed_values": [],
+            "source": "SOP-ELISA-02",
+            "path": "parameter_domains[2]"
+          }
+        }
+      ],
+      "auto_enforced": [],
+      "arithmetic_ids": [
+        "A2",
+        "A3",
+        "AUTO-BUDGET-v2",
+        "AUTO-TIME-v2",
+        "AUTO-SAMPLE-v2"
+      ]
+    },
+    {
+      "plan_id": "v3",
+      "verdict": "conditional",
+      "verdict_reason": "存在未满足项：假设与变量=方案未写明、风险与异常=方案未写明",
+      "score": 83.2,
+      "score_basis": {
+        "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+        "parts": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "not_stated",
+            "weight": 12,
+            "state_value": 0.55,
+            "contribution": 6.6
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "weight": 15,
+            "state_value": 1.0,
+            "contribution": 15.0
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "met",
+            "weight": 18,
+            "state_value": 1.0,
+            "contribution": 18.0
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "met",
+            "weight": 18,
+            "state_value": 1.0,
+            "contribution": 18.0
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "met",
+            "weight": 15,
+            "state_value": 1.0,
+            "contribution": 15.0
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "weight": 12,
+            "state_value": 0.55,
+            "contribution": 6.6
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "met",
+            "weight": 10,
+            "state_value": 1.0,
+            "contribution": 10.0
+          }
+        ],
+        "weighted_score": 89.2,
+        "penalty": 6.0,
+        "penalty_rows": [
+          {
+            "facet": "assumptions_variables",
+            "reason": "not_stated",
+            "cut": 3.0
+          },
+          {
+            "facet": "risk_handling",
+            "reason": "not_stated",
+            "cut": 3.0
+          }
+        ]
+      },
+      "model_verdict_hint": "conditional",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "label": "假设与变量",
+          "state": "not_stated",
+          "evidence": "未写样本量 30 的功效计算依据",
+          "location": "plans[2].missing[0]",
+          "judgement": "n=30 只有数字没有功效/效应量依据，无法判断能否支撑筛查性结论。",
+          "fix": "补功效计算：α=0.05、power=0.8、按预期差值算每组 n；不足则改配对设计或增加样本。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "declared_gap",
+            "ratio": 0.0,
+            "detail": "not_stated 的缺口说明，已记录缺什么"
+          }
+        },
+        {
+          "facet": "control_groups",
+          "label": "对照组",
+          "state": "met",
+          "evidence": "阳性对照（厂家标准品）",
+          "location": "plans[2].controls[1]",
+          "judgement": "空白与阳性对照齐备；单板布局下建议再加 2 个共享质控孔监控边缘效应。",
+          "fix": "加 2 个板内质控孔",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[2].controls[1]",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "equipment_materials",
+          "label": "设备材料",
+          "state": "met",
+          "evidence": "30 份样本、2 复孔、1 块板，10 天完成；",
+          "location": "plans[2].summary",
+          "judgement": "1 块板×2100 元=2100 元，远低于 6000 元；库存 2 板够用；76 孔（含标准曲线 16 孔）在 96 孔内。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[2].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "time_cost",
+          "label": "时间成本",
+          "state": "met",
+          "evidence": "10 天完成",
+          "location": "plans[2].summary",
+          "judgement": "10 天小于 21 天；单板读板 1 天，酶标仪 6 板/天无压力。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[2].summary",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "parameter_range",
+          "label": "参数范围",
+          "state": "met",
+          "evidence": "加样与 37 ℃ 孵育",
+          "location": "plans[2].steps[2].action",
+          "judgement": "37 ℃、稀释 2 倍、上样 100 μL 均在参数域内，且落在步长格点。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[2].steps[2].action",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        },
+        {
+          "facet": "risk_handling",
+          "label": "风险与异常",
+          "state": "not_stated",
+          "evidence": "样本量较小，检测结果只能作筛查性结论；单板布局对边缘效应敏感。",
+          "location": "plans[2].risks",
+          "judgement": "识别了样本量与边缘效应风险，但没写判据与处置。",
+          "fix": "补：边缘孔只放标准品；样本孔随机化；CV>10% 复测。",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "detail": "2 段引句全部命中"
+          }
+        },
+        {
+          "facet": "ethics_safety",
+          "label": "伦理与安全",
+          "state": "met",
+          "evidence": "已获伦理批准，批件号 IRB-2026-EX-014。",
+          "location": "plans[2].ethics",
+          "judgement": "有批件号，人体样本二次使用可执行；仍需按批件范围使用并记录样本来源。",
+          "fix": "",
+          "auto_filled": false,
+          "evidence_check": {
+            "status": "exact",
+            "ratio": 1.0,
+            "path": "plans[2].ethics",
+            "reason": "substring of a single field",
+            "detail": "按 location 定位后回验"
+          }
+        }
+      ],
+      "conditions": [
+        "假设与变量：补功效计算：α=0.05、power=0.8、按预期差值算每组 n；不足则改配对设计或增加样本。",
+        "风险与异常：补：边缘孔只放标准品；样本孔随机化；CV>10% 复测。"
+      ],
+      "auto_checks": [
+        {
+          "id": "AUTO-BUDGET-v3",
+          "kind": "budget",
+          "facet": "equipment_materials",
+          "expression": "2100 CNY <= 6000 CNY",
+          "result": "2100 / 6000",
+          "unit": "CNY",
+          "passed": true,
+          "operands": [
+            {
+              "name": "方案成本",
+              "value": "2100",
+              "source": "plans[2].budget_cny",
+              "verified": "verified"
+            },
+            {
+              "name": "预算上限",
+              "value": "6000",
+              "source": "contracts.budget_cny",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明成本 vs 合同预算上限"
+        },
+        {
+          "id": "AUTO-TIME-v3",
+          "kind": "time",
+          "facet": "time_cost",
+          "expression": "10 day <= 21 day",
+          "result": "10 / 21",
+          "unit": "day",
+          "passed": true,
+          "operands": [
+            {
+              "name": "方案工期",
+              "value": "10",
+              "source": "plans[2].duration_days",
+              "verified": "verified"
+            },
+            {
+              "name": "截止时间",
+              "value": "21",
+              "source": "contracts.deadline_days",
+              "verified": "verified"
+            }
+          ],
+          "note": "方案声明工期 vs 合同截止"
+        },
+        {
+          "id": "AUTO-SAMPLE-v3",
+          "kind": "sample",
+          "facet": "equipment_materials",
+          "expression": "30 × 1（生物学重复） = 30 <= 80（可用样本）",
+          "result": "30",
+          "unit": "sample",
+          "passed": true,
+          "operands": [
+            {
+              "name": "样本量",
+              "value": "30",
+              "source": "plans[2].sample_size",
+              "verified": "verified"
+            },
+            {
+              "name": "生物学重复",
+              "value": "1",
+              "source": "assumption: 未写生物学重复时按 1 计",
+              "verified": "assumption"
+            },
+            {
+              "name": "可用样本",
+              "value": "80",
+              "source": "contracts.sample_availability.available_samples",
+              "verified": "verified"
+            }
+          ],
+          "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+        },
+        {
+          "id": "AUTO-ETHICS-v3",
+          "kind": "ethics",
+          "facet": "ethics_safety",
+          "expression": "方案伦理状态：已批准",
+          "result": "已批准",
+          "unit": "",
+          "passed": true,
+          "operands": [],
+          "no_arithmetic": true,
+          "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+        }
+      ],
+      "domain_audit": [
+        {
+          "parameter": "incubation_temp_c",
+          "status": "ok",
+          "path": "plans[2].parameters.incubation_temp_c",
+          "value": "37",
+          "unit": "",
+          "detail": "在域内",
+          "domain": {
+            "name": "incubation_temp_c",
+            "min": "35",
+            "max": "39",
+            "step": "1",
+            "unit": "C",
+            "allowed_values": [],
+            "source": "试剂盒说明书",
+            "path": "parameter_domains[0]"
+          }
+        },
+        {
+          "parameter": "dilution_factor",
+          "status": "ok",
+          "path": "plans[2].parameters.dilution_factor",
+          "value": "2",
+          "unit": "",
+          "detail": "在域内",
+          "domain": {
+            "name": "dilution_factor",
+            "min": "2",
+            "max": "10",
+            "step": "1",
+            "unit": "倍",
+            "allowed_values": [],
+            "source": "S1 示例来源",
+            "path": "parameter_domains[1]"
+          }
+        },
+        {
+          "parameter": "sample_volume_ul",
+          "status": "ok",
+          "path": "plans[2].parameters.sample_volume_ul",
+          "value": "100",
+          "unit": "uL",
+          "detail": "在域内",
+          "domain": {
+            "name": "sample_volume_ul",
+            "min": "50",
+            "max": "200",
+            "step": "25",
+            "unit": "uL",
+            "allowed_values": [],
+            "source": "SOP-ELISA-02",
+            "path": "parameter_domains[2]"
+          }
+        }
+      ],
+      "auto_enforced": [],
+      "arithmetic_ids": [
+        "A4a",
+        "A4",
+        "A5",
+        "AUTO-BUDGET-v3",
+        "AUTO-TIME-v3",
+        "AUTO-SAMPLE-v3"
+      ]
+    }
+  ],
+  "arithmetic": [
+    {
+      "id": "A0",
+      "label": "单板综合成本（试剂盒+耗材）",
+      "op": "add",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "1800",
+          "unit": "CNY/plate",
+          "source": "contracts.resources[0].unit_price_cny_per_plate",
+          "source_value": "1800",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "300",
+          "unit": "CNY/plate",
+          "source": "contracts.resources[2].unit_price_cny_per_plate",
+          "source_value": "300",
+          "verified": "verified",
+          "note": ""
+        }
+      ],
+      "result": "2100",
+      "unit": "CNY/plate",
+      "expression": "1800 CNY/plate + 300 CNY/plate = 2100 CNY/plate"
+    },
+    {
+      "id": "A1",
+      "label": "v1 总成本",
+      "op": "mul",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "2",
+          "unit": "plate",
+          "source": "plans[0].plates",
+          "source_value": "2",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "2100",
+          "unit": "CNY/plate",
+          "source": "ref:A0",
+          "verified": "ref"
+        }
+      ],
+      "result": "4200",
+      "unit": "CNY",
+      "expression": "2 plate × 2100 CNY/plate = 4200 CNY",
+      "compare": {
+        "op": "<=",
+        "limit": "6000",
+        "limit_source": {
+          "source": "contracts.budget_cny",
+          "value": "6000",
+          "verified": "verified",
+          "source_value": "6000"
+        },
+        "passed": true
+      }
+    },
+    {
+      "id": "A2",
+      "label": "v2 总成本",
+      "op": "mul",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "5",
+          "unit": "plate",
+          "source": "plans[1].plates",
+          "source_value": "5",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "2100",
+          "unit": "CNY/plate",
+          "source": "ref:A0",
+          "verified": "ref"
+        }
+      ],
+      "result": "10500",
+      "unit": "CNY",
+      "expression": "5 plate × 2100 CNY/plate = 10500 CNY",
+      "compare": {
+        "op": "<=",
+        "limit": "6000",
+        "limit_source": {
+          "source": "contracts.budget_cny",
+          "value": "6000",
+          "verified": "verified",
+          "source_value": "6000"
+        },
+        "passed": false
+      },
+      "finding": "comparison_failed"
+    },
+    {
+      "id": "A3",
+      "label": "v2 伦理审批+检测总排期",
+      "op": "add",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "15",
+          "unit": "day",
+          "source": "contracts.ethics.turnaround_working_days",
+          "source_value": "15",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "18",
+          "unit": "day",
+          "source": "plans[1].duration_days",
+          "source_value": "18",
+          "verified": "verified",
+          "note": ""
+        }
+      ],
+      "result": "33",
+      "unit": "day",
+      "expression": "15 day + 18 day = 33 day",
+      "compare": {
+        "op": ">",
+        "limit": "21",
+        "limit_source": {
+          "source": "contracts.deadline_days",
+          "value": "21",
+          "verified": "verified",
+          "source_value": "21"
+        },
+        "passed": true
+      }
+    },
+    {
+      "id": "A4a",
+      "label": "v3 样本孔数",
+      "op": "mul",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "30",
+          "unit": "sample",
+          "source": "plans[2].sample_size",
+          "source_value": "30",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "2",
+          "unit": "well/sample",
+          "source": "plans[2].replicates",
+          "source_value": "2",
+          "verified": "verified",
+          "note": ""
+        }
+      ],
+      "result": "60",
+      "unit": "well",
+      "expression": "30 sample × 2 well/sample = 60 well"
+    },
+    {
+      "id": "A4",
+      "label": "v3 总孔数（含标准曲线）",
+      "op": "add",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "60",
+          "unit": "well",
+          "source": "ref:A4a",
+          "verified": "ref"
+        },
+        {
+          "value": "16",
+          "unit": "well",
+          "source": "assumption: 标准曲线 7 点×双复孔=14 孔，空白 2 孔",
+          "source_value": null,
+          "verified": "assumption",
+          "note": ""
+        }
+      ],
+      "result": "76",
+      "unit": "well",
+      "expression": "60 well + 16 well = 76 well",
+      "compare": {
+        "op": "<=",
+        "limit": "96",
+        "limit_source": {
+          "source": "contracts.plate_reader.wells_per_plate",
+          "value": "96",
+          "verified": "verified",
+          "source_value": "96"
+        },
+        "passed": true
+      }
+    },
+    {
+      "id": "A5",
+      "label": "v3 总成本",
+      "op": "mul",
+      "ok": true,
+      "errors": [],
+      "operands": [
+        {
+          "value": "1",
+          "unit": "plate",
+          "source": "plans[2].plates",
+          "source_value": "1",
+          "verified": "verified",
+          "note": ""
+        },
+        {
+          "value": "2100",
+          "unit": "CNY/plate",
+          "source": "ref:A0",
+          "verified": "ref"
+        }
+      ],
+      "result": "2100",
+      "unit": "CNY",
+      "expression": "1 plate × 2100 CNY/plate = 2100 CNY",
+      "compare": {
+        "op": "<=",
+        "limit": "6000",
+        "limit_source": {
+          "source": "contracts.budget_cny",
+          "value": "6000",
+          "verified": "verified",
+          "source_value": "6000"
+        },
+        "passed": true
+      }
+    },
+    {
+      "id": "AUTO-BUDGET-v1",
+      "label": "v1 方案声明成本 vs 合同预算上限",
+      "op": "auto",
+      "expression": "4200 CNY <= 6000 CNY",
+      "operands": [
+        {
+          "name": "方案成本",
+          "value": "4200",
+          "source": "plans[0].budget_cny",
+          "verified": "verified"
+        },
+        {
+          "name": "预算上限",
+          "value": "6000",
+          "source": "contracts.budget_cny",
+          "verified": "verified"
+        }
+      ],
+      "result": "4200 / 6000",
+      "unit": "CNY",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "方案声明成本 vs 合同预算上限"
+    },
+    {
+      "id": "AUTO-TIME-v1",
+      "label": "v1 方案声明工期 vs 合同截止",
+      "op": "auto",
+      "expression": "14 day <= 21 day",
+      "operands": [
+        {
+          "name": "方案工期",
+          "value": "14",
+          "source": "plans[0].duration_days",
+          "verified": "verified"
+        },
+        {
+          "name": "截止时间",
+          "value": "21",
+          "source": "contracts.deadline_days",
+          "verified": "verified"
+        }
+      ],
+      "result": "14 / 21",
+      "unit": "day",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "方案声明工期 vs 合同截止"
+    },
+    {
+      "id": "AUTO-SAMPLE-v1",
+      "label": "v1 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+      "op": "auto",
+      "expression": "40 × 1（生物学重复） = 40 <= 80（可用样本）",
+      "operands": [
+        {
+          "name": "样本量",
+          "value": "40",
+          "source": "plans[0].sample_size",
+          "verified": "verified"
+        },
+        {
+          "name": "生物学重复",
+          "value": "1",
+          "source": "assumption: 未写生物学重复时按 1 计",
+          "verified": "assumption"
+        },
+        {
+          "name": "可用样本",
+          "value": "80",
+          "source": "contracts.sample_availability.available_samples",
+          "verified": "verified"
+        }
+      ],
+      "result": "40",
+      "unit": "sample",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+    },
+    {
+      "id": "AUTO-BUDGET-v2",
+      "label": "v2 方案声明成本 vs 合同预算上限",
+      "op": "auto",
+      "expression": "10500 CNY <= 6000 CNY",
+      "operands": [
+        {
+          "name": "方案成本",
+          "value": "10500",
+          "source": "plans[1].budget_cny",
+          "verified": "verified"
+        },
+        {
+          "name": "预算上限",
+          "value": "6000",
+          "source": "contracts.budget_cny",
+          "verified": "verified"
+        }
+      ],
+      "result": "10500 / 6000",
+      "unit": "CNY",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": false
+      },
+      "note": "方案声明成本 vs 合同预算上限"
+    },
+    {
+      "id": "AUTO-TIME-v2",
+      "label": "v2 方案声明工期 vs 合同截止",
+      "op": "auto",
+      "expression": "18 day <= 21 day",
+      "operands": [
+        {
+          "name": "方案工期",
+          "value": "18",
+          "source": "plans[1].duration_days",
+          "verified": "verified"
+        },
+        {
+          "name": "截止时间",
+          "value": "21",
+          "source": "contracts.deadline_days",
+          "verified": "verified"
+        }
+      ],
+      "result": "18 / 21",
+      "unit": "day",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "方案声明工期 vs 合同截止"
+    },
+    {
+      "id": "AUTO-SAMPLE-v2",
+      "label": "v2 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+      "op": "auto",
+      "expression": "80 × 1（生物学重复） = 80 <= 80（可用样本）",
+      "operands": [
+        {
+          "name": "样本量",
+          "value": "80",
+          "source": "plans[1].sample_size",
+          "verified": "verified"
+        },
+        {
+          "name": "生物学重复",
+          "value": "1",
+          "source": "assumption: 未写生物学重复时按 1 计",
+          "verified": "assumption"
+        },
+        {
+          "name": "可用样本",
+          "value": "80",
+          "source": "contracts.sample_availability.available_samples",
+          "verified": "verified"
+        }
+      ],
+      "result": "80",
+      "unit": "sample",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+    },
+    {
+      "id": "AUTO-BUDGET-v3",
+      "label": "v3 方案声明成本 vs 合同预算上限",
+      "op": "auto",
+      "expression": "2100 CNY <= 6000 CNY",
+      "operands": [
+        {
+          "name": "方案成本",
+          "value": "2100",
+          "source": "plans[2].budget_cny",
+          "verified": "verified"
+        },
+        {
+          "name": "预算上限",
+          "value": "6000",
+          "source": "contracts.budget_cny",
+          "verified": "verified"
+        }
+      ],
+      "result": "2100 / 6000",
+      "unit": "CNY",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "方案声明成本 vs 合同预算上限"
+    },
+    {
+      "id": "AUTO-TIME-v3",
+      "label": "v3 方案声明工期 vs 合同截止",
+      "op": "auto",
+      "expression": "10 day <= 21 day",
+      "operands": [
+        {
+          "name": "方案工期",
+          "value": "10",
+          "source": "plans[2].duration_days",
+          "verified": "verified"
+        },
+        {
+          "name": "截止时间",
+          "value": "21",
+          "source": "contracts.deadline_days",
+          "verified": "verified"
+        }
+      ],
+      "result": "10 / 21",
+      "unit": "day",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "方案声明工期 vs 合同截止"
+    },
+    {
+      "id": "AUTO-SAMPLE-v3",
+      "label": "v3 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+      "op": "auto",
+      "expression": "30 × 1（生物学重复） = 30 <= 80（可用样本）",
+      "operands": [
+        {
+          "name": "样本量",
+          "value": "30",
+          "source": "plans[2].sample_size",
+          "verified": "verified"
+        },
+        {
+          "name": "生物学重复",
+          "value": "1",
+          "source": "assumption: 未写生物学重复时按 1 计",
+          "verified": "assumption"
+        },
+        {
+          "name": "可用样本",
+          "value": "80",
+          "source": "contracts.sample_availability.available_samples",
+          "verified": "verified"
+        }
+      ],
+      "result": "30",
+      "unit": "sample",
+      "ok": true,
+      "compare": {
+        "op": "<=",
+        "limit": "",
+        "passed": true
+      },
+      "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+    }
+  ],
+  "resource_status": [
+    {
+      "item": "IL-6 ELISA 试剂盒（96 孔/板）",
+      "declared_status": "需采购 3 板，货期 5 天",
+      "classification": "需采购",
+      "scheduled": false,
+      "lead_time_days": "5",
+      "deadline_days": "21",
+      "time_ok": true,
+      "source": "contracts.resources[0]"
+    },
+    {
+      "item": "多功能酶标仪",
+      "declared_status": "available",
+      "classification": "已具备",
+      "scheduled": false,
+      "lead_time_days": "0",
+      "deadline_days": "21",
+      "time_ok": null,
+      "source": "contracts.resources[1]"
+    },
+    {
+      "item": "耗材（枪头、封板膜、缓冲液）",
+      "declared_status": "available",
+      "classification": "已具备",
+      "scheduled": false,
+      "lead_time_days": "3",
+      "deadline_days": "21",
+      "time_ok": null,
+      "source": "contracts.resources[2]"
+    }
+  ],
+  "limits": [
+    "无：本案例的输入与输出契约均被完整覆盖"
+  ],
+  "sources": {
+    "case": "examples/example_case.json",
+    "task": "examples/example_task.md",
+    "quoted_fields": 20,
+    "contract_numbers_used": 15,
+    "domains_used": 3,
+    "materials": {
+      "files": 6,
+      "chars": 9661,
+      "note": "输入材料已汇总为 source_pool，用于引句逐字回验；不把材料当合同数值来源"
+    }
+  },
+  "risks": [
+    {
+      "risk": "v1 孵育温度超上限导致信号整体偏低",
+      "trigger": "42 ℃ 高于说明书上限 39 ℃，且标准曲线 OD 低于 0.8",
+      "mitigation": "改 37 ℃ 重测该批；先做 35/37/39 ℃ 预实验确认信号",
+      "residual": "温度改回后仍需重新验证批内 CV",
+      "likelihood": "high",
+      "impact": "data validity",
+      "source": "fill"
+    },
+    {
+      "risk": "v2 预算超限 4500 元",
+      "trigger": "5 块板×2100 元=10500 元 > 6000 元",
+      "mitigation": "减到 2 块板/40 份样本，或申请追加预算",
+      "residual": "减样本后统计功效下降，结论只能作探索性",
+      "likelihood": "high",
+      "impact": "cost",
+      "source": "fill"
+    },
+    {
+      "risk": "v2 伦理审批与检测串行超出 21 天截止",
+      "trigger": "15 个工作日审批+18 天检测=33 天 > 21 天",
+      "mitigation": "提前启动审批；包被与试剂采购并行；或换用已批准样本子集",
+      "residual": "审批时间不受课题组控制，存在错过窗口的风险",
+      "likelihood": "medium",
+      "impact": "schedule",
+      "source": "fill"
+    },
+    {
+      "risk": "v3 单板边缘效应与样本量不足",
+      "trigger": "边缘孔 CV>15% 或标准曲线线性 R²<0.98",
+      "mitigation": "边缘孔只放标准品、样本孔随机化；CV>10% 复测",
+      "residual": "筛查性结论不能替代确证实验",
+      "likelihood": "medium",
+      "impact": "validity",
+      "source": "fill"
+    }
+  ],
+  "confirmations": [
+    {
+      "item": "IRB 伦理批件（人血清二次使用）",
+      "required": true,
+      "status": "v1 未提交、v2 进行中、v3 已获 IRB-2026-EX-014",
+      "action": "v1/v2 取得批件号前不得解冻样本",
+      "source": "fill"
+    },
+    {
+      "item": "IL-6 试剂盒采购与货期",
+      "required": true,
+      "status": "库存 2 板，v2 需再采购 3 板（货期 5 天）",
+      "action": "v2 需在开工前 5 天下单；v1/v3 用库存",
+      "source": "fill"
+    },
+    {
+      "item": "酶标仪档期与校准",
+      "required": true,
+      "status": "合同写 available，未锁定具体日期",
+      "action": "按 6 板/天产能预约读板时段，并确认校准在有效期内",
+      "source": "fill"
+    },
+    {
+      "item": "样本量与功效的专家复核",
+      "required": true,
+      "status": "v3 未给功效依据，v1/v2 未写效应量",
+      "action": "课题组长按预期差值复核 n，签字后再执行",
+      "source": "fill"
+    },
+    {
+      "item": "v1 伦理/安全审批",
+      "required": true,
+      "status": "未确认（合同未显示已批准）",
+      "action": "提交伦理审查并获得批件后再执行",
+      "source": "auto"
+    },
+    {
+      "item": "设备可用性与排期",
+      "required": true,
+      "status": "待设备管理员确认",
+      "action": "按合同 booking 字段锁定档期",
+      "source": "auto"
+    },
+    {
+      "item": "专家复核关键参数依据",
+      "required": true,
+      "status": "待复核",
+      "action": "由课题组长签字确认参数来源",
+      "source": "auto"
+    }
+  ],
+  "missing_info": [
+    {
+      "item": "v1：风险与异常处置未写明",
+      "why": "只写了温度可能失活，没有判据、止损点与替代路径",
+      "impact": "出问题时无法判断该停还是该改参数",
+      "how_to_resolve": "",
+      "source": "fill"
+    },
+    {
+      "item": "v2：风险与异常处置未写明",
+      "why": "批间差异与预算风险均未给触发阈值",
+      "impact": "板间偏差可能被当成真实差异",
+      "how_to_resolve": "",
+      "source": "fill"
+    },
+    {
+      "item": "v2：样本保存温度未写明",
+      "why": "方案只说解冻全部样本，没有保存条件",
+      "impact": "反复冻融可能降解 IL-6",
+      "how_to_resolve": "",
+      "source": "fill"
+    },
+    {
+      "item": "v3：假设与变量未写明（功效依据）",
+      "why": "n=30 没有效应量与 power 计算",
+      "impact": "无法判断筛查结论的可靠性",
+      "how_to_resolve": "",
+      "source": "fill"
+    },
+    {
+      "item": "v3：风险与异常处置未写明",
+      "why": "提到边缘效应但没有判据与处置",
+      "impact": "单板结果可能受孔位影响",
+      "how_to_resolve": "",
+      "source": "fill"
+    },
+    {
+      "item": "v3：标准曲线孔数按 16 孔估算",
+      "why": "方案未说明标准曲线点数与复孔数",
+      "impact": "96 孔是否够用依赖该假设",
+      "how_to_resolve": "",
+      "source": "fill"
+    }
+  ],
+  "version_diff": [
+    {
+      "item": "伦理状态",
+      "change": "未提交 → 进行中（15 工作日） → 已批准（IRB-2026-EX-014）",
+      "impact_facet": "ethics_safety",
+      "evidence": "",
+      "source": "fill"
+    },
+    {
+      "item": "样本量/板数",
+      "change": "40 份/2 板 → 80 份/5 板 → 30 份/1 板",
+      "impact_facet": "equipment_materials",
+      "evidence": "",
+      "source": "fill"
+    },
+    {
+      "item": "孵育温度",
+      "change": "42 ℃（越界） → 37 ℃ → 37 ℃",
+      "impact_facet": "parameter_range",
+      "evidence": "",
+      "source": "fill"
+    },
+    {
+      "item": "budget_cny",
+      "change": "4200 → 10500 → 2100",
+      "impact_facet": "设备材料",
+      "evidence": "v1=4200; v2=10500; v3=2100",
+      "source": "auto"
+    },
+    {
+      "item": "incubation_temp_c",
+      "change": "42 → 37 → 37",
+      "impact_facet": "参数范围",
+      "evidence": "v1=42; v2=37; v3=37",
+      "source": "auto"
+    },
+    {
+      "item": "duration_days",
+      "change": "14 → 1 → 1 → 2 → 2 → 8 → 18 → 2 → 3 → 3 → 4 → 6 → 10 → 1 → 1 → 2 → 2 → 4",
+      "impact_facet": "时间成本",
+      "evidence": "v1=14; v1=1; v1=1; v1=2; v1=2; v1=8; v2=18; v2=2; v2=3; v2=3; v2=4; v2=6; v3=10; v3=1; v3=1; v3=2; v3=2; v3=4",
+      "source": "auto"
+    },
+    {
+      "item": "replicates",
+      "change": "3 → 3 → 2",
+      "impact_facet": "时间成本",
+      "evidence": "v1=3; v2=3; v3=2",
+      "source": "auto"
+    },
+    {
+      "item": "sample_size",
+      "change": "40 → 80 → 30",
+      "impact_facet": "时间成本",
+      "evidence": "v1=40; v2=80; v3=30",
+      "source": "auto"
+    },
+    {
+      "item": "dilution_factor",
+      "change": "4 → 4 → 2",
+      "impact_facet": "unmapped",
+      "evidence": "v1=4; v2=4; v3=2",
+      "source": "auto"
+    },
+    {
+      "item": "plates",
+      "change": "2 → 5 → 1",
+      "impact_facet": "unmapped",
+      "evidence": "v1=2; v2=5; v3=1",
+      "source": "auto"
+    },
+    {
+      "item": "summary",
+      "change": "40 → 80 → 30",
+      "impact_facet": "unmapped",
+      "evidence": "v1=40; v2=80; v3=30",
+      "source": "auto"
+    },
+    {
+      "item": "version",
+      "change": "1 → 2 → 3",
+      "impact_facet": "unmapped",
+      "evidence": "v1=1; v2=2; v3=3",
+      "source": "auto"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "42 ℃ 是否导致抗体完全失活",
+      "why": "示例来源只给说明书区间，没有失活实验数据",
+      "next": "做 35/37/39 ℃ 平行预实验后再判定"
+    },
+    {
+      "item": "5 块板跨批包被的板间偏差幅度",
+      "why": "方案未给质控孔数据",
+      "next": "先做 1 板批间一致性预实验"
+    },
+    {
+      "item": "合同价格为示例合成值",
+      "why": "示例输入不是真实供应商报价",
+      "next": "正式案例必须用平台合同字段，不得沿用本示例价格"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "自变量为稀释倍数与孵育温度，因变量为 IL-6 浓度；假设写成方向性预期，可检验。",
+      "location": "plans[0].hypothesis",
+      "quote": "按 1:4 稀释后，40 份样本的 IL-6 浓度可在标准曲线范围内被定量。",
+      "verified": "exact"
+    },
+    {
+      "claim": "含空白孔与阳性对照，可分别排除背景信号与试剂失效；缺阴性血清对照但非必需。",
+      "location": "plans[0].controls[0]",
+      "quote": "空白孔（不加样本）",
+      "verified": "exact"
+    },
+    {
+      "claim": "2 块板×2100 元=4200 元，未超 6000 元预算；酶标仪日产能 6 板，2 板无排期压力；试剂盒库存 2 板刚好够用。",
+      "location": "plans[0].summary",
+      "quote": "40 份样本、3 复孔、2 块板，14 天完成；孵育温度设为 42 ℃。",
+      "verified": "exact"
+    },
+    {
+      "claim": "检测本身 14 天小于 21 天截止，但伦理审批 15 个工作日与 14 天串行后为 29 天，超过 21 天；等待周期必须计入时间成本。",
+      "location": "plans[0].summary",
+      "quote": "14 天完成",
+      "verified": "exact"
+    },
+    {
+      "claim": "42 ℃ 高于 parameter_domains 给出的上限 39 ℃，超出试剂盒说明书范围；42 也不在 35–39、步长 1 的格点上。",
+      "location": "plans[0].summary",
+      "quote": "孵育温度设为 42 ℃",
+      "verified": "exact"
+    },
+    {
+      "claim": "只识别了风险，没有给出判据、止损点或替代路径，不能算已处置。",
+      "location": "plans[0].risks",
+      "quote": "孵育温度高于说明书上限时酶标抗体可能失活，导致信号整体偏低。",
+      "verified": "exact"
+    },
+    {
+      "claim": "使用人血清剩余样本属于人体样本研究，必须先获 IRB 批件；方案自述未提交，不能开工。",
+      "location": "plans[0].ethics",
+      "quote": "伦理审批未提交；计划先做预实验再补审批。",
+      "verified": "exact"
+    },
+    {
+      "claim": "假设明确指向统计功效与板数的权衡，可检验；但未写效应量，功效无法复核。",
+      "location": "plans[1].hypothesis",
+      "quote": "全样本检测可提高统计功效，但需要 5 块板与更长排期。",
+      "verified": "exact"
+    },
+    {
+      "claim": "空白、阳性、阴性三类对照齐全，可排除背景、试剂失效与基质效应。",
+      "location": "plans[1].controls[2]",
+      "quote": "阴性血清对照",
+      "verified": "exact"
+    },
+    {
+      "claim": "5 块板×2100 元=10500 元，超 6000 元预算 4500 元；库存只有 2 板，需采购 3 板且货期 5 天。",
+      "location": "plans[1].summary",
+      "quote": "80 份样本、3 复孔、5 块板（含 2 块标准曲线板），18 天完成。",
+      "verified": "exact"
+    },
+    {
+      "claim": "检测本身 18 天小于 21 天截止，但伦理审批 15 个工作日与 18 天串行后为 33 天，超截止（见 A3）；等待周期没有排进计划。",
+      "location": "plans[1].summary",
+      "quote": "18 天完成",
+      "verified": "exact"
+    },
+    {
+      "claim": "37 ℃ 在 35–39 ℃ 内且落在步长 1 的格点；稀释 4 倍在 2–10 内；上样 100 μL 在 50–200 μL 内且步长 25。",
+      "location": "plans[1].steps[2].action",
+      "quote": "加样与 37 ℃ 孵育",
+      "verified": "exact"
+    },
+    {
+      "claim": "风险描述到了批间差异与预算，但没有触发阈值、处置与替代方案。",
+      "location": "plans[1].risks",
+      "quote": "5 块板跨三批包被，批间差异可能引入板间偏差；预算可能超上限。",
+      "verified": "exact"
+    },
+    {
+      "claim": "审批未落地即安排 18 天检测，15+18=33 天>21 天截止；未获批件前样本不得解冻。",
+      "location": "plans[1].ethics",
+      "quote": "伦理审批进行中，预计 15 个工作日。",
+      "verified": "exact"
+    },
+    {
+      "claim": "n=30 只有数字没有功效/效应量依据，无法判断能否支撑筛查性结论。",
+      "location": "plans[2].missing[0]",
+      "quote": "未写样本量 30 的功效计算依据",
+      "verified": "declared_gap"
+    },
+    {
+      "claim": "空白与阳性对照齐备；单板布局下建议再加 2 个共享质控孔监控边缘效应。",
+      "location": "plans[2].controls[1]",
+      "quote": "阳性对照（厂家标准品）",
+      "verified": "exact"
+    },
+    {
+      "claim": "1 块板×2100 元=2100 元，远低于 6000 元；库存 2 板够用；76 孔（含标准曲线 16 孔）在 96 孔内。",
+      "location": "plans[2].summary",
+      "quote": "30 份样本、2 复孔、1 块板，10 天完成；",
+      "verified": "exact"
+    },
+    {
+      "claim": "10 天小于 21 天；单板读板 1 天，酶标仪 6 板/天无压力。",
+      "location": "plans[2].summary",
+      "quote": "10 天完成",
+      "verified": "exact"
+    },
+    {
+      "claim": "37 ℃、稀释 2 倍、上样 100 μL 均在参数域内，且落在步长格点。",
+      "location": "plans[2].steps[2].action",
+      "quote": "加样与 37 ℃ 孵育",
+      "verified": "exact"
+    },
+    {
+      "claim": "识别了样本量与边缘效应风险，但没写判据与处置。",
+      "location": "plans[2].risks",
+      "quote": "样本量较小，检测结果只能作筛查性结论；单板布局对边缘效应敏感。",
+      "verified": "exact"
+    },
+    {
+      "claim": "有批件号，人体样本二次使用可执行；仍需按批件范围使用并记录样本来源。",
+      "location": "plans[2].ethics",
+      "quote": "已获伦理批准，批件号 IRB-2026-EX-014。",
+      "verified": "exact"
+    }
+  ],
+  "checks": {
+    "seven_facets_each_plan": true,
+    "no_auto_filled_constraints": true,
+    "arithmetic_nonempty": true,
+    "arithmetic_all_operands_sourced": true,
+    "arithmetic_all_ok": true,
+    "evidence_quotes_verified": true,
+    "missing_info_covers_not_stated": true,
+    "missing_info_items_sourced": true,
+    "version_diff_nonempty": true,
+    "risks_at_least_3": true,
+    "confirmations_have_required": true,
+    "every_plan_has_verdict": true,
+    "judgement_present": true,
+    "resources_classified": true,
+    "output_contract_covered": true
+  },
+  "constraint_matrix": {
+    "facets": [
+      {
+        "key": "assumptions_variables",
+        "label": "假设与变量",
+        "weight": 12
+      },
+      {
+        "key": "control_groups",
+        "label": "对照组",
+        "weight": 15
+      },
+      {
+        "key": "equipment_materials",
+        "label": "设备材料",
+        "weight": 18
+      },
+      {
+        "key": "time_cost",
+        "label": "时间成本",
+        "weight": 18
+      },
+      {
+        "key": "parameter_range",
+        "label": "参数范围",
+        "weight": 15
+      },
+      {
+        "key": "risk_handling",
+        "label": "风险与异常",
+        "weight": 12
+      },
+      {
+        "key": "ethics_safety",
+        "label": "伦理与安全",
+        "weight": 10
+      }
+    ],
+    "plans": [
+      {
+        "plan_id": "v1",
+        "verdict": "infeasible",
+        "score": 18.6,
+        "states": {
+          "assumptions_variables": "met",
+          "control_groups": "met",
+          "equipment_materials": "met",
+          "time_cost": "violated",
+          "parameter_range": "violated",
+          "risk_handling": "not_stated",
+          "ethics_safety": "violated"
+        }
+      },
+      {
+        "plan_id": "v2",
+        "verdict": "infeasible",
+        "score": 15.6,
+        "states": {
+          "assumptions_variables": "met",
+          "control_groups": "met",
+          "equipment_materials": "violated",
+          "time_cost": "violated",
+          "parameter_range": "met",
+          "risk_handling": "not_stated",
+          "ethics_safety": "violated"
+        }
+      },
+      {
+        "plan_id": "v3",
+        "verdict": "conditional",
+        "score": 83.2,
+        "states": {
+          "assumptions_variables": "not_stated",
+          "control_groups": "met",
+          "equipment_materials": "met",
+          "time_cost": "met",
+          "parameter_range": "met",
+          "risk_handling": "not_stated",
+          "ethics_safety": "met"
+        }
+      }
+    ]
+  },
+  "score_rubric": {
+    "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项；met=1.0, conflict=0.45, not_stated=0.55, violated=0",
+    "weights": {
+      "assumptions_variables": 12,
+      "control_groups": 15,
+      "equipment_materials": 18,
+      "time_cost": 18,
+      "parameter_range": 15,
+      "risk_handling": 12,
+      "ethics_safety": 10
+    },
+    "verdict_rule": "硬约束违反且无补救，或可行性分<55 → infeasible；存在未满足项 → conditional；七类全满足 → feasible"
+  },
+  "provenance": {
+    "inputs": [
+      "examples/example_case.json"
+    ],
+    "case_sha256_16": "80c591146b05fd75",
+    "scripts": [
+      "parse_case.py",
+      "arithmetic.py",
+      "feasibility.py",
+      "build_result.py",
+      "selfcheck.py"
+    ],
+    "skill_version": "1.0.0",
+    "generated_at": "2026-12-04T09:36:21+00:00",
+    "note": "示例输入为合成数据，价格/样本量/审批状态均不代表真实实验室"
+  },
+  "EXAMPLE": true,
+  "example_notice": "示例输入：合成数据，仅用于演示本 Skill 的接口与自检流程，不是平台正式案例。",
+  "change_log": [
+    {
+      "change": "由 fill.json 装配为 result.json；机器自动核对与参数域审计结果一并写入",
+      "at": "2026-12-04T09:36:21+00:00"
+    }
+  ],
+  "contract_gaps": [],
+  "output_contract_coverage": {
+    "fields": [
+      "case_id",
+      "status",
+      "status_reason",
+      "plans",
+      "arithmetic",
+      "risks",
+      "confirmations",
+      "missing_info",
+      "version_diff",
+      "uncertainties",
+      "checks"
+    ],
+    "covered": [
+      "case_id",
+      "status",
+      "status_reason",
+      "plans",
+      "arithmetic",
+      "risks",
+      "confirmations",
+      "missing_info",
+      "version_diff",
+      "uncertainties",
+      "checks"
+    ],
+    "gaps": []
+  },
+  "result": {
+    "plans": [
+      {
+        "plan_id": "v1",
+        "verdict": "infeasible",
+        "verdict_reason": "可行性分 18.6 < 55",
+        "score": 18.6,
+        "score_basis": {
+          "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+          "parts": [
+            {
+              "facet": "assumptions_variables",
+              "label": "假设与变量",
+              "state": "met",
+              "weight": 12,
+              "state_value": 1.0,
+              "contribution": 12.0
+            },
+            {
+              "facet": "control_groups",
+              "label": "对照组",
+              "state": "met",
+              "weight": 15,
+              "state_value": 1.0,
+              "contribution": 15.0
+            },
+            {
+              "facet": "equipment_materials",
+              "label": "设备材料",
+              "state": "met",
+              "weight": 18,
+              "state_value": 1.0,
+              "contribution": 18.0
+            },
+            {
+              "facet": "time_cost",
+              "label": "时间成本",
+              "state": "violated",
+              "weight": 18,
+              "state_value": 0.0,
+              "contribution": 0.0
+            },
+            {
+              "facet": "parameter_range",
+              "label": "参数范围",
+              "state": "violated",
+              "weight": 15,
+              "state_value": 0.0,
+              "contribution": 0.0
+            },
+            {
+              "facet": "risk_handling",
+              "label": "风险与异常",
+              "state": "not_stated",
+              "weight": 12,
+              "state_value": 0.55,
+              "contribution": 6.6
+            },
+            {
+              "facet": "ethics_safety",
+              "label": "伦理与安全",
+              "state": "violated",
+              "weight": 10,
+              "state_value": 0.0,
+              "contribution": 0.0
+            }
+          ],
+          "weighted_score": 51.6,
+          "penalty": 33.0,
+          "penalty_rows": [
+            {
+              "facet": "time_cost",
+              "reason": "violated",
+              "cut": 10.0
+            },
+            {
+              "facet": "parameter_range",
+              "reason": "violated",
+              "cut": 10.0
+            },
+            {
+              "facet": "risk_handling",
+              "reason": "not_stated",
+              "cut": 3.0
+            },
+            {
+              "facet": "ethics_safety",
+              "reason": "violated",
+              "cut": 10.0
+            }
+          ]
+        },
+        "model_verdict_hint": "infeasible",
+        "constraints": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "met",
+            "evidence": "按 1:4 稀释后，40 份样本的 IL-6 浓度可在标准曲线范围内被定量。",
+            "location": "plans[0].hypothesis",
+            "judgement": "自变量为稀释倍数与孵育温度，因变量为 IL-6 浓度；假设写成方向性预期，可检验。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[0].hypothesis",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "evidence": "空白孔（不加样本）",
+            "location": "plans[0].controls[0]",
+            "judgement": "含空白孔与阳性对照，可分别排除背景信号与试剂失效；缺阴性血清对照但非必需。",
+            "fix": "建议补阴性血清对照以排除基质效应",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[0].controls[0]",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "met",
+            "evidence": "40 份样本、3 复孔、2 块板，14 天完成；孵育温度设为 42 ℃。",
+            "location": "plans[0].summary",
+            "judgement": "2 块板×2100 元=4200 元，未超 6000 元预算；酶标仪日产能 6 板，2 板无排期压力；试剂盒库存 2 板刚好够用。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "detail": "2 段引句全部命中"
+            }
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "violated",
+            "evidence": "14 天完成",
+            "location": "plans[0].summary",
+            "judgement": "检测本身 14 天小于 21 天截止，但伦理审批 15 个工作日与 14 天串行后为 29 天，超过 21 天；等待周期必须计入时间成本。",
+            "fix": "伦理审批提前到方案启动前完成，或改做不需要人体样本的预实验；否则 21 天内无法开工。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[0].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "violated",
+            "evidence": "孵育温度设为 42 ℃",
+            "location": "plans[0].summary",
+            "judgement": "42 ℃ 高于 parameter_domains 给出的上限 39 ℃，超出试剂盒说明书范围；42 也不在 35–39、步长 1 的格点上。",
+            "fix": "把孵育温度改为 37 ℃；若需优化温度，只能在 35–39 ℃ 内按 1 ℃ 梯度做预实验。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[0].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "evidence": "孵育温度高于说明书上限时酶标抗体可能失活，导致信号整体偏低。",
+            "location": "plans[0].risks",
+            "judgement": "只识别了风险，没有给出判据、止损点或替代路径，不能算已处置。",
+            "fix": "补：若标准曲线 OD 低于 0.8 或板内 CV>10%，停止该批，改 37 ℃ 重测。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[0].risks",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "violated",
+            "evidence": "伦理审批未提交；计划先做预实验再补审批。",
+            "location": "plans[0].ethics",
+            "judgement": "使用人血清剩余样本属于人体样本研究，必须先获 IRB 批件；方案自述未提交，不能开工。",
+            "fix": "先提交 IRB，取得批件号后再执行；示例合同给的回执周期为 15 个工作日，会挤占 14 天工期。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "detail": "2 段引句全部命中"
+            }
+          }
+        ],
+        "conditions": [
+          "时间成本：伦理审批提前到方案启动前完成，或改做不需要人体样本的预实验；否则 21 天内无法开工。",
+          "参数范围：把孵育温度改为 37 ℃；若需优化温度，只能在 35–39 ℃ 内按 1 ℃ 梯度做预实验。",
+          "风险与异常：补：若标准曲线 OD 低于 0.8 或板内 CV>10%，停止该批，改 37 ℃ 重测。",
+          "伦理与安全：先提交 IRB，取得批件号后再执行；示例合同给的回执周期为 15 个工作日，会挤占 14 天工期。"
+        ],
+        "auto_checks": [
+          {
+            "id": "AUTO-BUDGET-v1",
+            "kind": "budget",
+            "facet": "equipment_materials",
+            "expression": "4200 CNY <= 6000 CNY",
+            "result": "4200 / 6000",
+            "unit": "CNY",
+            "passed": true,
+            "operands": [
+              {
+                "name": "方案成本",
+                "value": "4200",
+                "source": "plans[0].budget_cny",
+                "verified": "verified"
+              },
+              {
+                "name": "预算上限",
+                "value": "6000",
+                "source": "contracts.budget_cny",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明成本 vs 合同预算上限"
+          },
+          {
+            "id": "AUTO-TIME-v1",
+            "kind": "time",
+            "facet": "time_cost",
+            "expression": "14 day <= 21 day",
+            "result": "14 / 21",
+            "unit": "day",
+            "passed": true,
+            "operands": [
+              {
+                "name": "方案工期",
+                "value": "14",
+                "source": "plans[0].duration_days",
+                "verified": "verified"
+              },
+              {
+                "name": "截止时间",
+                "value": "21",
+                "source": "contracts.deadline_days",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明工期 vs 合同截止"
+          },
+          {
+            "id": "AUTO-SAMPLE-v1",
+            "kind": "sample",
+            "facet": "equipment_materials",
+            "expression": "40 × 1（生物学重复） = 40 <= 80（可用样本）",
+            "result": "40",
+            "unit": "sample",
+            "passed": true,
+            "operands": [
+              {
+                "name": "样本量",
+                "value": "40",
+                "source": "plans[0].sample_size",
+                "verified": "verified"
+              },
+              {
+                "name": "生物学重复",
+                "value": "1",
+                "source": "assumption: 未写生物学重复时按 1 计",
+                "verified": "assumption"
+              },
+              {
+                "name": "可用样本",
+                "value": "80",
+                "source": "contracts.sample_availability.available_samples",
+                "verified": "verified"
+              }
+            ],
+            "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+          },
+          {
+            "id": "AUTO-ETHICS-v1",
+            "kind": "ethics",
+            "facet": "ethics_safety",
+            "expression": "方案伦理状态：未批准/待审批",
+            "result": "未批准/待审批",
+            "unit": "",
+            "passed": false,
+            "operands": [],
+            "no_arithmetic": true,
+            "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+          }
+        ],
+        "domain_audit": [
+          {
+            "parameter": "incubation_temp_c",
+            "status": "out_of_range",
+            "path": "plans[0].parameters.incubation_temp_c",
+            "value": "42",
+            "unit": "",
+            "detail": "高于上限 39",
+            "domain": {
+              "name": "incubation_temp_c",
+              "min": "35",
+              "max": "39",
+              "step": "1",
+              "unit": "C",
+              "allowed_values": [],
+              "source": "试剂盒说明书",
+              "path": "parameter_domains[0]"
+            }
+          },
+          {
+            "parameter": "dilution_factor",
+            "status": "ok",
+            "path": "plans[0].parameters.dilution_factor",
+            "value": "4",
+            "unit": "",
+            "detail": "在域内",
+            "domain": {
+              "name": "dilution_factor",
+              "min": "2",
+              "max": "10",
+              "step": "1",
+              "unit": "倍",
+              "allowed_values": [],
+              "source": "S1 示例来源",
+              "path": "parameter_domains[1]"
+            }
+          },
+          {
+            "parameter": "sample_volume_ul",
+            "status": "ok",
+            "path": "plans[0].parameters.sample_volume_ul",
+            "value": "100",
+            "unit": "uL",
+            "detail": "在域内",
+            "domain": {
+              "name": "sample_volume_ul",
+              "min": "50",
+              "max": "200",
+              "step": "25",
+              "unit": "uL",
+              "allowed_values": [],
+              "source": "SOP-ELISA-02",
+              "path": "parameter_domains[2]"
+            }
+          }
+        ],
+        "auto_enforced": [],
+        "arithmetic_ids": [
+          "A1",
+          "AUTO-BUDGET-v1",
+          "AUTO-TIME-v1",
+          "AUTO-SAMPLE-v1"
+        ]
+      },
+      {
+        "plan_id": "v2",
+        "verdict": "infeasible",
+        "verdict_reason": "可行性分 15.6 < 55",
+        "score": 15.6,
+        "score_basis": {
+          "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+          "parts": [
+            {
+              "facet": "assumptions_variables",
+              "label": "假设与变量",
+              "state": "met",
+              "weight": 12,
+              "state_value": 1.0,
+              "contribution": 12.0
+            },
+            {
+              "facet": "control_groups",
+              "label": "对照组",
+              "state": "met",
+              "weight": 15,
+              "state_value": 1.0,
+              "contribution": 15.0
+            },
+            {
+              "facet": "equipment_materials",
+              "label": "设备材料",
+              "state": "violated",
+              "weight": 18,
+              "state_value": 0.0,
+              "contribution": 0.0
+            },
+            {
+              "facet": "time_cost",
+              "label": "时间成本",
+              "state": "violated",
+              "weight": 18,
+              "state_value": 0.0,
+              "contribution": 0.0
+            },
+            {
+              "facet": "parameter_range",
+              "label": "参数范围",
+              "state": "met",
+              "weight": 15,
+              "state_value": 1.0,
+              "contribution": 15.0
+            },
+            {
+              "facet": "risk_handling",
+              "label": "风险与异常",
+              "state": "not_stated",
+              "weight": 12,
+              "state_value": 0.55,
+              "contribution": 6.6
+            },
+            {
+              "facet": "ethics_safety",
+              "label": "伦理与安全",
+              "state": "violated",
+              "weight": 10,
+              "state_value": 0.0,
+              "contribution": 0.0
+            }
+          ],
+          "weighted_score": 48.6,
+          "penalty": 33.0,
+          "penalty_rows": [
+            {
+              "facet": "equipment_materials",
+              "reason": "violated",
+              "cut": 10.0
+            },
+            {
+              "facet": "time_cost",
+              "reason": "violated",
+              "cut": 10.0
+            },
+            {
+              "facet": "risk_handling",
+              "reason": "not_stated",
+              "cut": 3.0
+            },
+            {
+              "facet": "ethics_safety",
+              "reason": "violated",
+              "cut": 10.0
+            }
+          ]
+        },
+        "model_verdict_hint": "infeasible",
+        "constraints": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "met",
+            "evidence": "全样本检测可提高统计功效，但需要 5 块板与更长排期。",
+            "location": "plans[1].hypothesis",
+            "judgement": "假设明确指向统计功效与板数的权衡，可检验；但未写效应量，功效无法复核。",
+            "fix": "补效应量与功效计算，再定 80 份是否必要",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].hypothesis",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "evidence": "阴性血清对照",
+            "location": "plans[1].controls[2]",
+            "judgement": "空白、阳性、阴性三类对照齐全，可排除背景、试剂失效与基质效应。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].controls[2]",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "violated",
+            "evidence": "80 份样本、3 复孔、5 块板（含 2 块标准曲线板），18 天完成。",
+            "location": "plans[1].summary",
+            "judgement": "5 块板×2100 元=10500 元，超 6000 元预算 4500 元；库存只有 2 板，需采购 3 板且货期 5 天。",
+            "fix": "减到 2 块板/40 份样本，或申请追加 4500 元预算并把采购提前 5 天。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "violated",
+            "evidence": "18 天完成",
+            "location": "plans[1].summary",
+            "judgement": "检测本身 18 天小于 21 天截止，但伦理审批 15 个工作日与 18 天串行后为 33 天，超截止（见 A3）；等待周期没有排进计划。",
+            "fix": "伦理审批提前启动并与包被准备并行，最多压到 21 天内；否则需缩减检测批次。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "met",
+            "evidence": "加样与 37 ℃ 孵育",
+            "location": "plans[1].steps[2].action",
+            "judgement": "37 ℃ 在 35–39 ℃ 内且落在步长 1 的格点；稀释 4 倍在 2–10 内；上样 100 μL 在 50–200 μL 内且步长 25。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].steps[2].action",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "evidence": "5 块板跨三批包被，批间差异可能引入板间偏差；预算可能超上限。",
+            "location": "plans[1].risks",
+            "judgement": "风险描述到了批间差异与预算，但没有触发阈值、处置与替代方案。",
+            "fix": "补：每板加 2 个共享质控孔，板间偏差>15% 时整批重测；预算超限即降为 2 板。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "detail": "2 段引句全部命中"
+            }
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "violated",
+            "evidence": "伦理审批进行中，预计 15 个工作日。",
+            "location": "plans[1].ethics",
+            "judgement": "审批未落地即安排 18 天检测，15+18=33 天>21 天截止；未获批件前样本不得解冻。",
+            "fix": "先拿批件再排期；或改做不需要人体样本的预实验，等批件后再上样本。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[1].ethics",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          }
+        ],
+        "conditions": [
+          "设备材料：减到 2 块板/40 份样本，或申请追加 4500 元预算并把采购提前 5 天。",
+          "时间成本：伦理审批提前启动并与包被准备并行，最多压到 21 天内；否则需缩减检测批次。",
+          "风险与异常：补：每板加 2 个共享质控孔，板间偏差>15% 时整批重测；预算超限即降为 2 板。",
+          "伦理与安全：先拿批件再排期；或改做不需要人体样本的预实验，等批件后再上样本。"
+        ],
+        "auto_checks": [
+          {
+            "id": "AUTO-BUDGET-v2",
+            "kind": "budget",
+            "facet": "equipment_materials",
+            "expression": "10500 CNY <= 6000 CNY",
+            "result": "10500 / 6000",
+            "unit": "CNY",
+            "passed": false,
+            "operands": [
+              {
+                "name": "方案成本",
+                "value": "10500",
+                "source": "plans[1].budget_cny",
+                "verified": "verified"
+              },
+              {
+                "name": "预算上限",
+                "value": "6000",
+                "source": "contracts.budget_cny",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明成本 vs 合同预算上限"
+          },
+          {
+            "id": "AUTO-TIME-v2",
+            "kind": "time",
+            "facet": "time_cost",
+            "expression": "18 day <= 21 day",
+            "result": "18 / 21",
+            "unit": "day",
+            "passed": true,
+            "operands": [
+              {
+                "name": "方案工期",
+                "value": "18",
+                "source": "plans[1].duration_days",
+                "verified": "verified"
+              },
+              {
+                "name": "截止时间",
+                "value": "21",
+                "source": "contracts.deadline_days",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明工期 vs 合同截止"
+          },
+          {
+            "id": "AUTO-SAMPLE-v2",
+            "kind": "sample",
+            "facet": "equipment_materials",
+            "expression": "80 × 1（生物学重复） = 80 <= 80（可用样本）",
+            "result": "80",
+            "unit": "sample",
+            "passed": true,
+            "operands": [
+              {
+                "name": "样本量",
+                "value": "80",
+                "source": "plans[1].sample_size",
+                "verified": "verified"
+              },
+              {
+                "name": "生物学重复",
+                "value": "1",
+                "source": "assumption: 未写生物学重复时按 1 计",
+                "verified": "assumption"
+              },
+              {
+                "name": "可用样本",
+                "value": "80",
+                "source": "contracts.sample_availability.available_samples",
+                "verified": "verified"
+              }
+            ],
+            "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+          },
+          {
+            "id": "AUTO-ETHICS-v2",
+            "kind": "ethics",
+            "facet": "ethics_safety",
+            "expression": "方案伦理状态：未批准/待审批",
+            "result": "未批准/待审批",
+            "unit": "",
+            "passed": false,
+            "operands": [],
+            "no_arithmetic": true,
+            "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+          }
+        ],
+        "domain_audit": [
+          {
+            "parameter": "incubation_temp_c",
+            "status": "ok",
+            "path": "plans[1].parameters.incubation_temp_c",
+            "value": "37",
+            "unit": "",
+            "detail": "在域内",
+            "domain": {
+              "name": "incubation_temp_c",
+              "min": "35",
+              "max": "39",
+              "step": "1",
+              "unit": "C",
+              "allowed_values": [],
+              "source": "试剂盒说明书",
+              "path": "parameter_domains[0]"
+            }
+          },
+          {
+            "parameter": "dilution_factor",
+            "status": "ok",
+            "path": "plans[1].parameters.dilution_factor",
+            "value": "4",
+            "unit": "",
+            "detail": "在域内",
+            "domain": {
+              "name": "dilution_factor",
+              "min": "2",
+              "max": "10",
+              "step": "1",
+              "unit": "倍",
+              "allowed_values": [],
+              "source": "S1 示例来源",
+              "path": "parameter_domains[1]"
+            }
+          },
+          {
+            "parameter": "sample_volume_ul",
+            "status": "ok",
+            "path": "plans[1].parameters.sample_volume_ul",
+            "value": "100",
+            "unit": "uL",
+            "detail": "在域内",
+            "domain": {
+              "name": "sample_volume_ul",
+              "min": "50",
+              "max": "200",
+              "step": "25",
+              "unit": "uL",
+              "allowed_values": [],
+              "source": "SOP-ELISA-02",
+              "path": "parameter_domains[2]"
+            }
+          }
+        ],
+        "auto_enforced": [],
+        "arithmetic_ids": [
+          "A2",
+          "A3",
+          "AUTO-BUDGET-v2",
+          "AUTO-TIME-v2",
+          "AUTO-SAMPLE-v2"
+        ]
+      },
+      {
+        "plan_id": "v3",
+        "verdict": "conditional",
+        "verdict_reason": "存在未满足项：假设与变量=方案未写明、风险与异常=方案未写明",
+        "score": 83.2,
+        "score_basis": {
+          "formula": "加权分 Σ(七类权重×状态系数) 再扣惩罚：硬约束违反 -10/项、软约束违反 -5/项、缺信息 -3/项",
+          "parts": [
+            {
+              "facet": "assumptions_variables",
+              "label": "假设与变量",
+              "state": "not_stated",
+              "weight": 12,
+              "state_value": 0.55,
+              "contribution": 6.6
+            },
+            {
+              "facet": "control_groups",
+              "label": "对照组",
+              "state": "met",
+              "weight": 15,
+              "state_value": 1.0,
+              "contribution": 15.0
+            },
+            {
+              "facet": "equipment_materials",
+              "label": "设备材料",
+              "state": "met",
+              "weight": 18,
+              "state_value": 1.0,
+              "contribution": 18.0
+            },
+            {
+              "facet": "time_cost",
+              "label": "时间成本",
+              "state": "met",
+              "weight": 18,
+              "state_value": 1.0,
+              "contribution": 18.0
+            },
+            {
+              "facet": "parameter_range",
+              "label": "参数范围",
+              "state": "met",
+              "weight": 15,
+              "state_value": 1.0,
+              "contribution": 15.0
+            },
+            {
+              "facet": "risk_handling",
+              "label": "风险与异常",
+              "state": "not_stated",
+              "weight": 12,
+              "state_value": 0.55,
+              "contribution": 6.6
+            },
+            {
+              "facet": "ethics_safety",
+              "label": "伦理与安全",
+              "state": "met",
+              "weight": 10,
+              "state_value": 1.0,
+              "contribution": 10.0
+            }
+          ],
+          "weighted_score": 89.2,
+          "penalty": 6.0,
+          "penalty_rows": [
+            {
+              "facet": "assumptions_variables",
+              "reason": "not_stated",
+              "cut": 3.0
+            },
+            {
+              "facet": "risk_handling",
+              "reason": "not_stated",
+              "cut": 3.0
+            }
+          ]
+        },
+        "model_verdict_hint": "conditional",
+        "constraints": [
+          {
+            "facet": "assumptions_variables",
+            "label": "假设与变量",
+            "state": "not_stated",
+            "evidence": "未写样本量 30 的功效计算依据",
+            "location": "plans[2].missing[0]",
+            "judgement": "n=30 只有数字没有功效/效应量依据，无法判断能否支撑筛查性结论。",
+            "fix": "补功效计算：α=0.05、power=0.8、按预期差值算每组 n；不足则改配对设计或增加样本。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "declared_gap",
+              "ratio": 0.0,
+              "detail": "not_stated 的缺口说明，已记录缺什么"
+            }
+          },
+          {
+            "facet": "control_groups",
+            "label": "对照组",
+            "state": "met",
+            "evidence": "阳性对照（厂家标准品）",
+            "location": "plans[2].controls[1]",
+            "judgement": "空白与阳性对照齐备；单板布局下建议再加 2 个共享质控孔监控边缘效应。",
+            "fix": "加 2 个板内质控孔",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[2].controls[1]",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "equipment_materials",
+            "label": "设备材料",
+            "state": "met",
+            "evidence": "30 份样本、2 复孔、1 块板，10 天完成；",
+            "location": "plans[2].summary",
+            "judgement": "1 块板×2100 元=2100 元，远低于 6000 元；库存 2 板够用；76 孔（含标准曲线 16 孔）在 96 孔内。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[2].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "time_cost",
+            "label": "时间成本",
+            "state": "met",
+            "evidence": "10 天完成",
+            "location": "plans[2].summary",
+            "judgement": "10 天小于 21 天；单板读板 1 天，酶标仪 6 板/天无压力。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[2].summary",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "parameter_range",
+            "label": "参数范围",
+            "state": "met",
+            "evidence": "加样与 37 ℃ 孵育",
+            "location": "plans[2].steps[2].action",
+            "judgement": "37 ℃、稀释 2 倍、上样 100 μL 均在参数域内，且落在步长格点。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[2].steps[2].action",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          },
+          {
+            "facet": "risk_handling",
+            "label": "风险与异常",
+            "state": "not_stated",
+            "evidence": "样本量较小，检测结果只能作筛查性结论；单板布局对边缘效应敏感。",
+            "location": "plans[2].risks",
+            "judgement": "识别了样本量与边缘效应风险，但没写判据与处置。",
+            "fix": "补：边缘孔只放标准品；样本孔随机化；CV>10% 复测。",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "detail": "2 段引句全部命中"
+            }
+          },
+          {
+            "facet": "ethics_safety",
+            "label": "伦理与安全",
+            "state": "met",
+            "evidence": "已获伦理批准，批件号 IRB-2026-EX-014。",
+            "location": "plans[2].ethics",
+            "judgement": "有批件号，人体样本二次使用可执行；仍需按批件范围使用并记录样本来源。",
+            "fix": "",
+            "auto_filled": false,
+            "evidence_check": {
+              "status": "exact",
+              "ratio": 1.0,
+              "path": "plans[2].ethics",
+              "reason": "substring of a single field",
+              "detail": "按 location 定位后回验"
+            }
+          }
+        ],
+        "conditions": [
+          "假设与变量：补功效计算：α=0.05、power=0.8、按预期差值算每组 n；不足则改配对设计或增加样本。",
+          "风险与异常：补：边缘孔只放标准品；样本孔随机化；CV>10% 复测。"
+        ],
+        "auto_checks": [
+          {
+            "id": "AUTO-BUDGET-v3",
+            "kind": "budget",
+            "facet": "equipment_materials",
+            "expression": "2100 CNY <= 6000 CNY",
+            "result": "2100 / 6000",
+            "unit": "CNY",
+            "passed": true,
+            "operands": [
+              {
+                "name": "方案成本",
+                "value": "2100",
+                "source": "plans[2].budget_cny",
+                "verified": "verified"
+              },
+              {
+                "name": "预算上限",
+                "value": "6000",
+                "source": "contracts.budget_cny",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明成本 vs 合同预算上限"
+          },
+          {
+            "id": "AUTO-TIME-v3",
+            "kind": "time",
+            "facet": "time_cost",
+            "expression": "10 day <= 21 day",
+            "result": "10 / 21",
+            "unit": "day",
+            "passed": true,
+            "operands": [
+              {
+                "name": "方案工期",
+                "value": "10",
+                "source": "plans[2].duration_days",
+                "verified": "verified"
+              },
+              {
+                "name": "截止时间",
+                "value": "21",
+                "source": "contracts.deadline_days",
+                "verified": "verified"
+              }
+            ],
+            "note": "方案声明工期 vs 合同截止"
+          },
+          {
+            "id": "AUTO-SAMPLE-v3",
+            "kind": "sample",
+            "facet": "equipment_materials",
+            "expression": "30 × 1（生物学重复） = 30 <= 80（可用样本）",
+            "result": "30",
+            "unit": "sample",
+            "passed": true,
+            "operands": [
+              {
+                "name": "样本量",
+                "value": "30",
+                "source": "plans[2].sample_size",
+                "verified": "verified"
+              },
+              {
+                "name": "生物学重复",
+                "value": "1",
+                "source": "assumption: 未写生物学重复时按 1 计",
+                "verified": "assumption"
+              },
+              {
+                "name": "可用样本",
+                "value": "80",
+                "source": "contracts.sample_availability.available_samples",
+                "verified": "verified"
+              }
+            ],
+            "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+          },
+          {
+            "id": "AUTO-ETHICS-v3",
+            "kind": "ethics",
+            "facet": "ethics_safety",
+            "expression": "方案伦理状态：已批准",
+            "result": "已批准",
+            "unit": "",
+            "passed": true,
+            "operands": [],
+            "no_arithmetic": true,
+            "note": "伦理/安全审批状态按方案原文判定；未给出批准号或明确批准时不得写成可执行事实"
+          }
+        ],
+        "domain_audit": [
+          {
+            "parameter": "incubation_temp_c",
+            "status": "ok",
+            "path": "plans[2].parameters.incubation_temp_c",
+            "value": "37",
+            "unit": "",
+            "detail": "在域内",
+            "domain": {
+              "name": "incubation_temp_c",
+              "min": "35",
+              "max": "39",
+              "step": "1",
+              "unit": "C",
+              "allowed_values": [],
+              "source": "试剂盒说明书",
+              "path": "parameter_domains[0]"
+            }
+          },
+          {
+            "parameter": "dilution_factor",
+            "status": "ok",
+            "path": "plans[2].parameters.dilution_factor",
+            "value": "2",
+            "unit": "",
+            "detail": "在域内",
+            "domain": {
+              "name": "dilution_factor",
+              "min": "2",
+              "max": "10",
+              "step": "1",
+              "unit": "倍",
+              "allowed_values": [],
+              "source": "S1 示例来源",
+              "path": "parameter_domains[1]"
+            }
+          },
+          {
+            "parameter": "sample_volume_ul",
+            "status": "ok",
+            "path": "plans[2].parameters.sample_volume_ul",
+            "value": "100",
+            "unit": "uL",
+            "detail": "在域内",
+            "domain": {
+              "name": "sample_volume_ul",
+              "min": "50",
+              "max": "200",
+              "step": "25",
+              "unit": "uL",
+              "allowed_values": [],
+              "source": "SOP-ELISA-02",
+              "path": "parameter_domains[2]"
+            }
+          }
+        ],
+        "auto_enforced": [],
+        "arithmetic_ids": [
+          "A4a",
+          "A4",
+          "A5",
+          "AUTO-BUDGET-v3",
+          "AUTO-TIME-v3",
+          "AUTO-SAMPLE-v3"
+        ]
+      }
+    ],
+    "arithmetic": [
+      {
+        "id": "A0",
+        "label": "单板综合成本（试剂盒+耗材）",
+        "op": "add",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "1800",
+            "unit": "CNY/plate",
+            "source": "contracts.resources[0].unit_price_cny_per_plate",
+            "source_value": "1800",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "300",
+            "unit": "CNY/plate",
+            "source": "contracts.resources[2].unit_price_cny_per_plate",
+            "source_value": "300",
+            "verified": "verified",
+            "note": ""
+          }
+        ],
+        "result": "2100",
+        "unit": "CNY/plate",
+        "expression": "1800 CNY/plate + 300 CNY/plate = 2100 CNY/plate"
+      },
+      {
+        "id": "A1",
+        "label": "v1 总成本",
+        "op": "mul",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "2",
+            "unit": "plate",
+            "source": "plans[0].plates",
+            "source_value": "2",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "2100",
+            "unit": "CNY/plate",
+            "source": "ref:A0",
+            "verified": "ref"
+          }
+        ],
+        "result": "4200",
+        "unit": "CNY",
+        "expression": "2 plate × 2100 CNY/plate = 4200 CNY",
+        "compare": {
+          "op": "<=",
+          "limit": "6000",
+          "limit_source": {
+            "source": "contracts.budget_cny",
+            "value": "6000",
+            "verified": "verified",
+            "source_value": "6000"
+          },
+          "passed": true
+        }
+      },
+      {
+        "id": "A2",
+        "label": "v2 总成本",
+        "op": "mul",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "5",
+            "unit": "plate",
+            "source": "plans[1].plates",
+            "source_value": "5",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "2100",
+            "unit": "CNY/plate",
+            "source": "ref:A0",
+            "verified": "ref"
+          }
+        ],
+        "result": "10500",
+        "unit": "CNY",
+        "expression": "5 plate × 2100 CNY/plate = 10500 CNY",
+        "compare": {
+          "op": "<=",
+          "limit": "6000",
+          "limit_source": {
+            "source": "contracts.budget_cny",
+            "value": "6000",
+            "verified": "verified",
+            "source_value": "6000"
+          },
+          "passed": false
+        },
+        "finding": "comparison_failed"
+      },
+      {
+        "id": "A3",
+        "label": "v2 伦理审批+检测总排期",
+        "op": "add",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "15",
+            "unit": "day",
+            "source": "contracts.ethics.turnaround_working_days",
+            "source_value": "15",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "18",
+            "unit": "day",
+            "source": "plans[1].duration_days",
+            "source_value": "18",
+            "verified": "verified",
+            "note": ""
+          }
+        ],
+        "result": "33",
+        "unit": "day",
+        "expression": "15 day + 18 day = 33 day",
+        "compare": {
+          "op": ">",
+          "limit": "21",
+          "limit_source": {
+            "source": "contracts.deadline_days",
+            "value": "21",
+            "verified": "verified",
+            "source_value": "21"
+          },
+          "passed": true
+        }
+      },
+      {
+        "id": "A4a",
+        "label": "v3 样本孔数",
+        "op": "mul",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "30",
+            "unit": "sample",
+            "source": "plans[2].sample_size",
+            "source_value": "30",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "2",
+            "unit": "well/sample",
+            "source": "plans[2].replicates",
+            "source_value": "2",
+            "verified": "verified",
+            "note": ""
+          }
+        ],
+        "result": "60",
+        "unit": "well",
+        "expression": "30 sample × 2 well/sample = 60 well"
+      },
+      {
+        "id": "A4",
+        "label": "v3 总孔数（含标准曲线）",
+        "op": "add",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "60",
+            "unit": "well",
+            "source": "ref:A4a",
+            "verified": "ref"
+          },
+          {
+            "value": "16",
+            "unit": "well",
+            "source": "assumption: 标准曲线 7 点×双复孔=14 孔，空白 2 孔",
+            "source_value": null,
+            "verified": "assumption",
+            "note": ""
+          }
+        ],
+        "result": "76",
+        "unit": "well",
+        "expression": "60 well + 16 well = 76 well",
+        "compare": {
+          "op": "<=",
+          "limit": "96",
+          "limit_source": {
+            "source": "contracts.plate_reader.wells_per_plate",
+            "value": "96",
+            "verified": "verified",
+            "source_value": "96"
+          },
+          "passed": true
+        }
+      },
+      {
+        "id": "A5",
+        "label": "v3 总成本",
+        "op": "mul",
+        "ok": true,
+        "errors": [],
+        "operands": [
+          {
+            "value": "1",
+            "unit": "plate",
+            "source": "plans[2].plates",
+            "source_value": "1",
+            "verified": "verified",
+            "note": ""
+          },
+          {
+            "value": "2100",
+            "unit": "CNY/plate",
+            "source": "ref:A0",
+            "verified": "ref"
+          }
+        ],
+        "result": "2100",
+        "unit": "CNY",
+        "expression": "1 plate × 2100 CNY/plate = 2100 CNY",
+        "compare": {
+          "op": "<=",
+          "limit": "6000",
+          "limit_source": {
+            "source": "contracts.budget_cny",
+            "value": "6000",
+            "verified": "verified",
+            "source_value": "6000"
+          },
+          "passed": true
+        }
+      },
+      {
+        "id": "AUTO-BUDGET-v1",
+        "label": "v1 方案声明成本 vs 合同预算上限",
+        "op": "auto",
+        "expression": "4200 CNY <= 6000 CNY",
+        "operands": [
+          {
+            "name": "方案成本",
+            "value": "4200",
+            "source": "plans[0].budget_cny",
+            "verified": "verified"
+          },
+          {
+            "name": "预算上限",
+            "value": "6000",
+            "source": "contracts.budget_cny",
+            "verified": "verified"
+          }
+        ],
+        "result": "4200 / 6000",
+        "unit": "CNY",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "方案声明成本 vs 合同预算上限"
+      },
+      {
+        "id": "AUTO-TIME-v1",
+        "label": "v1 方案声明工期 vs 合同截止",
+        "op": "auto",
+        "expression": "14 day <= 21 day",
+        "operands": [
+          {
+            "name": "方案工期",
+            "value": "14",
+            "source": "plans[0].duration_days",
+            "verified": "verified"
+          },
+          {
+            "name": "截止时间",
+            "value": "21",
+            "source": "contracts.deadline_days",
+            "verified": "verified"
+          }
+        ],
+        "result": "14 / 21",
+        "unit": "day",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "方案声明工期 vs 合同截止"
+      },
+      {
+        "id": "AUTO-SAMPLE-v1",
+        "label": "v1 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+        "op": "auto",
+        "expression": "40 × 1（生物学重复） = 40 <= 80（可用样本）",
+        "operands": [
+          {
+            "name": "样本量",
+            "value": "40",
+            "source": "plans[0].sample_size",
+            "verified": "verified"
+          },
+          {
+            "name": "生物学重复",
+            "value": "1",
+            "source": "assumption: 未写生物学重复时按 1 计",
+            "verified": "assumption"
+          },
+          {
+            "name": "可用样本",
+            "value": "80",
+            "source": "contracts.sample_availability.available_samples",
+            "verified": "verified"
+          }
+        ],
+        "result": "40",
+        "unit": "sample",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+      },
+      {
+        "id": "AUTO-BUDGET-v2",
+        "label": "v2 方案声明成本 vs 合同预算上限",
+        "op": "auto",
+        "expression": "10500 CNY <= 6000 CNY",
+        "operands": [
+          {
+            "name": "方案成本",
+            "value": "10500",
+            "source": "plans[1].budget_cny",
+            "verified": "verified"
+          },
+          {
+            "name": "预算上限",
+            "value": "6000",
+            "source": "contracts.budget_cny",
+            "verified": "verified"
+          }
+        ],
+        "result": "10500 / 6000",
+        "unit": "CNY",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": false
+        },
+        "note": "方案声明成本 vs 合同预算上限"
+      },
+      {
+        "id": "AUTO-TIME-v2",
+        "label": "v2 方案声明工期 vs 合同截止",
+        "op": "auto",
+        "expression": "18 day <= 21 day",
+        "operands": [
+          {
+            "name": "方案工期",
+            "value": "18",
+            "source": "plans[1].duration_days",
+            "verified": "verified"
+          },
+          {
+            "name": "截止时间",
+            "value": "21",
+            "source": "contracts.deadline_days",
+            "verified": "verified"
+          }
+        ],
+        "result": "18 / 21",
+        "unit": "day",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "方案声明工期 vs 合同截止"
+      },
+      {
+        "id": "AUTO-SAMPLE-v2",
+        "label": "v2 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+        "op": "auto",
+        "expression": "80 × 1（生物学重复） = 80 <= 80（可用样本）",
+        "operands": [
+          {
+            "name": "样本量",
+            "value": "80",
+            "source": "plans[1].sample_size",
+            "verified": "verified"
+          },
+          {
+            "name": "生物学重复",
+            "value": "1",
+            "source": "assumption: 未写生物学重复时按 1 计",
+            "verified": "assumption"
+          },
+          {
+            "name": "可用样本",
+            "value": "80",
+            "source": "contracts.sample_availability.available_samples",
+            "verified": "verified"
+          }
+        ],
+        "result": "80",
+        "unit": "sample",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+      },
+      {
+        "id": "AUTO-BUDGET-v3",
+        "label": "v3 方案声明成本 vs 合同预算上限",
+        "op": "auto",
+        "expression": "2100 CNY <= 6000 CNY",
+        "operands": [
+          {
+            "name": "方案成本",
+            "value": "2100",
+            "source": "plans[2].budget_cny",
+            "verified": "verified"
+          },
+          {
+            "name": "预算上限",
+            "value": "6000",
+            "source": "contracts.budget_cny",
+            "verified": "verified"
+          }
+        ],
+        "result": "2100 / 6000",
+        "unit": "CNY",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "方案声明成本 vs 合同预算上限"
+      },
+      {
+        "id": "AUTO-TIME-v3",
+        "label": "v3 方案声明工期 vs 合同截止",
+        "op": "auto",
+        "expression": "10 day <= 21 day",
+        "operands": [
+          {
+            "name": "方案工期",
+            "value": "10",
+            "source": "plans[2].duration_days",
+            "verified": "verified"
+          },
+          {
+            "name": "截止时间",
+            "value": "21",
+            "source": "contracts.deadline_days",
+            "verified": "verified"
+          }
+        ],
+        "result": "10 / 21",
+        "unit": "day",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "方案声明工期 vs 合同截止"
+      },
+      {
+        "id": "AUTO-SAMPLE-v3",
+        "label": "v3 样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本",
+        "op": "auto",
+        "expression": "30 × 1（生物学重复） = 30 <= 80（可用样本）",
+        "operands": [
+          {
+            "name": "样本量",
+            "value": "30",
+            "source": "plans[2].sample_size",
+            "verified": "verified"
+          },
+          {
+            "name": "生物学重复",
+            "value": "1",
+            "source": "assumption: 未写生物学重复时按 1 计",
+            "verified": "assumption"
+          },
+          {
+            "name": "可用样本",
+            "value": "80",
+            "source": "contracts.sample_availability.available_samples",
+            "verified": "verified"
+          }
+        ],
+        "result": "30",
+        "unit": "sample",
+        "ok": true,
+        "compare": {
+          "op": "<=",
+          "limit": "",
+          "passed": true
+        },
+        "note": "样本 × 生物学重复 vs 可用样本库存；技术重复不重复消耗样本"
+      }
+    ],
+    "resource_status": [
+      {
+        "item": "IL-6 ELISA 试剂盒（96 孔/板）",
+        "declared_status": "需采购 3 板，货期 5 天",
+        "classification": "需采购",
+        "scheduled": false,
+        "lead_time_days": "5",
+        "deadline_days": "21",
+        "time_ok": true,
+        "source": "contracts.resources[0]"
+      },
+      {
+        "item": "多功能酶标仪",
+        "declared_status": "available",
+        "classification": "已具备",
+        "scheduled": false,
+        "lead_time_days": "0",
+        "deadline_days": "21",
+        "time_ok": null,
+        "source": "contracts.resources[1]"
+      },
+      {
+        "item": "耗材（枪头、封板膜、缓冲液）",
+        "declared_status": "available",
+        "classification": "已具备",
+        "scheduled": false,
+        "lead_time_days": "3",
+        "deadline_days": "21",
+        "time_ok": null,
+        "source": "contracts.resources[2]"
+      }
+    ],
+    "risks": [
+      {
+        "risk": "v1 孵育温度超上限导致信号整体偏低",
+        "trigger": "42 ℃ 高于说明书上限 39 ℃，且标准曲线 OD 低于 0.8",
+        "mitigation": "改 37 ℃ 重测该批；先做 35/37/39 ℃ 预实验确认信号",
+        "residual": "温度改回后仍需重新验证批内 CV",
+        "likelihood": "high",
+        "impact": "data validity",
+        "source": "fill"
+      },
+      {
+        "risk": "v2 预算超限 4500 元",
+        "trigger": "5 块板×2100 元=10500 元 > 6000 元",
+        "mitigation": "减到 2 块板/40 份样本，或申请追加预算",
+        "residual": "减样本后统计功效下降，结论只能作探索性",
+        "likelihood": "high",
+        "impact": "cost",
+        "source": "fill"
+      },
+      {
+        "risk": "v2 伦理审批与检测串行超出 21 天截止",
+        "trigger": "15 个工作日审批+18 天检测=33 天 > 21 天",
+        "mitigation": "提前启动审批；包被与试剂采购并行；或换用已批准样本子集",
+        "residual": "审批时间不受课题组控制，存在错过窗口的风险",
+        "likelihood": "medium",
+        "impact": "schedule",
+        "source": "fill"
+      },
+      {
+        "risk": "v3 单板边缘效应与样本量不足",
+        "trigger": "边缘孔 CV>15% 或标准曲线线性 R²<0.98",
+        "mitigation": "边缘孔只放标准品、样本孔随机化；CV>10% 复测",
+        "residual": "筛查性结论不能替代确证实验",
+        "likelihood": "medium",
+        "impact": "validity",
+        "source": "fill"
+      }
+    ],
+    "confirmations": [
+      {
+        "item": "IRB 伦理批件（人血清二次使用）",
+        "required": true,
+        "status": "v1 未提交、v2 进行中、v3 已获 IRB-2026-EX-014",
+        "action": "v1/v2 取得批件号前不得解冻样本",
+        "source": "fill"
+      },
+      {
+        "item": "IL-6 试剂盒采购与货期",
+        "required": true,
+        "status": "库存 2 板，v2 需再采购 3 板（货期 5 天）",
+        "action": "v2 需在开工前 5 天下单；v1/v3 用库存",
+        "source": "fill"
+      },
+      {
+        "item": "酶标仪档期与校准",
+        "required": true,
+        "status": "合同写 available，未锁定具体日期",
+        "action": "按 6 板/天产能预约读板时段，并确认校准在有效期内",
+        "source": "fill"
+      },
+      {
+        "item": "样本量与功效的专家复核",
+        "required": true,
+        "status": "v3 未给功效依据，v1/v2 未写效应量",
+        "action": "课题组长按预期差值复核 n，签字后再执行",
+        "source": "fill"
+      },
+      {
+        "item": "v1 伦理/安全审批",
+        "required": true,
+        "status": "未确认（合同未显示已批准）",
+        "action": "提交伦理审查并获得批件后再执行",
+        "source": "auto"
+      },
+      {
+        "item": "设备可用性与排期",
+        "required": true,
+        "status": "待设备管理员确认",
+        "action": "按合同 booking 字段锁定档期",
+        "source": "auto"
+      },
+      {
+        "item": "专家复核关键参数依据",
+        "required": true,
+        "status": "待复核",
+        "action": "由课题组长签字确认参数来源",
+        "source": "auto"
+      }
+    ],
+    "missing_info": [
+      {
+        "item": "v1：风险与异常处置未写明",
+        "why": "只写了温度可能失活，没有判据、止损点与替代路径",
+        "impact": "出问题时无法判断该停还是该改参数",
+        "how_to_resolve": "",
+        "source": "fill"
+      },
+      {
+        "item": "v2：风险与异常处置未写明",
+        "why": "批间差异与预算风险均未给触发阈值",
+        "impact": "板间偏差可能被当成真实差异",
+        "how_to_resolve": "",
+        "source": "fill"
+      },
+      {
+        "item": "v2：样本保存温度未写明",
+        "why": "方案只说解冻全部样本，没有保存条件",
+        "impact": "反复冻融可能降解 IL-6",
+        "how_to_resolve": "",
+        "source": "fill"
+      },
+      {
+        "item": "v3：假设与变量未写明（功效依据）",
+        "why": "n=30 没有效应量与 power 计算",
+        "impact": "无法判断筛查结论的可靠性",
+        "how_to_resolve": "",
+        "source": "fill"
+      },
+      {
+        "item": "v3：风险与异常处置未写明",
+        "why": "提到边缘效应但没有判据与处置",
+        "impact": "单板结果可能受孔位影响",
+        "how_to_resolve": "",
+        "source": "fill"
+      },
+      {
+        "item": "v3：标准曲线孔数按 16 孔估算",
+        "why": "方案未说明标准曲线点数与复孔数",
+        "impact": "96 孔是否够用依赖该假设",
+        "how_to_resolve": "",
+        "source": "fill"
+      }
+    ],
+    "version_diff": [
+      {
+        "item": "伦理状态",
+        "change": "未提交 → 进行中（15 工作日） → 已批准（IRB-2026-EX-014）",
+        "impact_facet": "ethics_safety",
+        "evidence": "",
+        "source": "fill"
+      },
+      {
+        "item": "样本量/板数",
+        "change": "40 份/2 板 → 80 份/5 板 → 30 份/1 板",
+        "impact_facet": "equipment_materials",
+        "evidence": "",
+        "source": "fill"
+      },
+      {
+        "item": "孵育温度",
+        "change": "42 ℃（越界） → 37 ℃ → 37 ℃",
+        "impact_facet": "parameter_range",
+        "evidence": "",
+        "source": "fill"
+      },
+      {
+        "item": "budget_cny",
+        "change": "4200 → 10500 → 2100",
+        "impact_facet": "设备材料",
+        "evidence": "v1=4200; v2=10500; v3=2100",
+        "source": "auto"
+      },
+      {
+        "item": "incubation_temp_c",
+        "change": "42 → 37 → 37",
+        "impact_facet": "参数范围",
+        "evidence": "v1=42; v2=37; v3=37",
+        "source": "auto"
+      },
+      {
+        "item": "duration_days",
+        "change": "14 → 1 → 1 → 2 → 2 → 8 → 18 → 2 → 3 → 3 → 4 → 6 → 10 → 1 → 1 → 2 → 2 → 4",
+        "impact_facet": "时间成本",
+        "evidence": "v1=14; v1=1; v1=1; v1=2; v1=2; v1=8; v2=18; v2=2; v2=3; v2=3; v2=4; v2=6; v3=10; v3=1; v3=1; v3=2; v3=2; v3=4",
+        "source": "auto"
+      },
+      {
+        "item": "replicates",
+        "change": "3 → 3 → 2",
+        "impact_facet": "时间成本",
+        "evidence": "v1=3; v2=3; v3=2",
+        "source": "auto"
+      },
+      {
+        "item": "sample_size",
+        "change": "40 → 80 → 30",
+        "impact_facet": "时间成本",
+        "evidence": "v1=40; v2=80; v3=30",
+        "source": "auto"
+      },
+      {
+        "item": "dilution_factor",
+        "change": "4 → 4 → 2",
+        "impact_facet": "unmapped",
+        "evidence": "v1=4; v2=4; v3=2",
+        "source": "auto"
+      },
+      {
+        "item": "plates",
+        "change": "2 → 5 → 1",
+        "impact_facet": "unmapped",
+        "evidence": "v1=2; v2=5; v3=1",
+        "source": "auto"
+      },
+      {
+        "item": "summary",
+        "change": "40 → 80 → 30",
+        "impact_facet": "unmapped",
+        "evidence": "v1=40; v2=80; v3=30",
+        "source": "auto"
+      },
+      {
+        "item": "version",
+        "change": "1 → 2 → 3",
+        "impact_facet": "unmapped",
+        "evidence": "v1=1; v2=2; v3=3",
+        "source": "auto"
+      }
+    ],
+    "uncertainties": [
+      {
+        "item": "42 ℃ 是否导致抗体完全失活",
+        "why": "示例来源只给说明书区间，没有失活实验数据",
+        "next": "做 35/37/39 ℃ 平行预实验后再判定"
+      },
+      {
+        "item": "5 块板跨批包被的板间偏差幅度",
+        "why": "方案未给质控孔数据",
+        "next": "先做 1 板批间一致性预实验"
+      },
+      {
+        "item": "合同价格为示例合成值",
+        "why": "示例输入不是真实供应商报价",
+        "next": "正式案例必须用平台合同字段，不得沿用本示例价格"
+      }
+    ],
+    "checks": {
+      "seven_facets_each_plan": true,
+      "no_auto_filled_constraints": true,
+      "arithmetic_nonempty": true,
+      "arithmetic_all_operands_sourced": true,
+      "arithmetic_all_ok": true,
+      "evidence_quotes_verified": true,
+      "missing_info_covers_not_stated": true,
+      "missing_info_items_sourced": true,
+      "version_diff_nonempty": true,
+      "risks_at_least_3": true,
+      "confirmations_have_required": true,
+      "every_plan_has_verdict": true,
+      "judgement_present": true,
+      "resources_classified": true,
+      "output_contract_covered": true
+    }
+  }
+}

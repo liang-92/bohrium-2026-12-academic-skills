@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""arithmetic.py — 用 Decimal 做真实算术，并回验每个操作数的来源。
+
+为什么必须用它：评分明确考察「预算/时长/样本量/浓度等计算是否有 operands 与来源」。
+心算得到的数字无法复核；本脚本把每个操作数绑到 case.json 的具体路径，值对不上就报 mismatch。
+
+用法：
+  python3 arithmetic.py --case /input/case.json --spec /app/work/calc_spec.json \
+      --out /app/work/arithmetic.json
+
+calc_spec.json 结构：
+{
+  "entries": [
+    {"id": "A1", "label": "v1 检测费用",
+     "op": "mul",
+     "args": [
+        {"value": "48", "unit": "sample", "source": "plans[0].sample_size"},
+        {"value": "35", "unit": "CNY/sample", "source": "contracts.resources[0].unit_price_cny_per_sample"}
+     ],
+     "unit": "CNY",
+     "compare": {"op": "<=", "value": "8000", "source": "contracts.budget_cny"}}
+  ]
+}
+
+op: add / sub / mul / div / ceil_div / pct / max / min
+arg 也可以写 {"ref": "A1"} 引用前一条结果。
+source 写 case.json 的相对路径；确实来自设计假设时写 "assumption: 说明"。
+"""
+
+import argparse
+import json
+import sys
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import core  # noqa: E402
+
+OPS = {"add", "sub", "mul", "div", "ceil_div", "pct", "max", "min"}
+CMP = {"<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b,
+       ">": lambda a, b: a > b, "==": lambda a, b: a == b, "=": lambda a, b: a == b}
+
+
+def dec(x):
+    try:
+        return Decimal(str(x).strip())
+    except (InvalidOperation, ValueError):
+        return None
+
+
+def fmt(d):
+    if d is None:
+        return ""
+    s = format(d.normalize(), "f")
+    if "." in s:
+        s = s.rstrip("0").rstrip(".")
+    return s or "0"
+
+
+def resolve(case, arg, results):
+    if "ref" in arg:
+        ref = results.get(str(arg["ref"]))
+        if not ref:
+            return {"value": None, "unit": "", "source": f"ref:{arg['ref']}", "verified": "missing_ref"}
+        return {"value": ref["result_dec"], "unit": ref["unit"], "source": f"ref:{arg['ref']}", "verified": "ref"}
+    src = str(arg.get("source", "")).strip()
+    val = dec(arg.get("value"))
+    row = {"value": val, "unit": arg.get("unit", ""), "source": src, "source_value": None,
+           "verified": "unverified", "note": arg.get("note", "")}
+    if src.lower().startswith("assumption"):
+        row["verified"] = "assumption"
+        if val is None:
+            row["verified"] = "bad_value"
+        return row
+    if not src:
+        row["verified"] = "no_source"
+        return row
+    raw = core.get_path(case, src)
+    if raw is None:
+        row["verified"] = "missing_source"
+        return row
+    sd = core.as_decimal(raw)
+    row["source_value"] = fmt(sd) if sd is not None else str(raw)
+    if sd is None or val is None:
+        row["verified"] = "not_numeric"
+        return row
+    if sd != val:
+        row["verified"] = "mismatch"
+    else:
+        row["verified"] = "verified"
+    return row
+
+
+def compute(op, vals):
+    if op == "add":
+        return sum(vals, Decimal(0))
+    if op == "sub":
+        if len(vals) < 2:
+            return None
+        return vals[0] - sum(vals[1:], Decimal(0))
+    if op == "mul":
+        out = Decimal(1)
+        for v in vals:
+            out *= v
+        return out
+    if op in ("div", "ceil_div", "pct"):
+        if len(vals) < 2 or vals[1] == 0:
+            return None
+        q = vals[0] / vals[1]
+        if op == "ceil_div":
+            return q.to_integral_value(rounding=ROUND_CEILING)
+        if op == "pct":
+            return (q * Decimal(100)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        return q
+    if op == "max":
+        return max(vals) if vals else None
+    if op == "min":
+        return min(vals) if vals else None
+    return None
+
+
+OP_SYMBOL = {"add": "+", "sub": "-", "mul": "×", "div": "÷", "ceil_div": "÷(上取整)", "pct": "÷(%)", "max": "max", "min": "min"}
+
+
+def run_entries(case, entries):
+    out, results = [], {}
+    for idx, e in enumerate(entries):
+        eid = str(e.get("id") or f"A{idx + 1}")
+        op = str(e.get("op", "")).lower()
+        row = {"id": eid, "label": e.get("label", ""), "op": op, "ok": True, "errors": []}
+        if op not in OPS:
+            row["ok"] = False
+            row["errors"].append(f"unsupported op: {op}")
+            out.append(row)
+            continue
+        args = [resolve(case, a, results) for a in e.get("args", [])]
+        row["operands"] = [
+            {k: (fmt(v) if k == "value" else v) for k, v in a.items()} for a in args
+        ]
+        bad = [a for a in args if a["verified"] in ("mismatch", "missing_source", "no_source", "bad_value", "not_numeric", "missing_ref")]
+        if bad:
+            row["ok"] = False
+            row["errors"].append("operand source check failed: " + ", ".join(sorted({a["verified"] for a in bad})))
+        vals = [a["value"] for a in args if a["value"] is not None]
+        if len(vals) != len(args):
+            row["ok"] = False
+            row["errors"].append("non-numeric operand")
+        res = compute(op, vals)
+        row["result_dec"] = res
+        row["result"] = fmt(res)
+        row["unit"] = e.get("unit", "")
+        parts = [f"{fmt(a['value'])} {a['unit']}".strip() for a in args]
+        row["expression"] = f" {OP_SYMBOL[op]} ".join(parts) + (f" = {fmt(res)} {row['unit']}".rstrip())
+        if res is None:
+            row["ok"] = False
+            row["errors"].append("compute returned None")
+        cmp_spec = e.get("compare")
+        if isinstance(cmp_spec, dict) and res is not None:
+            op_c = str(cmp_spec.get("op", "<="))
+            lim = dec(cmp_spec.get("value"))
+            lim_src = str(cmp_spec.get("source", ""))
+            lim_row = {"source": lim_src, "value": fmt(lim) if lim is not None else cmp_spec.get("value")}
+            if lim_src:
+                raw = core.get_path(case, lim_src)
+                sd = core.as_decimal(raw)
+                if sd is None or lim is None or sd != lim:
+                    row["ok"] = False
+                    row["errors"].append(f"limit source mismatch: {lim_src}")
+                    lim_row["verified"] = "mismatch"
+                else:
+                    lim_row["verified"] = "verified"
+                    lim_row["source_value"] = fmt(sd)
+            ok_cmp = CMP.get(op_c, lambda a, b: False)(res, lim) if lim is not None else False
+            row["compare"] = {"op": op_c, "limit": fmt(lim) if lim is not None else cmp_spec.get("value"),
+                              "limit_source": lim_row, "passed": bool(ok_cmp)}
+            if not ok_cmp:
+                # 比较不成立是「审查发现」，不是算术错误：ok 仍为 True，由调用方判定约束状态。
+                row["finding"] = "comparison_failed"
+        results[eid] = row
+        out.append(row)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--case", default="/input/case.json")
+    ap.add_argument("--spec", default="/app/work/calc_spec.json")
+    ap.add_argument("--out", default="/app/work/arithmetic.json")
+    args = ap.parse_args()
+
+    if not Path(args.case).exists():
+        print(f"ERROR: case not found: {args.case}", file=sys.stderr)
+        return 2
+    if not Path(args.spec).exists():
+        print(f"ERROR: spec not found: {args.spec}（先按 SKILL.md 写 calc_spec.json）", file=sys.stderr)
+        return 2
+    spec = core.load_json(args.spec)
+    entries = spec.get("entries", spec) if isinstance(spec, dict) else spec
+    if not isinstance(entries, list):
+        print("ERROR: spec must be a list or {entries: [...]}", file=sys.stderr)
+        return 2
+    rows = run_entries(core.load_json(args.case), entries)
+    summary = {
+        "total": len(rows),
+        "ok": sum(1 for r in rows if r.get("ok")),
+        "failed": sum(1 for r in rows if not r.get("ok")),
+        "operands": sum(len(r.get("operands", [])) for r in rows),
+        "verified_operands": sum(1 for r in rows for o in r.get("operands", []) if o.get("verified") in ("verified", "ref")),
+    }
+    core.save_json(args.out, {"summary": summary, "entries": rows})
+    print(json.dumps(summary, ensure_ascii=False))
+    if summary["failed"]:
+        for r in rows:
+            if not r.get("ok"):
+                print(f"FAIL {r['id']}: {'; '.join(r.get('errors', []))}")
+    return 0 if summary["failed"] == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

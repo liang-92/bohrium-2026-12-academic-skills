@@ -1,0 +1,16 @@
+﻿id,type,source,target,source_id,paragraph_id,quote,condition
+e-p1,uses,n-p2,n-p3,primary,PRI-P01,The primer uses a zinc dust filler at 80 wt%.,80 wt% zinc dust loading
+e-p2,evaluates,n-p4,n-p2,primary,PRI-P01,We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels.,720 h salt spray
+e-p3,measures,n-p8,n-p5,primary,PRI-P02,measured the barrier resistance every 120 h,every 120 h
+e-p5,limits,n-p7,n-p2,primary,PRI-P04,only one substrate alloy (AA2024) was tested,single alloy
+e-p6,reports,n-p4,n-p6,primary,PRI-P01,showed no blistering,"salt spray, 720 h, AA2024"
+e-s1,uses,n-s1,n-s2,secondary,SEC-Q02,epoxy binder containing zinc particles at 60 wt%,60 wt% zinc particles on steel Q235
+e-s2,measures,n-s3,n-s4,secondary,SEC-Q02,Barrier resistance was measured by EIS over 720 h.,720 h
+e-s3,reports_value_of,n-s6,n-s4,secondary,SEC-Q01,barrier resistance of 0.8 GPa cm,after 720 h
+e-s4,reports,n-s11,n-s7,secondary,SEC-Q04,"Under the same salt-spray condition, blistering appeared after 480 h","salt spray, 480 h, steel Q235"
+e-s5,inhibits,n-s8,n-s9,secondary,SEC-Q01,The chromate additive inhibits the anodic corrosion reaction,on steel surface
+e-s6,reports_value_of,n-s10,n-s5,secondary,SEC-Q03,reduced the corrosion current density by 62%,relative to zinc-only primer
+e-p13,evaluates,n-p4,n-p9,primary,PRI-P01,We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels.,720 h salt spray
+e-p14,reports_value_of,n-p10,n-p5,primary,PRI-P03,barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm,salt-spray 720 h
+e-p15,reports,n-p4,n-p11,primary,PRI-P03,zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h,vs zinc-free control
+e-p16,reports_value_of,n-p12,n-p5,primary,PRI-P01,retained a barrier resistance of 1.2 GPa cm,salt-spray 720 h

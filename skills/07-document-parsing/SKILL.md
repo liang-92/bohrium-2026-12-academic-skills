@@ -1,0 +1,78 @@
+---
+name: pdf-structure-parser
+description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页保留 bbox 与 block_id，重建双栏阅读顺序、章节树、表格（含合并单元格与跨页续表）、带编号公式与参考文献；无文字层的扫描页走 OCR 或明确降级，绝不猜字。适用于文献解析、正文/表格/公式抽取、解析质量核查与证据回查。
+---
+
+# pdf-structure-parser
+
+把“看得见的版面”变成“可回到原文的结构化结果”。所有输出都带页码与 bbox，允许别人逐条复核；解析不出来就写进 gap_report，而不是用看起来合理的文本填满。
+
+## 何时用
+
+- 需要从 PDF 论文里取标题、作者、章节、正文、表格、公式、参考文献，并且要求能标注来源位置。
+- 页面上有双栏、跨页续表、合并单元格、扫描页、编码乱码等“普通抽取会错”的情况。
+- 需要对一份已解析结果做质量核查（覆盖率、跨引擎一致性、bbox 合法性、表格网格自洽）。
+- 需要在结果上做定点查询（某章、某表、某公式、关键词），并拿到 block_id 作为引用锚点。
+
+不适用：纯图片版面设计分析、需要理解图表趋势的定量读图、加密且无密码的 PDF（会直接报 `encrypted_pdf_requires_password`）。
+
+## 输入
+
+- 一个 PDF 文件，或一个用例目录（目录里含 `case.json` 与 `input/*.pdf`）。
+- 可选：页码范围（`--pages 1-6`）、后端（`--backend pymupdf|pdfplumber|pdftotext`）、是否关闭 OCR（`--no-ocr`）、OCR 语言（`--ocr-lang`）。
+- 不依赖外部服务；后端按可用性自动回退：PyMuPDF → pdfplumber → poppler `pdftotext -bbox-layout`。OCR 后端：tesseract（若系统有二进制）→ `rapidocr_onnxruntime`（纯 Python）。都没有时只记录缺口。
+
+## 输出
+
+一次运行产出（目录结构固定，文件名小写连字符）：
+
+- `result.json`：契约主体。含 `document`（page_count/title/authors/pages 的 width/height）、`blocks[]`（block_id/page/bbox/text/type/order，段落另带 break_reason）、`structure.sections[]`（层级、起止 block）、`tables[]`（cells 带 row/col/rowspan/colspan/bbox/text，空单元格 bbox=null）、`formulas[]`（latex/number/raw_text/confidence）、`references[]`、`evidence_index`、`checks`（coverage/cross_engine/encoding/no_text_layer/geometry/tables/page_order）、`uncertainty`、`gap_report`、`change_log`。
+- 按 `case.json` 的 `required_files` 生成对应文件：`body.md`、`structure.md`、`tables/table_1.md|csv`、`formulas.md`、`refs.md`、`ocr_text.md`、`uncertain.md` 等；未知文件名走通用 markdown。
+- `evidence/*.svg`：逐页叠加图，画出每个 block 的 bbox、阅读序号与 block_id（双栏页另画栏间灰带），供人工抽查。
+- `run.json`：本次运行的参数、后端、耗时与事件，便于复现。
+
+`status` 四态：`success`（无高/中缺口且覆盖率达标）、`partial`（有缺口但已解析部分可用，缺口写进 gap_report）、`cannot_determine`（没有任何可用文本）、`refused`（输入不满足前提，例如加密）。交付给平台时另按 `case.json` 的 `status_enum` 映射（本项目把 `cannot_determine`/`refused` 映射为 `unable`）。
+
+## 流程
+
+1. 探针：`python scripts/run.py --probe` 打印可用后端、poppler 工具、OCR 引擎与版本；先知道能做什么。
+2. 逐页取字符：优先 PyMuPDF 的 span（带字体、字号、flags），失败回退 pdfplumber，再回退 `pdftotext -bbox-layout`（此时没有字体信息，字号按行高估计并在 uncertainty 标注）。
+3. 版面：按基线聚行、按 x 间距切片段；页眉页脚用“跨页重复（数字归一）”判据剔除，≤2 页时只接受页码行或整页重复的页边行。双栏用 XY-cut，且要求“完整二分”才切，切不动就保持原顺序并记录理由；输出阅读顺序而不是简单按 y 排序。
+4. 语义：段落合并记录断段理由（字号变化/垂直间距/缩进/短行/句末+间距）、连字符还原；标题取首页最大字号合并相邻行，作者行去上标、邮箱、机构词后按人名规则校验；章节标题按“已知标题名/编号/编号+短行/字号+加粗短行”判定，层级 = 1 + 编号里的点数量。
+5. 表格：先用矢量线做网格（并查集算 rowspan/colspan，开边即合并），再用“列锚点法”处理无线框表（单元格左边界聚类，允许跳过少量不匹配行以应对表格与参考文献混排）；跨页续表按“同表号 / 续表题注 / 上页到底部下页从顶部且列位置一致”合并，续页重复表头丢弃并记录 `header_repeat_dropped`。单元格文字只接受“单元格尺寸”的 span，跨列长行不塞进表里；没有检出的单元格保留结构位置但 `bbox=null`、`text=""`。
+6. 公式与参考文献：独立公式行输出 LaTeX（希腊字母/上下标/常见符号映射），同时保留 raw_text、置信度与丢字符数；参考文献按编号切分，无编号续行并入上一条。
+7. 扫描页：无文字层且有图 → 渲染 300dpi 后 OCR，OCR 行转成与文字层同构的 span，后续共用同一套版面逻辑；OCR 文本单独写入 `ocr_text.md`。OCR 不改变“这一页原本没有文字层”的事实，checks 里如实记录。
+8. 校验与契约：覆盖率按字符账本（块文本 + 表格单元格文本）对账；跨引擎一致性用 pdftotext 做第二引擎（OCR 页记 `ocr-only`，不给假分数）；编码检查 CID/U+FFFD/私用区/控制符；表格检查填充率与空单元格；契约字段按别名表逐字对齐，映射不上的进 `contract_unmapped`，每个字段记 `field_status`（filled/missing/derived）。
+9. 自检：`python scripts/check.py --result <result.json>` 与 `python scripts/selfcheck.py --result examples/example_result.json` 必须通过；`--strict` 把警告也算失败。`selfcheck.py` 默认允许 `examples/` 下的结果带 `EXAMPLE=true`，也允许直接检查正式产出（`result.json` 不在 `examples/` 时不再要求该标记）；确实要检查一份放在任意路径的示例加 `--production`。
+
+## 命令
+
+```bash
+python scripts/run.py --probe
+python scripts/run.py --input /input --out /app/output
+python scripts/pdf_parse.py --input /input --out /app/output   # 同一入口的兼容脚本名
+python scripts/run.py --pdf paper.pdf --out ./out --pages 1-6
+python scripts/run.py --pdf scan.pdf --out ./out --no-ocr
+python scripts/run.py --input /input --out ./out --backend pdftotext
+
+python scripts/check.py --result ./out/result.json --case /input/case.json
+python scripts/selfcheck.py --result examples/example_result.json
+
+python scripts/query.py --result ./out/result.json --sections
+python scripts/query.py --result ./out/result.json --section "Methods"
+python scripts/query.py --result ./out/result.json --table 1
+python scripts/query.py --result ./out/result.json --formula 2
+python scripts/query.py --result ./out/result.json --search "PLQY" --limit 5
+
+python scripts/make_demo_pdf.py --out examples/demo.pdf   # 生成 EXAMPLES 用合成样例
+```
+
+## 边界与降级
+
+- bbox 只来自引擎或 OCR 的坐标，绝不估算；合并单元格只改 rowspan/colspan，不改坐标。空单元格宁可 `bbox=null` 也不编坐标。
+- 双栏切不开、阅读顺序存疑时保留原顺序并在 `uncertainty.reading_order` 说明，不用启发式硬切。
+- 扫描页不得猜字：OCR 不可用 → `partial`/`unable` + `no_text_layer` 缺口；OCR 可用但某格没检出 → 该格留空，`table_cells_empty` 进 gap_report，禁止按行号推断补写。
+- 表格与正文/参考文献物理重叠时，只把“单元格尺寸”的 span 归入单元格，长行回到正文；表号缺失时按出现顺序自动编号并标 `table_no_source=auto-sequence`。
+- 页眉页脚只在有跨页重复证据时剔除；单页文档不动页边行。
+- 不复制他人 Skill 的实现；本包全部代码为本次自写。
+- 离线可跑；脚本以提交目录为基准路径（评测时挂到 `/skills/weekly-skill`），不写死绝对路径。

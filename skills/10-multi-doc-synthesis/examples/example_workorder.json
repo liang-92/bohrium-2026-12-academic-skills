@@ -1,0 +1,123 @@
+{
+  "case_id": "EX-10-MB-001",
+  "task": "比较三篇论文对亚甲基蓝（MB）吸附或降解的研究：统一字段、判断可比性、解释 pH 结论冲突，并给出分层整合结论。",
+  "documents": [
+    {
+      "doc_id": "D1",
+      "title": "Rice-husk biochar for methylene blue adsorption",
+      "year": 2021,
+      "venue": "Example Environmental Journal",
+      "path": "corpus/D1.txt",
+      "doi": "10.0000/ex.d1",
+      "authors": "Example A"
+    },
+    {
+      "doc_id": "D2",
+      "title": "Re-evaluation of rice-husk biochar for methylene blue adsorption",
+      "year": 2022,
+      "venue": "Example Water Journal",
+      "path": "corpus/D2.txt",
+      "doi": "10.0000/ex.d2",
+      "authors": "Example B"
+    },
+    {
+      "doc_id": "D3",
+      "title": "Photocatalytic degradation of methylene blue by TiO2 P25",
+      "year": 2023,
+      "venue": "Example Catalysis Journal",
+      "path": "corpus/D3.txt",
+      "doi": "10.0000/ex.d3",
+      "authors": "Example C"
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension_id": "research_question",
+      "name": "研究问题",
+      "definition": "论文要回答的主问题/目标",
+      "unit_rule": "文本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 同为吸附，D3 为光催化降解；任务不同，不能合并效应量"
+    },
+    {
+      "dimension_id": "material",
+      "name": "材料/对象",
+      "definition": "吸附剂、催化剂、样品或研究对象",
+      "unit_rule": "文本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 为同一稻壳生物炭，D3 为 TiO2 P25；材料不同，只能定性比较"
+    },
+    {
+      "dimension_id": "method_setting",
+      "name": "方法与体系",
+      "definition": "实验方法、反应体系、模型",
+      "unit_rule": "文本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 批式吸附同协议，D3 为紫外光催化；体系不同"
+    },
+    {
+      "dimension_id": "conditions",
+      "name": "关键条件",
+      "definition": "pH、温度、时间、剂量、光照等",
+      "unit_rule": "文本+数值",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 pH 5-7、25 °C；D3 pH 7、25 °C、UV 365 nm；仅部分重叠"
+    },
+    {
+      "dimension_id": "evaluation_metric",
+      "name": "评价指标",
+      "definition": "主指标、单位与口径",
+      "unit_rule": "指标+单位",
+      "comparability": "incomparable",
+      "comparability_basis": "D1/D2 为 qmax（mg/g），D3 为降解率（%）；指标和单位不同，不能换算或合并"
+    },
+    {
+      "dimension_id": "main_conclusion",
+      "name": "主要结论",
+      "definition": "结论方向与强度",
+      "unit_rule": "文本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 可比较 pH 方向；D3 只能作为不同任务的旁证"
+    },
+    {
+      "dimension_id": "limitations",
+      "name": "局限",
+      "definition": "作者明确写的局限/未做项",
+      "unit_rule": "文本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 写了再生未测；D3 未写局限"
+    },
+    {
+      "dimension_id": "budget",
+      "name": "成本/预算",
+      "definition": "材料、能耗或实验成本",
+      "unit_rule": "金额+币种",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 给材料成本 USD/kg；D3 未报告，不能比较"
+    }
+  ],
+  "comparability_keys": [
+    "task",
+    "metric",
+    "units",
+    "material",
+    "pollutant",
+    "budget"
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "status_reason",
+    "documents",
+    "dimensions",
+    "matrix",
+    "agreements",
+    "conflicts",
+    "synthesis",
+    "coverage",
+    "uncertainties",
+    "checks"
+  ],
+  "EXAMPLE": true,
+  "example_notice": "EXAMPLE：3 篇合成语料，仅用于演示矩阵/冲突/整合格式，不是真实论文结论。"
+}

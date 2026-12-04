@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "note": "FICTIONAL EXAMPLE MATERIAL, written only to demonstrate the interface. It is not a real publication and must not be cited.",
+  "doi": "10.0000/example.secondary",
+  "title": "Chromate-Free Epoxy Primers on Steel: A Second Synthetic Demonstrator",
+  "authors": ["Example Author C"],
+  "license": "CC0-1.0 (synthetic example)",
+  "paragraphs": [
+    {"paragraph_id": "SEC-Q01", "section": "Abstract",
+     "text": "We compare two chromate-free primers on steel. The chromate additive inhibits the anodic corrosion reaction on the steel surface. EIS measurements show a barrier resistance of 0.8 GPa cm after 720 h."},
+    {"paragraph_id": "SEC-Q02", "section": "2. Methods",
+     "text": "Steel Q235 coupons were coated with an epoxy binder containing zinc particles at 60 wt%. The coating layer contains zinc particles dispersed in an epoxy binder. Barrier resistance was measured by EIS over 720 h."},
+    {"paragraph_id": "SEC-Q03", "section": "3. Results",
+     "text": "The chromate additive reduced the corrosion current density by 62% relative to the zinc-only primer. However, the barrier resistance of 0.8 GPa cm remained lower than that of the zinc-rich primer reported by Chen et al."},
+    {"paragraph_id": "SEC-Q04", "section": "4. Discussion",
+     "text": "In contrast to the zinc-rich primer of Chen et al., our coating contains a lower zinc loading of 60 wt%. Under the same salt-spray condition, blistering appeared after 480 h, which conflicts with the no-blistering result reported for AA2024."}
+  ]
+}

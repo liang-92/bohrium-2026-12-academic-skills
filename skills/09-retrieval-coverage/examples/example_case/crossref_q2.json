@@ -1,0 +1,148 @@
+{
+ "query_id": "Q2",
+ "query": "TI:\"ligand passivation\" AND perovskite",
+ "source": "crossref",
+ "message": {
+  "total-results": 6,
+  "items": [
+   {
+    "DOI": "10.0000/ex.2016.008",
+    "title": [
+     "Ligand-assisted synthesis of CsPbBr3 nanocrystals for stable green emission"
+    ],
+    "author": [
+     {
+      "family": "Li",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "container-title": [
+     "Advanced Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2017.009",
+    "title": [
+     "Ligand engineering of perovskite nanocrystals for stable and efficient light-emitting diodes"
+    ],
+    "author": [
+     {
+      "family": "Pan",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "container-title": [
+     "ACS Nano"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2018.010",
+    "title": [
+     "Oleic acid and oleylamine passivation of CsPbBr3 nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Yang",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "container-title": [
+     "Chemistry of Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2021.013",
+    "title": [
+     "Ligand density controls the stability of perovskite nanocrystal films"
+    ],
+    "author": [
+     {
+      "family": "Liu",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "container-title": [
+     "ACS Applied Materials & Interfaces"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2017.018",
+    "title": [
+     "Surface passivation of CsPbBr3 nanocrystals with didodecyldimethylammonium bromide"
+    ],
+    "author": [
+     {
+      "family": "Zhao",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "container-title": [
+     "Langmuir"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.023",
+    "title": [
+     "Ligand passivation mechanisms in cesium lead halide nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Muller",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Physical Review B"
+    ],
+    "type": "journal-article"
+   }
+  ]
+ }
+}

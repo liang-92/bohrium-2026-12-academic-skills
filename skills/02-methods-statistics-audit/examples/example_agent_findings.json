@@ -1,0 +1,59 @@
+{
+  "summary": "该稿以单中心横断面调查推断因果，统计报告存在 CI 与 p 值矛盾、多组比较未校正、样本量前后不一致三处硬伤；测量与混杂控制也不足以支撑结论。",
+  "review_scope": "摘要、方法、结果、讨论全文（块级索引 P0001–P0004）",
+  "facet_checks": {
+    "design": true, "design_n": 5,
+    "variables": true, "variables_n": 4,
+    "statistics": true, "statistics_n": 6,
+    "samplesize": true, "samplesize_n": 3,
+    "reporting": true, "reporting_n": 8
+  },
+  "claim_stat_matrix": [
+    {"claim_id": "C1", "claim": "Short sleep duration causes hypertension", "location_pid": "P0004",
+     "support": "unsupported", "stat_ref": "仅横断面关联，无因果设计"},
+    {"claim_id": "C2", "claim": "difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04", "location_pid": "P0003",
+     "support": "partial", "stat_ref": "CI 跨 0，与 p<0.05 矛盾"}
+  ],
+  "agent_findings": [
+    {"facet": "design", "type": "error", "severity": "critical",
+     "location": {"pid": "P0004", "quote": "Short sleep duration causes hypertension and should be targeted by public health programmes."},
+     "finding": "横断面调查只能支持关联，讨论却直接给出因果结论并据此提出干预建议，结论强度超出设计。",
+     "basis": "研究设计为单中心横断面（P0002），无时间先后与对照，不能排除反向因果与混杂",
+     "fix": "把 causes 改为 is associated with；删去“should be targeted”这类干预建议，改为“值得在纵向队列中验证的假设”。",
+     "confidence": 0.95},
+    {"facet": "variables", "type": "insufficient_evidence", "severity": "major",
+     "location": {"pid": "P0002", "quote": "Blood pressure was measured once by a trained nurse."},
+     "finding": "结局只测一次血压，未报告测量次数、间隔与设备，无法评估测量误差与白大衣效应。",
+     "basis": "血压为高变异指标，单次测量不足以代表个体水平（方法学常规要求至少 2 次取均值）",
+     "fix": "改为间隔 1–2 分钟测量 2–3 次取均值，并在方法中写明设备型号、袖带规格与测量体位。",
+     "confidence": 0.9},
+    {"facet": "variables", "type": "insufficient_evidence", "severity": "major",
+     "location": {"pid": "P0002", "quote": "Sleep duration was self-reported."},
+     "finding": "暴露为自报睡眠时长，未说明问卷工具、时间窗与信效度，存在错分偏倚。",
+     "basis": "自报暴露需给出工具来源与验证信息，否则无法判断测量质量",
+     "fix": "补充问卷名称/条目、回忆时间窗（如过去 4 周）及既往信效度证据；有条件时用佩戴式监测做验证子样本。",
+     "confidence": 0.85},
+    {"facet": "statistics", "type": "error", "severity": "major",
+     "location": {"pid": "P0002", "quote": "No adjustment for covariates was performed."},
+     "finding": "比较组间血压差异时未校正年龄、性别、BMI、用药等混杂因素，差异可能由组间构成不同解释。",
+     "basis": "观察性比较必须处理混杂；文中已自述未校正",
+     "fix": "补多变量线性回归（协变量：年龄、性别、BMI、降压药使用），报告校正前后效应量与 CI。",
+     "confidence": 0.9},
+    {"facet": "statistics", "type": "insufficient_evidence", "severity": "minor",
+     "location": {"pid": "P0003", "quote": "Sleep duration remained a significant predictor in a logistic regression model (OR 1.42, p = 0.01)."},
+     "finding": "逻辑回归未报告纳入的协变量、因变量定义与模型拟合信息，OR 无法解释。",
+     "basis": "回归结果需给出因变量编码、协变量清单与参照组",
+     "fix": "补一句模型设定：因变量（高血压 yes/no，按 … 阈值）、协变量清单、参照类别与 Hosmer–Lemeshow 检验。",
+     "confidence": 0.8}
+  ],
+  "uncertainties": [
+    {"item": "三组样本量分配", "why": "正文只给总样本，未给各组 n", "next": "需作者提供各组 n 与失访数"},
+    {"item": "高血压诊断阈值", "why": "未写定义", "next": "确认采用的门诊血压阈值或自报诊断"}
+  ],
+  "next_actions": [
+    "先修正 CI 与 p 值矛盾，再决定该比较是否显著",
+    "把因果措辞改为关联措辞，删去干预建议",
+    "补协变量校正与多组比较校正方法",
+    "统一样本量口径并给出流程图式说明"
+  ]
+}

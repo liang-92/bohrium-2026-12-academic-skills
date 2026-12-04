@@ -1,0 +1,780 @@
+{
+  "case_id": "EX-08-ALGAE-001",
+  "status": "success",
+  "status_reason": "六要素齐全，190 项一致性检查通过；功效 n=6（达到 0.88）；证据 3 条精确命中",
+  "plan": {
+    "hypothesis": "以 NaNO3 为唯一氮源时小球藻比生长速率 µ 最高，NH4Cl 与尿素次之，无氮对照最低；NaNO3 与对照的 µ 差异≥0.35 d^-1。",
+    "variables": {
+      "independent": [
+        {
+          "name": "氮源种类",
+          "definition": "培养基中唯一氮源化合物，四种水平：无氮、NH4Cl、NaNO3、尿素",
+          "measurement": "按 5 mM 氮浓度加入，记录试剂批号与纯度",
+          "unit": "类别",
+          "role": ""
+        }
+      ],
+      "dependent": [
+        {
+          "name": "比生长速率 µ",
+          "definition": "对数期 ln(OD680) 对时间的线性回归斜率",
+          "measurement": "每日同一时间取 1 mL 测 OD680，至少 5 个对数期点",
+          "unit": "d^-1",
+          "role": ""
+        }
+      ],
+      "controls": [
+        {
+          "name": "无氮对照",
+          "definition": "不加任何氮源，其余组分与处理组相同",
+          "measurement": "同批配制、同体积、同位置培养",
+          "unit": "类别",
+          "role": ""
+        },
+        {
+          "name": "初始接种密度",
+          "definition": "所有组起始 OD680 一致",
+          "measurement": "接种前比色，偏差≤5%",
+          "unit": "OD680",
+          "role": ""
+        }
+      ],
+      "confounders": [
+        {
+          "name": "光照与温度",
+          "definition": "摇床光照强度与培养温度",
+          "measurement": "每日记录设定值与实测值",
+          "unit": "µmol m^-2 s^-1 / °C",
+          "role": ""
+        },
+        {
+          "name": "摇瓶位置与批次",
+          "definition": "摇床内位置差异、不同配制批次",
+          "measurement": "每日随机调换位置，同批配制",
+          "unit": "批次",
+          "role": ""
+        }
+      ]
+    },
+    "groups": [
+      {
+        "group_id": "G1",
+        "name": "无氮对照",
+        "treatment": "BG-11 缺氮，不补氮",
+        "control_type": "阴性对照",
+        "purpose": "给出基线生长并控制批次差异",
+        "controls_for": "摇瓶位置与批次",
+        "n": 6
+      },
+      {
+        "group_id": "G2",
+        "name": "NH4Cl",
+        "treatment": "5 mM NH4Cl",
+        "control_type": "处理",
+        "purpose": "铵态氮",
+        "n": 6
+      },
+      {
+        "group_id": "G3",
+        "name": "NaNO3",
+        "treatment": "5 mM NaNO3",
+        "control_type": "处理",
+        "purpose": "硝态氮（预期最优）",
+        "n": 6
+      },
+      {
+        "group_id": "G4",
+        "name": "尿素",
+        "treatment": "5 mM urea",
+        "control_type": "处理",
+        "purpose": "有机氮",
+        "n": 6
+      }
+    ],
+    "steps": [
+      {
+        "step_id": "S1",
+        "action": "配制缺氮 BG-11 母液，按处理分别补加 5 mM 氮源，0.22 µm 过滤除菌",
+        "duration": "1 d",
+        "output": "四组培养基各 5 L"
+      },
+      {
+        "step_id": "S2",
+        "action": "以初始 OD680 0.1 接种到 250 mL 摇瓶，每瓶装液 200 mL",
+        "duration": "0.5 d",
+        "parameters": {
+          "initial_od680": 0.1,
+          "culture_volume_ml": 200
+        },
+        "output": "24 瓶"
+      },
+      {
+        "step_id": "S3",
+        "action": "光照摇床培养 14 d，每日随机调换瓶位",
+        "duration": "14 d",
+        "parameters": {
+          "light_intensity": 125,
+          "temperature": 25,
+          "shaking_speed": 120,
+          "duration_days": 14
+        },
+        "output": "对数期培养物"
+      },
+      {
+        "step_id": "S4",
+        "action": "每日同一时间每瓶取 1 mL 测 OD680，记录 5 个以上对数期点",
+        "duration": "14 d",
+        "parameters": {
+          "duration_days": 14
+        },
+        "output": "OD680 时间序列"
+      },
+      {
+        "step_id": "S5",
+        "action": "对 ln(OD680)-t 做线性回归，取斜率 µ；单因素 ANOVA + Tukey HSD",
+        "duration": "1 d",
+        "output": "µ 与组间差异"
+      },
+      {
+        "step_id": "S6",
+        "action": "复核批内 CV、污染与异常瓶，生成原始数据表与结论",
+        "duration": "1 d",
+        "output": "最终数据与报告"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "light_intensity",
+        "value": 125,
+        "unit": "µmol m^-2 s^-1",
+        "basis": "device_manual",
+        "source": "案例参数域 50–200，取中位偏下"
+      },
+      {
+        "name": "temperature",
+        "value": 25,
+        "unit": "°C",
+        "basis": "device_manual",
+        "source": "案例参数域 20–30"
+      },
+      {
+        "name": "shaking_speed",
+        "value": 120,
+        "unit": "rpm",
+        "basis": "pre_experiment",
+        "source": "预实验：120 rpm 不沉淀"
+      },
+      {
+        "name": "initial_od680",
+        "value": 0.1,
+        "unit": "OD680",
+        "basis": "literature",
+        "source": "source:S1"
+      },
+      {
+        "name": "duration_days",
+        "value": 14,
+        "unit": "d",
+        "basis": "literature",
+        "source": "source:S1"
+      },
+      {
+        "name": "culture_volume_ml",
+        "value": 200,
+        "unit": "mL",
+        "basis": "constraint",
+        "source": "案例约束：250 mL 瓶装 200 mL"
+      },
+      {
+        "name": "replicates",
+        "value": 6,
+        "unit": "瓶/组",
+        "basis": "assumption",
+        "source": "power.py：k=4，Δ=0.35，σ=0.12"
+      }
+    ],
+    "resources": [
+      {
+        "item": "250 mL 硼硅玻璃摇瓶",
+        "spec": "带透气封口，耐 121 °C 灭菌",
+        "quantity": 30,
+        "unit": "个",
+        "source": "实验室库存 36 个，留 6 个备用"
+      },
+      {
+        "item": "BG-11 缺氮培养基",
+        "spec": "母液按 1× 稀释，缺氮",
+        "quantity": 5.5,
+        "unit": "L",
+        "source": "自配；合同价 80 元/L"
+      },
+      {
+        "item": "氮源试剂",
+        "spec": "NH4Cl、NaNO3、尿素，分析纯",
+        "quantity": 3,
+        "unit": "种",
+        "source": "库存，需确认纯度与批号"
+      },
+      {
+        "item": "分光光度计",
+        "spec": "680 nm，1 cm 比色皿",
+        "quantity": 1,
+        "unit": "台",
+        "source": "共享平台，需预约"
+      },
+      {
+        "item": "恒温光照摇床",
+        "spec": "50–200 µmol m^-2 s^-1，20–30 °C，80–160 rpm",
+        "quantity": 1,
+        "unit": "台",
+        "source": "共享平台，需预约"
+      }
+    ],
+    "readout": {
+      "primary_metric": "比生长速率 µ",
+      "unit": "d^-1",
+      "stat_method": "单因素 ANOVA + Tukey HSD，α=0.05；方差不齐时用 Welch ANOVA + Games-Howell",
+      "success_criterion": "NaNO3 组 µ 比无氮对照高 ≥0.35 d^-1，Tukey p<0.05，批内 CV≤15%，且四组排序符合假设",
+      "failure_criterion": "任一瓶污染、批内 CV>20%、或对数期有效点少于 4 个，则该批作废并重跑",
+      "sample_size_basis": "power.py：k=4，Δ=0.35 d^-1，σ=0.12 d^-1，α=0.05，power=0.8 → 每组 n=6，总 24 瓶；达到功效 0.88"
+    },
+    "base_plan_id": "v3",
+    "changes_from_base": [
+      "光照从 220 降到 125 µmol m^-2 s^-1，回到设备域 50–200 内并留出光抑制余量",
+      "初始 OD680 固定 0.1（域内），并把对数期采样延长到 14 d",
+      "每组 n 由 6 按功效复核保留 6，总摇瓶 24 个，低于 36 个产能",
+      "补上失败判据、资源来源和统计方法，v3 只写了成功判据"
+    ],
+    "design_type": "four_group_randomized"
+  },
+  "rationale": [
+    {
+      "choice": "设无氮、NH4Cl、NaNO3、尿素四组，而不是只比三种氮源",
+      "basis_type": "constraint",
+      "source": "case:goal",
+      "evidence": "比较无氮对照、铵态氮、硝态氮和尿素四种氮源对小球藻生长的影响",
+      "reason": "案例目标明确要求四种氮源并含无氮对照；缺对照无法把氮源效应与基础生长分开。"
+    },
+    {
+      "choice": "光照取 125 µmol m^-2 s^-1，而不是候选 v3 的 220",
+      "basis_type": "device_manual",
+      "source": "case:materials.incubator",
+      "evidence": "光照 50–200 µmol m^-2 s^-1",
+      "reason": "220 超出设备域，属于不可执行参数；125 在域内且低于可能光抑制区间。"
+    },
+    {
+      "choice": "培养 14 d 并每日采样，用对数期斜率算 µ",
+      "basis_type": "literature",
+      "source": "source:S1",
+      "evidence": "10–14 d",
+      "reason": "该藻分批培养对数期约 10–14 d；终点单点只能看生物量，无法区分生长速率与迟滞期差异。"
+    },
+    {
+      "choice": "每组 n=6（总 24 瓶），而不是 v1 的 3 或 v2 的 4",
+      "basis_type": "assumption",
+      "source": "power.py",
+      "reason": "四组 Bonferroni 校正后，Δ=0.35、σ=0.12 时 n=6 才达到 0.8 功效；n=4 只有约 0.62。σ 来自假设，已列入 uncertainties。"
+    },
+    {
+      "choice": "初始 OD680 固定 0.1，培养体积 200 mL",
+      "basis_type": "constraint",
+      "source": "case:constraints.initial_od680",
+      "reason": "案例给定初始 OD 与瓶型；0.1 留出 4–5 个倍增窗口，避免 48 h 触顶。"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "摇瓶或培养基污染",
+      "likelihood": "中",
+      "impact": "整批数据作废，延误 14 d",
+      "mitigation": "每批设 1 瓶空白培养基对照；接种前镜检；操作在超净台完成",
+      "residual": "预计 ≤5% 批次损失，预留 6 个备用瓶"
+    },
+    {
+      "risk": "光照/温度不均导致瓶间差异",
+      "likelihood": "中",
+      "impact": "批内 CV 升高，掩盖氮源效应",
+      "mitigation": "每日随机调换瓶位；记录实测光照与温度；CV>20% 触发重跑",
+      "residual": "CV 目标≤15%，仍可能有 5% 系统偏差"
+    },
+    {
+      "risk": "尿素水解或铵态氮导致 pH 漂移",
+      "likelihood": "中",
+      "impact": "处理组生长受 pH 而非氮源影响",
+      "mitigation": "每日测 pH，必要时用 HEPES 缓冲；尿素现配现用",
+      "residual": "pH 波动控制在 ±0.2 内"
+    },
+    {
+      "risk": "σ=0.12 的假设偏乐观，实际功效不足",
+      "likelihood": "低",
+      "impact": "n=6 不足以检出 0.35 差异",
+      "mitigation": "预实验 3 瓶估计 σ；若 σ>0.15 则按 power.py 重算并加瓶",
+      "residual": "最多追加 12 瓶，仍在 36 瓶产能内"
+    }
+  ],
+  "optimizations": [
+    {
+      "change": "每组 n 由 v2 的 4 提到 6",
+      "why": "四组比较需 Bonferroni 校正，n=4 功效仅约 0.62",
+      "expected_gain": "功效从 0.62 提到 0.88（+0.26）",
+      "cost": "多用 8 个摇瓶、培养基 +1.6 L，约 128 元"
+    },
+    {
+      "change": "光照由 v3 的 220 降到 125 µmol m^-2 s^-1",
+      "why": "220 超出设备域 50–200，且接近光抑制区",
+      "expected_gain": "消除 1 项越界参数，光抑制异常批风险降到 ≤5%",
+      "cost": "生长期可能延长 1 d，仍在 30 d 截止内"
+    },
+    {
+      "change": "初始 OD680 由 v3 的 0.1 保持不变，但把终点单点改为每日采样拟合 µ",
+      "why": "终点 OD 无法区分生长速率与迟滞期",
+      "expected_gain": "µ 估计多 5–7 个对数期点，批内 CV 目标从 20% 降到 15%",
+      "cost": "每日多 24 次比色，约 0.5 h/d"
+    }
+  ],
+  "missing_info": [
+    {
+      "item": "氮源试剂纯度与批号",
+      "why": "案例只给种类与浓度，杂质可能影响生长",
+      "impact": "若纯度不足，处理组效应被低估"
+    },
+    {
+      "item": "摇床光照实测校准值",
+      "why": "设备面板值与瓶面实际光照可能差 10–20%",
+      "impact": "125 的实际值可能偏离，需要记录并纳入混杂"
+    },
+    {
+      "item": "小球藻起始生理状态",
+      "why": "保种时间与传代次数未给",
+      "impact": "迟滞期长短不同，影响 14 d 窗口"
+    }
+  ],
+  "confirmations": [
+    {
+      "item": "36 个摇瓶与摇床排期",
+      "why": "方案需 24 瓶 + 6 备用，共 30 瓶，需确认 30 d 内可连续占用",
+      "blocking": true,
+      "owner": "实验室管理员"
+    },
+    {
+      "item": "氮源试剂库存与纯度",
+      "why": "三种试剂需同一批号，避免批次混杂",
+      "blocking": false,
+      "owner": "实验员"
+    },
+    {
+      "item": "分光光度计 680 nm 校准",
+      "why": "OD680 是唯一因变量来源",
+      "blocking": true,
+      "owner": "共享平台"
+    }
+  ],
+  "uncertainties": [
+    {
+      "uncertainty": "σ=0.12 d^-1 来自文献假设而非本实验室预实验；若实际 σ>0.15，n=6 的功效会低于 0.8",
+      "impact": "可能漏检 0.35 d^-1 差异",
+      "resolution": "正式实验前做 3 瓶预实验估计 σ，并按 power.py 重算"
+    },
+    {
+      "uncertainty": "Δ=0.35 d^-1 是预期最大组间差异，不是实测值",
+      "impact": "若真实差异更小，方案需要更多重复",
+      "resolution": "预实验后更新 power_spec 并复核 n"
+    },
+    {
+      "uncertainty": "replicates=6 依赖上述功效假设；若设备产能或预算变化，需要重算",
+      "impact": "n 变化会改变摇瓶与培养基数量",
+      "resolution": "锁定排期后重跑 power.py，保持 n≥6"
+    }
+  ],
+  "candidate_versions": [
+    {
+      "plan_id": "v1",
+      "path": "plans[0]",
+      "summary": "三组三重复，只测终点 OD，无氮对照缺失",
+      "completeness": "7/7",
+      "score": 7,
+      "missing_elements": [],
+      "gaps": [
+        "variables.controls: 未列该角色变量",
+        "variables.confounders: 未列混杂因素（若确实没有，需写 confounders_note）",
+        "variables.independent: 只有变量名，缺定义/测量方式/单位",
+        "variables.dependent: 只有变量名，缺定义/测量方式/单位",
+        "readout: 缺成功判据",
+        "readout: 缺统计方法"
+      ]
+    },
+    {
+      "plan_id": "v2",
+      "path": "plans[1]",
+      "summary": "四组四重复，有对照，但样本量未做功效计算",
+      "completeness": "7/7",
+      "score": 7,
+      "missing_elements": [],
+      "gaps": [
+        "variables.confounders: 未列混杂因素（若确实没有，需写 confounders_note）"
+      ]
+    },
+    {
+      "plan_id": "v3",
+      "path": "plans[2]",
+      "summary": "四组六重复，六要素齐全，但光照 220 超出设备域",
+      "completeness": "7/7",
+      "score": 7,
+      "missing_elements": [],
+      "gaps": []
+    }
+  ],
+  "power_analysis": {
+    "design": "k_group",
+    "k": 4,
+    "inputs": {
+      "delta": 0.35,
+      "sd": 0.12,
+      "alpha": 0.05,
+      "power": 0.8,
+      "seed": 20261204,
+      "min_n": 3
+    },
+    "alpha": 0.05,
+    "alpha_used": 0.008333333333333333,
+    "power_target": 0.8,
+    "analytic_n_per_group": 3,
+    "n_per_group": 6,
+    "n_total": 24,
+    "achieved_power": 0.88,
+    "ci95": [
+      0.8755,
+      0.8845
+    ],
+    "reps": 20000,
+    "critical_value": 3.627,
+    "seed": 20261204,
+    "method": "零分布校准的固定种子蒙特卡洛（双侧）",
+    "formula": "k=4 组按 Bonferroni α'=α/(k(k-1)/2) 校正到两两比较，再用两组 t 蒙特卡洛确认",
+    "assumptions": [
+      "两组独立、近似正态、方差齐（two_sample 用 Welch 统计量，方差不齐也近似成立）",
+      "效应量 Δ 与标准差 σ 来自文献/预实验；缺失时应标 assumption 并在 uncertainties 说明",
+      "功效目标默认 0.80、α 默认 0.05（双侧）；多组用 Bonferroni 校正，偏保守"
+    ],
+    "sufficient": true,
+    "given_n": false,
+    "ok": true,
+    "interpretation": "每组 n=6，达到功效 0.88（目标 0.8）；可作为方案样本量依据。"
+  },
+  "checks": {
+    "elements": {
+      "hypothesis": true,
+      "variables": true,
+      "groups": true,
+      "steps": true,
+      "parameters": true,
+      "resources": true,
+      "readout": true
+    },
+    "plan_gaps": [],
+    "consistency_checks": {
+      "hypothesis_present": true,
+      "hypothesis_directional": true,
+      "variables_independent_nonempty": true,
+      "variables_independent_0_name": true,
+      "variables_independent_0_definition": true,
+      "variables_independent_0_measurement": true,
+      "variables_independent_0_unit": true,
+      "variables_dependent_nonempty": true,
+      "variables_dependent_0_name": true,
+      "variables_dependent_0_definition": true,
+      "variables_dependent_0_measurement": true,
+      "variables_dependent_0_unit": true,
+      "variables_controls_nonempty": true,
+      "variables_controls_0_name": true,
+      "variables_controls_0_definition": true,
+      "variables_controls_0_measurement": true,
+      "variables_controls_0_unit": true,
+      "variables_controls_1_name": true,
+      "variables_controls_1_definition": true,
+      "variables_controls_1_measurement": true,
+      "variables_controls_1_unit": true,
+      "confounders_present": true,
+      "groups_nonempty": true,
+      "groups_has_control": true,
+      "groups_0_id": true,
+      "groups_0_n": true,
+      "groups_0_treatment": true,
+      "groups_0_control_type": true,
+      "groups_0_control_maps": true,
+      "groups_1_id": true,
+      "groups_1_n": true,
+      "groups_1_treatment": true,
+      "groups_1_control_type": true,
+      "groups_2_id": true,
+      "groups_2_n": true,
+      "groups_2_treatment": true,
+      "groups_2_control_type": true,
+      "groups_3_id": true,
+      "groups_3_n": true,
+      "groups_3_treatment": true,
+      "groups_3_control_type": true,
+      "steps_nonempty": true,
+      "steps_0_action": true,
+      "steps_0_duration": true,
+      "steps_1_action": true,
+      "steps_1_duration": true,
+      "steps_1_param_initial_od680_declared": true,
+      "steps_1_param_culture_volume_ml_declared": true,
+      "steps_2_action": true,
+      "steps_2_duration": true,
+      "steps_2_param_light_intensity_declared": true,
+      "steps_2_param_temperature_declared": true,
+      "steps_2_param_shaking_speed_declared": true,
+      "steps_2_param_duration_days_declared": true,
+      "steps_3_action": true,
+      "steps_3_duration": true,
+      "steps_3_param_duration_days_declared": true,
+      "steps_4_action": true,
+      "steps_4_duration": true,
+      "steps_5_action": true,
+      "steps_5_duration": true,
+      "parameters_nonempty": true,
+      "parameters_0_name": true,
+      "parameters_0_value": true,
+      "parameters_0_unit": true,
+      "parameters_0_basis": true,
+      "parameters_0_basis_type": true,
+      "parameters_1_name": true,
+      "parameters_1_value": true,
+      "parameters_1_unit": true,
+      "parameters_1_basis": true,
+      "parameters_1_basis_type": true,
+      "parameters_2_name": true,
+      "parameters_2_value": true,
+      "parameters_2_unit": true,
+      "parameters_2_basis": true,
+      "parameters_2_basis_type": true,
+      "parameters_3_name": true,
+      "parameters_3_value": true,
+      "parameters_3_unit": true,
+      "parameters_3_basis": true,
+      "parameters_3_basis_type": true,
+      "parameters_4_name": true,
+      "parameters_4_value": true,
+      "parameters_4_unit": true,
+      "parameters_4_basis": true,
+      "parameters_4_basis_type": true,
+      "parameters_5_name": true,
+      "parameters_5_value": true,
+      "parameters_5_unit": true,
+      "parameters_5_basis": true,
+      "parameters_5_basis_type": true,
+      "parameters_6_name": true,
+      "parameters_6_value": true,
+      "parameters_6_unit": true,
+      "parameters_6_basis": true,
+      "parameters_6_basis_type": true,
+      "resources_nonempty": true,
+      "resources_0_item": true,
+      "resources_0_spec": true,
+      "resources_0_qty": true,
+      "resources_0_unit": true,
+      "resources_0_source": true,
+      "resources_1_item": true,
+      "resources_1_spec": true,
+      "resources_1_qty": true,
+      "resources_1_unit": true,
+      "resources_1_source": true,
+      "resources_2_item": true,
+      "resources_2_spec": true,
+      "resources_2_qty": true,
+      "resources_2_unit": true,
+      "resources_2_source": true,
+      "resources_3_item": true,
+      "resources_3_spec": true,
+      "resources_3_qty": true,
+      "resources_3_unit": true,
+      "resources_3_source": true,
+      "resources_4_item": true,
+      "resources_4_spec": true,
+      "resources_4_qty": true,
+      "resources_4_unit": true,
+      "resources_4_source": true,
+      "readout_metric": true,
+      "readout_unit": true,
+      "readout_stat": true,
+      "readout_success": true,
+      "readout_success_quant": true,
+      "readout_failure": true,
+      "power_n_matches": true,
+      "ethics_confirmation": true,
+      "rationale_nonempty": true,
+      "rationale_0_choice": true,
+      "rationale_0_basis_type": true,
+      "rationale_0_source": true,
+      "rationale_0_source_path": true,
+      "rationale_1_choice": true,
+      "rationale_1_basis_type": true,
+      "rationale_1_source": true,
+      "rationale_1_source_path": true,
+      "rationale_2_choice": true,
+      "rationale_2_basis_type": true,
+      "rationale_2_source": true,
+      "rationale_2_source_id": true,
+      "rationale_3_choice": true,
+      "rationale_3_basis_type": true,
+      "rationale_3_source": true,
+      "rationale_4_choice": true,
+      "rationale_4_basis_type": true,
+      "rationale_4_source": true,
+      "rationale_4_source_path": true,
+      "optimizations_nonempty": true,
+      "opt_0_change": true,
+      "opt_0_why": true,
+      "opt_0_cost": true,
+      "opt_0_gain_quant": true,
+      "opt_1_change": true,
+      "opt_1_why": true,
+      "opt_1_cost": true,
+      "opt_1_gain_quant": true,
+      "opt_2_change": true,
+      "opt_2_why": true,
+      "opt_2_cost": true,
+      "opt_2_gain_quant": true,
+      "risks_at_least_3": true,
+      "risk_0_risk": true,
+      "risk_0_likelihood": true,
+      "risk_0_impact": true,
+      "risk_0_mitigation": true,
+      "risk_0_residual": true,
+      "risk_1_risk": true,
+      "risk_1_likelihood": true,
+      "risk_1_impact": true,
+      "risk_1_mitigation": true,
+      "risk_1_residual": true,
+      "risk_2_risk": true,
+      "risk_2_likelihood": true,
+      "risk_2_impact": true,
+      "risk_2_mitigation": true,
+      "risk_2_residual": true,
+      "risk_3_risk": true,
+      "risk_3_likelihood": true,
+      "risk_3_impact": true,
+      "risk_3_mitigation": true,
+      "risk_3_residual": true,
+      "parameters_in_domain": true,
+      "missing_info_nonempty": true,
+      "gaps_declared": true,
+      "resource_math": true,
+      "assumption_in_uncertainties": true
+    },
+    "consistency_failures": [],
+    "evidence": {
+      "exact": 3,
+      "near": 0,
+      "missing": 0,
+      "not_provided": 5
+    },
+    "evidence_quotes_verified": true,
+    "evidence_rows": [
+      {
+        "index": 0,
+        "source": "case:goal",
+        "status": "exact",
+        "quote": "比较无氮对照、铵态氮、硝态氮和尿素四种氮源对小球藻生长的影响"
+      },
+      {
+        "index": 1,
+        "source": "case:materials.incubator",
+        "status": "exact",
+        "quote": "光照 50–200 µmol m^-2 s^-1"
+      },
+      {
+        "index": 2,
+        "source": "source:S1",
+        "status": "exact",
+        "quote": "10–14 d"
+      }
+    ],
+    "resource_math": [
+      {
+        "item": "250 mL 硼硅玻璃摇瓶",
+        "quantity": "30",
+        "unit": "个",
+        "need": "24",
+        "status": "ok"
+      },
+      {
+        "item": "BG-11 缺氮培养基",
+        "quantity": "5.5",
+        "unit": "L",
+        "need": "",
+        "status": "ok"
+      },
+      {
+        "item": "氮源试剂",
+        "quantity": "3",
+        "unit": "种",
+        "need": "",
+        "status": "ok"
+      },
+      {
+        "item": "分光光度计",
+        "quantity": "1",
+        "unit": "台",
+        "need": "",
+        "status": "ok"
+      },
+      {
+        "item": "恒温光照摇床",
+        "quantity": "1",
+        "unit": "台",
+        "need": "",
+        "status": "ok"
+      }
+    ],
+    "power": {
+      "design": "k_group",
+      "n_per_group": 6,
+      "n_total": 24,
+      "achieved_power": 0.88,
+      "power_target": 0.8,
+      "sufficient": true,
+      "analytic_n_per_group": 3
+    },
+    "contract_coverage": {
+      "source": "case",
+      "expected": 11,
+      "present": 11,
+      "ratio": 1.0,
+      "missing": []
+    }
+  },
+  "limits": [
+    "无：六要素齐全、一致性全过、契约覆盖完整"
+  ],
+  "sources": {
+    "case": "examples/example_case.json",
+    "plan_skeleton": "plan_skeleton.json",
+    "power": "power.json",
+    "quoted_fields": [
+      "case:goal",
+      "case:materials.incubator",
+      "source:S1"
+    ]
+  },
+  "provenance": {
+    "index": "plan_skeleton.json",
+    "fill": "fill.json",
+    "consistency": "consistency.json",
+    "power": "power.json",
+    "case": "case.json"
+  },
+  "EXAMPLE": true,
+  "example_mode": true,
+  "example_notice": "EXAMPLE：本结果由合成示例案例生成，仅用于演示输出格式与自检流程，不得当作真实实验方案或文献依据。",
+  "contract_coverage": {
+    "source": "case",
+    "expected": 11,
+    "present": 11,
+    "ratio": 1.0,
+    "missing": []
+  },
+  "contract_gaps": []
+}

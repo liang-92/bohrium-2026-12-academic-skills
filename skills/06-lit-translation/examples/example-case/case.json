@@ -1,0 +1,7 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "synthetic": true,
+  "input_files": ["paper.md"],
+  "note": "All content is fictional and exists only to exercise the scripts; it is not a real publication.",
+  "output_contract": "result.json must contain case_id, status, status_reason, translation[], glossary[], coverage, conservation, untranslated[], uncertainties[] and checks."
+}

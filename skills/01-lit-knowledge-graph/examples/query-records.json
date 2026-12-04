@@ -1,0 +1,210 @@
+[
+  {
+    "query": "哪些方法使用了哪些材料？",
+    "executed": true,
+    "engine": "query_graph.py --path Method>uses>Material",
+    "hits": [
+      {
+        "kind": "edge",
+        "id": "e-p1"
+      },
+      {
+        "kind": "node",
+        "id": "n-p3"
+      },
+      {
+        "kind": "edge",
+        "id": "e-s1"
+      },
+      {
+        "kind": "node",
+        "id": "n-s2"
+      }
+    ],
+    "answer": "2 path(s): zinc-rich epoxy primer(Method) --uses--> zinc dust filler (80 wt%)(Material); chromate-free epoxy primer(Method) --uses--> zinc particles (60 wt%)(Material)",
+    "evidence": [
+      {
+        "kind": "edge",
+        "id": "e-p1",
+        "type": "uses",
+        "source": "n-p2",
+        "target": "n-p3",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P01",
+        "quote": "The primer uses a zinc dust filler at 80 wt%.",
+        "conflict": false
+      },
+      {
+        "kind": "node",
+        "id": "n-p3",
+        "type": "Material",
+        "label": "zinc dust filler (80 wt%)",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P01",
+        "quote": "zinc dust filler at 80 wt%"
+      },
+      {
+        "kind": "edge",
+        "id": "e-s1",
+        "type": "uses",
+        "source": "n-s1",
+        "target": "n-s2",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q02",
+        "quote": "epoxy binder containing zinc particles at 60 wt%",
+        "conflict": false
+      },
+      {
+        "kind": "node",
+        "id": "n-s2",
+        "type": "Material",
+        "label": "zinc particles (60 wt%)",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q02",
+        "quote": "zinc particles at 60 wt%"
+      }
+    ]
+  },
+  {
+    "query": "实验通过什么方法测量什么指标？",
+    "executed": true,
+    "engine": "query_graph.py --path Experiment>measures>Metric",
+    "hits": [
+      {
+        "kind": "edge",
+        "id": "e-s2"
+      },
+      {
+        "kind": "node",
+        "id": "n-s4"
+      }
+    ],
+    "answer": "1 path(s): EIS barrier-resistance measurement (720 h)(Experiment) --measures--> barrier resistance(Metric)",
+    "evidence": [
+      {
+        "kind": "edge",
+        "id": "e-s2",
+        "type": "measures",
+        "source": "n-s3",
+        "target": "n-s4",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q02",
+        "quote": "Barrier resistance was measured by EIS over 720 h.",
+        "conflict": false
+      },
+      {
+        "kind": "node",
+        "id": "n-s4",
+        "type": "Metric",
+        "label": "barrier resistance",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q01",
+        "quote": "barrier resistance of 0.8 GPa cm"
+      }
+    ]
+  },
+  {
+    "query": "哪些证据涉及起泡（blistering）？",
+    "executed": true,
+    "engine": "query_graph.py filters: {\"node_type\": [], \"edge_type\": [], \"source\": \"\", \"keyword\": \"blistering\"}",
+    "hits": [
+      {
+        "kind": "node",
+        "id": "n-p6"
+      },
+      {
+        "kind": "node",
+        "id": "n-s7"
+      },
+      {
+        "kind": "edge",
+        "id": "e-p6"
+      },
+      {
+        "kind": "edge",
+        "id": "e-s4"
+      }
+    ],
+    "answer": "2 node(s) and 2 edge(s) matched the filters",
+    "evidence": [
+      {
+        "kind": "node",
+        "id": "n-p6",
+        "type": "Finding",
+        "label": "no blistering at 720 h (AA2024)",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P01",
+        "quote": "showed no blistering"
+      },
+      {
+        "kind": "node",
+        "id": "n-s7",
+        "type": "Finding",
+        "label": "blistering after 480 h (steel Q235)",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q04",
+        "quote": "blistering appeared after 480 h"
+      },
+      {
+        "kind": "edge",
+        "id": "e-p6",
+        "type": "reports",
+        "source": "n-p4",
+        "target": "n-p6",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P01",
+        "quote": "showed no blistering",
+        "conflict": true
+      },
+      {
+        "kind": "edge",
+        "id": "e-s4",
+        "type": "reports",
+        "source": "n-s3",
+        "target": "n-s7",
+        "source_id": "secondary",
+        "paragraph_id": "SEC-Q04",
+        "quote": "blistering appeared after 480 h",
+        "conflict": true
+      }
+    ]
+  },
+  {
+    "query": "两篇论文各自的局限是什么？",
+    "executed": true,
+    "engine": "query_graph.py filters: {\"node_type\": [\"Limitation\"], \"edge_type\": [], \"source\": \"\", \"keyword\": \"\"}",
+    "hits": [
+      {
+        "kind": "node",
+        "id": "n-p7"
+      },
+      {
+        "kind": "edge",
+        "id": "e-p5"
+      }
+    ],
+    "answer": "1 node(s) and 1 edge(s) matched the filters",
+    "evidence": [
+      {
+        "kind": "node",
+        "id": "n-p7",
+        "type": "Limitation",
+        "label": "single substrate alloy (AA2024)",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P04",
+        "quote": "only one substrate alloy (AA2024) was tested"
+      },
+      {
+        "kind": "edge",
+        "id": "e-p5",
+        "type": "limits",
+        "source": "n-p7",
+        "target": "n-p2",
+        "source_id": "primary",
+        "paragraph_id": "PRI-P04",
+        "quote": "only one substrate alloy (AA2024) was tested",
+        "conflict": false
+      }
+    ]
+  }
+]

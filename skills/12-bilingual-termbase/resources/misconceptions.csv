@@ -1,0 +1,15 @@
+zh,en,why,correct_zh,correct_en
+孔容,pore size,孔容是体积，pore size 指孔径尺度,孔容,pore volume
+孔容,pore diameter,孔径是长度，孔容是体积,孔容,pore volume
+孔径,pore volume,孔容是体积，孔径是长度,孔径,pore diameter
+比表面积,surface area,缺 specific，surface area 指总表面积,比表面积,specific surface area
+孔宽,pore diameter,孔宽用于狭缝孔，孔径用于圆柱孔,孔宽,pore width
+吸附量,adsorption capacity,容量是最大值，单点吸附量不是容量,吸附量,uptake
+沸石,molecular sieve,分子筛按筛分功能命名，范围比沸石广,沸石,zeolite
+吸附剂,adsorbate,吸附质是被吸附的气体，角色相反,吸附剂,adsorbent
+吸附质,adsorbent,吸附剂是固体，角色相反,吸附质,adsorbate
+金属有机框架,organic metal framework,语序颠倒，标准译名为金属有机框架,金属有机框架,metal-organic framework
+微孔,mesopore,微孔≤2 nm，介孔 2–50 nm，尺度错位,微孔,micropore
+介孔,micropore,介孔 2–50 nm，微孔≤2 nm，尺度错位,介孔,mesopore
+回滞环,hysteresis,缺少 loop，标准术语为 hysteresis loop,回滞环,hysteresis loop
+孔体积,pore diameter,孔体积是体积，不是长度,孔体积,pore volume

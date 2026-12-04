@@ -1,0 +1,34 @@
+{
+ "query_id": "Q5",
+ "query": "\"perovskite nanocrystal stability\"",
+ "source": "publisher",
+ "records": [
+  {
+   "doi": "10.0000/ex.2019.019",
+   "title": "Stability of perovskite nanocrystals under continuous illumination",
+   "authors": [
+    "Gao F"
+   ],
+   "year": 2019,
+   "journal": "Solar RRL"
+  },
+  {
+   "doi": "10.0000/ex.2018.903",
+   "title": "Stability of organic photovoltaics under damp heat",
+   "authors": [
+    "Lee J"
+   ],
+   "year": 2018,
+   "journal": "Solar Energy"
+  },
+  {
+   "doi": "10.0000/ex.2020.901",
+   "title": "Perovskite solar cells: a concise review",
+   "authors": [
+    "Green M"
+   ],
+   "year": 2020,
+   "journal": "Energy Reviews"
+  }
+ ]
+}

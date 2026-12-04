@@ -1,0 +1,630 @@
+{
+  "status": "success",
+  "case_id": "EXAMPLE-C01",
+  "summary": "核对 13 段、14 处引用、12 条文献（顺序编码制）：critical 2、major 6、minor 5、info 0；覆盖 3 项检查。",
+  "issues": [
+    {
+      "type": "duplicate_number",
+      "severity": "critical",
+      "location": {
+        "paragraph": null,
+        "ref_no": 5,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "problem": "文献表中编号 5 出现 2 次，正文无法确定指向哪一条。",
+      "fix": "合并同号条目，保留信息更全的一条；若确为两篇文献，重新编号并在正文同步。",
+      "basis": "文献表编号 5 对应 2 条不同记录。",
+      "refs": [
+        5
+      ],
+      "confidence": "high",
+      "id": "I001"
+    },
+    {
+      "type": "dangling_citation",
+      "severity": "critical",
+      "location": {
+        "paragraph": "P009",
+        "ref_no": 12,
+        "quote": "另有一处引用[12]在文献表中不存在。培养 48 h"
+      },
+      "problem": "正文引用 [12] 在文献表中没有对应条目。",
+      "fix": "在文献表补入编号 12 的条目；若为笔误，改为已有编号并核对语义。",
+      "basis": "正文出现 [12]；文献表编号集合为 1-5,7-11,13，不含 12。",
+      "refs": [
+        12
+      ],
+      "confidence": "high",
+      "id": "I002"
+    },
+    {
+      "type": "numbering_gap",
+      "severity": "major",
+      "location": {
+        "paragraph": null,
+        "ref_no": 6,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "problem": "文献表缺编号 6，编号不连续。",
+      "fix": "补入编号 6 的条目；若该号已删除，按首次引用顺序整体重排。",
+      "basis": "文献表最大编号为 13，1–13 中缺 6。",
+      "refs": [
+        6
+      ],
+      "confidence": "high",
+      "id": "I003"
+    },
+    {
+      "type": "duplicate_entry",
+      "severity": "major",
+      "location": {
+        "paragraph": null,
+        "ref_no": 7,
+        "quote": "王磊, 周宁, 赵敏. 连续流培养过程的稳态建模[J]. 示例化工学报, 2020, 71(8): 3456-3468. https://doi.org/10.1000/example.2020.02"
+      },
+      "problem": "条目 2 与 条目 7 的 DOI 相同（10.1000/example.2020.02），是同一文献的重复著录。",
+      "fix": "合并为一条，保留字段更全的条目 2，删除另一条并重排编号。",
+      "basis": "两条 DOI 归一化后完全一致：10.1000/example.2020.02。",
+      "refs": [
+        2,
+        7
+      ],
+      "confidence": "high",
+      "merge_basis": "doi_exact",
+      "primary_ref_no": 2,
+      "secondary_ref_no": 7,
+      "id": "I004"
+    },
+    {
+      "type": "uncited_reference",
+      "severity": "major",
+      "location": {
+        "paragraph": null,
+        "ref_no": 8,
+        "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9."
+      },
+      "problem": "文献表条目 8 在正文中从未被引用。",
+      "fix": "若该文献确用于支撑正文，在对应论断句补引；否则从文献表删除并重排序号。",
+      "basis": "全文引用编号集合不含 8，但文献表有条目 8。",
+      "refs": [
+        8
+      ],
+      "confidence": "high",
+      "id": "I005"
+    },
+    {
+      "type": "missing_field",
+      "severity": "major",
+      "location": {
+        "paragraph": null,
+        "ref_no": 10,
+        "quote": "郑华. 生物反应器流场仿真[D]. 2021."
+      },
+      "problem": "条目 10（学位论文）缺少学位授予单位/机构（institution）。",
+      "fix": "在条目中补学位授予单位/机构；无法从材料确认时写 not_reported，不要编造。",
+      "basis": "条目按 thesis 解析，institution 字段为空且不属于“无法解析”。",
+      "refs": [
+        10
+      ],
+      "confidence": "high",
+      "entry_type": "thesis",
+      "field": "institution",
+      "id": "I006"
+    },
+    {
+      "type": "numbering_gap",
+      "severity": "major",
+      "location": {
+        "paragraph": null,
+        "ref_no": 12,
+        "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110."
+      },
+      "problem": "文献表缺编号 12，编号不连续。",
+      "fix": "补入编号 12 的条目；若该号已删除，按首次引用顺序整体重排。",
+      "basis": "文献表最大编号为 13，1–13 中缺 12。",
+      "refs": [
+        12
+      ],
+      "confidence": "high",
+      "id": "I007"
+    },
+    {
+      "type": "numbering_order",
+      "severity": "major",
+      "location": {
+        "paragraph": "P005",
+        "ref_no": null,
+        "quote": "生物反应器的放大设计需要同时考虑剪切力与混合时间[3]。"
+      },
+      "problem": "正文首次引用顺序与文献表编号不一致：3、1、2、9、4、5、7、10、11、13。",
+      "fix": "按正文首次出现顺序重排，建议映射 3→1, 1→2, 2→3, 9→4, 4→5, 5→6, 7→7, 10→8, 11→9, 13→10（完整表见 renumber_map.json）。",
+      "basis": "顺序编码制要求编号随首次引用递增；实际首次出现序列为 [3, 1, 2, 9, 4, 5, 7, 10, 11, 13]。",
+      "refs": [
+        3,
+        1,
+        2,
+        9,
+        4,
+        5,
+        7,
+        10,
+        11,
+        13
+      ],
+      "confidence": "high",
+      "fix_map": {
+        "3": 1,
+        "1": 2,
+        "2": 3,
+        "9": 4,
+        "4": 5,
+        "5": 6,
+        "7": 7,
+        "10": 8,
+        "11": 9,
+        "13": 10
+      },
+      "id": "I008"
+    },
+    {
+      "type": "missing_doi",
+      "severity": "minor",
+      "location": {
+        "paragraph": null,
+        "ref_no": 4,
+        "quote": "孙倩, 胡军. 在线传感器漂移校正方法[C]//示例自动化会议论文集. 上海: 示例出版社, 2023: 88-96."
+      },
+      "problem": "条目 4 未给出 DOI（七要素之一）。",
+      "fix": "查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。",
+      "basis": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。",
+      "refs": [
+        4
+      ],
+      "confidence": "high",
+      "entry_type": "conference",
+      "field": "doi",
+      "id": "I009"
+    },
+    {
+      "type": "missing_doi",
+      "severity": "minor",
+      "location": {
+        "paragraph": null,
+        "ref_no": 5,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "problem": "条目 5 未给出 DOI（七要素之一）。",
+      "fix": "查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。",
+      "basis": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。",
+      "refs": [
+        5
+      ],
+      "confidence": "high",
+      "entry_type": "journal",
+      "field": "doi",
+      "id": "I010"
+    },
+    {
+      "type": "missing_doi",
+      "severity": "minor",
+      "location": {
+        "paragraph": null,
+        "ref_no": 8,
+        "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9."
+      },
+      "problem": "条目 8 未给出 DOI（七要素之一）。",
+      "fix": "查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。",
+      "basis": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。",
+      "refs": [
+        8
+      ],
+      "confidence": "high",
+      "entry_type": "journal",
+      "field": "doi",
+      "id": "I011"
+    },
+    {
+      "type": "missing_doi",
+      "severity": "minor",
+      "location": {
+        "paragraph": null,
+        "ref_no": 11,
+        "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110."
+      },
+      "problem": "条目 11 未给出 DOI（七要素之一）。",
+      "fix": "查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。",
+      "basis": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。",
+      "refs": [
+        11
+      ],
+      "confidence": "high",
+      "entry_type": "conference",
+      "field": "doi",
+      "id": "I012"
+    },
+    {
+      "type": "missing_field",
+      "severity": "minor",
+      "location": {
+        "paragraph": null,
+        "ref_no": 13,
+        "quote": "国家示例数据中心. 生物过程公开数据集[EB/OL]. (2023-05-01). https://example.org/dataset"
+      },
+      "problem": "条目 13（网页/在线资源）缺少访问日期（accessed）。",
+      "fix": "在条目中补访问日期；无法从材料确认时写 not_reported，不要编造。",
+      "basis": "条目按 web 解析，accessed 字段为空且不属于“无法解析”。",
+      "refs": [
+        13
+      ],
+      "confidence": "high",
+      "entry_type": "web",
+      "field": "accessed",
+      "id": "I013"
+    }
+  ],
+  "evidence": [
+    {
+      "issue_id": "I001",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 5,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219.",
+      "note": "文献表编号 5 对应 2 条不同记录。"
+    },
+    {
+      "issue_id": "I002",
+      "file": "manuscript.md",
+      "location": {
+        "paragraph": "P009",
+        "ref_no": 12,
+        "quote": "另有一处引用[12]在文献表中不存在。培养 48 h"
+      },
+      "quote": "另有一处引用[12]在文献表中不存在。培养 48 h",
+      "note": "正文出现 [12]；文献表编号集合为 1-5,7-11,13，不含 12。"
+    },
+    {
+      "issue_id": "I003",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 6,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219.",
+      "note": "文献表最大编号为 13，1–13 中缺 6。"
+    },
+    {
+      "issue_id": "I004",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 7,
+        "quote": "王磊, 周宁, 赵敏. 连续流培养过程的稳态建模[J]. 示例化工学报, 2020, 71(8): 3456-3468. https://doi.org/10.1000/example.2020.02"
+      },
+      "quote": "王磊, 周宁, 赵敏. 连续流培养过程的稳态建模[J]. 示例化工学报, 2020, 71(8): 3456-3468. https://doi.org/10.1000/example.2020.02",
+      "note": "两条 DOI 归一化后完全一致：10.1000/example.2020.02。"
+    },
+    {
+      "issue_id": "I005",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 8,
+        "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9."
+      },
+      "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9.",
+      "note": "全文引用编号集合不含 8，但文献表有条目 8。"
+    },
+    {
+      "issue_id": "I006",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 10,
+        "quote": "郑华. 生物反应器流场仿真[D]. 2021."
+      },
+      "quote": "郑华. 生物反应器流场仿真[D]. 2021.",
+      "note": "条目按 thesis 解析，institution 字段为空且不属于“无法解析”。"
+    },
+    {
+      "issue_id": "I007",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 12,
+        "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110."
+      },
+      "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110.",
+      "note": "文献表最大编号为 13，1–13 中缺 12。"
+    },
+    {
+      "issue_id": "I008",
+      "file": "manuscript.md",
+      "location": {
+        "paragraph": "P005",
+        "ref_no": null,
+        "quote": "生物反应器的放大设计需要同时考虑剪切力与混合时间[3]。"
+      },
+      "quote": "生物反应器的放大设计需要同时考虑剪切力与混合时间[3]。",
+      "note": "顺序编码制要求编号随首次引用递增；实际首次出现序列为 [3, 1, 2, 9, 4, 5, 7, 10, 11, 13]。"
+    },
+    {
+      "issue_id": "I009",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 4,
+        "quote": "孙倩, 胡军. 在线传感器漂移校正方法[C]//示例自动化会议论文集. 上海: 示例出版社, 2023: 88-96."
+      },
+      "quote": "孙倩, 胡军. 在线传感器漂移校正方法[C]//示例自动化会议论文集. 上海: 示例出版社, 2023: 88-96.",
+      "note": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。"
+    },
+    {
+      "issue_id": "I010",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 5,
+        "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219."
+      },
+      "quote": "李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219.",
+      "note": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。"
+    },
+    {
+      "issue_id": "I011",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 8,
+        "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9."
+      },
+      "quote": "周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9.",
+      "note": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。"
+    },
+    {
+      "issue_id": "I012",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 11,
+        "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110."
+      },
+      "quote": "冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110.",
+      "note": "七要素检查要求作者、题名、刊名、年、卷（期）、页码、DOI；本条 DOI 为空。"
+    },
+    {
+      "issue_id": "I013",
+      "file": "references.txt",
+      "location": {
+        "paragraph": null,
+        "ref_no": 13,
+        "quote": "国家示例数据中心. 生物过程公开数据集[EB/OL]. (2023-05-01). https://example.org/dataset"
+      },
+      "quote": "国家示例数据中心. 生物过程公开数据集[EB/OL]. (2023-05-01). https://example.org/dataset",
+      "note": "条目按 web 解析，accessed 字段为空且不属于“无法解析”。"
+    }
+  ],
+  "uncertainty": [
+    {
+      "item": "source_verification",
+      "why": "离线环境不能访问 DOI/数据库，未验证文献是否真实存在；只做条目内部与正文-文献表一致性检查",
+      "next": "联网后按 DOI 抽查；本工具不把“未验证”写成“已核实”"
+    }
+  ],
+  "change_log": [
+    {
+      "step": 1,
+      "action": "ingest",
+      "target": "input",
+      "detail": "manuscript=manuscript.md; bibliography=references.txt"
+    },
+    {
+      "step": 2,
+      "action": "check",
+      "target": "manuscript + references",
+      "detail": "alignment.numeric；format.fields；dedupe"
+    },
+    {
+      "step": 3,
+      "action": "replace_citations",
+      "target": "manuscript_fixed.md",
+      "detail": "改写 1 处引用标记；重复条目编号映射 7→2"
+    },
+    {
+      "step": 3,
+      "action": "format_references",
+      "target": "references_fixed.txt",
+      "detail": "按 gb7714 输出 11 条；字段缺失的条目保留原文"
+    },
+    {
+      "step": 3,
+      "action": "merge_duplicates",
+      "target": "references_fixed.txt",
+      "detail": "合并 1 条重复著录"
+    }
+  ],
+  "EXAMPLE": true,
+  "summary_detail": {
+    "style": {
+      "detected": "numeric",
+      "label": "顺序编码制",
+      "target": "gb7714",
+      "source": "case_declared",
+      "conversion": false
+    },
+    "counts": {
+      "paragraphs": 13,
+      "citation_instances": 14,
+      "citation_numbers": 11,
+      "references": 12,
+      "references_after_dedupe": 11,
+      "issues": {
+        "critical": 2,
+        "major": 6,
+        "minor": 5,
+        "info": 0,
+        "total": 13
+      },
+      "by_type": {
+        "journal": 6,
+        "thesis": 2,
+        "conference": 2,
+        "book": 1,
+        "web": 1
+      }
+    },
+    "checks_run": [
+      "alignment.numeric",
+      "format.fields",
+      "dedupe"
+    ],
+    "checks_skipped": [],
+    "verdict": "存在 2 处必须修复的引用错误（悬空引用/同号），建议先处理 critical。"
+  },
+  "parsed": {
+    "manuscript": {
+      "path": "manuscript.md",
+      "chars": 543
+    },
+    "bibliography": {
+      "format": "plain",
+      "warnings": [],
+      "count": 12,
+      "by_type": {
+        "journal": 6,
+        "thesis": 2,
+        "conference": 2,
+        "book": 1,
+        "web": 1
+      },
+      "path": "references.txt"
+    },
+    "citations_by_kind": {
+      "numeric": 14
+    }
+  },
+  "style": {
+    "detected": "numeric",
+    "label": "顺序编码制",
+    "target": "gb7714",
+    "source": "case_declared",
+    "conversion": false
+  },
+  "artifacts": [
+    {
+      "path": "renumber_map.json",
+      "kind": "mapping",
+      "format": "json"
+    },
+    {
+      "path": "manuscript_fixed.md",
+      "kind": "manuscript",
+      "format": "md"
+    },
+    {
+      "path": "references_fixed.txt",
+      "kind": "reference_list",
+      "format": "txt"
+    },
+    {
+      "path": "report.md",
+      "kind": "report",
+      "format": "md"
+    }
+  ],
+  "case_files": [
+    {
+      "path": "manuscript.md",
+      "role": "manuscript",
+      "chars": 543
+    },
+    {
+      "path": "references.txt",
+      "role": "bibliography",
+      "chars": 792
+    }
+  ],
+  "output_contract": {
+    "required_fields": [
+      "status",
+      "case_id",
+      "summary",
+      "issues",
+      "evidence",
+      "uncertainty",
+      "change_log"
+    ],
+    "echo": {
+      "result_json": {
+        "required_fields": [
+          "status",
+          "case_id",
+          "summary",
+          "issues",
+          "evidence",
+          "uncertainty",
+          "change_log"
+        ]
+      },
+      "required_files": [
+        "result.json",
+        "manuscript_fixed.md",
+        "references_fixed.txt",
+        "report.md"
+      ],
+      "rules": [
+        "每条问题必须有 paragraph 或 ref_no 之一，以及原文引句",
+        "status 只能是 success/partial/cannot_determine/refused",
+        "不得编造文献、页码或 DOI"
+      ]
+    }
+  },
+  "field_status": [
+    {
+      "field": "status",
+      "source": "builtin"
+    },
+    {
+      "field": "case_id",
+      "source": "builtin"
+    },
+    {
+      "field": "summary",
+      "source": "builtin"
+    },
+    {
+      "field": "issues",
+      "source": "builtin"
+    },
+    {
+      "field": "evidence",
+      "source": "builtin"
+    },
+    {
+      "field": "uncertainty",
+      "source": "builtin"
+    },
+    {
+      "field": "change_log",
+      "source": "builtin"
+    }
+  ],
+  "required_files": {
+    "declared": [
+      "result.json",
+      "manuscript_fixed.md",
+      "references_fixed.txt",
+      "report.md"
+    ],
+    "present": [
+      "manuscript_fixed.md",
+      "references_fixed.txt",
+      "renumber_map.json",
+      "report.md"
+    ],
+    "missing": []
+  }
+}

@@ -1,0 +1,23 @@
+﻿id,type,label,source_id,paragraph_id,quote
+n-p2,Method,zinc-rich epoxy primer,primary,PRI-P01,The primer uses a zinc dust filler at 80 wt%.
+n-p3,Material,zinc dust filler (80 wt%),primary,PRI-P01,zinc dust filler at 80 wt%
+n-p4,Experiment,salt-spray exposure (720 h),primary,PRI-P01,After 720 h of salt-spray exposure
+n-p5,Metric,barrier resistance,primary,PRI-P01,barrier resistance of 1.2 GPa cm
+n-p6,Finding,no blistering at 720 h (AA2024),primary,PRI-P01,showed no blistering
+n-p7,Limitation,single substrate alloy (AA2024),primary,PRI-P04,only one substrate alloy (AA2024) was tested
+n-p8,Method,electrochemical impedance spectroscopy (EIS),primary,PRI-P02,Electrochemical impedance spectroscopy (EIS)
+n-s1,Method,chromate-free epoxy primer,secondary,SEC-Q01,two chromate-free primers on steel
+n-s2,Material,zinc particles (60 wt%),secondary,SEC-Q02,zinc particles at 60 wt%
+n-s3,Experiment,EIS barrier-resistance measurement (720 h),secondary,SEC-Q02,Barrier resistance was measured by EIS over 720 h.
+n-s4,Metric,barrier resistance,secondary,SEC-Q01,barrier resistance of 0.8 GPa cm
+n-s5,Metric,corrosion current density,secondary,SEC-Q03,corrosion current density by 62%
+n-s6,Finding,"0.8 GPa cm barrier resistance, below zinc-rich primer",secondary,SEC-Q03,barrier resistance of 0.8 GPa cm
+n-s7,Finding,blistering after 480 h (steel Q235),secondary,SEC-Q04,blistering appeared after 480 h
+n-s8,Material,chromate additive,secondary,SEC-Q01,The chromate additive
+n-s9,Problem,anodic corrosion of steel,secondary,SEC-Q01,anodic corrosion reaction on the steel surface
+n-s10,Finding,62% lower corrosion current density,secondary,SEC-Q03,reduced the corrosion current density by 62%
+n-p9,Material,AA2024 aluminium panels,primary,PRI-P02,degreased AA2024 panels
+n-p10,Finding,barrier resistance fell from 2.0 to 1.2 GPa cm (720 h),primary,PRI-P03,barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm
+n-p11,Finding,corrosion onset delayed about 300 h at 80 wt% zinc,primary,PRI-P03,zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h
+n-p12,Finding,barrier resistance 1.2 GPa cm at 720 h (AA2024),primary,PRI-P01,retained a barrier resistance of 1.2 GPa cm
+n-s11,Experiment,"salt-spray exposure (480 h, Q235)",secondary,SEC-Q04,"Under the same salt-spray condition, blistering appeared after 480 h"

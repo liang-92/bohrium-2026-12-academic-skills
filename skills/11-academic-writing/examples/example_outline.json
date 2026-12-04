@@ -1,0 +1,144 @@
+{
+ "case_id": "EXAMPLE-C11",
+ "task_excerpt": "# 任务（EXAMPLE）\n\n写一篇中文原创研究论文，主题：复方颗粒对 2 型糖尿病患者血清 IL-6 与 TNF-α 的影响。\n\n要求：\n\n- 结构：摘要、引言、材料与方法、结果、讨论、结论、参考文献。\n- 正文 800–1200 字。\n- 参考文献用 [1] 顺序编码制，正文引用与文末条目一一对应。\n- 必须写伦理批准与知情同意。\n- 局限必须落到具体失效场景，不要只写“样本量有限”。\n- 不得编造材料中不存在的数值、文献或结论。\n",
+ "required_sections": [
+  "abstract",
+  "introduction",
+  "methods",
+  "results",
+  "discussion",
+  "conclusion",
+  "references"
+ ],
+ "constraints": {
+  "word_range": {
+   "min": 800,
+   "max": 1200,
+   "unit": "字"
+  },
+  "citation_style": "顺序编码",
+  "language": "zh",
+  "needs_ethics": true
+ },
+ "nodes": [
+  {
+   "claim_id": "C1",
+   "kind": "problem",
+   "section": "introduction",
+   "claim": "研究问题：该领域要解决什么实际问题",
+   "evidence_type": "statement",
+   "support": [],
+   "status": "unsupported"
+  },
+  {
+   "claim_id": "C2",
+   "kind": "gap",
+   "section": "introduction",
+   "claim": "研究缺口：已有工作缺了什么、本文补什么",
+   "evidence_type": "citation",
+   "support": [],
+   "status": "unsupported"
+  },
+  {
+   "claim_id": "C3",
+   "kind": "method",
+   "section": "methods",
+   "claim": "方法：用什么设计/材料/步骤回答该问题",
+   "evidence_type": "method_step",
+   "support": [],
+   "status": "unsupported"
+  },
+  {
+   "claim_id": "C4",
+   "kind": "result",
+   "section": "results",
+   "claim": "结果：最关键的一个可量化发现",
+   "evidence_type": "number",
+   "support": [],
+   "status": "unsupported"
+  },
+  {
+   "claim_id": "C5",
+   "kind": "significance",
+   "section": "discussion",
+   "claim": "意义：结果相对缺口的推进",
+   "evidence_type": "statement",
+   "support": [],
+   "status": "unsupported"
+  },
+  {
+   "claim_id": "C6",
+   "kind": "limitation",
+   "section": "discussion",
+   "claim": "局限：具体失效场景与适用范围",
+   "evidence_type": "statement",
+   "support": [],
+   "status": "unsupported"
+  }
+ ],
+ "gaps": [
+  "材料未提供图/表：正文不得自造图表编号，除非任务要求自行作图"
+ ],
+ "section_budget": {
+  "abstract": {
+   "target": 90,
+   "min": 54,
+   "max": 144,
+   "min_paragraphs": 1
+  },
+  "introduction": {
+   "target": 210,
+   "min": 126,
+   "max": 336,
+   "min_paragraphs": 2
+  },
+  "methods": {
+   "target": 240,
+   "min": 144,
+   "max": 384,
+   "min_paragraphs": 3
+  },
+  "results": {
+   "target": 210,
+   "min": 126,
+   "max": 336,
+   "min_paragraphs": 2
+  },
+  "discussion": {
+   "target": 200,
+   "min": 120,
+   "max": 320,
+   "min_paragraphs": 2
+  },
+  "conclusion": {
+   "target": 50,
+   "min": 30,
+   "max": 80,
+   "min_paragraphs": 1
+  },
+  "_total": {
+   "target": 1000,
+   "unit": "字"
+  }
+ },
+ "material_stats": {
+  "files": 5,
+  "chars": 1336,
+  "numbers": 33,
+  "units": 7,
+  "dois": 0,
+  "figures": 0,
+  "tables": 0,
+  "facts": 9
+ },
+ "writing_order": [
+  "title",
+  "argument_map",
+  "sections",
+  "figures",
+  "tables",
+  "references",
+  "evidence",
+  "fact_check"
+ ]
+}

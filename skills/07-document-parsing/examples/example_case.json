@@ -1,0 +1,28 @@
+{
+  "case_id": "EXAMPLE-DEMO",
+  "challenge_id": "product-arena-08-3027d350",
+  "challenge": "EXAMPLE（合成样例，不是真实案例）",
+  "case_name": "双栏/有线框表/编号公式/扫描页 的合成演示",
+  "difficulty": "demo",
+  "source_language": "en",
+  "task_language": "zh-CN",
+  "input_files": [
+    {"path": "demo.pdf", "type": "pdf"}
+  ],
+  "task": "解析 demo.pdf，输出结构化结果与契约文件。",
+  "constraints": [],
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"],
+      "status_enum": ["success", "partial", "unable"],
+      "evidence_item": {"anchor": "页码/章节/段落/表号/单元格/公式编号", "quote": "原文逐字片段", "note": "判定依据"}
+    },
+    "rules": [
+      "main_result 覆盖任务要求的全部要素",
+      "evidence 逐条可回到原文位置",
+      "status 为 partial 时必须在 uncertainty 中写明缺口"
+    ],
+    "required_files": ["result.json", "body.md", "structure.md", "tables/table_1.md", "formulas.md"]
+  },
+  "self_check": "不要用本样例证明真实论文的解析能力"
+}

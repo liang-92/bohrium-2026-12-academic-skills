@@ -1,0 +1,21 @@
+Rice-husk biochar for methylene blue adsorption
+
+Abstract
+
+We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments. The Langmuir maximum adsorption capacity qmax was 120 mg/g at pH 7 and 25 °C. In the pH range 5-7, qmax increased from 80 to 120 mg/g as pH increased.
+
+2. Methods
+
+Batch adsorption was performed with 0.1 g biochar in 100 mL of 50 mg/L MB solution at 25 °C, 120 rpm, for 24 h. The pH was adjusted to 5, 6, or 7 with HCl or NaOH. The Langmuir model was fitted to the isotherm.
+
+3. Results
+
+RHBC removed 92% of MB at an initial concentration of 50 mg/L. The Langmuir qmax was 120 mg/g. Higher pH improved adsorption, and qmax increased with pH.
+
+4. Conclusion
+
+Rice-husk biochar is an effective low-cost adsorbent for MB, and qmax increases with pH in the tested range.
+
+Limitations
+
+Spent biochar regeneration was not tested. The material cost was 12 USD/kg.

@@ -1,0 +1,286 @@
+{
+  "case_id": "C01-example",
+  "case_path": "examples\\example-case\\case.json",
+  "paper": {
+    "title": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
+    "source_id": "S1",
+    "doi": "not_reported",
+    "year": "not_reported",
+    "venue": "not_reported"
+  },
+  "notes": {
+    "question": {
+      "text": "",
+      "location": {}
+    },
+    "design": {
+      "type": "",
+      "text": "",
+      "location": {}
+    },
+    "sample": {
+      "n": "",
+      "population": "",
+      "setting": "",
+      "source": "",
+      "location": {}
+    },
+    "methods": {
+      "summary": "",
+      "conditions": [],
+      "measurements": [],
+      "statistics": {
+        "text": "",
+        "location": {}
+      },
+      "location": {}
+    },
+    "results": [],
+    "conclusion": {
+      "text": "",
+      "strength": "",
+      "strength_scope": "",
+      "location": {}
+    },
+    "limits": [],
+    "reuse": [],
+    "uncertainty": [],
+    "structure": [
+      {
+        "section": "S02",
+        "heading": "Abstract",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0005",
+          "page": "not_reported",
+          "section": "S02",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S03",
+        "heading": "1 Introduction",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0010",
+          "page": "not_reported",
+          "section": "S03",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S05",
+        "heading": "2.1 Design and setting",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0013",
+          "page": "not_reported",
+          "section": "S05",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S06",
+        "heading": "2.2 Participants",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0015",
+          "page": "not_reported",
+          "section": "S06",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S07",
+        "heading": "2.3 Intervention",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0017",
+          "page": "not_reported",
+          "section": "S07",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S08",
+        "heading": "2.4 Outcomes and statistical analysis",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0019",
+          "page": "not_reported",
+          "section": "S08",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S10",
+        "heading": "3.1 Participant flow",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0022",
+          "page": "not_reported",
+          "section": "S10",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S11",
+        "heading": "3.2 Primary outcome",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0024",
+          "page": "not_reported",
+          "section": "S11",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S12",
+        "heading": "3.3 Secondary outcomes",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0026",
+          "page": "not_reported",
+          "section": "S12",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S14",
+        "heading": "4.1 Principal findings",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0036",
+          "page": "not_reported",
+          "section": "S14",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S15",
+        "heading": "4.2 Limitations",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0038",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": ""
+        }
+      },
+      {
+        "section": "S16",
+        "heading": "5 Conclusion",
+        "purpose": "",
+        "gist": "",
+        "location": {
+          "paragraph": "P0040",
+          "page": "not_reported",
+          "section": "S16",
+          "quote": ""
+        }
+      }
+    ],
+    "conflicts": [],
+    "tables_figures": [
+      {
+        "id": "Table 2",
+        "readable": "readable",
+        "reason": "",
+        "impact": "none",
+        "location": {
+          "paragraph": "P0028",
+          "page": "not_reported",
+          "section": "S12",
+          "object": "Table 2",
+          "quote": ""
+        }
+      },
+      {
+        "id": "Fig. 1",
+        "readable": "unable_to_read",
+        "reason": "未能从材料中读取该图表内容",
+        "impact": "none",
+        "location": {
+          "paragraph": "P0034",
+          "page": "not_reported",
+          "section": "S12",
+          "object": "Fig. 1",
+          "quote": ""
+        }
+      },
+      {
+        "id": "Table 1",
+        "readable": "unable_to_read",
+        "reason": "正文引用了该表，但材料未提供表体或题注",
+        "impact": "minor",
+        "location": {
+          "paragraph": "P0023",
+          "page": "not_reported",
+          "section": "S10",
+          "object": "Table 1",
+          "quote": ""
+        },
+        "referenced_at": {
+          "location": {
+            "paragraph": "P0023",
+            "page": "not_reported",
+            "section": "S10",
+            "object": "Table 1",
+            "quote": ""
+          }
+        }
+      }
+    ],
+    "answers": [
+      {
+        "qid": "Q1",
+        "question": "这篇论文的研究问题是什么?作者试图检验的假设是什么?",
+        "answer": "",
+        "status": "answered",
+        "location": {}
+      },
+      {
+        "qid": "Q2",
+        "question": "主要结局是什么,如何测量?",
+        "answer": "",
+        "status": "answered",
+        "location": {}
+      },
+      {
+        "qid": "Q3",
+        "question": "12 周时久坐时间的组间差异是多少?请给出点估计、95% CI 与 p 值。",
+        "answer": "",
+        "status": "answered",
+        "location": {}
+      },
+      {
+        "qid": "Q4",
+        "question": "作者自述的主要局限有哪些?",
+        "answer": "",
+        "status": "answered",
+        "location": {}
+      },
+      {
+        "qid": "Q5",
+        "question": "本研究报告了样本量计算或检验效能分析吗?",
+        "answer": "",
+        "status": "answered",
+        "location": {}
+      }
+    ],
+    "unread_sections": []
+  },
+  "summary": "",
+  "change_log": []
+}

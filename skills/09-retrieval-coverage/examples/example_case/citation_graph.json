@@ -1,0 +1,41 @@
+{
+ "nodes": [
+  {
+   "id": "N-REF001",
+   "doi": "10.0000/ex.2015.001",
+   "label": "Nanocrystals of cesium lead halide perovskites: bright emission with wide color gamut"
+  },
+  {
+   "id": "N-REF006",
+   "doi": "10.0000/ex.2015.006",
+   "label": "Tuning the optical properties of cesium lead halide perovskite nanocrystals by anion exchange reactions"
+  },
+  {
+   "id": "N-REF009",
+   "doi": "10.0000/ex.2017.009",
+   "label": "Ligand engineering of perovskite nanocrystals for stable and efficient light-emitting diodes"
+  },
+  {
+   "id": "N-REF008",
+   "doi": "10.0000/ex.2016.008",
+   "label": "Ligand-assisted synthesis of CsPbBr3 nanocrystals for stable green emission"
+  },
+  {
+   "id": "N-ISO",
+   "doi": "10.0000/ex.2020.999",
+   "label": "Isolated external work (no edges)"
+  }
+ ],
+ "edges": [
+  {
+   "source": "N-REF001",
+   "target": "N-REF006",
+   "kind": "cites"
+  },
+  {
+   "source": "N-REF009",
+   "target": "N-REF008",
+   "kind": "cites"
+  }
+ ]
+}

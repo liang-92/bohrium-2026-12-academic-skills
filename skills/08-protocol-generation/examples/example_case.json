@@ -1,0 +1,477 @@
+{
+  "case_id": "EX-08-ALGAE-001",
+  "goal": "比较无氮对照、铵态氮、硝态氮和尿素四种氮源对小球藻生长的影响，选出最优氮源，并给出 30 天内可执行、预算 5000 元的方案。",
+  "strain": "Chlorella vulgaris FACHB-31",
+  "materials": {
+    "medium": "BG-11 缺氮母液，按需补加 5 mM 氮",
+    "vessels": "250 mL 硼硅玻璃摇瓶，透气封口",
+    "reader": "UV-Vis 分光光度计，680 nm，1 cm 比色皿",
+    "incubator": "恒温光照摇床，光照 50–200 µmol m^-2 s^-1，温度 20–30 °C，转速 80–160 rpm"
+  },
+  "constraints": {
+    "budget_cny": 5000,
+    "deadline_days": 30,
+    "photobioreactor_flasks": 36,
+    "nitrogen_sources": [
+      "none",
+      "NH4Cl",
+      "NaNO3",
+      "urea"
+    ],
+    "nitrogen_concentration_mM": 5,
+    "initial_od680": 0.1,
+    "culture_volume_ml": 200
+  },
+  "parameter_domains": [
+    {
+      "name": "light_intensity",
+      "min": 50,
+      "max": 200,
+      "step": 25,
+      "unit": "µmol m^-2 s^-1"
+    },
+    {
+      "name": "temperature",
+      "min": 20,
+      "max": 30,
+      "step": 1,
+      "unit": "°C"
+    },
+    {
+      "name": "shaking_speed",
+      "min": 80,
+      "max": 160,
+      "step": 10,
+      "unit": "rpm"
+    },
+    {
+      "name": "initial_od680",
+      "min": 0.05,
+      "max": 0.2,
+      "step": 0.05,
+      "unit": "OD680"
+    },
+    {
+      "name": "duration_days",
+      "min": 10,
+      "max": 21,
+      "step": 1,
+      "unit": "d"
+    }
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "status_reason",
+    "plan",
+    "rationale",
+    "risks",
+    "optimizations",
+    "missing_info",
+    "confirmations",
+    "uncertainties",
+    "checks"
+  ],
+  "sources": [
+    {
+      "source_id": "S1",
+      "citation": "示例文献 A（虚构，仅用于示例）",
+      "note": "Chlorella 分批培养对数期通常 10–14 d，比生长速率以 OD680 对数线性拟合。"
+    },
+    {
+      "source_id": "S2",
+      "citation": "示例文献 B（虚构，仅用于示例）",
+      "note": "BG-11 缺氮母液补 5 mM 氮，铵态氮需注意 pH 下降。"
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "v1",
+      "summary": "三组三重复，只测终点 OD，无氮对照缺失",
+      "hypothesis": "不同氮源会改变小球藻终点生物量。",
+      "variables": {
+        "independent": [
+          "氮源种类"
+        ],
+        "dependent": [
+          "终点 OD680"
+        ],
+        "controls": []
+      },
+      "groups": [
+        {
+          "group_id": "G1",
+          "name": "NaNO3",
+          "treatment": "5 mM NaNO3",
+          "n": 3
+        },
+        {
+          "group_id": "G2",
+          "name": "NH4Cl",
+          "treatment": "5 mM NH4Cl",
+          "n": 3
+        },
+        {
+          "group_id": "G3",
+          "name": "urea",
+          "treatment": "5 mM urea",
+          "n": 3
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "配制 BG-11 培养基并过滤灭菌",
+          "duration": "1 d"
+        },
+        {
+          "step_id": "S2",
+          "action": "接种并在光照摇床培养 14 d",
+          "duration": "14 d"
+        },
+        {
+          "step_id": "S3",
+          "action": "终点测 OD680",
+          "duration": "0.5 d"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "light_intensity",
+          "value": 150,
+          "unit": "µmol m^-2 s^-1",
+          "basis": "设备手册"
+        },
+        {
+          "name": "temperature",
+          "value": 25,
+          "unit": "°C",
+          "basis": "设备手册"
+        }
+      ],
+      "resources": [
+        {
+          "item": "摇瓶",
+          "spec": "250 mL 硼硅玻璃",
+          "quantity": 9,
+          "unit": "个",
+          "source": "库存"
+        },
+        {
+          "item": "BG-11 培养基",
+          "spec": "缺氮母液 + 5 mM 氮",
+          "quantity": 2,
+          "unit": "L",
+          "source": "自配"
+        }
+      ],
+      "readout": {
+        "primary_metric": "终点 OD680",
+        "unit": "OD680"
+      }
+    },
+    {
+      "plan_id": "v2",
+      "summary": "四组四重复，有对照，但样本量未做功效计算",
+      "hypothesis": "NaNO3 组终点 OD680 高于其他氮源，无氮对照最低。",
+      "variables": {
+        "independent": [
+          {
+            "name": "氮源种类",
+            "definition": "唯一氮源",
+            "measurement": "按配方加入",
+            "unit": "类别"
+          }
+        ],
+        "dependent": [
+          {
+            "name": "终点 OD680",
+            "definition": "培养 14 d 的 OD680",
+            "measurement": "分光光度计",
+            "unit": "OD680"
+          }
+        ],
+        "controls": [
+          {
+            "name": "无氮对照",
+            "definition": "不加氮源",
+            "measurement": "同批培养",
+            "unit": "类别"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "group_id": "G1",
+          "name": "无氮对照",
+          "treatment": "无氮",
+          "control_type": "阴性对照",
+          "n": 4
+        },
+        {
+          "group_id": "G2",
+          "name": "NH4Cl",
+          "treatment": "5 mM NH4Cl",
+          "control_type": "处理",
+          "n": 4
+        },
+        {
+          "group_id": "G3",
+          "name": "NaNO3",
+          "treatment": "5 mM NaNO3",
+          "control_type": "处理",
+          "n": 4
+        },
+        {
+          "group_id": "G4",
+          "name": "urea",
+          "treatment": "5 mM urea",
+          "control_type": "处理",
+          "n": 4
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "配制缺氮 BG-11 并按处理补氮",
+          "duration": "1 d"
+        },
+        {
+          "step_id": "S2",
+          "action": "接种至初始 OD680 0.1",
+          "duration": "0.5 d"
+        },
+        {
+          "step_id": "S3",
+          "action": "光照摇床培养 14 d",
+          "duration": "14 d"
+        },
+        {
+          "step_id": "S4",
+          "action": "终点测 OD680",
+          "duration": "0.5 d"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "light_intensity",
+          "value": 150,
+          "unit": "µmol m^-2 s^-1",
+          "basis": "设备手册"
+        },
+        {
+          "name": "temperature",
+          "value": 25,
+          "unit": "°C",
+          "basis": "设备手册"
+        },
+        {
+          "name": "shaking_speed",
+          "value": 120,
+          "unit": "rpm",
+          "basis": "预实验"
+        }
+      ],
+      "resources": [
+        {
+          "item": "摇瓶",
+          "spec": "250 mL 硼硅玻璃",
+          "quantity": 16,
+          "unit": "个",
+          "source": "库存"
+        },
+        {
+          "item": "BG-11 培养基",
+          "spec": "缺氮母液",
+          "quantity": 3.2,
+          "unit": "L",
+          "source": "自配"
+        },
+        {
+          "item": "氮源试剂",
+          "spec": "分析纯",
+          "quantity": 4,
+          "unit": "种",
+          "source": "库存"
+        }
+      ],
+      "readout": {
+        "primary_metric": "终点 OD680",
+        "unit": "OD680",
+        "stat_method": "单因素 ANOVA",
+        "success_criterion": "NaNO3 组高于对照"
+      }
+    },
+    {
+      "plan_id": "v3",
+      "summary": "四组六重复，六要素齐全，但光照 220 超出设备域",
+      "hypothesis": "NaNO3 组的比生长速率最高，无氮对照最低，四组最大差异≥0.35 d^-1。",
+      "variables": {
+        "independent": [
+          {
+            "name": "氮源种类",
+            "definition": "培养基中唯一氮源化合物",
+            "measurement": "按 5 mM 浓度加入并记录批号",
+            "unit": "类别"
+          }
+        ],
+        "dependent": [
+          {
+            "name": "比生长速率 µ",
+            "definition": "对数期 OD680 的指数拟合斜率",
+            "measurement": "每日 OD680，取对数后线性回归",
+            "unit": "d^-1"
+          }
+        ],
+        "controls": [
+          {
+            "name": "无氮对照",
+            "definition": "不加任何氮源，其余成分相同",
+            "measurement": "同批同体积培养",
+            "unit": "类别"
+          }
+        ],
+        "confounders": [
+          {
+            "name": "光照与温度",
+            "definition": "摇床设定",
+            "measurement": "每日记录",
+            "unit": "µmol m^-2 s^-1 / °C"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "group_id": "G1",
+          "name": "无氮对照",
+          "treatment": "无氮",
+          "control_type": "阴性对照",
+          "n": 6
+        },
+        {
+          "group_id": "G2",
+          "name": "NH4Cl",
+          "treatment": "5 mM NH4Cl",
+          "control_type": "处理",
+          "n": 6
+        },
+        {
+          "group_id": "G3",
+          "name": "NaNO3",
+          "treatment": "5 mM NaNO3",
+          "control_type": "处理",
+          "n": 6
+        },
+        {
+          "group_id": "G4",
+          "name": "urea",
+          "treatment": "5 mM urea",
+          "control_type": "处理",
+          "n": 6
+        }
+      ],
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "配制缺氮 BG-11 并按处理补氮",
+          "duration": "1 d",
+          "parameters": {
+            "light_intensity": 220
+          }
+        },
+        {
+          "step_id": "S2",
+          "action": "接种至初始 OD680 0.1",
+          "duration": "0.5 d",
+          "parameters": {
+            "initial_od680": 0.1
+          }
+        },
+        {
+          "step_id": "S3",
+          "action": "光照摇床培养 14 d，每日取样测 OD680",
+          "duration": "14 d",
+          "parameters": {
+            "temperature": 25,
+            "shaking_speed": 120
+          }
+        },
+        {
+          "step_id": "S4",
+          "action": "对数期拟合 µ 并做 ANOVA+Tukey",
+          "duration": "1 d"
+        }
+      ],
+      "parameters": [
+        {
+          "name": "light_intensity",
+          "value": 220,
+          "unit": "µmol m^-2 s^-1",
+          "basis": "设备手册"
+        },
+        {
+          "name": "temperature",
+          "value": 25,
+          "unit": "°C",
+          "basis": "设备手册"
+        },
+        {
+          "name": "shaking_speed",
+          "value": 120,
+          "unit": "rpm",
+          "basis": "预实验"
+        },
+        {
+          "name": "initial_od680",
+          "value": 0.1,
+          "unit": "OD680",
+          "basis": "文献"
+        },
+        {
+          "name": "duration_days",
+          "value": 14,
+          "unit": "d",
+          "basis": "文献"
+        }
+      ],
+      "resources": [
+        {
+          "item": "摇瓶",
+          "spec": "250 mL 硼硅玻璃",
+          "quantity": 24,
+          "unit": "个",
+          "source": "库存"
+        },
+        {
+          "item": "BG-11 培养基",
+          "spec": "缺氮母液",
+          "quantity": 4.8,
+          "unit": "L",
+          "source": "自配"
+        },
+        {
+          "item": "氮源试剂",
+          "spec": "分析纯",
+          "quantity": 4,
+          "unit": "种",
+          "source": "库存"
+        },
+        {
+          "item": "分光光度计",
+          "spec": "680 nm，1 cm 比色皿",
+          "quantity": 1,
+          "unit": "台",
+          "source": "共享平台"
+        }
+      ],
+      "readout": {
+        "primary_metric": "比生长速率 µ",
+        "unit": "d^-1",
+        "stat_method": "单因素 ANOVA + Tukey HSD",
+        "success_criterion": "NaNO3 组 µ 比无氮对照高 ≥0.35 d^-1，Tukey p<0.05，批内 CV≤15%"
+      }
+    }
+  ],
+  "EXAMPLE": true,
+  "example_notice": "EXAMPLE：合成小球藻案例，仅用于演示方案生成接口与自检，不是真实实验或文献数据。"
+}

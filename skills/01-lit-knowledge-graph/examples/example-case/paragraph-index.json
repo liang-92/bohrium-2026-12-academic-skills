@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-12-04T17:13:28",
+  "case": "case.json",
+  "sources": [
+    {
+      "source_id": "primary",
+      "file": "primary-material.json",
+      "paragraph_count": 4,
+      "meta": {
+        "doi": "10.0000/example.primary",
+        "title": "Zinc-Rich Epoxy Primer on AA2024: A Synthetic Demonstrator",
+        "authors": "Example Author A; Example Author B",
+        "license": "CC0-1.0 (synthetic example)"
+      }
+    },
+    {
+      "source_id": "secondary",
+      "file": "secondary-material.json",
+      "paragraph_count": 4,
+      "meta": {
+        "doi": "10.0000/example.secondary",
+        "title": "Chromate-Free Epoxy Primers on Steel: A Second Synthetic Demonstrator",
+        "authors": "Example Author C",
+        "license": "CC0-1.0 (synthetic example)"
+      }
+    }
+  ],
+  "paragraphs": [
+    {
+      "source_id": "primary",
+      "paragraph_id": "PRI-P01",
+      "order": 1,
+      "section": "Abstract",
+      "text": "We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels. The primer uses a zinc dust filler at 80 wt%. After 720 h of salt-spray exposure, the coating retained a barrier resistance of 1.2 GPa cm and showed no blistering.",
+      "json_path": "$/materials[0]/paragraphs[0]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "PRI-P02",
+      "order": 2,
+      "section": "2. Methods",
+      "text": "The primer was applied by brush to degreased AA2024 panels. The dry coating thickness was 45 um. Electrochemical impedance spectroscopy (EIS) measured the barrier resistance every 120 h.",
+      "json_path": "$/materials[0]/paragraphs[1]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "PRI-P03",
+      "order": 3,
+      "section": "3. Results",
+      "text": "After 720 h, the barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm. The zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h compared with a zinc-free control.",
+      "json_path": "$/materials[0]/paragraphs[2]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "PRI-P04",
+      "order": 4,
+      "section": "4. Limitations",
+      "text": "A limitation of this study is that only one substrate alloy (AA2024) was tested. The primer was not evaluated under cyclic ultraviolet exposure.",
+      "json_path": "$/materials[0]/paragraphs[3]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "SEC-Q01",
+      "order": 5,
+      "section": "Abstract",
+      "text": "We compare two chromate-free primers on steel. The chromate additive inhibits the anodic corrosion reaction on the steel surface. EIS measurements show a barrier resistance of 0.8 GPa cm after 720 h.",
+      "json_path": "$/materials[1]/paragraphs[0]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "SEC-Q02",
+      "order": 6,
+      "section": "2. Methods",
+      "text": "Steel Q235 coupons were coated with an epoxy binder containing zinc particles at 60 wt%. The coating layer contains zinc particles dispersed in an epoxy binder. Barrier resistance was measured by EIS over 720 h.",
+      "json_path": "$/materials[1]/paragraphs[1]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "SEC-Q03",
+      "order": 7,
+      "section": "3. Results",
+      "text": "The chromate additive reduced the corrosion current density by 62% relative to the zinc-only primer. However, the barrier resistance of 0.8 GPa cm remained lower than that of the zinc-rich primer reported by Chen et al.",
+      "json_path": "$/materials[1]/paragraphs[2]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "SEC-Q04",
+      "order": 8,
+      "section": "4. Discussion",
+      "text": "In contrast to the zinc-rich primer of Chen et al., our coating contains a lower zinc loading of 60 wt%. Under the same salt-spray condition, blistering appeared after 480 h, which conflicts with the no-blistering result reported for AA2024.",
+      "json_path": "$/materials[1]/paragraphs[3]",
+      "synthetic_id": false
+    }
+  ],
+  "warnings": [],
+  "detected": {
+    "text_keys": [
+      "text"
+    ],
+    "other_keys_sample": [
+      "authors",
+      "case_id",
+      "doi",
+      "license",
+      "materials",
+      "note",
+      "paragraph_id",
+      "paragraphs",
+      "section",
+      "sha256",
+      "source_id",
+      "synthetic",
+      "title"
+    ]
+  },
+  "contract_fields": [
+    "graph",
+    "queries",
+    "merges",
+    "coverage",
+    "status"
+  ]
+}

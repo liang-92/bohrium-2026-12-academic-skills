@@ -1,0 +1,347 @@
+{
+  "case_id": "EX-05-ELISA-001",
+  "status_reason": "示例装配：机器核对发现 v1 孵育温度越界、v2 预算超限且伦理排期超出截止；v3 虽有缺口但可条件开工。",
+  "plans": [
+    {
+      "plan_id": "v1",
+      "verdict_hint": "infeasible",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "state": "met",
+          "evidence": "按 1:4 稀释后，40 份样本的 IL-6 浓度可在标准曲线范围内被定量。",
+          "location": "plans[0].hypothesis",
+          "judgement": "自变量为稀释倍数与孵育温度，因变量为 IL-6 浓度；假设写成方向性预期，可检验。",
+          "fix": ""
+        },
+        {
+          "facet": "control_groups",
+          "state": "met",
+          "evidence": "空白孔（不加样本）",
+          "location": "plans[0].controls[0]",
+          "judgement": "含空白孔与阳性对照，可分别排除背景信号与试剂失效；缺阴性血清对照但非必需。",
+          "fix": "建议补阴性血清对照以排除基质效应"
+        },
+        {
+          "facet": "equipment_materials",
+          "state": "met",
+          "evidence": "40 份样本、3 复孔、2 块板，14 天完成；孵育温度设为 42 ℃。",
+          "location": "plans[0].summary",
+          "judgement": "2 块板×2100 元=4200 元，未超 6000 元预算；酶标仪日产能 6 板，2 板无排期压力；试剂盒库存 2 板刚好够用。",
+          "fix": ""
+        },
+        {
+          "facet": "time_cost",
+          "state": "violated",
+          "evidence": "14 天完成",
+          "location": "plans[0].summary",
+          "judgement": "检测本身 14 天小于 21 天截止，但伦理审批 15 个工作日与 14 天串行后为 29 天，超过 21 天；等待周期必须计入时间成本。",
+          "fix": "伦理审批提前到方案启动前完成，或改做不需要人体样本的预实验；否则 21 天内无法开工。"
+        },
+        {
+          "facet": "parameter_range",
+          "state": "violated",
+          "evidence": "孵育温度设为 42 ℃",
+          "location": "plans[0].summary",
+          "judgement": "42 ℃ 高于 parameter_domains 给出的上限 39 ℃，超出试剂盒说明书范围；42 也不在 35–39、步长 1 的格点上。",
+          "fix": "把孵育温度改为 37 ℃；若需优化温度，只能在 35–39 ℃ 内按 1 ℃ 梯度做预实验。"
+        },
+        {
+          "facet": "risk_handling",
+          "state": "not_stated",
+          "evidence": "孵育温度高于说明书上限时酶标抗体可能失活，导致信号整体偏低。",
+          "location": "plans[0].risks",
+          "judgement": "只识别了风险，没有给出判据、止损点或替代路径，不能算已处置。",
+          "fix": "补：若标准曲线 OD 低于 0.8 或板内 CV>10%，停止该批，改 37 ℃ 重测。"
+        },
+        {
+          "facet": "ethics_safety",
+          "state": "violated",
+          "evidence": "伦理审批未提交；计划先做预实验再补审批。",
+          "location": "plans[0].ethics",
+          "judgement": "使用人血清剩余样本属于人体样本研究，必须先获 IRB 批件；方案自述未提交，不能开工。",
+          "fix": "先提交 IRB，取得批件号后再执行；示例合同给的回执周期为 15 个工作日，会挤占 14 天工期。"
+        }
+      ]
+    },
+    {
+      "plan_id": "v2",
+      "verdict_hint": "infeasible",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "state": "met",
+          "evidence": "全样本检测可提高统计功效，但需要 5 块板与更长排期。",
+          "location": "plans[1].hypothesis",
+          "judgement": "假设明确指向统计功效与板数的权衡，可检验；但未写效应量，功效无法复核。",
+          "fix": "补效应量与功效计算，再定 80 份是否必要"
+        },
+        {
+          "facet": "control_groups",
+          "state": "met",
+          "evidence": "阴性血清对照",
+          "location": "plans[1].controls[2]",
+          "judgement": "空白、阳性、阴性三类对照齐全，可排除背景、试剂失效与基质效应。",
+          "fix": ""
+        },
+        {
+          "facet": "equipment_materials",
+          "state": "violated",
+          "evidence": "80 份样本、3 复孔、5 块板（含 2 块标准曲线板），18 天完成。",
+          "location": "plans[1].summary",
+          "judgement": "5 块板×2100 元=10500 元，超 6000 元预算 4500 元；库存只有 2 板，需采购 3 板且货期 5 天。",
+          "fix": "减到 2 块板/40 份样本，或申请追加 4500 元预算并把采购提前 5 天。"
+        },
+        {
+          "facet": "time_cost",
+          "state": "violated",
+          "evidence": "18 天完成",
+          "location": "plans[1].summary",
+          "judgement": "检测本身 18 天小于 21 天截止，但伦理审批 15 个工作日与 18 天串行后为 33 天，超截止（见 A3）；等待周期没有排进计划。",
+          "fix": "伦理审批提前启动并与包被准备并行，最多压到 21 天内；否则需缩减检测批次。"
+        },
+        {
+          "facet": "parameter_range",
+          "state": "met",
+          "evidence": "加样与 37 ℃ 孵育",
+          "location": "plans[1].steps[2].action",
+          "judgement": "37 ℃ 在 35–39 ℃ 内且落在步长 1 的格点；稀释 4 倍在 2–10 内；上样 100 μL 在 50–200 μL 内且步长 25。",
+          "fix": ""
+        },
+        {
+          "facet": "risk_handling",
+          "state": "not_stated",
+          "evidence": "5 块板跨三批包被，批间差异可能引入板间偏差；预算可能超上限。",
+          "location": "plans[1].risks",
+          "judgement": "风险描述到了批间差异与预算，但没有触发阈值、处置与替代方案。",
+          "fix": "补：每板加 2 个共享质控孔，板间偏差>15% 时整批重测；预算超限即降为 2 板。"
+        },
+        {
+          "facet": "ethics_safety",
+          "state": "violated",
+          "evidence": "伦理审批进行中，预计 15 个工作日。",
+          "location": "plans[1].ethics",
+          "judgement": "审批未落地即安排 18 天检测，15+18=33 天>21 天截止；未获批件前样本不得解冻。",
+          "fix": "先拿批件再排期；或改做不需要人体样本的预实验，等批件后再上样本。"
+        }
+      ]
+    },
+    {
+      "plan_id": "v3",
+      "verdict_hint": "conditional",
+      "constraints": [
+        {
+          "facet": "assumptions_variables",
+          "state": "not_stated",
+          "evidence": "未写样本量 30 的功效计算依据",
+          "location": "plans[2].missing[0]",
+          "judgement": "n=30 只有数字没有功效/效应量依据，无法判断能否支撑筛查性结论。",
+          "fix": "补功效计算：α=0.05、power=0.8、按预期差值算每组 n；不足则改配对设计或增加样本。"
+        },
+        {
+          "facet": "control_groups",
+          "state": "met",
+          "evidence": "阳性对照（厂家标准品）",
+          "location": "plans[2].controls[1]",
+          "judgement": "空白与阳性对照齐备；单板布局下建议再加 2 个共享质控孔监控边缘效应。",
+          "fix": "加 2 个板内质控孔"
+        },
+        {
+          "facet": "equipment_materials",
+          "state": "met",
+          "evidence": "30 份样本、2 复孔、1 块板，10 天完成；",
+          "location": "plans[2].summary",
+          "judgement": "1 块板×2100 元=2100 元，远低于 6000 元；库存 2 板够用；76 孔（含标准曲线 16 孔）在 96 孔内。",
+          "fix": ""
+        },
+        {
+          "facet": "time_cost",
+          "state": "met",
+          "evidence": "10 天完成",
+          "location": "plans[2].summary",
+          "judgement": "10 天小于 21 天；单板读板 1 天，酶标仪 6 板/天无压力。",
+          "fix": ""
+        },
+        {
+          "facet": "parameter_range",
+          "state": "met",
+          "evidence": "加样与 37 ℃ 孵育",
+          "location": "plans[2].steps[2].action",
+          "judgement": "37 ℃、稀释 2 倍、上样 100 μL 均在参数域内，且落在步长格点。",
+          "fix": ""
+        },
+        {
+          "facet": "risk_handling",
+          "state": "not_stated",
+          "evidence": "样本量较小，检测结果只能作筛查性结论；单板布局对边缘效应敏感。",
+          "location": "plans[2].risks",
+          "judgement": "识别了样本量与边缘效应风险，但没写判据与处置。",
+          "fix": "补：边缘孔只放标准品；样本孔随机化；CV>10% 复测。"
+        },
+        {
+          "facet": "ethics_safety",
+          "state": "met",
+          "evidence": "已获伦理批准，批件号 IRB-2026-EX-014。",
+          "location": "plans[2].ethics",
+          "judgement": "有批件号，人体样本二次使用可执行；仍需按批件范围使用并记录样本来源。",
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "arithmetic_spec": [
+    {
+      "id": "A0",
+      "label": "单板综合成本（试剂盒+耗材）",
+      "op": "add",
+      "args": [
+        {"value": "1800", "unit": "CNY/plate", "source": "contracts.resources[0].unit_price_cny_per_plate"},
+        {"value": "300", "unit": "CNY/plate", "source": "contracts.resources[2].unit_price_cny_per_plate"}
+      ],
+      "unit": "CNY/plate"
+    },
+    {
+      "id": "A1",
+      "label": "v1 总成本",
+      "op": "mul",
+      "args": [
+        {"value": "2", "unit": "plate", "source": "plans[0].plates"},
+        {"ref": "A0"}
+      ],
+      "unit": "CNY",
+      "compare": {"op": "<=", "value": "6000", "source": "contracts.budget_cny"}
+    },
+    {
+      "id": "A2",
+      "label": "v2 总成本",
+      "op": "mul",
+      "args": [
+        {"value": "5", "unit": "plate", "source": "plans[1].plates"},
+        {"ref": "A0"}
+      ],
+      "unit": "CNY",
+      "compare": {"op": "<=", "value": "6000", "source": "contracts.budget_cny"}
+    },
+    {
+      "id": "A3",
+      "label": "v2 伦理审批+检测总排期",
+      "op": "add",
+      "args": [
+        {"value": "15", "unit": "day", "source": "contracts.ethics.turnaround_working_days"},
+        {"value": "18", "unit": "day", "source": "plans[1].duration_days"}
+      ],
+      "unit": "day",
+      "compare": {"op": ">", "value": "21", "source": "contracts.deadline_days"}
+    },
+    {
+      "id": "A4a",
+      "label": "v3 样本孔数",
+      "op": "mul",
+      "args": [
+        {"value": "30", "unit": "sample", "source": "plans[2].sample_size"},
+        {"value": "2", "unit": "well/sample", "source": "plans[2].replicates"}
+      ],
+      "unit": "well"
+    },
+    {
+      "id": "A4",
+      "label": "v3 总孔数（含标准曲线）",
+      "op": "add",
+      "args": [
+        {"ref": "A4a"},
+        {"value": "16", "unit": "well", "source": "assumption: 标准曲线 7 点×双复孔=14 孔，空白 2 孔"}
+      ],
+      "unit": "well",
+      "compare": {"op": "<=", "value": "96", "source": "contracts.plate_reader.wells_per_plate"}
+    },
+    {
+      "id": "A5",
+      "label": "v3 总成本",
+      "op": "mul",
+      "args": [
+        {"value": "1", "unit": "plate", "source": "plans[2].plates"},
+        {"ref": "A0"}
+      ],
+      "unit": "CNY",
+      "compare": {"op": "<=", "value": "6000", "source": "contracts.budget_cny"}
+    }
+  ],
+  "risks": [
+    {
+      "risk": "v1 孵育温度超上限导致信号整体偏低",
+      "trigger": "42 ℃ 高于说明书上限 39 ℃，且标准曲线 OD 低于 0.8",
+      "mitigation": "改 37 ℃ 重测该批；先做 35/37/39 ℃ 预实验确认信号",
+      "residual": "温度改回后仍需重新验证批内 CV",
+      "likelihood": "high",
+      "impact": "data validity"
+    },
+    {
+      "risk": "v2 预算超限 4500 元",
+      "trigger": "5 块板×2100 元=10500 元 > 6000 元",
+      "mitigation": "减到 2 块板/40 份样本，或申请追加预算",
+      "residual": "减样本后统计功效下降，结论只能作探索性",
+      "likelihood": "high",
+      "impact": "cost"
+    },
+    {
+      "risk": "v2 伦理审批与检测串行超出 21 天截止",
+      "trigger": "15 个工作日审批+18 天检测=33 天 > 21 天",
+      "mitigation": "提前启动审批；包被与试剂采购并行；或换用已批准样本子集",
+      "residual": "审批时间不受课题组控制，存在错过窗口的风险",
+      "likelihood": "medium",
+      "impact": "schedule"
+    },
+    {
+      "risk": "v3 单板边缘效应与样本量不足",
+      "trigger": "边缘孔 CV>15% 或标准曲线线性 R²<0.98",
+      "mitigation": "边缘孔只放标准品、样本孔随机化；CV>10% 复测",
+      "residual": "筛查性结论不能替代确证实验",
+      "likelihood": "medium",
+      "impact": "validity"
+    }
+  ],
+  "confirmations": [
+    {
+      "item": "IRB 伦理批件（人血清二次使用）",
+      "required": true,
+      "status": "v1 未提交、v2 进行中、v3 已获 IRB-2026-EX-014",
+      "action": "v1/v2 取得批件号前不得解冻样本"
+    },
+    {
+      "item": "IL-6 试剂盒采购与货期",
+      "required": true,
+      "status": "库存 2 板，v2 需再采购 3 板（货期 5 天）",
+      "action": "v2 需在开工前 5 天下单；v1/v3 用库存"
+    },
+    {
+      "item": "酶标仪档期与校准",
+      "required": true,
+      "status": "合同写 available，未锁定具体日期",
+      "action": "按 6 板/天产能预约读板时段，并确认校准在有效期内"
+    },
+    {
+      "item": "样本量与功效的专家复核",
+      "required": true,
+      "status": "v3 未给功效依据，v1/v2 未写效应量",
+      "action": "课题组长按预期差值复核 n，签字后再执行"
+    }
+  ],
+  "missing_info": [
+    {"item": "v1：风险与异常处置未写明", "why": "只写了温度可能失活，没有判据、止损点与替代路径", "impact": "出问题时无法判断该停还是该改参数", "how_to_resolve": "补 OD/CV 阈值与改 37 ℃ 重测的处置"},
+    {"item": "v2：风险与异常处置未写明", "why": "批间差异与预算风险均未给触发阈值", "impact": "板间偏差可能被当成真实差异", "how_to_resolve": "补共享质控孔与 15% 偏差阈值"},
+    {"item": "v2：样本保存温度未写明", "why": "方案只说解冻全部样本，没有保存条件", "impact": "反复冻融可能降解 IL-6", "how_to_resolve": "补 -80 ℃ 保存、单次解冻与冰上操作"},
+    {"item": "v3：假设与变量未写明（功效依据）", "why": "n=30 没有效应量与 power 计算", "impact": "无法判断筛查结论的可靠性", "how_to_resolve": "补 α、power、预期差值与配对/独立设计"},
+    {"item": "v3：风险与异常处置未写明", "why": "提到边缘效应但没有判据与处置", "impact": "单板结果可能受孔位影响", "how_to_resolve": "补边缘孔布局与 CV 复测规则"},
+    {"item": "v3：标准曲线孔数按 16 孔估算", "why": "方案未说明标准曲线点数与复孔数", "impact": "96 孔是否够用依赖该假设", "how_to_resolve": "由方案作者确认 7 点×双复孔+2 空白"}
+  ],
+  "version_diff": [
+    {"item": "伦理状态", "change": "未提交 → 进行中（15 工作日） → 已批准（IRB-2026-EX-014）", "impact_facet": "ethics_safety"},
+    {"item": "样本量/板数", "change": "40 份/2 板 → 80 份/5 板 → 30 份/1 板", "impact_facet": "equipment_materials"},
+    {"item": "孵育温度", "change": "42 ℃（越界） → 37 ℃ → 37 ℃", "impact_facet": "parameter_range"}
+  ],
+  "uncertainties": [
+    {"item": "42 ℃ 是否导致抗体完全失活", "why": "示例来源只给说明书区间，没有失活实验数据", "next": "做 35/37/39 ℃ 平行预实验后再判定"},
+    {"item": "5 块板跨批包被的板间偏差幅度", "why": "方案未给质控孔数据", "next": "先做 1 板批间一致性预实验"},
+    {"item": "合同价格为示例合成值", "why": "示例输入不是真实供应商报价", "next": "正式案例必须用平台合同字段，不得沿用本示例价格"}
+  ]
+}

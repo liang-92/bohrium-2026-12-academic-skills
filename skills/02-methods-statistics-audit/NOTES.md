@@ -1,0 +1,48 @@
+# 自测记录与已知风险
+
+## 精度实测（v1.2.0）
+
+两组互补材料，都跑同一套规则：
+
+| 材料 | 内容 | 结果 |
+|---|---|---|
+| 干净稿 `.tmp/clean02` | 双盲 RCT，有功效分析（62/组）、入组 64/组共 128、ANOVA + Holm、效应量带 95% CI、精确 p、多重插补 + 完整案例敏感性分析、局限性明写不可推断因果 | **0 条**（误报） |
+| 缺陷稿 `examples/example_case.json` | 10 处植入缺陷（CI 与 p 矛盾、三组两两 t、n 三处互斥、48.3% 分母错、横断面因果结论、无效应量、缺失值未报、切点无依据、只报阈值 p、样本量无依据） | **11 条**，植入项全部命中；critical 1 / major 7 / minor 2 / info 1 |
+
+clean02 第一版曾报 1 条（把 128 = 2 × 64 判成"n 不一致"），改为样本量角色化判定后归零——这条是真实误报，已进 `references/severity.md` 的守卫清单。
+
+## 本地自测（Windows, Python 3.13）
+
+1. 真实 PDF 分块：`BUCT R01-C01 paper.pdf` → 17 blocks / 9 sections，双页跨页不串段。
+2. 缺陷样例：`examples/example_case.json` → 4 blocks，规则命中 7 条：
+   - CI 跨 0 与 p<0.05 矛盾（R01）
+   - 三组两两 t 检验未校正（R02）
+   - n 在摘要/结果不一致（R03，含 3 处 related）
+   - 48.3% (n=50) 与分母 120 不符（R04）
+   - 横断面因果措辞（R05）
+   - 缺失值处理未报告（R06）
+   - 样本量无依据（R07）
+3. 合并 + 自检：11 findings（规则 7 + 模型 4，跨面合并后），`selfcheck.py` exit 0。
+4. docx 输入：`python-docx` 不可用时用 stdlib（zipfile + xml）读 `word/document.xml`，已用 `.tmp/docxcase` 验证块数与段落数一致。
+5. 评分类文件过滤：`rubric.md`、`task.md`、`expected*.json` 一律跳过，避免把评分标准当稿件审（BUCT 测试集上曾因此把块数从 17 抬到 26）。
+6. 契约健壮性（`test_contract.py`）：把 required_fields 换成 `case_id/status/review_report/sources/notes/main_result` 后跑全流程，6 个字段全部非空，`field_status` 记录 9 条映射。**这一测当场抓到一个真实缺陷**：原实现严格只输出 required_fields，导致 `evidence`/`uncertainty`/`change_log` 被丢掉，自检直接判 `缺少顶层字段`；已改为"契约字段优先、审计三件套恒保留"。
+7. 若本地保存的是旧版 `examples/example_result.json`，重跑 `compose.py` 即可刷新（现含 `state_summary`、`field_status`）。
+
+## 待验项（上平台前）
+
+- 正式案例的 `output_contract` 字段名未见过，`compose.py` 已按 `required_fields` 动态映射；若出现未知字段名会映射为 `main_result` 并在 `field_status` 记录。
+- 大赛案例若为多篇稿件或带补充材料，`discover_documents` 会把所有长文本合并索引；`sources` 会列出全部来源，需在 `review_scope` 写清审了哪几篇。
+- 扫描版 PDF 依赖 `pdf-text-tool`；无该工具时 status 会降为 `partial/unable`，不会假装审完。
+
+## 已知风险
+
+1. 中文稿的统计表达（如"差异有统计学意义（P<0.05）"）覆盖度低于英文，规则可能漏报；已在 SKILL.md 要求模型补查。
+2. 表格被解析为纯文本时，行列关系丢失，百分比规则可能误判分母；`compose.py` 会把相关条目保留但 `confidence` 降为 0.75。
+3. 摘要与正文冲突时规则只报"不一致"，不判断哪个对；需要作者确认，已写入 `uncertainty` 模板。
+
+## 已修缺陷（本轮实测发现）
+
+1. 均值/SD 识别漏检：只认 `30.5 ± 2.3`，漏 `mean of 30.5 (SD 2.3, n=40)`、`30.5 (SD 2.3)`、`M = 30.5, SD = 2.3`，会让 S9（效应量/CI 缺失）在已报离散度的段落上误报。已扩成四条替代分支并兼容尾部 `, n=40`；单段测试由 0 命中变为 1 命中，示例 `mean_sd` 统计同步为 1。
+2. `--case` 直接给 `.pdf/.txt/.md/.docx` 时 `json.loads` 抛 `JSONDecodeError` 整条命令崩掉。已加单文档直投分支（内部包成最小 `case.json` 再走同一管线），PDF 与 txt 两种入口实测均能出 `blocks`。
+3. 只拿 `examples/example_result.json` 单跑 `selfcheck.py` 时，因默认 `--index /app/work/index.json` 不存在直接 `FileNotFoundError`，评审按文档试跑会以为是坏包。已改为索引缺失时降级为结构自检（`warnings` 里写明"索引不可用…跳过引句回查"，`ok` 仍可为 true）；带索引时引句回查照旧生效——伪造引句实测仍判 `F001 引句无法在原文回查`、exit 1。
+

@@ -1,0 +1,41 @@
+# 自测记录与已知风险
+
+## v1.2.0 变更
+
+1. 主张台账兜底：`claims_seed.py` 按断言动词抽候选主张，带 pid / 章节 / 强度档 / 段落内证据，`seeded=true`；`compose.py` 在 `agent_findings.json` 没给 `claims` 时自动接管，避免交白卷。
+2. 强度四档统一为 descriptive / associative / causal / absolute（原来有 speculative，与"越级"判定口径不一致）；示例台账 5 条已按四档重标。
+3. 跨 facet 主题去重收紧：主题词表从"校正 / p 值 / table"这类宽词换成"多重比较 / 两两 / 精确 p / 图表编号"这类专指词。原口径把"未校正混杂"与"多组两两 t 检验"并成一条，丢掉一个独立缺陷；改后示例从 10 条回到 11 条。
+4. `selfcheck.py` 增加台账校验：`strength` 必须落在四档、`support` 合法、`seeded` 却标 `direct` 会告警、台账少于 3 条会告警。
+
+## 本地自测（Windows, Python 3.13）
+
+1. 缺陷样例 `examples/example_case.json` → 6 blocks / 6 sections，规则命中 6 条：
+   - 观察性设计使用 all patients / demonstrates（L1，2 条）
+   - 引用 [7] 超出参考文献最大 [4]（L2）
+   - 引言承诺（剂量优化、12 个月安全、复发率比较）在结果中无交付（L3，命中率 15%）
+   - 摘要 0.04 / 57% 在结果中无对应（L4）
+2. 合并模型结论后 10 findings：critical 1 / major 6 / minor 3，`selfcheck.py` exit 0（problems 0 / warnings 0）。
+3. 去重策略回归：规则 major 与模型 critical 同句时，保留 critical（已验证 F001）；规则 major 与模型 major 同句时按文本信息量择优，另一处进 `related_locations`。
+4. claims_seed 在示例稿上抽 3 条（该稿只有短摘要 + 讨论两段），模型版台账 5 条，两者一致的是 3 条核心断言。
+5. 契约健壮性（`test_contract.py`）：required_fields 换成 `case_id/status/review_report/sources/notes/main_result` 后，6 个字段全部非空，`field_status` 记 9 条映射。这一测抓到真实缺陷：原实现只输出 required_fields，`evidence`/`uncertainty`/`change_log` 被丢掉 → 自检报"缺少顶层字段"；已改为契约字段优先、审计三件套恒保留。
+6. 兜底路径：删掉 `agent_findings.json` 里的 `claims` 后重跑，`compose.py` 自动改用 `claims_seed.json`，`claims` 非空、自检不告警。
+
+## 待验项
+
+- 正式案例契约字段名未见过；`compose.py` 按 `required_fields` 映射，未知字段名会落到 `main_result` 并在 `field_status` 记录（待补）。
+- 多篇稿件合并索引时，`claims` 需按篇标注来源，SKILL.md 已要求 `review_scope` 写清。
+- 扫描版 PDF 依赖平台 `pdf-text-tool`；无文字层时降为 `partial/unable`。
+
+## 已知风险
+
+1. L3 承诺交付用关键词重合率判断（阈值 34%），同义改写可能漏报或误报；最终由模型复核，规则条只当提示。
+2. L5 模态一致性只在"摘要强断言 + 讨论出现弱化"时触发，反向（摘要弱、讨论强）未覆盖，需模型补查。
+3. 图表编号规则在没有任何表题时跳过（避免把正文表引用误判为缺失），因此"表 2 不存在"这类要靠模型发现。
+
+## 已修缺陷（本轮实测发现）
+
+1. 均值/SD 识别漏检：与 02 同源的 `audit_core.mean_sd` 只认 `30.5 ± 2.3`，漏 `mean of 30.5 (SD 2.3, n=40)`、`30.5 (SD 2.3)`、`M = 30.5, SD = 2.3`，会让"效应量/CI 缺失"类规则在已报离散度的段落上误报。已扩成四条替代分支并兼容尾部 `, n=40`。
+2. `--case` 直接给 `.pdf/.txt/.md/.docx` 时 `json.loads` 抛 `JSONDecodeError`。已加单文档直投分支（内部包成最小 `case.json`），PDF 入口实测出 5 blocks / 3 sections。
+3. 只拿 `examples/example_result.json` 单跑 `selfcheck.py` 时，默认 `--index /app/work/index.json` 不存在会 `FileNotFoundError`（且返回统计里再取一次 `index["blocks"]` 会二次崩）。已改为索引缺失时降级为结构自检并在 `warnings` 说明；带索引时引句回查照旧，伪造引句实测仍报 `problems` 非空。
+
+

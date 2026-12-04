@@ -1,0 +1,145 @@
+# grounded-manuscript-writer
+
+把输入材料写成一篇能逐条回查的学术论文：先建材料索引，再定论证骨架，最后成稿并做事实核验。面向原创研究论文、期刊/会议初稿、课程论文、研究报告与已有草稿的补全改写。
+
+## 安装
+
+```bash
+cp -r grounded-manuscript-writer /skills/weekly-skill
+```
+
+目录内已含 `SKILL.md`、`scripts/`、`references/`、`examples/`，无第三方依赖。
+
+## 三步跑通
+
+```bash
+SKILL=/skills/weekly-skill
+python3 "$SKILL/scripts/run.py" --input /input --work /app/work --out /app/output
+# 第一次会打印 NEED_MANUSCRIPT，并生成 work/writing-plan.md
+# 把论文写成 work/manuscript.md（推荐）或 work/manuscript.json，再跑一次即完成
+```
+
+`work/manuscript.md` 用 `##` 分节即可，`run.py` 会自动调用 `md2json.py` 转成结构、拆参考文献、抽限制句，并生成 claim/evidence。也可单独跑：
+
+```bash
+python3 "$SKILL/scripts/md2json.py" --work /app/work --argument auto
+```
+
+也可以分步执行：
+
+```bash
+python3 "$SKILL/scripts/material_index.py" --input /input --work /app/work --out /app/output
+python3 "$SKILL/scripts/outline.py" --input /input --work /app/work
+# 写 work/manuscript.json 与 work/argument.json
+python3 "$SKILL/scripts/draft_check.py" --work /app/work --out /app/work/fact_check.json
+python3 "$SKILL/scripts/refstyle.py" --input /input --work /app/work --style auto
+python3 "$SKILL/scripts/assemble.py" --case /input/case.json --work /app/work --out /app/output
+python3 "$SKILL/scripts/selfcheck.py" --result /app/output/result.json
+```
+
+`selfcheck` exit 0 表示 28 项断言全过。`draft_check` 的 `all_pass=false` 时，`assemble` 自动把状态降为 `partial`，不会假装成功。
+
+## 输入
+
+- `/input/case.json`：案例元信息，可能含 `output_contract.fields`。
+- `/input/task.md`：章节、字数、引用制、语言、伦理要求。
+- `/input/materials/`：方案、数据表、文献、图注、草稿，递归扫描。
+
+不假设目录结构；`.txt .md .csv .tsv .json .yaml .yml .html .xml` 直接读。PDF 依次尝试
+`pdftotext`、`pypdf`/`PyPDF2`、`pymupdf`/`fitz`、`pdfminer`，都没有或没有文本层时按缺失处理并写入
+`warnings`；DOCX 用 zip+XML 读，不依赖 python-docx。
+
+## 输出
+
+`/app/output/result.json` 的必备字段：
+
+```text
+case_id, status, status_reason
+result.manuscript {title, abstract, sections[], figures[], tables[], references[], limitations[]}
+result.argument_map[] {claim_id, claim, section, status, support}
+result.evidence[] {claim, value, location, quote}
+result.fact_check {checks, issues, counts, all_pass}
+result.limitations[]
+result.references_formatted[], result.references_style   # 引用格式任务时附带
+uncertainties[], checks, contract_coverage, output_contract, provenance, EXAMPLE
+```
+
+同时写 `manuscript.md`、`fact-check.md`、`review.md`（章节字数、论证覆盖、引用矩阵、数值出处）
+与 `references.md`（重排后的文献表），方便人复核。
+
+## 核验覆盖
+
+30+ 条 issue code，分 critical / major / minor：
+
+- 结构：缺节、空节、顺序、标题、摘要长度、摘要数值不在正文。
+- 引用：悬空引用、未被引用条目、重复 id、编号不连续、字段缺失、DOI 不在材料、题名无出处。
+- 格式：换引文样式后字段丢失（`reference_field_lost`）；`α=0.05`、`95% CI` 等约定常数不算"无出处数值"。
+- 图表：悬空引用、未被引用、编号不连续、图注缺失。
+- 数值：不在材料、近似但不相等、单位无出处、结果数值无 evidence。
+- 论证：claim 字段缺失、supported 无 support、计划写成已完成。
+- 质量：局限套话、伦理缺失、字数超限/不足。
+- 风格（建议性）：中式英语、套话、模糊限定、超长句、同段重复。
+
+完整表见 `references/fact-check-rules.md`。
+
+## 设计要点
+
+1. **材料索引先于写作**：每个数值、单位、DOI、图注、标题行都带 `rel:line`；`number_index` 用 Decimal 归一，`42.0` 与 `42` 视为同一值。
+2. **论证骨架先于句子**：6 个节点（problem/gap/method/result/significance/limitation）+ claim/evidence 双表，避免“先写漂亮话再找证据”。
+3. **契约逐字镜像**：`case.json` 声明的字段名通过别名与点路径映射；映射不到写 `null` 并降级，不交空结果。
+4. **四态明确**：`success / partial / cannot_determine / refused`；材料不足时保留索引与骨架，不臆造正文。
+5. **确定性脚本**：全部标准库文本处理，不调用模型、不联网，运行预算可控。
+6. **形状先容错再评判**：稿件字段写成字符串/`null`、参考文献写成一行，都先被 `common.normalize_manuscript` 塑成文档类型，再由规则判对错——不会因为 JSON 形状直接崩在异常上。
+
+## 示例
+
+`examples/` 是 EXAMPLE-C11 全链路演示，含案例、任务、材料、成稿、论证、结果快照。复现命令与期望输出见 `examples/README.md`。示例中所有文献、批号、数值均为合成演示数据，`example_result.json` 标 `EXAMPLE: true`，不得当作真实研究引用。
+
+## 自测
+
+```bash
+python3 scripts/draft_check.py --selftest
+# PASS ×11，exit 0
+python3 scripts/style_lint.py --selftest
+# PASS ×3，exit 0
+python3 scripts/refstyle.py --selftest
+# PASS ×4（GB/T 7714 / APA / Vancouver / MLA），exit 0
+
+python3 scripts/selfcheck.py --result examples/example_result.json \
+  --case examples/case_article.json --materials examples/example_materials.json
+# SUMMARY pass=28 fail=0，exit 0
+
+python3 scripts/selfcheck.py --selftest
+# SELFTEST pass=15 fail=0，exit 0
+```
+
+`selfcheck.py --selftest` 起四个临时工程端到端跑 `run.py`：Markdown 快车道（含
+`result.manuscript.title`/`review` 这类点路径契约）、空输入、`work/manuscript.json`
+是坏 JSON 的情况、以及双语任务（`title_en`/`abstract_en`/`glossary` 必须原样出现在结果里）。
+它断言的是终态而不是"没崩"：该 success 的必须 success 且自检 28 项全过，
+坏 JSON 必须打印 `BAD_MANUSCRIPT` 并停在可修复的状态。
+
+反例覆盖：缺节、悬空引用、悬空图引用、数值无出处、计划写成已完成。
+
+## 边界
+
+- 不做统计重算，只核对材料数值与单位。
+- 不做文献检索，只用材料条目；没有就写“证据有限”，不造引用。
+- 不做图表渲染，只写图注与正文引用。
+- 规则守卫不等于同行评审；期刊格式细节需人工复核。
+- 示例不是真实研究，不能用于临床、政策或商业决策。
+
+## 文件清单
+
+```text
+SKILL.md
+README.md
+NOTES.md
+GITHUB_URL.txt
+references/{material-map,argument-skeleton,fact-check-rules,output-contract,writing-playbook,style-guide}.md
+scripts/{common,material_index,outline,md2json,draft_check,style_lint,refstyle,assemble,selfcheck,run}.py
+examples/{case_article.json,task.md,manuscript.json,argument.json,README.md,
+          example_result.json,example_materials.json,example_fact_check.json,
+          example_outline.json,example_writing_plan.md,example_review.md,
+          example_references.md,example_manuscript.md,materials/*}
+```

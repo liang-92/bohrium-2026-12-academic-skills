@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "note": "FICTIONAL EXAMPLE MANIFEST. DOI prefixes 10.0000/example.* are deliberately non-resolvable placeholders.",
+  "materials": [
+    {
+      "source_id": "primary",
+      "doi": "10.0000/example.primary",
+      "title": "Zinc-Rich Epoxy Primer on AA2024: A Synthetic Demonstrator",
+      "authors": ["Example Author A", "Example Author B"],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "license": "CC0-1.0 (synthetic example)"
+    },
+    {
+      "source_id": "secondary",
+      "doi": "10.0000/example.secondary",
+      "title": "Chromate-Free Epoxy Primers on Steel: A Second Synthetic Demonstrator",
+      "authors": ["Example Author C"],
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+      "license": "CC0-1.0 (synthetic example)"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+ "query_id": "Q1",
+ "query": "TI:\"stable perovskite nanocrystals\"",
+ "source": "crossref",
+ "message": {
+  "total-results": 7,
+  "items": [
+   {
+    "DOI": "10.0000/ex.2015.001",
+    "title": [
+     "Nanocrystals of cesium lead halide perovskites: bright emission with wide color gamut"
+    ],
+    "author": [
+     {
+      "family": "Protesescu",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "container-title": [
+     "Nano Letters"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2016.002",
+    "title": [
+     "Quantum dot light-emitting diodes based on inorganic perovskite cesium lead halides"
+    ],
+    "author": [
+     {
+      "family": "Swarnkar",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "container-title": [
+     "Science"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2014.003",
+    "title": [
+     "Nontemplate synthesis of CH3NH3PbBr3 perovskite nanoparticles"
+    ],
+    "author": [
+     {
+      "family": "Schmidt",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2014
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of the American Chemical Society"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2014.005",
+    "title": [
+     "Electron-hole diffusion lengths exceeding one micrometer in an organometal trihalide perovskite absorber"
+    ],
+    "author": [
+     {
+      "family": "Stranks",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2014
+      ]
+     ]
+    },
+    "container-title": [
+     "Science"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.019",
+    "title": [
+     "Stability of perovskite nanocrystals under continuous illumination"
+    ],
+    "author": [
+     {
+      "family": "Gao",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Solar RRL"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2020.901.00",
+    "title": [
+     "Perovskite solar cells: a concise review"
+    ],
+    "author": [
+     {
+      "family": "Green"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "container-title": [
+     "Energy Reviews"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.902.01",
+    "title": [
+     "Halide perovskite light-emitting diodes for displays"
+    ],
+    "author": [
+     {
+      "family": "Cho"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Display Technology"
+    ],
+    "type": "journal-article"
+   }
+  ]
+ }
+}

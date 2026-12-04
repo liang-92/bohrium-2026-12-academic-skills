@@ -1,0 +1,39 @@
+% literature knowledge graph — EXAMPLE-KG-01
+graph LR
+  N1["zinc-rich epoxy primer<br/><i>Method · PRI-P01</i>"]
+  N2["zinc dust filler (80 wt%)<br/><i>Material · PRI-P01</i>"]
+  N3["salt-spray exposure (720 h)<br/><i>Experiment · PRI-P01</i>"]
+  N4["barrier resistance<br/><i>Metric · PRI-P01</i>"]
+  N5["no blistering at 720 h (AA2024)<br/><i>Finding · PRI-P01</i>"]
+  N6["single substrate alloy (AA2024)<br/><i>Limitation · PRI-P04</i>"]
+  N7["electrochemical impedance spectroscopy (EIS)<br/><i>Method · PRI-P02</i>"]
+  N8["chromate-free epoxy primer<br/><i>Method · SEC-Q01</i>"]
+  N9["zinc particles (60 wt%)<br/><i>Material · SEC-Q02</i>"]
+  N10["EIS barrier-resistance measurement (720 h)<br/><i>Experiment · SEC-Q02</i>"]
+  N11["barrier resistance<br/><i>Metric · SEC-Q01</i>"]
+  N12["corrosion current density<br/><i>Metric · SEC-Q03</i>"]
+  N13["0.8 GPa cm barrier resistance, below zinc-rich primer<br/><i>Finding · SEC-Q03</i>"]
+  N14["blistering after 480 h (steel Q235)<br/><i>Finding · SEC-Q04</i>"]
+  N15["chromate additive<br/><i>Material · SEC-Q01</i>"]
+  N16["anodic corrosion of steel<br/><i>Problem · SEC-Q01</i>"]
+  N17["62% lower corrosion current density<br/><i>Finding · SEC-Q03</i>"]
+  N18["AA2024 aluminium panels<br/><i>Material · PRI-P02</i>"]
+  N19["barrier resistance fell from 2.0 to 1.2 GPa cm (720 h)<br/><i>Finding · PRI-P03</i>"]
+  N20["corrosion onset delayed about 300 h at 80 wt% zinc<br/><i>Finding · PRI-P03</i>"]
+  N21["barrier resistance 1.2 GPa cm at 720 h (AA2024)<br/><i>Finding · PRI-P01</i>"]
+  N22["salt-spray exposure (480 h, Q235)<br/><i>Experiment · SEC-Q04</i>"]
+  N1 -->|uses| N2
+  N3 -->|evaluates| N1
+  N7 -->|measures| N4
+  N6 -->|limits| N1
+  N3 -->|reports| N5
+  N8 -->|uses| N9
+  N10 -->|measures| N11
+  N13 -->|reports_value_of| N11
+  N22 -->|reports| N14
+  N15 -->|inhibits| N16
+  N17 -->|reports_value_of| N12
+  N3 -->|evaluates| N18
+  N19 -->|reports_value_of| N4
+  N3 -->|reports| N20
+  N21 -->|reports_value_of| N4

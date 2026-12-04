@@ -1,0 +1,17 @@
+{
+  "case_id": "C02",
+  "case_type": "c02_build",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "scope": "微孔与介孔碳材料、沸石、金属有机框架的氮吸附表征术语",
+  "quantity_target": 6,
+  "network": "offline",
+  "brief": "brief.json",
+  "sources": "sources.json",
+  "materials": [
+    "source-cards/S01.md",
+    "source-cards/S02.md",
+    "source-cards/S03.md",
+    "source-cards/S04.md"
+  ],
+  "note": "本目录全部来源卡为合成示例材料，不是真实文献；仅用于演示流程。"
+}

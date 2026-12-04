@@ -1,0 +1,14 @@
+{
+ "case_id": "EXAMPLE-C01",
+ "title": "示例案例：讨论稿冗余防御清理",
+ "language": "zh",
+ "materials": {
+  "draft": "draft.md",
+  "research_record": "research_record.md",
+  "edit_requirements": "edit_requirements.md"
+ },
+ "output_contract": {
+  "fields": ["case_id", "status", "status_reason", "result.text", "edits",
+             "kept", "conservation", "uncertainties", "checks"]
+ }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "source_id": "S01",
+    "title": "合成示例来源卡一：氮吸附等温线与比表面积",
+    "authors": "示例作者",
+    "year": 2024,
+    "venue": "合成示例材料（非真实文献）",
+    "doi": "10.0000/example.s01",
+    "file": "source-cards/S01.md",
+    "access": "read",
+    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+  },
+  {
+    "source_id": "S02",
+    "title": "合成示例来源卡二：等温线类型与孔径分布",
+    "authors": "示例作者",
+    "year": 2024,
+    "venue": "合成示例材料（非真实文献）",
+    "doi": "10.0000/example.s02",
+    "file": "source-cards/S02.md",
+    "access": "read",
+    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+  },
+  {
+    "source_id": "S03",
+    "title": "合成示例来源卡三：介孔与回滞环",
+    "authors": "示例作者",
+    "year": 2023,
+    "venue": "合成示例材料（非真实文献）",
+    "doi": "10.0000/example.s03",
+    "file": "source-cards/S03.md",
+    "access": "read",
+    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+  },
+  {
+    "source_id": "S04",
+    "title": "合成示例来源卡四：沸石对照样",
+    "authors": "示例作者",
+    "year": 2022,
+    "venue": "合成示例材料（非真实文献）",
+    "doi": "10.0000/example.s04",
+    "file": "source-cards/S04.md",
+    "access": "read",
+    "note": "合成示例材料，用于演示建表流程（非真实文献）"
+  }
+]

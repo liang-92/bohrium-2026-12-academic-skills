@@ -1,0 +1,13 @@
+{
+  "case_id": "C03",
+  "case_type": "c03_maintain",
+  "domain": "多孔材料的气体吸附与孔结构表征",
+  "quantity_target": 7,
+  "network": "offline",
+  "existing_library": "existing-library.json",
+  "existing_evidence": "existing-evidence.json",
+  "sources": "sources.json",
+  "change_requests": "change-requests.json",
+  "materials": ["source-cards/S01.md", "source-cards/S02.md", "source-cards/S03.md", "source-cards/S04.md"],
+  "note": "旧表与来源卡均为合成示例材料，不是真实文献。"
+}

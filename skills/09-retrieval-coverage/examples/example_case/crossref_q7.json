@@ -1,0 +1,33 @@
+{
+ "query_id": "Q7",
+ "query": "TI:\"Ambient stability of CsPbBr3 nanocrystals: the role of surface ligands\"",
+ "source": "crossref",
+ "message": {
+  "total-results": 1,
+  "items": [
+   {
+    "DOI": "10.0000/ex.2022.014",
+    "title": [
+     "Ambient stability of CsPbBr3 nanocrystals: the role of surface ligands"
+    ],
+    "author": [
+     {
+      "family": "Chen",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "container-title": [
+     "Advanced Functional Materials"
+    ],
+    "type": "journal-article"
+   }
+  ]
+ }
+}

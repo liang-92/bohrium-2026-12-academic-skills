@@ -1,0 +1,179 @@
+# NOTES — 01 文献知识图谱构建
+
+## 设计取舍
+
+1. **脚本只做确定性工作，语义交给 Agent**。`index/seed/align/pack/query` 都不生成实体或关系文本，避免"脚本编造节点"；同时用 `pack` 把契约与证据校验做成硬门槛。
+2. **双绑定校验**：`paragraph_id` 必须存在，`quote` 必须是该段的连续子串（空白规范化后）。只校验"全文出现过"会放过跨段拼接与错绑，故按段校验。
+3. **候选先行**：`seed` 的 6 类候选（缩写、指标、数据集、方法句、数值、局限/冲突）只是提示；SKILL.md 明确"候选不是节点"，防止模型凭词表补造。
+4. **合并默认不合并**：`align` 只列同规范化 label 的跨篇对；`merge` 需定义/材料/条件三条同时一致，`merge` 后另一篇锚点进 `merged_from`，否则 `keep_separate` 写差异。
+5. **冲突不压平**：相反结论保留两条边，`conflict_group` 强制成组；`selfcheck` 对"只有一条冲突边"直接报错。
+6. **不假设 schema**：`index` 递归识别段落字典与来源字段，并在 `warnings` 里报告自建 ID、重复 ID、同名 source；`case.json` 的 `output_contract` 只作为字段清单读取，不硬编码字段名。
+
+## 已知限制
+
+1. 只支持文本/JSON 材料；PDF 解析需先由 harness 的 `pdf-text-tool` 抽成文本再喂 `index`（本 Skill 不内置 PDF 引擎）。
+2. 段落 ID 若在材料里缺失，只能生成 `源-pNNN`，无法满足"组织方 JATS ID"的可核验性；此时状态应为 `partial` 并写明。
+3. `align` 只按规范化 label 找候选，别名（不同写法同指）需模型在节点 `aliases` 中登记后才能被发现。
+4. 关系类型选得对不对，脚本无法判断；`selfcheck` 只保证有证据、方向字段存在、端点存在。
+5. 大材料（>200 段）需要分批写盘；一次 16384 token 的输出上限下，建议每批 10–15 段。
+
+## 自测记录
+
+环境：Windows 11，Python 3.13.18，纯标准库，无外网。
+
+### 1) 示例索引
+
+```
+> python scripts/build_graph.py index --case examples/example-case/case.json --input-dir examples/example-case --out examples/example-case/paragraph-index.json
+index: 8 paragraphs from 2 source(s); 0 warning(s)
+```
+
+### 2) 组包
+
+```
+> python scripts/build_graph.py pack --index examples/example-case/paragraph-index.json --draft examples/example-case/graph-draft.json --queries examples/query-records.json --case examples/example-case/case.json --out examples/example_result.json
+pack: 22 nodes / 15 edges / 4 queries -> examples/example_result.json (truncated quotes: 0)
+```
+
+`--queries` 直接读取 `query_graph.py --save` 生成的 4 条真实查询，避免手工粘贴。
+
+### 3) 结果自检
+
+```
+> python scripts/selfcheck.py --result examples/example_result.json
+ok: True
+[PASS] top_fields / status_enum / example_flag
+[PASS] graph_shape nodes=22 edges=15
+[PASS] node_ids_unique / edge_ids_unique
+[PASS] evidence_bound verified against paragraph index
+[PASS] queries_count 4 queries (need >=3)
+[PASS] merges_shape 4 entries
+[PASS] conflict_groups 2 conflict edges in 1 groups
+[PASS] coverage_consistent
+[PASS] uncertainties_list / checks_object
+[PASS] graph_linked orphan nodes: 0
+stats: {"nodes":22,"edges":15,"node_types":7,"edge_types":7,"queries":4,"merges":4,"conflict_edges":2,"orphan_nodes":0,"edges_per_node":0.68}
+```
+
+### 4) 分支自测（8 个夹具）
+
+```
+> python scripts/selfcheck.py --selftest
+[empty_material] expected ok=True got=True (0 error(s))
+[missing_field] expected ok=False got=False (5 error(s))
+[unknown_type] expected ok=False got=False (1 error(s))
+[same_paragraph_multi_entity] expected ok=True got=True (0 error(s))
+[nodes_only_claims_success] expected ok=False got=False (1 error(s))
+[conflict_edges] expected ok=True got=True (0 error(s))
+[paragraph_not_found] expected ok=False got=False (2 error(s))
+[abbreviation_homonym] pairs=1 reason=shared_abbreviation_different_expansion keep_separate=keep_separate
+selftest: all 8 fixtures behaved as expected
+```
+
+覆盖：空材料、缺字段、同段多实体、零边却报成功、冲突边、段落 ID 不存在、同缩写不同全称（EIS 双义）。
+
+补充实测：`index` 对 `{ "P01": "正文…" }` 这类段号映射会保留 `P01` 为 `paragraph_id`，不会生成自建段号；对 JATS `<p id="...">` 同样优先保留原 ID。
+
+### 5) 查询执行
+
+| 查询 | 命中 |
+|---|---|
+| `Method>uses>Material` | 4（2 条边 + 2 个目标节点）|
+| `Experiment>measures>Metric` | 2（1 条边 + 1 个节点）|
+| keyword `blistering` | 4（2 节点 + 2 边）|
+| node-type `Limitation` | 2（1 节点 + 1 条 limits 边）|
+
+## 风险（提交前已知）
+
+1. **官方材料结构未知**：`primary-material.json` 若把段落放在非常规键（如 `body_paragraphs` 的嵌套 HTML 字符串），`index` 可能识别不到；SKILL.md 已要求读 `warnings` 并在 0 段时降级，不会硬编造。概率：中；影响：段落缺失导致 `partial`。
+2. **JATS 段 ID 缺失**：若官方只给纯文本，全部段落会变成 `synthetic_id`，可核验性下降（位置不是组织方 ID）；已在 `status_reason`/`uncertainties` 设计说明，但评分可能扣"可核验性"。概率：中低；影响：5 分维度中的定位分。
+3. **实体类型判定主观**：不同评审对 `Method` vs `Model`、`Claim` vs `Finding` 的口径可能不同；schema 给了判定条件与反例，但无法完全消除歧义。概率：中；影响：类型正确性。
+4. **合并判定依赖模型**：`align` 只按 label 找候选，真正的"同物不同名"（如 `EIS` vs `electrochemical impedance spectroscopy`）需模型主动识别；若漏掉，会表现为重复节点。已在示例中演示 merge 写法，但官方案例是否命中不可预知。
+5. **64 次预算**：两篇长论文 + 全部节点/边 + 3 查询，按 SKILL 的分批策略约需 8–12 次请求，余量充足；若模型不按批写盘，仍可能被单次 16384 token 截断。
+
+## 与 A/B 对照的可验证点
+
+- 证据绑定率：节点/边中"`quote` 是对应段子串"的比例（本 Skill 100%，基础 Agent 通常无此字段）。
+- 查询可执行率：`queries[]` 中 hits 全部指向真实 id 的比例。
+- 跨篇误合并数：`merges[]` 中 `merge` 但材料/条件不一致的条数（目标 0）。
+- 冲突保留数：`conflict_group` 组数与组内边数。
+
+## 增量优化（第二轮）
+
+1. `index` 现在能拆 JATS/HTML 全文：`<p id="...">` 逐段成条，长纯文本按空行/句号切成 ≤1200 字，避免整篇被当成 1 段。
+2. `index` 的 `sources` 改为按实际记录重建，内部 `source_id=primary` 但文件名不含 primary 时也能正确统计来源。
+3. `align` 新增 `fuzzy_pairs`：包含关系、词元重叠、缩写首字母（如 EIS ↔ electrochemical impedance spectroscopy），仍默认 `keep_separate`，只作候选。
+4. `coverage` 新增 `paragraphs {total,covered,uncovered}`，能看出哪些段没有被任何节点/边锚定。
+5. `pack --queries` 可直接并入 `query_graph.py --save` 的记录，避免“跑过查询但结果里 0 条”。
+
+实测：
+
+```text
+JATS 夹具：2 paragraphs from 1 source(s)，段落 ID 为 PRI-P01/PRI-P02
+示例 coverage.paragraphs：total 8 / covered 8 / uncovered 0
+pack 示例：22 nodes / 15 edges / 4 queries
+selfcheck --result：ok True；selfcheck --selftest：7/7
+```
+
+## 增量优化（第三轮）
+
+1. **同缩写双义检测**：`align` 新增 `abbreviation_pairs`，从原文抓 `全称 (缩写)` 定义句跨篇归组。同缩写 + 不同全称判 `shared_abbreviation_different_expansion`（默认 `keep_separate`，附两篇锚点）；同缩写 + 同全称才给合并提示。实测 EIS 双义（电化学阻抗谱 / 电子碰撞谱）被正确识别为 1 对、`keep_separate`。
+2. **缺口清单**：`coverage.paragraphs` 增加 `uncovered_paragraphs[]`（`source_id`/`paragraph_id`/`section`/首句），`selfcheck` 会校验清单与实际缺口集合一致，不再只给一个数字。
+3. **增量更新可执行**：`pack --base result-v1.json` 按 `(type,label,source_id,paragraph_id)` 沿用旧节点 `id` 并标 `carried_over`，边端点自动重映射，合并后重号直接报错。示例自测 22/22 节点沿用原编号。
+4. **可读图导出**：`build_graph.py export` 输出 `graph.mmd`（Mermaid）+ `graph.nodes.csv` / `graph.edges.csv`（UTF-8 BOM）。任务书“能导出可读的图谱文件”现在有对应命令。
+5. **段号键映射**：`index` 识别 `{"P01": "正文…"}` / `{"PR-P01": …}` 这类映射，保留原段号为 `paragraph_id`；同时排除 `sha256` 这类哈希键，避免把摘要值当段落。
+6. **缩写定义裁剪**：`trim_full_form()` 去掉定义句里的动词/介词前缀（`was measured by …`），`full_form` 只留术语本身，避免把整句当实体名。
+
+实测：
+
+```text
+align：1 exact + 0 fuzzy + 0 abbreviation（示例本身无跨篇同缩写）
+缩写夹具：pairs=1 reason=shared_abbreviation_different_expansion keep_separate
+段号映射夹具：2 paragraphs，P01/P02 保留
+JATS 夹具：2 paragraphs，PRI-P01/PRI-P02 保留
+pack --base：carried 20 of 20，id 仍为 n-p1…
+export：22 node(s), 15 edge(s) -> graph.mmd + 2 CSV
+selfcheck：ok True；selftest 8/8
+```
+
+## 增量优化（第四轮：自查修复）
+
+1. **零边不得报成功**：`validate_result` 增加「`status=success` 必须有 ≥1 条边」；只有实体没有关系时只能写 `partial`。新增夹具 `nodes_only_claims_success`，`same_paragraph_multi_entity` 同步改成 `partial`（更诚实）。
+2. **重复段号去歧义**：`index` 把同源同 ID 的第二条改成 `P1#2` 并写 `duplicate_of` 与原 ID，warning 列出改写结果；`coverage.paragraphs` 的 `total/covered/uncovered` 不再因重复计数而破坏恒等式。实测两条同 `P1` 的段落 → `['P1','P1#2']` + 1 条 warning。
+3. **Mermaid 标签转义**：`_mm()` 现在把 `[ ] { } | " < >` 全部替换为空格，节点名里带方括号/花括号也不会破坏 `.mmd` 语法。
+4. **示例标记与自检同源**：`pack` 的 `--out` 落在 `examples/` 下会自动写 `"EXAMPLE": true`（与 `selfcheck` 的判定同一函数），正式目录不写；只有在正式目录硬要留示例时才用 `--example`。修复了「按文档重跑示例却因缺 EXAMPLE 被判失败」的问题。
+5. **自动编号防撞**：draft 里缺 `id` 的节点/边改用「取下一个未占用编号」而不是固定 `n%04d`，与 `--base` 沿用的旧编号不会撞车；实测已有 `n0001` 时新节点拿到 `n0002`，边引用正常解析。
+
+实测（第四轮）：
+
+```text
+同段号夹具：P1 / P1#2，warning: duplicate paragraph ids disambiguated
+_mm 转义：'weird [label] {x} | y "q" <t>' -> 'weird label x y q t'
+pack 示例（examples/ 路径）：EXAMPLE=true，selfcheck exit 0
+pack 正式路径：无 EXAMPLE 字段，selfcheck exit 0
+pack --base：22/22 沿用编号，selfcheck exit 0
+query --save：输出 1 条记录，可被 pack --queries 直接吃
+selftest：8/8
+```
+
+## 增量优化（第五轮：按题面收口）
+
+1. **类型词表闭合**：`references/entity-relation-schema.md` 收敛到题面要求的 12 类实体 / 10 类关系（删 `Author`、`part_of`、`addresses`；`extends`/`measured_on` 分别用 `derived_from`/`measures` 表达并在 schema 里给了对应表，补登记示例实际用到的 `inhibits`）；`common.py` 新增 `ENTITY_TYPES`/`RELATION_TYPES`，`validate_result` 对越界 `type` 直接报错，新增夹具 `unknown_type`。此前 13 类实体、11 类关系超出题面上限，且 `inhibits` 是"用了没登记"。
+2. **图连通性检查**：`validate_result` 新增 `graph_linked`（无孤立节点）与 `stats.orphan_nodes` / `stats.edges_per_node`，自检表里单列一行，堵住"节点一堆、边没几条"的空图。
+3. **示例按证据门槛重做**：删掉引句撑不起 `corrosion protection` 的 `Problem` 节点（原 `n-p1`），改用同段原文可证的 `Material` 节点 `n-p9`（AA2024 aluminium panels）+ `e-p13 evaluates`；现为 22 节点 / 15 边，7 类实体 / 7 类关系，孤立点 0。
+4. **评分点对照表**：`SKILL.md` 第 7 节逐条把题面要求映射到字段/脚本/自查命令，评审不用读实现也能核。
+5. **补上结果段、拆开错配边**：PRI-P03 原先没有任何节点，现补 `Finding` `n-p10`（barrier resistance 2.0→1.2 GPa cm）与 `n-p11`（80 wt% 锌粉使腐蚀起始延后约 300 h）；PRI-P01 的 1.2 GPa cm 数值原本挂在"no blistering"节点上（引句与节点不符），现拆出 `n-p12` + `e-p16 reports_value_of`，并删掉错配的 `e-p4`；`e-p2 evaluates` 的引句换成明确含 evaluate 的整句；`e-s4 reports` 的来源从 EIS 实验改为新增的 `Experiment n-s11`（salt-spray 480 h, Q235），引句同步换成含盐雾条件的整句。`coverage.paragraphs` 8/8、`uncovered_paragraphs` 为空，边/点密度 0.68。
+
+实测（第五轮）：
+
+```text
+unknown_type 夹具：1 error（Concept not in schema）
+graph_linked：orphan nodes 0，edges_per_node 0.68
+pack：22 nodes / 15 edges / 4 queries，EXAMPLE=true
+selfcheck：ok True；selftest 8/8
+```
+
+## 交付统计（打包时）
+
+- 文本文件 26 个，合计约 231.7 KB，最大单文件约 48.7 KB（`examples/example_result.json`）。
+- 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

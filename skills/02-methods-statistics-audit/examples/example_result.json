@@ -1,0 +1,534 @@
+{
+ "case_id": "EXAMPLE-NOT-A-REAL-CASE",
+ "status": "success",
+ "main_result": {
+  "review_scope": "摘要、方法、结果、讨论全文（块级索引 P0001–P0004）",
+  "summary": "该稿以单中心横断面调查推断因果，统计报告存在 CI 与 p 值矛盾、多组比较未校正、样本量前后不一致三处硬伤；测量与混杂控制也不足以支撑结论。",
+  "findings": [
+   {
+    "id": "F001",
+    "facet": "design",
+    "type": "error",
+    "severity": "critical",
+    "location": {
+     "pid": "P0004",
+     "section": "Discussion",
+     "page": null,
+     "anchor": "Discussion / P0004",
+     "quote": "Short sleep duration causes hypertension and should be targeted by public health programmes."
+    },
+    "finding": "横断面调查只能支持关联，讨论却直接给出因果结论并据此提出干预建议，结论强度超出设计。",
+    "basis": "研究设计为单中心横断面（P0002），无时间先后与对照，不能排除反向因果与混杂",
+    "fix": "把 causes 改为 is associated with；删去“should be targeted”这类干预建议，改为“值得在纵向队列中验证的假设”。",
+    "confidence": 0.95,
+    "source": "agent",
+    "related_locations": [
+     {
+      "pid": "P0001",
+      "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension.",
+      "anchor": "Abstract / P0001",
+      "note": "横断面/观察性设计使用因果措辞，超出设计可支持的推断强度。"
+     }
+    ]
+   },
+   {
+    "id": "F002",
+    "facet": "reporting",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "Abstract / P0001",
+     "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension."
+    },
+    "finding": "同一口径下样本量互相矛盾（n=50, n=98, n=120；role=unclear），读者无法判断分析用的是哪个 n。",
+    "basis": "规则 S6：同一口径（入组/分析/每组）的 n 必须一致，跨口径须显式说明",
+    "fix": "统一 n 口径：分别写清入组、完成、纳入分析三个数并说明剔除与缺失；正文与表注同步修改。",
+    "confidence": 0.85,
+    "source": "rule",
+    "related_locations": []
+   },
+   {
+    "id": "F003",
+    "facet": "statistics",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0002",
+     "section": "Methods",
+     "page": null,
+     "anchor": "Methods / P0002",
+     "quote": "Three groups were compared with independent-samples t tests."
+    },
+    "finding": "多组（≥3）比较使用两两 t 检验，未做整体检验或校正，族错误率会膨胀。",
+    "basis": "规则 S3b：≥3 组应先做 ANOVA/非参整体检验，再做校正后的两两比较",
+    "fix": "改为单因素 ANOVA（或 Kruskal–Wallis）＋事后检验（Tukey/Holm），并在方法段写清校正族。",
+    "confidence": 0.9,
+    "source": "rule",
+    "related_locations": []
+   },
+   {
+    "id": "F004",
+    "facet": "variables",
+    "type": "insufficient_evidence",
+    "severity": "major",
+    "location": {
+     "pid": "P0002",
+     "section": "Methods",
+     "page": null,
+     "anchor": "Methods / P0002",
+     "quote": "Blood pressure was measured once by a trained nurse."
+    },
+    "finding": "结局只测一次血压，未报告测量次数、间隔与设备，无法评估测量误差与白大衣效应。",
+    "basis": "血压为高变异指标，单次测量不足以代表个体水平（方法学常规要求至少 2 次取均值）",
+    "fix": "改为间隔 1–2 分钟测量 2–3 次取均值，并在方法中写明设备型号、袖带规格与测量体位。",
+    "confidence": 0.9,
+    "source": "agent",
+    "related_locations": []
+   },
+   {
+    "id": "F005",
+    "facet": "variables",
+    "type": "insufficient_evidence",
+    "severity": "major",
+    "location": {
+     "pid": "P0002",
+     "section": "Methods",
+     "page": null,
+     "anchor": "Methods / P0002",
+     "quote": "Sleep duration was self-reported."
+    },
+    "finding": "暴露为自报睡眠时长，未说明问卷工具、时间窗与信效度，存在错分偏倚。",
+    "basis": "自报暴露需给出工具来源与验证信息，否则无法判断测量质量",
+    "fix": "补充问卷名称/条目、回忆时间窗（如过去 4 周）及既往信效度证据；有条件时用佩戴式监测做验证子样本。",
+    "confidence": 0.85,
+    "source": "agent",
+    "related_locations": []
+   },
+   {
+    "id": "F006",
+    "facet": "statistics",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0002",
+     "section": "Methods",
+     "page": null,
+     "anchor": "Methods / P0002",
+     "quote": "No adjustment for covariates was performed."
+    },
+    "finding": "比较组间血压差异时未校正年龄、性别、BMI、用药等混杂因素，差异可能由组间构成不同解释。",
+    "basis": "观察性比较必须处理混杂；文中已自述未校正",
+    "fix": "补多变量线性回归（协变量：年龄、性别、BMI、降压药使用），报告校正前后效应量与 CI。",
+    "confidence": 0.9,
+    "source": "agent",
+    "related_locations": []
+   },
+   {
+    "id": "F007",
+    "facet": "statistics",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0003",
+     "section": "Results",
+     "page": null,
+     "anchor": "Results / P0003",
+     "quote": "Short sleepers had a higher systolic pressure than normal sleepers (difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04)."
+    },
+    "finding": "95% CI 跨 0（含无效值）却报告 p<0.05，区间与显著性结论矛盾。",
+    "basis": "规则 S2：CI 与 p 值必须方向一致",
+    "fix": "核对原始输出：若 CI 正确，则应改为不显著并下调结论；若 p 正确，应重算 CI 并在正文给出检验方法与自由度。",
+    "confidence": 0.9,
+    "source": "rule",
+    "related_locations": []
+   },
+   {
+    "id": "F008",
+    "facet": "reporting",
+    "type": "error",
+    "severity": "major",
+    "location": {
+     "pid": "P0003",
+     "section": "Results",
+     "page": null,
+     "anchor": "Results / P0003",
+     "quote": "The proportion with hypertension was 48.3% (n = 50)."
+    },
+    "finding": "百分比与分母不匹配：48.3% × n=120 应为 58.0，却写 n=50。",
+    "basis": "规则 S7：百分比必须能被 (n, 分母) 复算",
+    "fix": "核对原始计数：改百分比或改分母，并在表注给出分母定义（排除缺失/失访）。",
+    "confidence": 0.9,
+    "source": "rule",
+    "related_locations": []
+   },
+   {
+    "id": "F009",
+    "facet": "variables",
+    "type": "reporting_gap",
+    "severity": "minor",
+    "location": {
+     "pid": "P0002",
+     "section": "Methods",
+     "page": null,
+     "anchor": "Methods / P0002",
+     "quote": "This cross-sectional survey enrolled consecutive attendees over six weeks."
+    },
+    "finding": "方法部分给出样本量，但全篇未说明缺失值/失访/剔除的处理方式，无法判断分析样本是否完整。",
+    "basis": "规则 S10：变量与分析样本必须有缺失值处理说明",
+    "fix": "在方法末段补缺失机制、缺失比例、处理方法（完整案例/多重插补）与敏感性分析，并给出最终分析 n。",
+    "confidence": 0.8,
+    "source": "rule",
+    "related_locations": []
+   },
+   {
+    "id": "F010",
+    "facet": "statistics",
+    "type": "insufficient_evidence",
+    "severity": "minor",
+    "location": {
+     "pid": "P0003",
+     "section": "Results",
+     "page": null,
+     "anchor": "Results / P0003",
+     "quote": "Sleep duration remained a significant predictor in a logistic regression model (OR 1.42, p = 0.01)."
+    },
+    "finding": "逻辑回归未报告纳入的协变量、因变量定义与模型拟合信息，OR 无法解释。",
+    "basis": "回归结果需给出因变量编码、协变量清单与参照组",
+    "fix": "补一句模型设定：因变量（高血压 yes/no，按 … 阈值）、协变量清单、参照类别与 Hosmer–Lemeshow 检验。",
+    "confidence": 0.8,
+    "source": "agent",
+    "related_locations": []
+   },
+   {
+    "id": "F011",
+    "facet": "samplesize",
+    "type": "reporting_gap",
+    "severity": "info",
+    "location": {
+     "pid": "P0001",
+     "section": "Abstract",
+     "page": null,
+     "anchor": "Abstract / P0001",
+     "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension."
+    },
+    "finding": "观察性研究未说明样本量/可及样本的确定方式（非必须做功效分析，但应交代来源）。",
+    "basis": "规则 S4b：观察性研究需说明样本来源与时间窗，不强制功效分析",
+    "fix": "补一句样本来源（连续入组/便利抽样/数据库时间窗）与是否做过可行性估计。",
+    "confidence": 0.7,
+    "source": "rule",
+    "related_locations": []
+   }
+  ],
+  "claim_stat_matrix": [
+   {
+    "claim_id": "C1",
+    "claim": "Short sleep duration causes hypertension",
+    "location_pid": "P0004",
+    "support": "unsupported",
+    "stat_ref": "仅横断面关联，无因果设计"
+   },
+   {
+    "claim_id": "C2",
+    "claim": "difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04",
+    "location_pid": "P0003",
+    "support": "partial",
+    "stat_ref": "CI 跨 0，与 p<0.05 矛盾"
+   }
+  ],
+  "state_summary": {
+   "passed": [],
+   "problems": [
+    "F001",
+    "F002",
+    "F003",
+    "F006",
+    "F007",
+    "F008"
+   ],
+   "to_verify": [
+    "F004",
+    "F005",
+    "F010"
+   ],
+   "suggestions": [],
+   "not_checked": [],
+   "label": {
+    "passed": "通过",
+    "problems": "问题",
+    "to_verify": "待复核",
+    "suggestions": "建议",
+    "not_checked": "未检查"
+   }
+  },
+  "coverage": {
+   "design": {
+    "checked": true,
+    "findings": 1,
+    "items_reviewed": 5
+   },
+   "variables": {
+    "checked": true,
+    "findings": 3,
+    "items_reviewed": 4
+   },
+   "statistics": {
+    "checked": true,
+    "findings": 4,
+    "items_reviewed": 6
+   },
+   "samplesize": {
+    "checked": true,
+    "findings": 1,
+    "items_reviewed": 3
+   },
+   "reporting": {
+    "checked": true,
+    "findings": 2,
+    "items_reviewed": 8
+   },
+   "facts": {
+    "checked": false,
+    "findings": 0,
+    "items_reviewed": 0
+   },
+   "citation": {
+    "checked": false,
+    "findings": 0,
+    "items_reviewed": 0
+   },
+   "argument": {
+    "checked": false,
+    "findings": 0,
+    "items_reviewed": 0
+   },
+   "norm": {
+    "checked": false,
+    "findings": 0,
+    "items_reviewed": 0
+   }
+  },
+  "checked_notes": {},
+  "facet_ledger": [
+   {
+    "facet": "design",
+    "label": "研究设计",
+    "checked": true,
+    "findings": 1
+   },
+   {
+    "facet": "variables",
+    "label": "变量定义",
+    "checked": true,
+    "findings": 3
+   },
+   {
+    "facet": "statistics",
+    "label": "统计方法",
+    "checked": true,
+    "findings": 4
+   },
+   {
+    "facet": "samplesize",
+    "label": "样本量与检验效能",
+    "checked": true,
+    "findings": 1
+   },
+   {
+    "facet": "reporting",
+    "label": "结果报告",
+    "checked": true,
+    "findings": 2
+   }
+  ],
+  "unchecked": [],
+  "severity_counts": {
+   "critical": 1,
+   "major": 7,
+   "minor": 2,
+   "info": 1
+  },
+  "next_actions": [
+   "先修正 CI 与 p 值矛盾，再决定该比较是否显著",
+   "把因果措辞改为关联措辞，删去干预建议",
+   "补协变量校正与多组比较校正方法",
+   "统一样本量口径并给出流程图式说明"
+  ]
+ },
+ "evidence": [
+  {
+   "anchor": "Discussion / P0004",
+   "quote": "Short sleep duration causes hypertension and should be targeted by public health programmes.",
+   "note": "F001｜design｜横断面调查只能支持关联，讨论却直接给出因果结论并据此提出干预建议，结论强度超出设计。"
+  },
+  {
+   "anchor": "Abstract / P0001",
+   "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension.",
+   "note": "F002｜reporting｜同一口径下样本量互相矛盾（n=50, n=98, n=120；role=unclear），读者无法判断分析用的是哪个 n"
+  },
+  {
+   "anchor": "Methods / P0002",
+   "quote": "Three groups were compared with independent-samples t tests.",
+   "note": "F003｜statistics｜多组（≥3）比较使用两两 t 检验，未做整体检验或校正，族错误率会膨胀。"
+  },
+  {
+   "anchor": "Methods / P0002",
+   "quote": "Blood pressure was measured once by a trained nurse.",
+   "note": "F004｜variables｜结局只测一次血压，未报告测量次数、间隔与设备，无法评估测量误差与白大衣效应。"
+  },
+  {
+   "anchor": "Methods / P0002",
+   "quote": "Sleep duration was self-reported.",
+   "note": "F005｜variables｜暴露为自报睡眠时长，未说明问卷工具、时间窗与信效度，存在错分偏倚。"
+  },
+  {
+   "anchor": "Methods / P0002",
+   "quote": "No adjustment for covariates was performed.",
+   "note": "F006｜statistics｜比较组间血压差异时未校正年龄、性别、BMI、用药等混杂因素，差异可能由组间构成不同解释。"
+  },
+  {
+   "anchor": "Results / P0003",
+   "quote": "Short sleepers had a higher systolic pressure than normal sleepers (difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04).",
+   "note": "F007｜statistics｜95% CI 跨 0（含无效值）却报告 p<0.05，区间与显著性结论矛盾。"
+  },
+  {
+   "anchor": "Results / P0003",
+   "quote": "The proportion with hypertension was 48.3% (n = 50).",
+   "note": "F008｜reporting｜百分比与分母不匹配：48.3% × n=120 应为 58.0，却写 n=50。"
+  },
+  {
+   "anchor": "Methods / P0002",
+   "quote": "This cross-sectional survey enrolled consecutive attendees over six weeks.",
+   "note": "F009｜variables｜方法部分给出样本量，但全篇未说明缺失值/失访/剔除的处理方式，无法判断分析样本是否完整。"
+  },
+  {
+   "anchor": "Results / P0003",
+   "quote": "Sleep duration remained a significant predictor in a logistic regression model (OR 1.42, p = 0.01).",
+   "note": "F010｜statistics｜逻辑回归未报告纳入的协变量、因变量定义与模型拟合信息，OR 无法解释。"
+  },
+  {
+   "anchor": "Abstract / P0001",
+   "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension.",
+   "note": "F011｜samplesize｜观察性研究未说明样本量/可及样本的确定方式（非必须做功效分析，但应交代来源）。"
+  }
+ ],
+ "uncertainty": [
+  {
+   "item": "三组样本量分配",
+   "why": "正文只给总样本，未给各组 n",
+   "next": "需作者提供各组 n 与失访数"
+  },
+  {
+   "item": "高血压诊断阈值",
+   "why": "未写定义",
+   "next": "确认采用的门诊血压阈值或自报诊断"
+  }
+ ],
+ "change_log": [
+  {
+   "step": "1",
+   "action": "build_index",
+   "detail": "解析 4 个块 / 1 个来源"
+  },
+  {
+   "step": "2",
+   "action": "check_stats",
+   "detail": "规则产出 7 条"
+  },
+  {
+   "step": "3",
+   "action": "agent_review",
+   "detail": "模型产出 5 条（含被丢弃）"
+  },
+  {
+   "step": "4",
+   "action": "compose",
+   "detail": "合并去重后 11 条，丢弃 0 条"
+  }
+ ],
+ "output_contract": {
+  "required_fields": [
+   "case_id",
+   "status",
+   "main_result",
+   "evidence",
+   "uncertainty",
+   "change_log"
+  ],
+  "echo": {
+   "result_json": {
+    "required_fields": [
+     "case_id",
+     "status",
+     "main_result",
+     "evidence",
+     "uncertainty",
+     "change_log"
+    ],
+    "status_enum": [
+     "success",
+     "partial",
+     "unable"
+    ],
+    "evidence_item": {
+     "anchor": "页码/章节/段落/表号/公式编号",
+     "quote": "原文逐字片段",
+     "note": "判定依据"
+    }
+   }
+  }
+ },
+ "field_status": [
+  {
+   "field": "case_id",
+   "mapped_to": "case_id",
+   "source": "builtin"
+  },
+  {
+   "field": "status",
+   "mapped_to": "status",
+   "source": "builtin"
+  },
+  {
+   "field": "main_result",
+   "mapped_to": "main_result",
+   "source": "payload"
+  },
+  {
+   "field": "evidence",
+   "mapped_to": "evidence",
+   "source": "payload"
+  },
+  {
+   "field": "uncertainty",
+   "mapped_to": "uncertainty",
+   "source": "payload"
+  },
+  {
+   "field": "change_log",
+   "mapped_to": "change_log",
+   "source": "payload"
+  }
+ ],
+ "checks": {
+  "blocks": 4,
+  "findings": 11,
+  "dropped": 0,
+  "unchecked": [],
+  "quote_verified": true,
+  "contract_filled": 6
+ },
+ "provenance": {
+  "inputs": [
+   "case.manuscript"
+  ],
+  "scripts": [
+   "build_index.py",
+   "check_stats.py",
+   "claim_seed.py",
+   "compose.py"
+  ]
+ }
+}

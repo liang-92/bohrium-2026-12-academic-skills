@@ -1,0 +1,11 @@
+{
+  "case_id": "EXAMPLE-LOGIC-NOT-A-REAL-CASE",
+  "note": "最小示例，仅用于演示输出形状；不是正式评测案例。",
+  "topic": "论文逻辑与论证审查",
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"]
+    }
+  },
+  "manuscript": "Abstract\n\nWe prove that compound X eliminates inflammation in all patients and is superior to standard care. In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04).\n\n1 Introduction\n\nChronic inflammation remains difficult to treat. We aim to determine the optimal dose of X and its long-term safety over twelve months, and to compare relapse rates with standard care.\n\n2 Methods\n\nThis was a single-centre, uncontrolled pilot study. Eight adults with chronic inflammation were enrolled. All received X 200 mg daily for four weeks. Symptom scores were recorded weekly. No comparator group was included.\n\n3 Results\n\nThe median symptom score decreased from 7 to 3 after four weeks. One participant withdrew because of nausea. Table 2 summarises the individual responses.\n\n4 Discussion\n\nThese findings establish that X is superior to standard care and should replace current first-line treatment [7]. The reduction in symptom score demonstrates a disease-modifying effect. Because the study was small, results should be interpreted with caution.\n\nReferences\n\n[1] Author A. Inflammation review. J. Synth. Med., 2020.\n[2] Author B. Pilot trial design. J. Synth. Methods, 2021.\n[3] Author C. Symptom scales. J. Synth. Eval., 2019.\n[4] Author D. Safety reporting. J. Synth. Saf., 2022."
+}

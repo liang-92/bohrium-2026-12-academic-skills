@@ -1,0 +1,57 @@
+{
+ "query_id": "Q4",
+ "query": "(CsPbBr3 OR CsPbI3) AND (ligand OR passivation)",
+ "source": "europepmc",
+ "resultList": {
+  "result": [
+   {
+    "doi": "10.0000/ex.2014.003",
+    "title": "Nontemplate synthesis of CH3NH3PbBr3 perovskite nanoparticles",
+    "authorString": "Schmidt L",
+    "pubYear": "2015",
+    "journalTitle": "Journal of the American Chemical Society",
+    "abstractText": ""
+   },
+   {
+    "doi": "10.0000/ex.2018.010",
+    "title": "Oleic acid and oleylamine passivation of CsPbBr3 nanocrystals",
+    "authorString": "Yang D",
+    "pubYear": "2018",
+    "journalTitle": "Chemistry of Materials",
+    "abstractText": ""
+   },
+   {
+    "doi": "10.0000/ex.2020.012",
+    "title": "Improved stability of CsPbI3 quantum dots via surface passivation",
+    "authorString": "Wang H",
+    "pubYear": "2020",
+    "journalTitle": "Nano Energy",
+    "abstractText": ""
+   },
+   {
+    "doi": "10.0000/ex.2017.018",
+    "title": "Surface passivation of CsPbBr3 nanocrystals with didodecyldimethylammonium bromide",
+    "authorString": "Zhao K",
+    "pubYear": "2017",
+    "journalTitle": "Langmuir",
+    "abstractText": ""
+   },
+   {
+    "doi": "10.0000/ex.2019.011",
+    "title": "Photo-oxidation and stability of cesium lead halide perovskite nanocrystals",
+    "authorString": "Zhang Y",
+    "pubYear": "2019",
+    "journalTitle": "Journal of Physical Chemistry Letters",
+    "abstractText": ""
+   },
+   {
+    "doi": "10.0000/ex.2021.013",
+    "title": "Ligand density controls the stability of perovskite nanocrystal films",
+    "authorString": "Liu Q",
+    "pubYear": "2021",
+    "journalTitle": "ACS Applied Materials & Interfaces",
+    "abstractText": ""
+   }
+  ]
+ }
+}
