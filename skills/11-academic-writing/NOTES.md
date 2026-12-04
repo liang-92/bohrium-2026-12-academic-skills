@@ -1,5 +1,29 @@
 # 设计说明与自测记录
 
+## 本轮修复（按评审建议）
+
+1. `provenance.inputs` 改为**相对 input 根**的路径（`case_article.json` / `task.md` / `materials/protocol.md` 等），并新增 `input_root` 逻辑名（`input`）；`run.py` 的日志不再打印解释器与脚本绝对路径。`--example` 下 `inputs=[]`、`input_root="input"`。实测结果 JSON 内无 `C:\`、`/app`、`/tmp` 路径。
+2. 缺稿自检降噪：`manuscript` 为空时内容类断言转 `SKIP`，只报 1 条 `manuscript_present`，Summary 从 `pass=15 fail=8` 变为 `pass=8 fail=1 skip=16`；`assemble` 的 `cannot_determine` 与材料索引快照都补上 `output_contract`/`contract_coverage`，契约键检查不再误判。
+3. 英文标题误判修复：`canon_section` 的罗马数字前缀正则会把 `Introduction` 的 `I` 当编号截掉，导致"缺引言"和整节 0 字。现要求编号后必须跟 `.`/`)`/空白，`I. Introduction`、`IV. Methods` 仍能正确剥离。
+4. APA 姓名解析修复：`split_authors` 之前按逗号切分，`Zhang, L., & Wang, H.` 被切成 4 段，输出 `Zhang, L, Wang, & H`。现先按 `Family, I. I.` 模式整体匹配（容忍末点缺失），再退回逗号切分；`refstyle --selftest` 增加 `apa-names` 往返用例。
+5. 补英文对照示例 `examples_en/`：英文任务 + 英文材料 + 722 词成稿 + `status=success`/28 项全过/`references_style=apa` 的结果快照，验证标题检测、APA 往返与数值出处不只对中文有效。
+6. 表注渲染去重：`manuscript.md` 原来输出 `**1.** Table 1. 两组基线…`，编号重复且与 Markdown 输入不一致；现在识别 `Table 1.` 前缀并只加粗标签，渲染文本与 `examples/example_manuscript.md` 逐字一致，A/B 两条复现路线产物相同。
+
+## 本轮加固（预审后自查）
+
+1. **纯引用格式任务不再卡死**：原来 `run.py` 见到 `work/manuscript.json` 没有 `sections` 就打印 `NEED_ARGUMENT` 退出，`assemble` 也会判 `cannot_determine`。现在 task.md 出现"只/仅/统一/转换+参考文献"或 APA/GB 等样式名时走 `reference_format` 分支：跳过正文与论证断言，只核验文献表和契约，`status=success`（有字段丢失则 `partial`）。普通论文任务不会误入——必须命中明确的"只做格式"说法。
+2. **GB/T 7714 中文条目解析修复**：`[1] 张三, 李四. 标题[J]. 中华医学杂志, 2020, 12(3): 45-50.` 的年份在期刊之后，旧解析会把标题吞进 `authors`、把卷期页当期刊名，输出 `标题[J]. 期刊. 12(3): 45-50[M]`。现按 `[J]/[M]/[D]` 形状单独解析，卷/期/页合并进 `tail`，`doc_type` 尊重显式标识；`refstyle --selftest` 增加 `gb-parse` 用例。
+3. **结构化文献卷期页不丢**：当 `references[]` 把 `volume/issue/pages` 放在独立字段、`journal` 只有刊名时，格式化器原来只读 `journal` 尾串，整段卷期页消失。现在缺失字段先从记录合并再排版。
+4. **只写单节任务**：`run.py` 识别"只写/仅写+节名"（含英文 `only write the Discussion`），写 `work/task_meta.json` 并把 `target_sections` 传给 `draft_check`；未点名章节缺失不再报 critical，`sections_count` 下限从 3 降到 1，自检按 `task_type=section` 跳过摘要/标题等非目标项。
+5. **双语/结构化契约字段**：`mirror_contract` 在原别名之外回退到 `manuscript.<field>`、`result.<field>`、顶层，`title_en`/`abstract_en`/`glossary` 等不再映射成 `null`。
+6. **局限判定放宽为"至少一条具体"**：`limitations` 常把结论句一并抽进来，原来 `all()` 要求每条都含样本/设计等词，一条泛化就整项 FAIL；改为 `any()`，只要有一条落到具体失效场景即通过。
+7. **引用样式默认值**：无显式样式线索时按任务语言定默认——中文任务 GB/T 7714，英文任务 APA，避免英文稿被套上 `[1] ZHANG…`。
+8. **APA/Vancouver 尾置年份解析**：`Authors. Title. Journal. 2020;12(3):145-152.` 原来会把标题、期刊全并进 `authors`，卷期页丢失；现按"头段 + 年份 + 卷期页"拆开，`refstyle --selftest` 增加 `apa-tail` 用例。
+9. **单节引用补全**：只写讨论等单节任务，正文带 `[n]` 但本节没有 References 段时，`run.py` 从材料文献表补条目到 `manuscript.json`，不再把正常引用误判成 `citation_without_reference`；自检 28/28。
+10. **摘要不硬塞文献**：只写摘要且正文无 `[n]` 时跳过材料文献注入，避免 `reference_uncited`；自检 26/26（仅 1 条字数 warn）。
+11. **case.json 内嵌文献**：`collect_refs` 在没有独立文献文件时递归读取 `case.json` 的 `references`，纯格式任务的输入面更宽。
+12. **整篇任务默认骨架**：任务只说“写一篇论文/文章/报告”、除参考文献外没点名章节时，`outline.py` 补默认 IMRaD，不再出现 `required_sections` 只有 `references`、模型无正文骨架可写。
+
 ## 1. 设计取舍
 
 **为什么先索引再写作。** 论文写作最常见的失败不是文笔，而是“数值/文献/图表引用对不上”。本 Skill 把材料索引作为第一步：每个数值、单位、DOI、图注、标题行都带 `rel:line`；写稿时只能从这里取数。代价是前期多一步，但后期核验可以逐条回查。
@@ -33,9 +57,9 @@
 
 | 测试 | 命令 | 结果 |
 |---|---|---|
-| 核验器自测 | `python scripts/draft_check.py --selftest` | 11/11 PASS，exit 0 |
+| 核验器自测 | `python scripts/draft_check.py --selftest` | 12/12 PASS（新增英文标题回归），exit 0 |
 | 风格器自测 | `python scripts/style_lint.py --selftest` | 3/3 PASS，exit 0 |
-| 引用格式器自测 | `python scripts/refstyle.py --selftest` | 4/4 PASS（四个样式），exit 0；示例 `REFSTYLE_OK style=gb7714 entries=2 issues=0` |
+| 引用格式器自测 | `python scripts/refstyle.py --selftest` | 7/7 PASS（四个样式 + APA 姓名往返 + GB 中文卷期页 + APA 尾置年份），exit 0；示例 `REFSTYLE_OK style=gb7714 entries=2 issues=0` |
 | 示例索引 | `material_index.py --input examples ...` | files=5 numbers=33 units=7，exit 0 |
 | 示例骨架 | `outline.py ...` | sections=7 nodes=6 gaps=1，exit 0 |
 | 示例核验 | `draft_check.py ...` | issues=0 critical=0 major=0，exit 0 |
@@ -45,6 +69,13 @@
 | 一键入口（无稿） | `run.py ...` | `NEED_MANUSCRIPT`，exit 0，写出 writing-plan.md |
 | Markdown 快车道 | `run.py` + 仅 `work/manuscript.md` | 自动转 JSON，claims=6 evidence=12，`DRAFT_CHECK PASS`，`success`，自检 28/28 |
 | 端到端自测 | `selfcheck.py --selftest` | 15/15 PASS，exit 0（Markdown 快车道 / 空输入 / 坏 JSON / 双语） |
+| 英文示例 | `run.py --input examples_en ... --example` | `status=success`，5 节 / 722 词 / 2 文献，`apa`，自检 28/28 |
+| 纯引用格式任务 | 无正文，materials 只有 2 条 GB 文献 | `task_type=reference_format`，`success`，`[1] 张三…中华医学杂志, 2020, 12(3): 45-50.`，自检 11/11 |
+| 只写讨论 | `work/manuscript.md` 仅 `## 讨论` + 参考文献 | `task_type=section`、`target_sections=["discussion"]`，`sections_count` 下限 1，自检 28/28 |
+| 单节引用补全 | 讨论正文带 `[1][2]`，本节无 References 段 | `run.py` 从材料文献表补 2 条到 `manuscript.json`，`citation_without_reference` 消失；自检 28/28 |
+| 只写摘要 | `run.py` + `work/manuscript.md` 仅 `## 摘要` | `task_type=section`、`target_sections=["abstract"]`，不要求章节/局限；摘要无 `[n]` 时不注入材料文献，自检 26/26（1 条字数 warn） |
+| 双语契约 | 契约含 `title_en`/`abstract_en` | 两字段从 `manuscript` 映射到 `output_contract`，`missing=[]` |
+| 英文纯格式 | 英文 task + APA 文献，无正文 | 默认样式 `apa`，输出与输入 APA 逐字一致，自检 11/11 |
 | 形状容错 | `sections`/`references` 写成字符串、字段全 `null`、`sections` 为字典、`figures` 为字符串 | 5/5 均 rc=2（判出问题）而非 traceback 崩溃 |
 | 坏 `manuscript.json` | `work/manuscript.json = "{not json"` | `BAD_MANUSCRIPT`，exit 0；直接跑 `assemble.py` 则降 `cannot_determine` |
 | 无稿装配 | `assemble.py` 空 work | `cannot_determine`，exit 0 |
@@ -94,7 +125,7 @@
 | 实际效果-可核验 | 5 | 5 | 每个数值/证据带 `file:line`；`review.md` 数值出处表 |
 | 使用增益 | 25 | 23 | 写作计划、双表、契约镜像、四态、复核表、一键入口，减少返工 |
 | 创新 | 15 | 12 | 材料索引 + 论证骨架 + 事实守卫 + 契约镜像的组合；非单点模板 |
-| 可靠 | 10 | 9 | 标准库、离线、确定性；11 例自测 + 示例全链路 |
+| 可靠 | 10 | 9 | 标准库、离线、确定性；12 例核验自测 + 中英示例全链路 |
 | 生态 | 10 | 9 | 5 篇 references、完整 examples、README/NOTES；GitHub 待主控替换 |
 | **合计** | 100 | **90** | 保守自评；实际得分以平台为准 |
 

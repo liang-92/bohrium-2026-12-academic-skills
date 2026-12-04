@@ -9,7 +9,7 @@
 | `case_id` | string | 是 | 来自 `case.json`；缺失时写 `unknown`，不猜 |
 | `status` | enum | 是 | `success` / `partial` / `cannot_determine` / `refused` |
 | `status_reason` | string | 是 | 一句话说明完成到哪、卡在哪；`partial` 必须列出待复核项 |
-| `result` | object | 是 | 主结果封装，含 `queries` / `records` / `coverage` / `citation_graph` / `iterations` / `supplement_plan` / `quality` |
+| `result` | object | 是 | 主结果轻量封装：`query_ids` / `record_ids` / `coverage` 摘要 / `citation_graph` 计数 / `iterations` / `supplement_plan` 摘要 / `quality.stats`；完整数据在顶层同名字段 |
 | `queries` | array | 是 | 检索式清单，见下 |
 | `records` | array | 是 | 去重后的候选记录，见下 |
 | `coverage` | object | 是 | 参考集、矩阵、覆盖率、缺口、逐条遗漏 |
@@ -20,7 +20,7 @@
 | `uncertainties` | array | 是 | 每条含 `item` / `why` / `next` |
 | `checks` | object | 是 | 布尔自检断言 + `counts` |
 | `evidence` | array | 是 | 关键结论的 `claim` / `location` / `quote` |
-| `provenance` | object | 是 | `inputs` / `scripts` / `snapshot_only` |
+| `provenance` | object | 是 | `input_root` / `inputs` / `snapshot_only` |
 | `change_log` | array | 是 | 处理链的计数变化 |
 | `output_contract` | object | 由契约决定 | 回显 `required_fields` / `required_files` 与原始契约 |
 | `field_status` | array | 由契约决定 | 每个契约字段的来源（`builtin` / `alias:*`） |
@@ -48,7 +48,7 @@
 | --- | --- | --- |
 | `record_id` | string | `R` + 稳定哈希；同一 DOI 跨来源合并后不变 |
 | `doi` | string/null | 规范化 DOI；无 DOI 为 null |
-| `title` | string | 规范化后的标题 |
+| `title` | string | 输入标题（保留原文；内部 `title_norm` 不输出） |
 | `year` | int/null | 出版年 |
 | `authors` | array | 作者名列表 |
 | `venue` | string | 期刊/会议/站点 |
@@ -76,7 +76,7 @@
 | `matrix.pivot` | object | `source → query_id → 绑定数或报告命中数` |
 | `matrix.by_source` | object | 每来源的检索式数、执行数、绑定数、报告命中数、独有记录数 |
 | `recall_estimate.numerator` | int | 命中且可匹配的参考记录数 |
-| `recall_estimate.denominator` | int | 可匹配参考记录数（有 DOI，或标题实词 ≥3） |
+| `recall_estimate.denominator` | int | 可匹配参考记录数（有 DOI，或标题实词 ≥3；排除 `retracted` / `withdrawn` / `unavailable`） |
 | `recall_estimate.value` | float/null | 分子/分母，保留 4 位；分母 0 时为 null |
 | `recall_estimate.strict` | object | 全部去重参考为分母的严格口径 |
 | `recall_estimate.wilson_95ci` | array[2] | Wilson 95% 区间 |
@@ -88,7 +88,7 @@
 | `recall_estimate.definition` | string | 口径原文，防止读者误解 |
 | `gaps` | array | 缺口组，见 `gap-taxonomy.md` |
 | `omissions` | array | 每条参考记录一行：`ref_id` / `title` / `year` / `doi` / `cited_by` / `status` / `match_status` / `matched_record_id` / `match_score` / `match_rule` / `miss_type` / `miss_cause` |
-| `summary` | object | `reference_count` / `matched` / `missed` / `needs_review` / `gap_groups` / `recall` |
+| `summary` | object | `reference_count` / `matched` / `missed` / `unavailable` / `needs_review` / `gap_groups` / `recall` |
 
 `gaps[]` 字段：
 
@@ -107,6 +107,8 @@
 | `per_ref` | array | 每条参考的细节（可选） |
 | `severity` | enum | `high` / `medium` / `low` |
 | `actionable` | string | 可执行的下一步 |
+
+`gaps[].evidence[].quote` 只放输入原文（标题、检索式、状态值、DOI、来源名）；`doi=None, title_tokens=2`、`ref_doi=… matched_doi=…`、`no response in snapshot` 这类运行日志一律放 `note`，不写入 `quote`。
 
 ## citation_graph
 

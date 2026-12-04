@@ -132,7 +132,7 @@ python scripts/extract_terms.py --segments /app/work/segments.json --out /app/wo
     "S0001": {"target_text": "...", "notes": "...", "locked_terms": ["..."]}
   },
   "glossary_targets": {"source term": "中文译名"},
-  "untranslated": [{"seg_id": "S0021", "reason": "no text layer"}],
+  "untranslated": [{"seg_id": "S0022", "reason": "no text layer"}],
   "uncertainties": [{"item": "...", "why": "...", "next": "..."}]
 }
 ```
@@ -171,6 +171,14 @@ python scripts/consistency.py assemble \
   --out /app/output/result.json
 ```
 
+前五步也可以一条命令（`--glossary` 省略时自动抽术语）：
+
+```bash
+python scripts/run_all.py --input /input/<paper>.pdf --case /input/case.json \
+  --fill /app/work/fill.json --glossary /app/work/glossary.json \
+  --work /app/work --out /app/output/result.json
+```
+
 脚本会自动计算 `coverage` 与六类 `conservation`，并做五件事：
 
 - 有未译段 → `status` 自动降为 `partial`（即使 fill 写了 success）。
@@ -180,13 +188,16 @@ python scripts/consistency.py assemble \
 - **逐段术语锁**：某术语在源段出现、但同一段译文没用锁定译名 → 记入 `checks.term_segment_violations`（文档级一致率可能仍是 1.0，必须看逐段）。
 - **公式/符号保护**：源段里的 `$...$`、`\(...\)`、`R_ct` 这类行内公式与下标，译文中必须原样出现，否则记入 `checks.protected_token_failures`。
 
-`EXAMPLE` 取自 `fill.json`（示例 fill 自带 `true`）。把示例 fill 的产物写到正式目录，`selfcheck` 会用 `example_flag` 拦下——这是有意的，别改检查器绕过。
+`EXAMPLE` 取自 `fill.json`，但只在 `--out` 落在 `examples/` 下时保留；写到正式路径会自动剥离并打印 NOTE。这样示例 fill 不会把正式结果污染成 `EXAMPLE:true`，`selfcheck` 的 `example_flag` 也不会误伤。
 
 ### Step 6：自检
 
 ```bash
-python scripts/selfcheck.py --result /app/output/result.json
+python scripts/selfcheck.py --result /app/output/result.json \
+  --segments /app/work/segments.json
 ```
+
+`--segments` 可省略的前提是结果同目录、`example-case/` 或相邻 `work/` 里有 `segments.json`；结果被单独移动时必须显式传入，否则 `segment_alignment` 会硬失败，不再以 warning 放过。
 
 必须 `ok: True`。失败项按提示修，不要改 checker 的阈值来“通过”。重点看：
 
@@ -272,8 +283,8 @@ python scripts/consistency.py export --result /app/output/result.json \
 | 逐段完整，不丢段、不乱序 | `translation[]` 与 `segments.json` 一一对应；空译文必进 `untranslated` | `selfcheck` 的 `segment_alignment` / `untranslated_complete` |
 | 术语一致，缩写首现全称 | `glossary[].source/target/status`、`first_occurrence`、`glossary_conflicts` | `check --strict-terms` 逐段比对锁定的 `locked` 术语 |
 | 结构守恒（标题/图题/表头/公式/引用） | `coverage` 五桶 + `translation_status` | `check` 五桶齐全且与 `translation[]` 重算一致 |
-| 数字、单位、公式编号、引用标记不变 | `conservation.{numbers,units,equations,citations,negations,modals}` | `consistency.py check` 的逐段守恒账本 |
-| 公式符号不被翻译 | `protected_tokens`（`$...$`、`\命令`、`[n]`） | 自检 `protected_tokens`，示例 20 段 0 失败 |
+| 数字、单位、公式编号、引用标记不变 | `conservation.{numbers,units,equation_numbers,citation_markers,negation,modality}` | `consistency.py check` 的逐段守恒账本 |
+| 公式符号不被翻译 | `protected_tokens`（`$...$`、`\命令`、`[n]`） | 自检 `protected_tokens`，示例 21 个已译段 0 失败 |
 | 扫描页/无文本层不编造 | `[[no_text_layer]]` + `flags` + `untranslated` | `selfcheck` 的 `untranslated_complete`，理由须具体 |
 | 中文排版可直接交付 | 每段 `notes`（译法依据）、标点与空格 | `style_lint.py`（`--strict` 失败即退回改） |
 | 结论可复核 | `checks` 三项 + `conservation_segments` 逐段明细 | 重跑 `check` 与 `style_lint`，无需读实现 |

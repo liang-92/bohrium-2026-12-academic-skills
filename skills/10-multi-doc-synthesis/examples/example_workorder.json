@@ -1,6 +1,6 @@
 {
   "case_id": "EX-10-MB-001",
-  "task": "比较三篇论文对亚甲基蓝（MB）吸附或降解的研究：统一字段、判断可比性、解释 pH 结论冲突，并给出分层整合结论。",
+  "task": "比较五篇论文/综述对亚甲基蓝（MB）吸附或降解的研究：统一字段、判断可比性、解释 pH 结论冲突，并给出分层整合结论。",
   "documents": [
     {
       "doc_id": "D1",
@@ -28,6 +28,24 @@
       "path": "corpus/D3.txt",
       "doi": "10.0000/ex.d3",
       "authors": "Example C"
+    },
+    {
+      "doc_id": "D4",
+      "title": "Adsorption of methylene blue by spent coffee grounds",
+      "year": 2020,
+      "venue": "Example Biomass Journal",
+      "path": "corpus/D4.txt",
+      "doi": "10.0000/ex.d4",
+      "authors": "Example D"
+    },
+    {
+      "doc_id": "D5",
+      "title": "A mini-review of low-cost adsorbents for methylene blue",
+      "year": 2024,
+      "venue": "Example Review Journal",
+      "path": "corpus/D5.txt",
+      "doi": "10.0000/ex.d5",
+      "authors": "Example E"
     }
   ],
   "dimensions": [
@@ -119,5 +137,5 @@
     "checks"
   ],
   "EXAMPLE": true,
-  "example_notice": "EXAMPLE：3 篇合成语料，仅用于演示矩阵/冲突/整合格式，不是真实论文结论。"
+  "example_notice": "EXAMPLE：5 篇合成语料，仅用于演示矩阵/冲突/整合格式，不是真实论文结论；D4/D5 故意只报告部分维度。"
 }

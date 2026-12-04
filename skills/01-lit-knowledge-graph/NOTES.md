@@ -32,10 +32,10 @@ index: 8 paragraphs from 2 source(s); 0 warning(s)
 
 ```
 > python scripts/build_graph.py pack --index examples/example-case/paragraph-index.json --draft examples/example-case/graph-draft.json --queries examples/query-records.json --case examples/example-case/case.json --out examples/example_result.json
-pack: 22 nodes / 15 edges / 4 queries -> examples/example_result.json (truncated quotes: 0)
+pack: 22 nodes / 15 edges / 5 queries -> examples/example_result.json (truncated quotes: 0)
 ```
 
-`--queries` 直接读取 `query_graph.py --save` 生成的 4 条真实查询，避免手工粘贴。
+`--queries` 直接读取 `query_graph.py --save` 生成的 5 条真实查询（含 1 条无命中），避免手工粘贴。
 
 ### 3) 结果自检
 
@@ -46,13 +46,13 @@ ok: True
 [PASS] graph_shape nodes=22 edges=15
 [PASS] node_ids_unique / edge_ids_unique
 [PASS] evidence_bound verified against paragraph index
-[PASS] queries_count 4 queries (need >=3)
+[PASS] queries_count 5 queries (need >=3)
 [PASS] merges_shape 4 entries
 [PASS] conflict_groups 2 conflict edges in 1 groups
 [PASS] coverage_consistent
 [PASS] uncertainties_list / checks_object
 [PASS] graph_linked orphan nodes: 0
-stats: {"nodes":22,"edges":15,"node_types":7,"edge_types":7,"queries":4,"merges":4,"conflict_edges":2,"orphan_nodes":0,"edges_per_node":0.68}
+stats: {"nodes":22,"edges":15,"node_types":7,"edge_types":7,"queries":5,"merges":4,"conflict_edges":2,"orphan_nodes":0,"edges_per_node":0.68}
 ```
 
 ### 4) 分支自测（8 个夹具）
@@ -111,7 +111,7 @@ selftest: all 8 fixtures behaved as expected
 ```text
 JATS 夹具：2 paragraphs from 1 source(s)，段落 ID 为 PRI-P01/PRI-P02
 示例 coverage.paragraphs：total 8 / covered 8 / uncovered 0
-pack 示例：22 nodes / 15 edges / 4 queries
+pack 示例：22 nodes / 15 edges / 5 queries
 selfcheck --result：ok True；selfcheck --selftest：7/7
 ```
 
@@ -169,11 +169,44 @@ selftest：8/8
 ```text
 unknown_type 夹具：1 error（Concept not in schema）
 graph_linked：orphan nodes 0，edges_per_node 0.68
-pack：22 nodes / 15 edges / 4 queries，EXAMPLE=true
+pack：22 nodes / 15 edges / 5 queries，EXAMPLE=true
 selfcheck：ok True；selftest 8/8
+```
+
+## 增量优化（第六轮：按预审建议）
+
+1. **合并账本硬校验**：`build_graph.py pack` 不再只查 shape——`merges[]` 每条 `decision` 必须是 `merge/keep_separate`，`basis` 非空，`conflict` 已归类；任一不满足直接 exit 2，不写结果。实测把第一条 `basis` 改空 → `problem: merges[0]: basis is empty`。
+2. **单入口**：新增 `scripts/run_all.py`，一条命令跑 index → align → pack → export，`--base` 可透传；示例一条命令重建 `example_result.json` 与 `graph.*`。
+3. **机制可跑证据**：`SKILL.md` 第 6 节补三条可复制命令（`run_all`、`selfcheck`、`selftest`）与预期输出，评审不用读实现也能复现。
+4. **三篇同名反例**：新增 `examples/three-way-align/`——A/B/C 同名 `zinc-rich epoxy primer`，A/C 同基材同锌含量可 `merge`，A/B、B/C 因基材与含量不同必须 `keep_separate`；`align` 只给一组候选，决定写在 `merges[]`，证明“同名 ≠ 合并”。
+5. **图表计数与文档**：示例为 22 节点 / 15 边 / 5 查询，`coverage.paragraphs` 8/8，`graph_linked` orphan 0。
+
+实测（第六轮）：
+
+```text
+run_all：index→align→pack→export 全 0，pack 22 nodes / 15 edges / 5 queries
+merges 空 basis：pack exit 2，draft 不落盘
+three-way-align：3 paragraphs，align 1 exact candidate group，merges 1 merge / 2 keep_separate
+selfcheck：ok True；selftest 8/8
+```
+
+## 增量优化（第七轮：契约收口）
+
+1. **边方向成为必填**：`common.EDGE_REQUIRED` 加入 `direction`，`pack` 与 `selfcheck` 对缺方向的边直接判错；示例 15 条边全部是 `method->material`、`experiment->method` 这类可核对方向。输出规范同步改为“必填”。
+2. **合并账本第二道校验**：`selfcheck` 也检查 `merges[].conflict` 非空，不再只依赖 `pack` 时的那一次校验。
+3. **覆盖率两层校验**：除 `entity_types/relation_types` 外，新增 `coverage.totals` 必须等于图内节点/边数；`coverage.paragraphs` 即使没有索引也必须是完整 `total/covered/uncovered` 对象，防止“没传索引就不报覆盖率”。
+4. **查询补到 5 条**：新增 `Method>uses>Dataset` 无命中查询，保留空 `hits` 与“材料可能未报告”的 `answer`，证明无结果时没有伪造路径；`queries_count` 5/5 通过。
+5. **文档对齐**：查询模板第 8 条从 schema 里不存在的 `measured_by` 改为合法的 `Experiment>reports>Finding>reports_value_of>Metric` 两跳链；SKILL 预算表从“3 条查询”改为“5 条查询（含 1 条无命中）”。
+
+实测（第七轮）：
+
+```text
+pack：22 nodes / 15 edges / 5 queries，exit 0
+selfcheck：ok True，queries_count 5，coverage_totals 22/15，coverage_paragraphs 8/8
+selftest：8/8；run_all：index→align→pack→export 全 0
 ```
 
 ## 交付统计（打包时）
 
-- 文本文件 26 个，合计约 231.7 KB，最大单文件约 48.7 KB（`examples/example_result.json`）。
+- 文本文件 35 个，合计约 248.6 KB，最大单文件约 49.5 KB（`examples/example_result.json`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

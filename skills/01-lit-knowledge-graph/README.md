@@ -60,7 +60,15 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
   --index /app/work/paragraph-index.json
 ```
 
-增量更新：给 `pack` 加 `--base /app/output/result-v1.json`，旧节点沿用原 `id` 并标 `carried_over: true`，边端点自动重映射，只给新对象发新编号。
+草稿就绪后也可以一条命令走完索引、对齐、组包、导出：
+
+```bash
+python3 scripts/run_all.py --case /input/case.json --input-dir /input \
+  --draft /app/work/graph-draft.json --queries /app/work/query-records.json \
+  --out /app/output/result.json --work /app/work --export-prefix /app/output/graph
+```
+
+增量更新：给 `pack` 加 `--base /app/output/result-v1.json`，旧节点沿用原 `id` 并标 `carried_over: true`，边端点自动重映射，只给新对象发新编号。`merges[]` 每条必须有非空 `basis` 与已归类的 `conflict`，否则 `pack` 直接 exit 2；`merge` 还要求两侧条件一致。
 
 ## 输入
 
@@ -99,6 +107,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
 | `build_graph.py export` | Mermaid `.mmd` + 节点/边 CSV | 只读，不改 `result.json` |
 | `query_graph.py` | 类型/来源/关键词过滤、1–2 跳路径、邻域查询 | 输出可直接并入 `queries[]` |
 | `selfcheck.py` | 契约 + 证据 + 查询 + 合并 + 冲突组校验 | exit 0 才算通过；`--selftest` 跑 8 个边界夹具 |
+| `run_all.py` | 单入口：index → align → pack → export | 任一子步非 0 立即退出；示例一条命令重跑 |
 
 ## 自检
 

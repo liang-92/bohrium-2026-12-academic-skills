@@ -302,12 +302,13 @@ def build(text, source_file):
         segments.append(seg)
         prev_type = kind
 
-    segments = merge_across(segments, [])
+    merge_warnings = []
+    segments = merge_across(segments, merge_warnings)
+    warnings = list(merge_warnings)
     for i, seg in enumerate(segments, 1):
         seg["seg_id"] = "S%04d" % i
         seg["seq"] = i
 
-    warnings = []
     if all(p is None for p, _ in pages):
         warnings.append("no page markers found: source_location uses paragraph id only")
     if dropped_headers:

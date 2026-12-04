@@ -23,11 +23,17 @@ ALIASES = {
     "result.text": "result.text",
     "text": "result.text", "revised_text": "result.text",
     "revision": "result.text", "final_text": "result.text",
+    "cleaned_text": "result.text", "rewritten_text": "result.text",
+    "trimmed_text": "result.text", "output_text": "result.text",
+    "final_revision": "result.text",
     "revised": "result.text", "discussion": "result.text",
     "edits": "edits", "changes": "edits", "change_records": "edits",
-    "edit_log": "edits",
+    "edit_log": "edits", "edit_records": "edits", "modifications": "edits",
     "kept": "kept", "retained": "kept", "kept_hedges": "kept",
     "necessary_limits": "kept",
+    "candidates": "candidates", "redundancies": "candidates",
+    "protected": "protected", "kept_counterexamples": "kept_counterexamples",
+    "counterexamples": "kept_counterexamples", "false_positives": "kept_counterexamples",
     "conservation": "conservation", "guard": "conservation",
     "evidence": "evidence", "sources": "evidence",
     "uncertainties": "uncertainties", "uncertainty": "uncertainties",
@@ -119,17 +125,21 @@ def main(argv=None):
 
     draft_obj = common.read_json(os.path.join(args.work, "draft.json"), {}) or {}
     edits_obj = common.read_json(os.path.join(args.work, "edits.json"), {}) or {}
+    scan = common.read_json(os.path.join(args.work, "scan.json"), {}) or {}
     case = common.read_json(args.case, {}) if os.path.isfile(args.case) else {}
     case_id = str(draft_obj.get("case_id") or case.get("case_id") or case.get("id") or "unknown")
 
     original = draft_obj.get("text", "")
     if not original:
+        fields = contract_fields(case)
         result = {
             "case_id": case_id, "status": "cannot_determine",
             "status_reason": "没有可用原稿；未生成改写稿",
             "result": {"text": ""}, "edits": [], "kept": [],
             "conservation": None, "uncertainties": [], "checks": {},
-            "contract_coverage": {"missing": contract_fields(case)},
+            "contract_coverage": {"declared": fields, "mapped": {},
+                                  "missing": fields},
+            "output_contract": {f: None for f in fields},
         }
         common.write_json(os.path.join(args.out, "result.json"), result)
         print("ASSEMBLE cannot_determine: no original")
@@ -164,6 +174,19 @@ def main(argv=None):
     length_just = (edits_obj.get("length_justification") or "").strip()
     min_ratio = 0.65 if length_just else 0.75
     guard = rewrite_guard.check(original, revised, edits, min_ratio=min_ratio)
+
+    # kept[] 是可核验记录：原句若已被部分改写，就不能再声称“原样保留”。
+    if kept:
+        flat = common.canon(revised)
+        stale = [k for k in kept
+                 if common.canon(str(k.get("text") or "")) not in flat]
+        if stale:
+            kept = [k for k in kept if k not in stale]
+            user_unc = list(user_unc) + [{
+                "item": "部分 kept 句已随改稿变动",
+                "why": "%d 条保护句被局部改写，已从 kept 移除，避免记录与正文不符"
+                       % len(stale),
+                "next": "如需保留整句，撤销该句内的删除；否则按新正文复核"}]
 
     bad_kept = kept_valid(kept)
     checks = {
@@ -230,13 +253,14 @@ def main(argv=None):
     payload = {
         "result": {"text": revised}, "output": {"text": revised},
         "edits": edits, "kept": kept,
+        "edits_source": edits_source,
         "conservation": guard, "guard": guard, "evidence": evidence,
+        "candidates": scan.get("candidates") or [],
+        "protected": scan.get("protected") or [],
+        "kept_counterexamples": scan.get("kept_counterexamples") or [],
         "uncertainties": uncertainties, "status": status,
         "status_reason": reason, "case_id": case_id, "checks": checks,
     }
-    values = dict(payload)
-    values["result.text"] = revised
-    values["edits_source"] = edits_source
     contract_out, coverage = {}, {"declared": fields, "mapped": {}, "missing": []}
     for f in fields:
         target = ALIASES.get(f) or f
@@ -263,6 +287,9 @@ def main(argv=None):
         "kept": kept,
         "conservation": guard,
         "evidence": evidence,
+        "candidates": scan.get("candidates") or [],
+        "protected": scan.get("protected") or [],
+        "kept_counterexamples": scan.get("kept_counterexamples") or [],
         "uncertainties": uncertainties,
         "checks": checks,
         "edits_source": edits_source,

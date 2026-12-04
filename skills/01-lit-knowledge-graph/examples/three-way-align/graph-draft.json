@@ -1,0 +1,33 @@
+{
+  "case_id": "EXAMPLE-KG-3WAY",
+  "status": "partial",
+  "status_reason": "Alignment fixture only: three materials are indexed to show same-label candidates; no graph is packed.",
+  "graph": {
+    "nodes": [
+      {"id": "n-a", "type": "Method", "label": "zinc-rich epoxy primer",
+       "source_id": "a", "paragraph_id": "A-P1",
+       "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc."},
+      {"id": "n-b", "type": "Method", "label": "zinc-rich epoxy primer",
+       "source_id": "b", "paragraph_id": "B-P1",
+       "quote": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc."},
+      {"id": "n-c", "type": "Method", "label": "zinc-rich epoxy primer",
+       "source_id": "c", "paragraph_id": "C-P1",
+       "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc."}
+    ],
+    "edges": []
+  },
+  "merges": [
+    {"a": "Paper A::zinc-rich epoxy primer", "b": "Paper B::zinc-rich epoxy primer",
+     "decision": "keep_separate",
+     "basis": "Same method name, but substrate (AA2024 vs Q235) and zinc loading (80 vs 60 wt%) differ; not the same sample or condition.",
+     "conflict": "substrate and composition differ"},
+    {"a": "Paper B::zinc-rich epoxy primer", "b": "Paper C::zinc-rich epoxy primer",
+     "decision": "keep_separate",
+     "basis": "Same method name, but substrate (Q235 vs AA2024) and zinc loading (60 vs 80 wt%) differ.",
+     "conflict": "substrate and composition differ"},
+    {"a": "Paper A::zinc-rich epoxy primer", "b": "Paper C::zinc-rich epoxy primer",
+     "decision": "merge",
+     "basis": "Same method, same substrate (AA2024) and same zinc loading (80 wt%); the two papers describe the same coating concept.",
+     "conflict": "none"}
+  ]
+}

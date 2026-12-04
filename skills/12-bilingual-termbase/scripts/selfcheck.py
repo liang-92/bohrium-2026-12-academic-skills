@@ -158,7 +158,7 @@ def check_style(result_path, result, problems):
 
 def check_paths(root, problems):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git")]
+        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", "output", "outputs", "results") and not re.fullmatch(r"out(?:[-_].*)?", d.lower())]
         if "/.git" in dirpath.replace("\\", "/"):
             continue
         for name in filenames:
@@ -177,7 +177,7 @@ def check_limits(root, problems):
     count = 0
     total = 0
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git")]
+        dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", "output", "outputs", "results") and not re.fullmatch(r"out(?:[-_].*)?", d.lower())]
         if "/.git" in dirpath.replace("\\", "/"):
             continue
         for name in filenames:

@@ -21,11 +21,22 @@ VARIANT_KEYS = ("variants", "aliases", "别名", "变体")
 
 def normalize_rows(library):
     if isinstance(library, dict):
-        for key in ("terms", "rows", "items", "library", "entries", "data"):
-            if isinstance(library.get(key), list):
-                library = library[key]
+        unwrapped = False
+        for key in ("terms", "rows", "items", "library", "entries", "data", "旧表"):
+            value = library.get(key)
+            if isinstance(value, list):
+                library = value
+                unwrapped = True
                 break
-        else:
+            if isinstance(value, dict):
+                for sub in ("terms", "rows", "items", "entries", "data"):
+                    if isinstance(value.get(sub), list):
+                        library = value[sub]
+                        unwrapped = True
+                        break
+            if unwrapped:
+                break
+        if not unwrapped:
             library = [library]
     if not isinstance(library, list):
         return []
@@ -171,6 +182,49 @@ def audit_library(case, corpus, lex, misconceptions=None):
         entry = lex.lookup_zh(row["zh"]) if row["zh"] else None
         if entry is None and row["en"]:
             entry = lex.lookup_en(row["en"])
+
+        if not row["zh"] or not row["en"]:
+            if entry and not row["zh"]:
+                changes.append(
+                    {
+                        "change_id": f"CH{len(changes) + 1:03d}",
+                        "term_id": row["row_id"],
+                        "op": "fill",
+                        "field": "zh",
+                        "before": "",
+                        "after": entry["zh"],
+                        "reason": "旧表缺中文，按词表补",
+                        "basis": f"lexicon {entry['id']}",
+                    }
+                )
+                row["zh"] = entry["zh"]
+                row["confidence"] = "medium"
+                row["mapping_basis"] = "one_side_lexicon"
+            if entry and not row["en"]:
+                changes.append(
+                    {
+                        "change_id": f"CH{len(changes) + 1:03d}",
+                        "term_id": row["row_id"],
+                        "op": "fill",
+                        "field": "en",
+                        "before": "",
+                        "after": entry["en"],
+                        "reason": "旧表缺英文，按词表补",
+                        "basis": f"lexicon {entry['id']}",
+                    }
+                )
+                row["en"] = entry["en"]
+                row["confidence"] = "medium"
+                row["mapping_basis"] = "one_side_lexicon"
+            if not row["zh"] or not row["en"]:
+                add_issue(
+                    "missing_term_field", "major", row, "zh/en",
+                    "条目缺中文或英文，无法核对中英对应",
+                    "移入待补证表，补齐中英两侧后再收录",
+                    "旧表字段为空",
+                )
+                pending.append(_to_pending(row, "missing_term_field", "旧表条目缺中文或英文"))
+                continue
 
         # 1. duplicate detection by Chinese or English surface form
         key_zh = _norm_key(row["zh"])
@@ -421,7 +475,15 @@ def audit_library(case, corpus, lex, misconceptions=None):
 
         row["evidence"] = verified
         row["source"] = row["source"] or verified[0]["source_label"]
+        if entry and verified:
+            quote_text = norm_match(verified[0].get("quote", ""))
+            if norm_match(entry.get("zh", "")) and norm_match(entry.get("zh", "")) in quote_text and norm_match(entry.get("en", "")) in quote_text:
+                row["mapping_basis"] = "parallel_quote"
         row["confidence"] = row.get("confidence") or "high"
+        row["domain"] = row.get("domain") or case.get("domain", "")
+        row["definition_basis"] = row.get("definition_basis") or "lexicon_prior"
+        row["mapping_basis"] = row.get("mapping_basis") or "one_side_lexicon"
+        row["review_status"] = row.get("review_status") or "unreviewed"
         row["status"] = "collected"
         kept.append(row)
 

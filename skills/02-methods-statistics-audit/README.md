@@ -34,7 +34,8 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 |---|---|
 | `scripts/audit_core.py` | 发现材料（内联文本/`.txt`/`.md`/`.json`/`.docx`/`.pdf`，PDF 依次尝试 PyMuPDF/pdfplumber/pdftotext）、分块、建句级索引、引句回查 |
 | `scripts/build_index.py` | 入口；`--text` 可接平台 `pdf-text-tool` 导出的纯文本 |
-| `scripts/check_stats.py` | 12 条确定性规则（S1–S12），只报机械可判问题 |
+| `scripts/check_stats.py` | 14 条确定性规则（S1–S14），只报机械可判问题 |
+| `scripts/selftest.py` | 离线不变量自测（标题/引句/规则），输出 PASS n/n |
 | `scripts/claim_seed.py` | 主张↔统计量对齐兜底；模型没写 `claim_stat_matrix` 时自动接管 |
 | `scripts/compose.py` | 合并规则与模型结论、去重、按契约落 `result.json`；引句回查失败的一律丢弃并记录 |
 | `scripts/selfcheck.py` | 契约字段、引句回查、严重度分布、空泛建议、对齐表合法性、status 自洽 |

@@ -1,118 +1,118 @@
-# experiment-feasibility-review
+# 实验方案可行性评估 Skill（challenge-2e2c5820）
 
-把 2–3 个版本化实验方案，逐条对照组织方给的资源、价格、预约、样本与伦理契约，产出 **3×7 约束矩阵 + 可复现评分 + 可执行结论**。面向「方案写得漂亮，但设备、预算、排期、审批到底够不够」的真实审查场景。
+对一个实验案例里的 3 个版本化候选方案做七类约束审查：假设与变量、对照组、设备材料、时间成本、参数范围、风险与异常、伦理与安全。模型只写判断，脚本负责算术、参数域审计、引句回验、状态判定和独立自检。
 
 ## 快速开始
 
 ```bash
-# 在 Skill 目录下执行；一条命令跑完，没有 fill.json 时自动降级为基线结果（status=partial、score=null）
-python3 scripts/run_all.py --case /input/case.json --task /input/task.md \
-    --work /app/work --out /app/output
+# 一步跑完：解析 → 模型写 fill.json → 装配 → 自检
+python3 scripts/parse_case.py --case /input/case.json --task /input/task.md --work /app/work
+# 读 /app/work/case_brief.md 与 /app/work/texts/*.txt 后写 /app/work/fill.json
+python3 scripts/build_result.py --case /input/case.json \
+  --index /app/work/case_index.json --fill /app/work/fill.json \
+  --work /app/work --out /app/output
+python3 scripts/selfcheck.py --result /app/output/result.json
 
-# 看过 case_brief.md 与 texts/*.txt 后写 /app/work/fill.json，再跑同一条命令即升级为正式判定
+# 也可以一条命令（没有 fill 时自动基线降级）
+python3 scripts/run_all.py --case /input/case.json --task /input/task.md \
+  --work /app/work --out /app/output --fill /app/work/fill.json
 ```
 
-分步跑（需要看中间产物时）：
+示例（合成数据，标 EXAMPLE）：
 
 ```bash
-python3 scripts/parse_case.py --case /input/case.json --task /input/task.md --work /app/work
-python3 scripts/build_result.py --case /input/case.json \
-    --index /app/work/case_index.json --fill /app/work/fill.json --work /app/work --out /app/output
-python3 scripts/selfcheck.py --result /app/output/result.json
+python3 scripts/run_all.py \
+  --case examples/example_case.json --task examples/example_task.md \
+  --input-dir examples \
+  --work /tmp/w05 --out /tmp/o05 --fill examples/example_fill.json
 ```
 
-`build_result.py` 会自动跑算术、参数域审计、三重预算核对与引句回验；`selfcheck.py` exit 0 才可交付。
-`run_all.py` 的基线模式不会把「方案没写」当「满足」：七类全部 `not_stated`、每方案 `provisional=true`，并在 `limits` 首条写明「未获得模型判断，结论不具判定效力」。
+期望输出：`status=success plans=3 arithmetic=16 evidence(exact/near/missing)=20/0/0 checks_fail=0`；自检 `{"passed": 229, "failed": 0, "warned": 0}`，exit 0。
 
 ## 输入
 
-| 位置 | 内容 |
+| 输入 | 内容 |
 |---|---|
-| `/input/task.md` | 任务说明、输出契约、案例边界 |
 | `/input/case.json` | 候选方案、合同/资源/价格/预约、有限参数域、科学来源 |
+| `/input/task.md` | 任务说明与输出契约 |
 | `/input/*` | 其他材料（文本、PDF、表格、配置），按实际内容读，不按标签猜 |
+| `/app/work/fill.json` | 模型判断：七个 facet 的 state/evidence/judgement/fix，算术规格，风险等 |
 
-字段名不固定。`parse_case.py` 先枚举实际字段，再按结构识别方案列表、合同数值、参数域与 `output_contract`；识别不到的会在 `case_brief.md` 的 warnings 里列明。
+字段名不固定。`parse_case.py` 先枚举实际字段，再按结构识别方案列表、合同数值、参数域与 `output_contract`；识别不到的会在 `case_brief.md` 的 warnings 里列明。`case.json` 没有方案字段时，会退回输入目录中 `plan/方案/版本/protocol` 命名的方案文本；仍没有则明确报缺口。
 
 ## 输出
 
-| 文件 | 内容 |
+`/app/output/result.json` 顶层字段：
+
+| 字段 | 说明 |
 |---|---|
-| `/app/output/result.json` | 主结果：`plans[]`（七类约束）、`arithmetic[]`、`resource_status[]`（资源四态）、`risks[]`、`confirmations[]`、`missing_info[]`、`version_diff[]`、`uncertainties[]`、`evidence[]`、`checks` |
-| `/app/output/constraint_matrix.md` | 人读版：3×7 矩阵、逐项判断、算术表、版本差异、风险与确认项 |
-| `/app/output/review_report.md` | 同上（同一份报告，便于按文件名取用） |
-| `/app/work/*` | 过程件：`case_index.json`、`case_brief.md`、`texts/`、`calc_spec.json`、`feasibility.json` |
+| `case_id` / `status` / `status_reason` | 输入标识与运行状态（success / partial / cannot_determine / refused） |
+| `plans[]` | 每个方案：`plan_id`、`verdict`、`score`、`score_basis`、`constraints[]`（facet/state/evidence/location/judgement/fix）、`conditions[]`、`auto_checks[]`、`domain_audit[]` |
+| `arithmetic[]` | Decimal 算术：`operands` 带 source 与回验结果、`result`、`compare`、`unit_check` |
+| `resource_status[]` | 资源四态：已具备 / 可外协 / 需采购 / 不具备，含货期与 `time_ok` |
+| `risks[]` / `confirmations[]` / `missing_info[]` / `version_diff[]` / `uncertainties[]` | 风险、确认项、缺口、版本差异、不确定性 |
+| `evidence[]` | 全局引句：claim、location、quote、verified（exact/near/field/declared_gap/missing） |
+| `checks` | 机器检查：七类齐全、无 auto_filled、算术、证据、资源、契约覆盖等 |
+| `limits[]` / `sources` | 限制与来源；有输入材料时 `sources.materials` 记录文件数与字符数 |
+| `constraint_matrix` / `score_rubric` / `provenance` / `change_log` | 矩阵、评分口径、溯源、变更记录 |
+| `contract_gaps` / `output_contract_coverage` / `result` | 输出契约缺口、覆盖率、按契约组织的子结果 |
 
-## 方法：五个可复核机制
+同时生成 `review_report.md`（人读报告，含约束矩阵、资源与货期四态表、算术明细、风险与确认项）和 `constraint_matrix.md`。
 
-1. **七类×版本约束矩阵**：假设与变量、对照、设备材料、时间成本、参数范围、风险、伦理安全，逐项给状态与补救，避免「只评技术合理性」。
-2. **参数域端点审计**：对 `min/max/step/allowed_values` 做越界与格点检查；越界自动标 `violated`，不靠模型记忆。
-3. **三重预算核对**：预算、工期、样本量/设备产能用 Decimal 算，操作数逐一绑到 case.json 路径；对不上判 `mismatch`。
-4. **引句机器回验**：每条 `evidence` 回到原文/合同字段，输出 `exact | near | missing`；找不到就进 `uncertainties`，防止编造。
-5. **版本差异数值 diff**：同名字段跨版本自动比对，补进 `version_diff`，并指出影响哪条约束。
+## 七类约束与评分
 
-评分口径写死在 `scripts/feasibility.py`：七类权重 + 状态系数 + 违反惩罚，`verdict` 由脚本判定，不采信手写的 `verdict_hint`。
+权重：假设与变量 12、对照组 15、设备材料 18、时间成本 18、参数范围 15、风险与异常 12、伦理与安全 10。状态系数：met=1.0、conflict=0.45、not_stated=0.55、violated=0；惩罚：硬违反 −10/项、软违反 −5/项、缺信息 −3/项。
 
-## 目录结构
+verdict：硬违反且无 fix 或分数 <55 → `infeasible`；存在未满足项 → `conditional`；七类全 met → `feasible`。详细口径见 `references/scoring-rubric.md`。
+
+脚本还会做机械核对并强制降级模型判断：预算/工期/样本×重复/设备产能/伦理状态。机器算出来违反的，不能停留在 `met`，会写 `auto_enforced`。
+
+## 目录
 
 ```
-SKILL.md
-README.md
-GITHUB_URL.txt
-NOTES.md
+SKILL.md                 技能说明、输入输出、流程、降级策略
+README.md                本文件
+NOTES.md                 构建记录、已验证能力、已知限制
+GITHUB_URL.txt           公开仓库本题目录链接（第二行指定 SKILL.md）
 references/
-  review-protocol.md     七类判定规则与常见误判
-  scoring-rubric.md      权重、惩罚、verdict 规则与分档
-  schemas.md             中间件与 result.json schema
-  contract-reading.md    资源四态、价格单位、时间与伦理读法
-  edge-cases.md          输入异常与降级
+  review-protocol.md     审查流程与证据规则
+  scoring-rubric.md      权重、惩罚、verdict、校准示例
+  schemas.md             字段与枚举
+  contract-reading.md    合同、资源、货期读法
+  edge-cases.md          边界与失败案例
 scripts/
-  core.py                路径解析、归一化、引句回验、数值清单
-  parse_case.py          解析 case.json，产出索引与简报
-  arithmetic.py          Decimal 算术 + 操作数来源回验
-  feasibility.py         七类矩阵、评分、参数域审计、三重预算
+  core.py                解析、文本、数值、证据回验公共函数
+  parse_case.py          生成 case_index.json / case_brief.md / texts
+  arithmetic.py          Decimal 算术、操作数来源回验、单位检查、功效反推
+  feasibility.py         七类归一、机器核对、评分与 verdict
   build_result.py        装配 result.json 与报告
-  selfcheck.py           独立自检（exit 0 才交付）
-  run_all.py             一键入口（full / baseline 双模式）
+  selfcheck.py           229 项独立断言
+  run_all.py             一键入口（full / baseline）
 examples/
-  example_case.json      合成案例（EXAMPLE）
-  example_fill.json      示例判断
-  example_result.json    示例结果（EXAMPLE）
-  example_report.md      示例报告
-  README.md              示例说明
+  example_case.json      3 个版本化候选方案的合成案例
+  example_fill.json      模型判断示例
+  example_task.md        合成任务说明
+  example_result.json    最新示例输出（EXAMPLE）
+  example_report.md      最新示例报告
+  README.md              示例说明与复跑参数
 ```
 
-## 适用与不适用
+## 降级与失败处理
 
-**适用**：版本化实验方案的可行性审查；预算/排期/样本/设备量程/伦理状态核对；三版本对比；「有条件可行」条件清单。
+- 没有 `fill.json`：`run_all.py` 进入 baseline，输出结构完整但 `status=partial`、`provisional=true`，七类按 `not_stated` 处理并在 `limits` 说明，不伪造可行/不可行结论。
+- 案例缺参数域、合同数值或方案：`case_brief.md` 给 WARN，结果写 `missing_info`/`limits`，不默认满足。
+- 引句回验不过：该约束证据标 `missing`，进入 `uncertainties`，`status` 至少 `partial`。
+- 材料是 PDF：只提取文本层做逐字回验，扫描页/图表不猜；抽取失败写 `needs_ocr`。
+- 没有真实报价、审批状态、设备可用性：只能引用输入原文或写 `not_stated`，不得编造。
 
-**不适用**：实验执行、数据分析、文献综述、论文写作；替伦理委员会作批准决定；编造供应商报价或设备真实状态。
+## 依赖
 
-## 限制
+Python 3.9+，标准库即可；PDF 文本提取可选 `pypdf` / `PyPDF2` / `PyMuPDF`（有其一即可，失败不致命）。不依赖网络，不写入 `/input`。
 
-1. 合同字段名千变万化，`parse_case.py` 只做结构识别；识别不到时仍需模型按 `contract-reading.md` 人工映射路径。
-2. 扫描版 PDF 需要环境提供 OCR；无 OCR 时只能 `cannot_determine` 或降覆盖率。
-3. 引句回验是字符串级（去标点后子串/近似匹配），不能判断语义是否被曲解；语义仍需人工复核。
-4. 评分是「按当前版本能否开工」的口径，不评价研究方向价值。
-5. 示例价格与审批状态为合成数据，禁止带入真实案例。
+## 已知限制
 
-## 自检
-
-```bash
-python3 scripts/selfcheck.py --result examples/example_result.json
-```
-
-示例期望：`passed=228, failed=0, warned=1`（唯一 WARN 为示例标记），exit 0。自检项包括七类覆盖、算术来源、引句回验、资源四态归类、missing_info 对应、风险/确认项字段、checks 诚实性、输出契约覆盖。
-
-## 复用
-
-- 检查项库（`references/review-protocol.md`）可直接用于其他实验类型的方案评审；
-- `arithmetic.py` 的 operands-source 机制可迁移到任何「报价/排期/样本量」核对任务；
-- `core.py` 的 `verify_quote` / `get_path` 可复用到其他需要原文锚点的 Skill；
-- `examples/example_fill.json` 可作为新案例的填写模板。
-
-## 维护
-
-版本 `1.0.0`。改动评分口径必须同步改 `references/scoring-rubric.md`、`scripts/feasibility.py` 与 `NOTES.md`，否则复跑分数不可比。
-
+1. 方案是纯文字且没有结构化字段时，七类多判 `not_stated`，只能作为待补清单，不是可行性结论。
+2. 证据回验是逐字子串/近似匹配，不判断引句是否被断章取义；语义判断仍由模型给出并在 `judgement` 说明。
+3. 合同资源四态依赖原文状态词；原文没写状态时归「未说明」，不推断已具备。
+4. 评分是审查辅助，不是实验室安全或伦理审批的替代；`feasible` 仍需完成 `confirmations`。
 

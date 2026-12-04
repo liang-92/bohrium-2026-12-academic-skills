@@ -27,14 +27,14 @@ CLAIM = re.compile(
     r"establish|establishes|established|confirm|confirms|confirmed|reveal|reveals|"
     r"indicate|indicates|suggest|suggests|conclude|concludes|we (find|found|report)|"
     r"is (effective|superior|safe|associated)|improves?|reduces?|increases?|"
-    r"eliminat\w*|eradicat\w*|cures?|prevents?|reverses?)\b", re.I)
+    r"eliminat\w*|eradicat\w*|cures?|prevents?|reverses?)\b|显示|表明|提示|证实|证明|支持|改善|降低|增加|有效|优于|相关", re.I)
 ABSOLUTE = re.compile(
     r"\b(prove|proves|proved|establish|establishes|established|confirm|confirms|confirmed|"
     r"eliminat\w*|eradicat\w*|cures?|guarantee\w*|in all patients|no doubt|definitely|"
-    r"demonstrat\w+)\b", re.I)
+    r"demonstrat\w+)\b|证实|证明|确定|一定|必然", re.I)
 CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?|"
-                    r"due to|because of|prevents?)\b", re.I)
-ASSOC = re.compile(r"\b(associated with|correlat|related to|predicts?)\b", re.I)
+                    r"due to|because of|prevents?)\b|导致|引起|造成|归因于", re.I)
+ASSOC = re.compile(r"\b(associated with|correlat|related to|predicts?)\b|相关|关联|预测", re.I)
 CITE = re.compile(r"\[([0-9]+)(?:[,\-–]\s*[0-9]+)*\]")
 TABREF = re.compile(r"\b(Table|Fig\.?|Figure)\s*(\d+)\b", re.I)
 PVAL = re.compile(r"[pP]\s*(=|>|<|≤|≥)\s*([0-9]*\.?[0-9]+)")

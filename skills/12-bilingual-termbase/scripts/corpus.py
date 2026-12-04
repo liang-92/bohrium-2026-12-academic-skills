@@ -163,9 +163,9 @@ def build_corpus(input_dir, case):
     source_map = _source_map(case)
     blocks = []
     skip_names = {
-        "input.json", "case.json", "sources.json", "existing-library.json", "existing_library.json",
+        "input.json", "case.json", "sources.json", "source-index.json", "existing-library.json", "existing_library.json",
         "library.json", "existing-evidence.json", "existing_evidence.json", "evidence.json",
-        "change-requests.json", "change_requests.json", "requests.json", "provenance.json",
+        "change-requests.json", "change_requests.json", "requests.json", "provenance.json", "prov.json",
         "brief.json", "task-brief.json", "run-log.json", "result.json", "terms.json", "pending.json",
         "readme.md", "licenses.md", "license.md", "changelog.md", "manifest.md",
         "task.json", "challenge.json", "arm.json",

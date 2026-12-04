@@ -17,10 +17,11 @@ python scripts/run.py --input /input --out /app/output
 
 ## 能力范围
 
-- 引用体例：顺序编码制（`[1]`、`[1,2]`、`[1-3]`、`【1】`）、著者-出版年（`(Smith, 2020)`、`Smith et al. (2021)`、`（张三，2020）`）、脚注（`[^1]`）、LaTeX `\cite{key}`。
-- 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV；支持 `- [1]`、`- Smith, J. (2020)...` 等 Markdown 列表，以及无编号但逐行带 `[J]/[M]` 的 GB/T 列表。
+- 引用体例：顺序编码制（`[1]`、`[1,2]`、`[1-3]`、`【1】`、`［1］`）、著者-出版年（`(Smith, 2020)`、`Smith et al. (2021)`、`Smith, Lee, & Wang (2020)`、`（张三，2020）`、`n.d.`）、脚注（`[^1]`）、LaTeX `\cite{key}`。
+- 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV；支持 `- [1]`、`- Smith, J. (2020)...` 等 Markdown 列表，以及无编号但逐行带 `[J]/[M]` 的 GB/T 列表；无类型标识的 TeX/纯文本条目会按题名、刊名、年份、卷期页码推断。
 - 正文：Markdown、TXT、DOCX、带文字层 PDF、TeX、HTML；正文与文献表可同文件。
 - 输出：`result.json`、`manuscript_fixed.md`、`references_fixed.txt`、`report.md`、`renumber_map.json`；格式类问题在 `result.json` 中附 `fixed_entry`（仅重排已有字段，不补造）。
+- 契约适配：`output_contract` 可为对象或字段/文件列表；`required_files` 支持字符串、列表、字典，自动生成 `manuscript.md`、`references.txt`、`audit.md` 等同名副本。
 
 ## 检查项
 
@@ -39,7 +40,7 @@ python scripts/run.py --input /input --out /app/output
 - **保守改写**：存在缺号、同号、悬空引用时不自动整体重排；只给建议映射。
 - **可解释**：每条问题带 `problem`、`fix`、`basis`、`confidence`、`refs` 和原文引句。
 - **确定性**：纯本地 Python 标准库；不调用模型、不访问网络，64 次模型预算下无额外消耗。
-- **可降级**：扫描 PDF 无文字层、空目录、缺文献表时返回 `cannot_determine` 并写明下一步。
+- **可降级**：扫描 PDF 无文字层、空目录、缺文献表时返回 `cannot_determine` 并写明下一步；PDF 有文字层但无外部库时用内置简单文字流回退。
 
 ## 与基础 Agent 的差异
 

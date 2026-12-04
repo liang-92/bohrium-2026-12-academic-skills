@@ -69,36 +69,42 @@ python3 scripts/selfcheck.py --result /app/output/result.json --out /app/output/
 │   ├── ingest.py
 │   ├── extract_fields.py
 │   ├── compare.py
-│   └── selfcheck.py
+│   ├── selfcheck.py
+│   └── test_comparability.py
 └── examples/
     ├── example_workorder.json
     ├── example_fill.json
+    ├── example_negative_fill.json
     ├── example_result.json
     ├── example_report.md
     ├── README.md
     └── corpus/
         ├── D1.txt
         ├── D2.txt
-        └── D3.txt
+        ├── D3.txt
+        ├── D4.txt
+        └── D5.txt
 ```
 
 ## 示例
 
-合成三篇文档：D1/D2 同材料同协议但 pH 结论相反（true contradiction），D1/D2 qmax 120 vs 95（measurement_diff），D3 光催化降解（task/metric 不可比），D3 未报告局限与成本。
+合成五篇文档：D1/D2 同材料同协议但 pH 结论相反（true contradiction），D1/D2 qmax 120 vs 95（measurement_diff），D3 光催化降解（task/metric 不可比），D4 只报告材料/方法/条件，D5 只报告综述范围与方法，故意留出缺维度。
 
 ```bash
 python3 scripts/selfcheck.py --result examples/example_result.json --example
 ```
 
-期望：`{"passed":363,"failed":0,"warned":0}`，exit 0。
+期望：`{"passed":482,"failed":0,"warned":0}`，exit 0。
+
+可比性回归（合成数据，不依赖 corpus）：`python3 scripts/test_comparability.py`。它断言样本量 6 对 60、维度却声明 `comparable` 时必须给出 `partially_comparable` 并写 `sample_size` 失败项；6 对 8（差 <2 倍）不报。
 
 示例覆盖：
 
-- 三篇文档、8 维、24 格；
+- 五篇文档、8 维、40 格；
 - 1 个不可比维度（`evaluation_metric`：qmax mg/g vs degradation %）；
 - 1 个真实矛盾（pH 方向）；
-- 1 个未报告项（D3 limitations、budget）；
-- 22 个 reported 格全部 exact。
+- 11 个 not_reported 格（D3 limitations/budget，D4 三项，D5 六项）；
+- 29 个 reported 格全部 exact。
 
 ## 边界
 

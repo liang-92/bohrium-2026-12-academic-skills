@@ -28,7 +28,9 @@ PROTECT = [
         r"retrospective|prospective|cohort|cross-?sectional|blind(?:ed)?|placebo", re.I)),
     ("sample", re.compile(
         r"\bn\s*=\s*\d+|样本量?\s*(?:为|是|共)?\s*\d+|\d+\s*(?:名|例|位|只|头|份|个)"
-        r"(?:患者|受试者|样本|小鼠|大鼠|细胞|受试|病例|家庭|访谈)?" , re.I)),
+        r"(?:患者|受试者|样本|小鼠|大鼠|细胞|受试|病例|家庭|访谈)?|"
+        r"sample\s+size[^.]{0,15}\d+|\b\d+\s*(?:patients|participants|subjects|cases|"
+        r"mice|rats)\b", re.I)),
     ("condition", re.compile(
         r"在[^，。；]{2,25}条件下|仅在[^，。；]{2,25}(?:时|下)|限于[^，。；]{2,25}|"
         r"at\s+(?:pH|temperature|dose)[^,.;]{0,25}|under\s+[^,.;]{2,35}conditions", re.I)),
@@ -36,7 +38,9 @@ PROTECT = [
         r"\d+(?:\.\d+)?\s*(?:mg|g|μg|ug|ng|mL|ml|μL|uL|mM|μM|uM|nM|mol/L|℃|°C)"
         r"\s*(?:/kg)?[^，。；]{0,12}(?:剂量|浓度|处理|给药|孵育|注射)|"
         r"(?:随访|处理|孵育|给药|暴露|观察期)[^，。；]{0,6}\d+(?:\.\d+)?\s*"
-        r"(?:天|日|周|个月|月|年|h|min|小时)", re.I)),
+        r"(?:天|日|周|个月|月|年|h|min|小时)|"
+        r"\d+[-\s]?(?:day|week|month|year)s?\s+(?:of\s+)?(?:follow-?up|treatment|"
+        r"observation)|follow-?up\s+(?:of|lasting|lasted)\s+\d+", re.I)),
     ("negative_result", re.compile(
         r"未(?:能)?(?:观察|检测|发现|出现|见|达到)|无(?:显著)?(?:差异|变化|效应|影响)|"
         r"差异(?:无|不)显著|阴性(?:结果|对照|发现)|"
@@ -59,6 +63,11 @@ PROTECT = [
         r"(?:主要)?(?:局限|限制)[^。；]{0,6}(?:在于|包括|如下|之一是|主要有)"
         r"[^。；]{0,20}(?:样本|设计|随访|剂量|人群|时间|单中心|非随机|测量|统计|"
         r"病例|数量)|limits?\s+of\s+this\s+study", re.I)),
+    ("negated_alternative", re.compile(
+        r"不能排除[^，。；]{0,10}(?:偏倚|混杂|误差|干扰|失访|选择|测量|偶然|假阳性|假阴性)|"
+        r"无法排除[^，。；]{0,10}(?:偏倚|混杂|误差|干扰|失访|选择|测量)|"
+        r"cannot\s+(?:be\s+)?rule[ds]?\s*out\s+(?:bias|confounding|error|chance|"
+        r"selection|measurement)", re.I)),
 ]
 
 KEEP_REASON = {
@@ -72,6 +81,7 @@ KEEP_REASON = {
     "authorization": "伦理、知情同意、资助与利益声明属于合规信息，不可精简",
     "translation_lock": "任务锁定范围要求逐字保留，任何改写都越界",
     "author_stated_limit": "作者自陈的局限是科学边界，改写成套话同样越界",
+    "negated_alternative": "“不能排除 X”是结论的一部分，删掉否认就变成已排除",
 }
 
 # ------------------------------------------------------------ redundant patterns
@@ -159,10 +169,12 @@ REDUNDANT = [
                r"在(?:一定|某种)(?:程度|意义)上(?=可能|或许|能够)"),
          note="与相邻情态词重复，保留一个"),
     dict(type="template_filler", label="引导语套话", conf=0.86,
-         rx=_p(r"(?:值得|需要|应该?|必须)(?:注意|指出|说明|强调)(?:的是)?[，,：:]|"
+         rx=_p(r"(?:值得|需要|应当|应该?|必须)(?:注意|指出|说明|强调)(?:的是)?[，,：:]|"
                r"不\s*难\s*(?:发现|看出)|众所周知[，,]?|"
                r"it\s+(?:should|must)\s+be\s+(?:noted|emphasi[sz]ed|pointed\s+out)\s+that|"
                r"it\s+is\s+(?:important|worth|necessary|interesting)\s+(?:to\s+note|noting)\s+that|"
+               r"it\s+is\s+(?:worth|important|necessary)\s+(?:mentioning|emphasi[sz]ing|"
+               r"highlighting|stressing)\s+that|"
                r"it\s+is\s+(?:generally|widely|commonly)\s+(?:believed|accepted|known|acknowledged)\s+that|"
                r"needless\s+to\s+say|as\s+is\s+well\s+known|"
                # 只认句首的 Notably, / Interestingly,：句中的插入语删掉会留下断句
@@ -260,14 +272,16 @@ def text_from_file(path):
 def scan_text(text, record_text):
     sents = common.sentence_map(text)
     protected, candidates = [], []
+    protected_spans = {}
 
     for s in sents:
-        crit, hits = [], []
+        crit, hits, spans = [], [], []
         for name, rx in PROTECT:
-            m = rx.search(s["text"])
-            if m:
-                crit.append(name)
+            for m in rx.finditer(s["text"]):
+                if not crit or name not in crit:
+                    crit.append(name)
                 hits.append(m.group(0)[:60])
+                spans.append((m.start(), m.end()))
         sup = "unknown"
         if crit:
             if record_text:
@@ -288,6 +302,7 @@ def scan_text(text, record_text):
                 "criteria": crit, "hits": hits, "record_support": sup,
                 "keep_reason": KEEP_REASON.get(crit[0], "受保护信息，不可精简"),
             })
+            protected_spans[s["location"]] = spans
 
     seen = set()
     for s in sents:
@@ -353,16 +368,19 @@ def scan_text(text, record_text):
                     "note": "两句对同一结论重复示弱，合并为一次限定",
                     "recommend": "review"})
 
-    # a candidate inside a protected sentence may not be auto-trimmed: the
-    # hedge-shaped phrase can be load-bearing ("不能排除…" carries the claim)
-    protected_locs = {p["location"]: p for p in protected}
+    # a candidate overlapping a protected fact span may not be auto-trimmed:
+    # the hedge-shaped phrase can be load-bearing ("不能排除…" carries the claim)
     for c in candidates:
-        p = protected_locs.get(c["location"])
-        if not p:
+        spans = protected_spans.get(c["location"])
+        if not spans:
             continue
+        s0, s1 = c["span"]
+        if not any(s0 < e and b < s1 for b, e in spans):
+            continue
+        p = next(p for p in protected if p["location"] == c["location"])
         c["blocked_by_protected"] = True
         c["recommend"] = "review"
-        c["note"] = c["note"] + "；该句含必留信息（%s），只能人工判断局部措辞" % "/".join(
+        c["note"] = c["note"] + "；该短语与必留信息（%s）重叠，只能人工判断" % "/".join(
             p["criteria"][:2])
 
     return sents, protected, candidates

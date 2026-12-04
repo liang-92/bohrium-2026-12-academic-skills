@@ -1,7 +1,7 @@
 {
   "case_id": "EXAMPLE-KG-01",
   "status": "success",
-  "status_reason": "Both synthetic materials indexed (8 paragraphs); every node and edge is anchored to a paragraph id and a verbatim quote; three queries executed.",
+  "status_reason": "Both synthetic materials indexed (8 paragraphs); every node and edge is anchored to a paragraph id and a verbatim quote; five queries executed (one intentionally unmatched).",
   "graph": {
     "nodes": [
       {
@@ -983,11 +983,11 @@
             "kind": "edge",
             "id": "e-s4",
             "type": "reports",
-            "source": "n-s3",
+            "source": "n-s11",
             "target": "n-s7",
             "source_id": "secondary",
             "paragraph_id": "SEC-Q04",
-            "quote": "blistering appeared after 480 h",
+            "quote": "Under the same salt-spray condition, blistering appeared after 480 h",
             "conflict": true
           }
         ]
@@ -1029,6 +1029,14 @@
             "conflict": false
           }
         ]
+      },
+      {
+        "query": "哪些方法使用了数据集？",
+        "executed": true,
+        "engine": "query_graph.py --path Method>uses>Dataset",
+        "hits": [],
+        "answer": "No path matched. The relation may be absent, one hop may be missing, or the material may not report it.",
+        "evidence": []
       }
     ],
     "merges": [
@@ -1264,11 +1272,11 @@
           "kind": "edge",
           "id": "e-s4",
           "type": "reports",
-          "source": "n-s3",
+          "source": "n-s11",
           "target": "n-s7",
           "source_id": "secondary",
           "paragraph_id": "SEC-Q04",
-          "quote": "blistering appeared after 480 h",
+          "quote": "Under the same salt-spray condition, blistering appeared after 480 h",
           "conflict": true
         }
       ]
@@ -1310,6 +1318,14 @@
           "conflict": false
         }
       ]
+    },
+    {
+      "query": "哪些方法使用了数据集？",
+      "executed": true,
+      "engine": "query_graph.py --path Method>uses>Dataset",
+      "hits": [],
+      "answer": "No path matched. The relation may be absent, one hop may be missing, or the material may not report it.",
+      "evidence": []
     }
   ],
   "merges": [
@@ -1415,7 +1431,7 @@
       "scripts/selfcheck.py"
     ],
     "parser": "build_graph.py index/seed/pack (stdlib only)",
-    "generated_at": "2026-12-04T20:46:46"
+    "generated_at": "2026-12-04T21:05:48"
   },
   "evidence": [
     {

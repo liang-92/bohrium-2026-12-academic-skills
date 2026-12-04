@@ -3,7 +3,7 @@ name: methods-statistics-audit
 description: >-
   Audit a manuscript's research design and statistics and return evidence-anchored findings: design, variables, statistical method, sample size and result reporting, each finding quoting the exact sentence and giving a fix the author can apply. Use when a task asks for a methods/statistics review, statistical consistency check, sample-size justification review, or reviewer report on quantitative claims.
   中文触发：研究方法与统计审查 / 统计报告核查 / 样本量与检验方法审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.2.0
+version: 1.3.1
 license: MIT
 ---
 
@@ -48,7 +48,7 @@ cd "$SKILL_DIR" || exit 1
 # 1) 建块级索引（PDF 自动走 fitz/pdfplumber/pdftotext；都没有时见"异常处理"）
 python3 scripts/build_index.py --case /input/case.json --work /app/work
 
-# 2) 跑确定性统计核查（规则 S1–S12）
+# 2) 跑确定性统计核查（规则 S1–S14）
 python3 scripts/check_stats.py --index /app/work/index.json --out /app/work/rule_findings.json
 
 # 2b) 主张↔统计量对齐兜底（agent 没写 claim_stat_matrix 时自动接管）
@@ -72,7 +72,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 **1. 建索引。** 跑 `build_index.py`。看输出里的 `blocks`、`sections`、`stats` 三个数：块数为 0 说明解析失败，转"异常处理"。`--case` 指向 `.pdf/.txt/.md/.docx` 时按单文档直投处理（内部包成最小 `case.json` 再走同一条管线），不必手工造 case 文件。
 
-**2. 跑规则。** 跑 `check_stats.py`。规则只报机械可判的问题：S1 p 无检验、S2 CI 与 p 矛盾、S3 多重比较缺失、S4 样本量无依据、S5 检验错配、S6 n 不一致、S7 百分比分母不符、S8 观察性因果措辞、S9 效应量/CI 缺失、S10 缺失值处理未报告、S11 切点无依据、S12 仅报阈值 p。规则结果**不是最终结论**，要逐条回原文确认语境后再保留。
+**2. 跑规则。** 跑 `check_stats.py`。规则只报机械可判的问题：S1 p 无检验、S2 CI 与 p 矛盾、S3 多重比较缺失、S4 样本量无依据、S5 检验错配、S6 n 不一致、S7 百分比分母不符、S8 观察性因果措辞、S9 效应量/CI 缺失、S10 缺失值处理未报告、S11 切点无依据、S12 仅报阈值 p、S13 多结局/亚组未校正、S14 p 值越界（p<0 或 p>1）。S2 同时校验 CI 上下界是否颠倒/零宽。规则结果**不是最终结论**，要逐条回原文确认语境后再保留。
 
 **2b. 对齐兜底。** `claim_seed.py` 抽"带统计量的断言句"，配成 `claim_stat_matrix` 候选（claim_id / claim / location_pid / support / stat_ref，`seeded=true`），模型没写这张表时 `compose.py` 自动接管。作用是保证"每条主结论都有对应统计量"这条评分点在任何预算下都不空。
 
@@ -206,7 +206,8 @@ references/false-positive-guard.md
 references/output-schema.md
 scripts/audit_core.py            # 解析/分块/索引/引句回查
 scripts/build_index.py           # 入口：建 index.json
-scripts/check_stats.py           # 规则 S1–S12
+scripts/check_stats.py           # 规则 S1–S14
+scripts/selftest.py               # 离线自测：python3 scripts/selftest.py 应输出 PASS n/n
 scripts/claim_seed.py            # 主张↔统计量对齐兜底
 scripts/compose.py               # 合并成契约结果
 scripts/selfcheck.py             # 交付前自检

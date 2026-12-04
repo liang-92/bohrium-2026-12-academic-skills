@@ -18,6 +18,15 @@ license: MIT
 完整修订正文 + 每条 `before/after/reason` + 必要限定清单 + 守恒校验报告。
 准确稿允许零改动；修改字数与删除量不作为质量指标。
 
+快捷入口（扫描 → 装配 → 自检）：
+
+```bash
+python3 scripts/run.py --input /input --work /app/work --out /app/output
+```
+
+没有 `work/edits.json` 时，装配阶段会用 `suggest.py` 生成只删冗余 span 的保守改稿；
+要逐句人工/AI 判断时，按下面三步走，在 scan 后写 `work/edits.json`。
+
 ## 0. 触发判断（先判，再动手）
 
 **应触发**：输入是一份已完成的学术稿件（讨论/结论/摘要为主），任务要求清理
@@ -76,8 +85,13 @@ python3 "$SKILL_DIR/scripts/defensive_scan.py" \
 ```
 
 产出 `work/draft.json`（原稿快照 + sha256）、`work/scan.json`（句表、必要限定清单、
-冗余候选清单、材料索引）、`output/result.json`（status=partial，正文=原稿）。
+冗余候选清单、材料索引、`kept_counterexamples` 反例）、`output/result.json`（status=partial，正文=原稿）。
 若 `SCAN_OK` 报 `NO_DRAFT`，按第 6 节写 `cannot_determine` 后停止。
+
+`scan.json` 里两个字段专门防误删：`protected[].keep_reason` 说明这句为什么必留；
+`kept_counterexamples[]` 列出"命中冗余模式但同时是必留信息"的句子（如 `不能排除选择偏倚`
+形似双重否定、删掉即反转事实），其候选带 `blocked_by_protected=true`、`recommend=review`，
+不参与自动改稿。
 
 **Step 1｜读扫描结果，不做"见 hedge 就删"**
 
@@ -135,7 +149,9 @@ python3 "$SKILL_DIR/scripts/suggest.py" --work /app/work   # 写 work/edits.json
 
 ```bash
 python3 "$SKILL_DIR/scripts/selfcheck.py" --result /app/output/result.json
-python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest   # 可选：10 种输入形状回归
+python3 "$SKILL_DIR/scripts/rewrite_guard.py" --selftest  # 3 例：普通删除 / PDF 断词引句 / 数字丢失
+python3 "$SKILL_DIR/scripts/suggest.py" --selftest       # 2 例：中英文句首删除不吞段、不切词
+python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 10 种输入形状回归
 ```
 
 必须 `exit 0`。失败项逐条修，不删断言、不改示例。
@@ -155,7 +171,8 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest   # 可选：10 种输入�
 | 授权/忠实文本 | 原样 | 引用原文、伦理声明、资助/利益冲突、翻译锁定段 |
 
 **三条最容易踩的红线**：
-1. 把"不能完全排除 X"当成口头禅删掉，而 X 是真实未测混杂 → 先查研究记录；
+1. 把"不能排除选择偏倚/混杂"当成口头禅删掉 → 删后等于"已排除"，属事实反转；
+   只有对象空泛的"其他解释"才算套话（见 `kept_counterexamples`）；
 2. 删掉"在本队列/本条件下"这类范围限定 → 守恒守卫直接判失败；
 3. 为了让句子顺，把 `associated with` 改成 `causes` → 判 `association_to_causation`。
 
@@ -181,8 +198,8 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest   # 可选：10 种输入�
 
 ## 7. 资源与文件
 
-`scripts/` 五个脚本（纯标准库、离线）：`defensive_scan.py`、`rewrite_guard.py`、
-`suggest.py`、`assemble.py`、`selfcheck.py`；`references/` 分类判据、改写规则、守恒规范、契约与清单；
+`scripts/` 六个脚本（纯标准库、离线）：`run.py`（一键入口）、`defensive_scan.py`、
+`rewrite_guard.py`、`suggest.py`、`assemble.py`、`selfcheck.py`；`references/` 分类判据、改写规则、守恒规范、契约与清单；
 `examples/` 一份混合示例（输入 + 扫描 + 结果）。总文件数与体积符合
 ≤50 个文本文件 / 单文件 ≤500KB / 合计 ≤2MB / 无符号链接。
 

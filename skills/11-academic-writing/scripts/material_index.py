@@ -274,6 +274,21 @@ def main(argv=None):
         early_status = "partial"
         early_reason = ("已完成材料索引（%d 文件 / %d 数值 / %d 图注）；等待成稿与核验"
                         % (stats["files"], stats["numbers"], stats["figures"]))
+    case = common.read_json(index["case_path"], {}) if index.get("case_path") else {}
+    case = case if isinstance(case, dict) else {}
+    try:
+        import assemble  # no cycle: assemble imports common/draft_check only
+        fields = assemble.contract_fields(case)
+    except Exception:  # noqa: BLE001 - contract mirror is best-effort at this stage
+        fields = []
+    rel_case = ""
+    if index.get("case_path"):
+        try:
+            rel_case = os.path.relpath(index["case_path"], args.input).replace("\\", "/")
+        except ValueError:
+            rel_case = os.path.basename(index["case_path"])
+        if rel_case.startswith(".."):
+            rel_case = os.path.basename(index["case_path"])
     early = {
         "case_id": index["case_id"], "status": early_status,
         "status_reason": early_reason,
@@ -284,9 +299,15 @@ def main(argv=None):
         "manuscript": {"title": "", "abstract": "", "sections": [],
                        "figures": [], "tables": [], "references": []},
         "argument_map": [], "evidence": [], "fact_check": {}, "limitations": [],
-        "uncertainties": [], "checks": {"material_index": True, "manuscript": False},
-        "contract_coverage": {"missing": []}, "EXAMPLE": False,
-        "provenance": {"inputs": [index["case_path"]] if index["case_path"] else [],
+        "uncertainties": [{"item": "成稿待写",
+                           "why": "当前只是材料索引快照，manuscript 为空，内容类字段写 null",
+                           "next": "把成稿写到 work/manuscript.md 后重跑 run.py"}],
+        "checks": {"material_index": True, "manuscript": False},
+        "contract_coverage": {"declared": fields, "mapped": {}, "missing": fields},
+        "output_contract": {f: None for f in fields},
+        "EXAMPLE": False,
+        "provenance": {"inputs": [rel_case] if rel_case else [],
+                       "input_root": os.path.basename(os.path.normpath(args.input)) or "input",
                        "scripts": ["scripts/material_index.py"]},
     }
     common.write_json(os.path.join(args.out, "result.json"), early)

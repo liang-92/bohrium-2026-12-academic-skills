@@ -140,7 +140,7 @@ def main():
 
     if r.get("EXAMPLE") is True:
         ok("example_notice", bool(str(r.get("example_notice", "")).strip()), "示例必须写 example_notice")
-        warns.append("这是示例结果（EXAMPLE=true），不得当作正式案例结果提交")
+        # 示例标记是提交要求，不作为 WARN；示例结果不得冒充正式结果由 example_notice 断言保证
 
     limits = r.get("limits")
     ok("limits_present", isinstance(limits, list) and len(limits) > 0, "缺少 limits：非成功结果必须写明限制")

@@ -182,9 +182,15 @@ def relative(path: str, root: str) -> str:
     return rel.replace(os.sep, "/")
 
 
-def iter_files(root: str, exts=(".json", ".md", ".txt", ".csv"), skip_dirs=(".git", "output", "__pycache__")):
+def iter_files(root: str, exts=(".json", ".md", ".txt", ".csv"), skip_dirs=(".git", "out", "output", "dist", "build", "node_modules", ".venv", "__pycache__")):
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in skip_dirs and not d.startswith(".")]
+        dirnames[:] = [
+            d for d in dirnames
+            if d.lower() not in skip_dirs
+            and not re.fullmatch(r"out(?:[-_].*)?", d.lower())
+            and d.lower() not in ("output", "outputs", "results", "tmp", "temp", "cache")
+            and not d.startswith(".")
+        ]
         for name in filenames:
             if name.lower().endswith(exts):
                 yield os.path.join(dirpath, name)

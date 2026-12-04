@@ -176,14 +176,14 @@ def selftest():
     conflict["graph"]["edges"] = [
         {"id": "e1", "type": "uses", "source": "n1", "target": "n2",
          "source_id": "primary", "paragraph_id": "P1",
-         "quote": "The primer uses a zinc dust filler", "conflict": False},
+         "quote": "The primer uses a zinc dust filler", "direction": "method->material", "conflict": False},
         {"id": "e2", "type": "uses", "source": "n3", "target": "n4",
          "source_id": "secondary", "paragraph_id": "P2",
-         "quote": "The coating contains zinc particles", "conflict": True,
+         "quote": "The coating contains zinc particles", "direction": "method->material", "conflict": True,
          "conflict_group": "g1"},
         {"id": "e3", "type": "uses", "source": "n3", "target": "n4",
          "source_id": "secondary", "paragraph_id": "P2",
-         "quote": "The coating contains zinc particles", "conflict": True,
+         "quote": "The coating contains zinc particles", "direction": "method->material", "conflict": True,
          "conflict_group": "g1"},
     ]
     conflict["coverage"] = {"entity_types": {"Method": 2, "Material": 2},

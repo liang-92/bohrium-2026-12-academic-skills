@@ -1,0 +1,9 @@
+{
+  "case_id": "EXAMPLE-KG-3WAY",
+  "doi": "10.0000/example.a",
+  "title": "Paper A (synthetic): AA2024 at 80 wt% zinc",
+  "paragraphs": [
+    {"paragraph_id": "A-P1", "section": "Abstract",
+     "text": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc."}
+  ]
+}

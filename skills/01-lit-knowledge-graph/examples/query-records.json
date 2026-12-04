@@ -160,11 +160,11 @@
         "kind": "edge",
         "id": "e-s4",
         "type": "reports",
-        "source": "n-s3",
+        "source": "n-s11",
         "target": "n-s7",
         "source_id": "secondary",
         "paragraph_id": "SEC-Q04",
-        "quote": "blistering appeared after 480 h",
+        "quote": "Under the same salt-spray condition, blistering appeared after 480 h",
         "conflict": true
       }
     ]
@@ -206,5 +206,13 @@
         "conflict": false
       }
     ]
+  },
+  {
+    "query": "哪些方法使用了数据集？",
+    "executed": true,
+    "engine": "query_graph.py --path Method>uses>Dataset",
+    "hits": [],
+    "answer": "No path matched. The relation may be absent, one hop may be missing, or the material may not report it.",
+    "evidence": []
   }
 ]

@@ -16,22 +16,27 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from audit_core import norm, sentences  # noqa: E402
 
-PVAL = re.compile(r"\b[pP]\s*(=|>|<|≤|≥)\s*([0-9]*\.?[0-9]+(?:e-?\d+)?)")
+PVAL = re.compile(r"\b[pP]\s*(=|>|<|≤|≥)\s*(-?[0-9]*\.?[0-9]+(?:e-?\d+)?)")
 CI = re.compile(r"95%\s*(?:CI|confidence interval)[^;]{0,60}|CI\s*[:=]\s*\[[^\]]{0,60}\]", re.I)
 NVAL = re.compile(r"\b[nN]\s*=\s*(\d+)\b")
+CN_N = re.compile(r"(?<!第)(\d{2,6})\s*(?:名|例|人|位)(?:患者|受试者|参与者|对象|职员|成人|儿童)?")
 NTOTAL = re.compile(r"\b(?:a total of|total of|included|enrolled|recruited)?\s*(\d{2,6})\s+"
                     r"(patients|participants|subjects|individuals|records|cases|samples)\b", re.I)
-PCT_N = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*\(\s*[nN]\s*=\s*(\d+)\s*\)")
+PCT_N = re.compile(r"(\d+(?:\.\d+)?)\s*[%％]\s*[（(]\s*[nN]\s*=\s*(\d+)\s*[）)]")
 TESTS = re.compile(
-    r"\b(t[- ]test|ANOVA|chi[- ]?square|χ2|Mann[- ]Whitney|Wilcoxon|Kruskal[- ]Wallis|"
-    r"linear regression|logistic regression|mixed[- ]effects|ANCOVA|Fisher)\b", re.I)
+    r"\b(t[- ]tests?|paired t|two[- ]sample t|ANOVAs?|ANCOVA|chi[- ]?square|χ2|Mann[- ]Whitney|"
+    r"Wilcoxon|Kruskal[- ]Wallis|Friedman|McNemar|log[- ]rank|Cox|Kaplan[- ]Meier|"
+    r"linear regression|logistic regression|Poisson|negative binomial|mixed[- ]effects|"
+    r"Pearson|Spearman|Fisher)\b|t检验|t 检验|方差分析|卡方|秩和检验|秩和|回归分析", re.I)
 MULT = re.compile(r"\b(Bonferroni|Holm|Tukey|Dunnett|Scheff[eé]|FDR|Benjamini[- ]Hochberg)\b", re.I)
-POWER = re.compile(r"\b(power analysis|a priori|G\*Power|Cohen'?s d|eta[- ]squared|effect size|"
-                   r"odds ratio|hazard ratio)\b", re.I)
-DESIGN_OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|survey|case[- ]control)\b", re.I)
-CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?)\b", re.I)
+POWER = re.compile(r"(power analysis|power calculation|sample[- ]size calculation|a priori|"
+                   r"G\*Power|80%\s*power|power of 0\.8|把握度|检验效能|功效分析|样本量估算|"
+                   r"样本量计算|sample size (?:was |were )?(?:calculated|estimated|chosen)|"
+                   r"powered to detect|to detect a (?:difference|effect))", re.I)
+DESIGN_OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|survey|case[- ]control)\b|横断面|观察性|回顾性|病例对照|队列研究", re.I)
+CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?)\b|导致|引起|造成|归因于|决定了", re.I)
 NORMAL = re.compile(r"\b(non[- ]normal|not normally distributed|skewed|ordinal)\b", re.I)
-GROUPS = re.compile(r"\b(three|four|five|\d+)\s+(groups?|arms?|conditions?|cohorts?)\b", re.I)
+GROUPS = re.compile(r"\b(three|four|five|\d+)\s+(groups?|arms?|conditions?|cohorts?)\b|三组|四组|五组|两组|≥3\s*组", re.I)
 
 
 def blocks(index):
@@ -74,7 +79,8 @@ def mk(fid, facet, typ, sev, block, quote, finding, basis, fix, conf=0.9, relate
 
 
 DESIGN_INT = re.compile(r"\b(randomi[sz]ed|RCT|trial|intervention|treated|treatment group|"
-                        r"allocated|assigned to|placebo|controlled study)\b", re.I)
+                        r"allocated|assigned to|placebo|controlled study)\b|随机对照|随机分组|干预|"
+                        r"治疗组|安慰剂|对照试验", re.I)
 LIMITATION = re.compile(r"(limitation|局限|cannot (be )?(infer|establish) causal|"
                         r"no causal inference|association only|仅为关联|不能推断因果)", re.I)
 SUBGROUP = re.compile(r"\b(among|of those|subgroup|stratum|in the .{0,20} group)\b", re.I)
@@ -82,6 +88,9 @@ SUBGROUP = re.compile(r"\b(among|of those|subgroup|stratum|in the .{0,20} group)
 
 def doc_text(index):
     return norm(" ".join(it["sentence"] for it in index["items"]))
+
+
+REF_SEC = re.compile(r"reference|参考文献|bibliograph", re.I)
 
 
 def rule_p_without_test(index):
@@ -107,10 +116,16 @@ def rule_p_without_test(index):
     return out[:2]
 
 
+RATIO_ABBR = re.compile(r"\b(?:a?OR|a?RR|a?HR)\b")   # case-sensitive: "or" is a common word
+RATIO_WORD = re.compile(r"odds ratio|risk ratio|hazard ratio|rate ratio|比值比|风险比|危险比|率比", re.I)
+
+
 def rule_ci_p(index):
     out = []
     for it in index["items"]:
-        if not it.get("ci") or not it.get("p_value"):
+        if REF_SEC.search(it.get("section") or ""):
+            continue
+        if not it.get("ci"):
             continue
         s = it["sentence"]
         m = CI.search(s)
@@ -122,16 +137,35 @@ def rule_ci_p(index):
         if len(nums) < 2:
             continue
         lo, hi = float(nums[0]), float(nums[1])
+        if lo > hi:
+            b = find_block(index, it["pid"])
+            if b:
+                out.append(mk("R-P2b", "statistics", "error", "major", b, s,
+                              "95%% CI 上下界颠倒（%g 到 %g），区间无法解释。" % (lo, hi),
+                              "规则 S2：CI 的下界必须小于上界",
+                              "按原始输出改正区间方向；若为排版错误，正文与表注同步修正。",
+                              0.9))
+            continue
+        if lo == hi:
+            b = find_block(index, it["pid"])
+            if b:
+                out.append(mk("R-P2c", "statistics", "norm_violation", "minor", b, s,
+                              "95%% CI 上下界相同（%g），区间宽度为 0，不符合抽样分布。" % lo,
+                              "规则 S2：CI 必须有非零宽度",
+                              "核对原始输出与小数位；确认是否把点估计误写成区间。",
+                              0.8))
+            continue
         pm = PVAL.search(s)
         if not pm:
             continue
         sig = (pm.group(1) in ("<", "≤") and float(pm.group(2)) <= 0.05) or (
             pm.group(1) == "=" and float(pm.group(2)) < 0.05)
-        if lo <= 0 <= hi and sig:
+        null = 1 if (RATIO_ABBR.search(s) or RATIO_WORD.search(s)) else 0
+        if lo <= null <= hi and sig:
             b = find_block(index, it["pid"])
             if b:
                 out.append(mk("R-P2", "statistics", "error", "major", b, s,
-                              "95% CI 跨 0（含无效值）却报告 p<0.05，区间与显著性结论矛盾。",
+                              "95%% CI 跨 %d（含无效值）却报告 p<0.05，区间与显著性结论矛盾。" % null,
                               "规则 S2：CI 与 p 值必须方向一致",
                               "核对原始输出：若 CI 正确，则应改为不显著并下调结论；若 p 正确，应重算 CI 并在正文给出检验方法与自由度。",
                               0.9))
@@ -145,20 +179,27 @@ def rule_multiplicity(index):
     out = []
     # hard structural defect: pairwise t tests across >=3 groups (an exploratory label does not fix it)
     pair = None
+    direct = False
     for it in index["items"]:
         s = it["sentence"]
-        if re.search(r"\b(three|four|five)\s+(groups?|arms?|conditions?)\b", s, re.I) and re.search(
-                r"\bt[- ]tests?\b", s, re.I) and not re.search(r"ANOVA", joined, re.I):
+        if GROUPS.search(s) and re.search(r"\bt[- ]tests?\b|t检验|t 检验", s, re.I) and not re.search(
+                r"ANOVA|方差分析", joined, re.I):
             pair = it
+            direct = True
             break
+    if not pair and GROUPS.search(joined) and not re.search(r"ANOVA|Kruskal|方差分析", joined, re.I):
+        # methods may name the test in one sentence and the group count in another
+        pair = next((it for it in index["items"] if re.search(r"\bt[- ]tests?\b|t检验|t 检验",
+                                                              it["sentence"], re.I)), None)
     if pair:
         b = find_block(index, pair["pid"])
         if b:
-            out.append(mk("R-P3a", "statistics", "error", "major", b, pair["sentence"],
+            out.append(mk("R-P3a", "statistics", "error" if direct else "insufficient_evidence",
+                          "major" if direct else "minor", b, pair["sentence"],
                           "多组（≥3）比较使用两两 t 检验，未做整体检验或校正，族错误率会膨胀。",
                           "规则 S3b：≥3 组应先做 ANOVA/非参整体检验，再做校正后的两两比较",
                           "改为单因素 ANOVA（或 Kruskal–Wallis）＋事后检验（Tukey/Holm），并在方法段写清校正族。",
-                          0.9))
+                          0.9 if direct else 0.65))
     if out:
         return out
     if re.search(r"(exploratory|探索性|sensitivity analysis|敏感性分析)", joined, re.I):
@@ -185,7 +226,8 @@ def rule_sample_size(index):
     # guard: a priori power analysis is expected for interventional designs; for observational
     # studies the actionable point is sample-size justification, reported as info not minor.
     interventional = bool(DESIGN_INT.search(joined))
-    target = next((it for it in index["items"] if it.get("n") or NTOTAL.search(it["sentence"])), None)
+    target = next((it for it in index["items"] if it.get("n") or NTOTAL.search(it["sentence"])
+                   or CN_N.search(it["sentence"])), None)
     if not target:
         return []
     b = find_block(index, target["pid"])
@@ -214,7 +256,9 @@ def rule_test_design(index):
         low = s.lower()
         bad = None
         why = ""
-        if NORMAL.search(joined) and re.search(r"\b(t[- ]test|ANOVA)\b", low):
+        robust = re.search(r"(log[- ]?transform|logarithm|robust|bootstrap|permutation|"
+                           r"rank[- ]based|sensitivity analysis)", joined, re.I)
+        if NORMAL.search(joined) and re.search(r"\b(t[- ]tests?|ANOVAs?)\b", low) and not robust:
             bad = "对非正态/有序数据使用参数检验"
             why = "规则 S5：非正态小样本应改用秩检验或说明稳健性"
         elif re.search(r"repeated[- ]measures|within[- ]subject", joined) and re.search(
@@ -238,14 +282,17 @@ def rule_test_design(index):
 def _n_values(sentence):
     vals = [int(x) for x in NVAL.findall(sentence)]
     vals += [int(m.group(1)) for m in NTOTAL.finditer(sentence)]
-    return vals
+    vals += [int(m.group(1)) for m in CN_N.finditer(sentence)]
+    return list(dict.fromkeys(vals))
 
 
 ROLE_SKIP = re.compile(r"\b(per group|per arm|each group|each arm|required|needed|assuming|"
-                       r"power|planned|discontinu|withdrew|lost to follow|dropout|dropped out)\b", re.I)
-ROLE_ENROLL = re.compile(r"\b(randomi[sz]ed|enrolled|recruited|assigned)\b", re.I)
+                       r"power|planned|discontinu|withdrew|lost to follow|dropout|dropped out|"
+                       r"replicate|technical|per sample|per subject|per patient|each participant|"
+                       r"each patient)\b|每组|每臂|计划入组|预计|脱落|失访|剔除", re.I)
+ROLE_ENROLL = re.compile(r"\b(randomi[sz]ed|enrolled|recruited|assigned)\b|纳入|入组|招募|随机分组", re.I)
 ROLE_ANALYSIS = re.compile(r"\b(analy[sz]ed|in the analysis|included in the analysis|"
-                           r"available for analysis|intention[- ]to[- ]treat)\b", re.I)
+                           r"available for analysis|intention[- ]to[- ]treat)\b|完成随访|纳入分析|有效样本|可分析", re.I)
 
 
 def _role(sentence):
@@ -263,7 +310,11 @@ def rule_n_inconsistent(index):
         s = it["sentence"]
         if ROLE_SKIP.search(s):
             continue
-        for n in _n_values(s):
+        found = _n_values(s)
+        if len(found) >= 2 and re.search(r"\b(group|arm)\b|组|臂", s, re.I):
+            # two counts inside one allocation sentence are arm sizes, which may be unequal
+            continue
+        for n in found:
             vals.append((n, _role(s), it))
     if len(vals) < 2:
         return []
@@ -303,11 +354,15 @@ def rule_n_inconsistent(index):
 
 
 def rule_pct_denominator(index):
-    doc_total = None
+    # the study's own denominator is the n that recurs across the manuscript, not the largest
+    # number mentioned (a cited cohort or a sub-sample would otherwise inflate it)
+    seen = {}
     for it in index["items"]:
-        for m in NTOTAL.finditer(it["sentence"]):
+        for m in list(NTOTAL.finditer(it["sentence"])) + list(CN_N.finditer(it["sentence"])):
             v = int(m.group(1))
-            doc_total = max(doc_total or 0, v)
+            if 0 < v <= 1000000:
+                seen[v] = seen.get(v, 0) + 1
+    doc_total = max(seen, key=lambda v: (seen[v], v)) if seen else None
     out = []
     for it in index["items"]:
         m = PCT_N.search(it["sentence"])
@@ -345,6 +400,10 @@ def rule_causal_language(index):
             continue
         if LIMITATION.search(it["sentence"]):
             continue
+        if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and re.search(
+                r"(reported|showed|found|demonstrated|observed|suggested|argued)", it["sentence"], re.I):
+            # a cited study's causal claim is not the authors' own overreach
+            continue
         in_claim_section = bool(re.search(r"discussion|abstract|conclusion|讨论|摘要|结论", it["section"] or "", re.I))
         if not (it.get("claim") or it.get("p_value") or in_claim_section):
             continue
@@ -364,7 +423,8 @@ def rule_causal_language(index):
 EFFECT = re.compile(r"\b(OR|HR|RR|odds ratio|hazard ratio|risk ratio|beta|β|Cohen'?s d|"
                     r"effect size|mean difference|eta[- ]squared|R2|R²)\b", re.I)
 MISSING = re.compile(r"(missing|缺失|imput|插补|excluded|排除|dropout|lost to follow|失访|"
-                     r"withdrawn|complete[- ]case|完整案例|per[- ]protocol)", re.I)
+                     r"withdrawn|complete[- ]case|完整案例|per[- ]protocol|no missing|"
+                     r"complete data|完整数据|无缺失|数据完整)", re.I)
 CUTOFF = re.compile(r"(cut[- ]?off|cutoff|截断值|切点|dichotom|classified as|grouped as|"
                     r"divided into)\b", re.I)
 
@@ -398,6 +458,9 @@ def rule_effect_size_gap(index):
 def rule_missing_data_gap(index):
     joined = norm(" ".join(it["sentence"] for it in index["items"]))
     if not (NVAL.search(joined) or NTOTAL.search(joined)):
+        return []
+    if not (DESIGN_OBS.search(joined) or DESIGN_INT.search(joined)):
+        # no empirical design word: a methods paragraph that never studied humans/animals
         return []
     if MISSING.search(joined):
         return []
@@ -452,12 +515,81 @@ def rule_threshold_only_p(index):
 
 
 
+def rule_multiplicity_outcomes(index):
+    """S13：结果段 ≥3 个结局/亚组各报一个 p 值、全篇无任何校正方法 → 族错误率风险。"""
+    joined = doc_text(index)
+    if MULT.search(joined):
+        return []
+    if re.search(r"(exploratory|探索性|sensitivity analysis|敏感性分析|pre-?specified primary)", joined, re.I):
+        return []
+    hits, seen = [], set()
+    for it in index["items"]:
+        if not it.get("p_value"):
+            continue
+        b = find_block(index, it["pid"])
+        if not b:
+            continue
+        s = it["sentence"]
+        if re.search(r"(considered (statistically )?significant|定义为显著|显著性水平|two[- ]sided|双侧|"
+                     r"p\s*<\s*0\.05\s+(was|were|is|are) (considered|regarded))", s, re.I):
+            continue
+        hits.append(it)
+    # restrict to result sections when the manuscript has them; a heading-less text falls back to all
+    result_hits = [it for it in hits
+                   if "result" in (find_block(index, it["pid"]).get("section") or "").lower()
+                   or "结果" in (find_block(index, it["pid"]).get("section") or "")]
+    if result_hits:
+        hits = result_hits
+    uniq = []
+    for it in hits:
+        key = norm(it["sentence"])[:40]
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(it)
+    hits = uniq
+    if len(hits) < 3:
+        return []
+    it = hits[0]
+    b = find_block(index, it["pid"])
+    if not b:
+        return []
+    return [mk("R-P13", "statistics", "insufficient_evidence", "minor", b, it["sentence"],
+               "结果段在同一显著性水平下报告了 %d 处结局/亚组比较，全篇未写任何多重比较校正方法，族错误率随比较数上升。" % len(hits),
+               "规则 S13：≥3 个结局或亚组各自检验时，应声明校正方法与校正家族，或明确标为探索性",
+               "在统计方法段补校正方法（Holm/FDR）与校正家族；若本就是探索性分析，逐条标 exploratory，并把结论写成假设生成。",
+               0.75)]
+
+
+def rule_p_out_of_range(index):
+    """S14: a reported p value must lie in [0, 1]; p=1.2 or p=-0.03 cannot come from a test."""
+    out = []
+    for it in index["items"]:
+        if REF_SEC.search(it.get("section") or ""):
+            continue
+        m = PVAL.search(it["sentence"])
+        if not m or m.group(1) in ("<", "≤"):
+            continue
+        v = float(m.group(2))
+        if 0.0 <= v <= 1.0:
+            continue
+        b = find_block(index, it["pid"])
+        if not b:
+            continue
+        out.append(mk("R-P14", "statistics", "error", "major", b, it["sentence"],
+                      "报告的 p 值 %s 超出 [0,1] 合法范围，不可能是该检验的输出。" % m.group(2),
+                      "规则 S14：p 值必须在 0 与 1 之间",
+                      "核对原始输出与小数位（常见于把统计量或百分比误写成 p），按软件输出改正。",
+                      0.9))
+    return out[:2]
+
+
 def run(index):
     findings = []
     for fn in (rule_p_without_test, rule_ci_p, rule_multiplicity, rule_sample_size,
                rule_test_design, rule_n_inconsistent, rule_pct_denominator, rule_causal_language,
                rule_effect_size_gap, rule_missing_data_gap, rule_cutoff_unjustified,
-               rule_threshold_only_p):
+               rule_threshold_only_p, rule_multiplicity_outcomes, rule_p_out_of_range):
         findings.extend(fn(index))
     # collapse repeats of the same rule into one finding, keeping other locations as related
     by_key, uniq = {}, []
@@ -488,7 +620,7 @@ def main(argv=None):
                "rules": ["S1 p无检验", "S2 CI/p矛盾", "S3 多重比较", "S4 样本量依据",
                          "S5 检验设计错配", "S6 n不一致", "S7 百分比分母", "S8 观察性因果措辞",
                          "S9 效应量/CI 缺失", "S10 缺失值处理未报告", "S11 切点无依据",
-                         "S12 仅报阈值 p"]},
+                         "S12 仅报阈值 p", "S13 多结局未校正", "S14 p 值越界"]},
               open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({"rule_findings": len(findings), "out": args.out}, ensure_ascii=False))
     return 0

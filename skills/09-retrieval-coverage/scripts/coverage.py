@@ -363,8 +363,8 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
                          for q in exec_qs)
         if exec_qs and ascii_only:
             ev.append({"anchor": f'{ref.get("ref_id")}/language',
-                       "quote": _excerpt(ref.get("language")) or _excerpt(title),
-                       "note": "该记录语言不在检索式覆盖范围内（全部检索式为英文）"})
+                       "quote": _excerpt(title) or _excerpt(ref.get("language")),
+                       "note": f'该记录语言为 {lang}，不在检索式覆盖范围内（全部检索式为英文）'})
             return ("language", "language",
                     f"文献语言为 {lang}，检索式均为英文，未构造对应语言的关键词", ev, [])
 
@@ -373,7 +373,8 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
     if not ok and blocking_q is not None:
         yf, yt = _query_year_window(blocking_q)
         ev.append({"anchor": f'query:{blocking_q["id"]}',
-                   "quote": _excerpt(blocking_q.get("query_string")),
+                   "quote": _excerpt(title) or _excerpt(blocking_q.get("query_string")),
+                   "evidence_note": _excerpt(blocking_q.get("query_string")),
                    "note": f'该式时间窗 {yf}–{yt}，参考记录年份 {ref.get("year")} 落在窗外'})
         return ("not_indexed", "time_window",
                 f'最相关检索式 {blocking_q["id"]} 的时间窗为 {yf}–{yt}，截断了 {ref.get("year")} 年的文献',
@@ -393,7 +394,8 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
         # 用一条原始检索式作为引句；来源名与缺失项放进 note
         q_for_src = next((q for q in queries if q.get("query_string")), None)
         ev.append({"anchor": "sources",
-                   "quote": _excerpt(q_for_src.get("query_string")) if q_for_src else _excerpt(title),
+                   "quote": _excerpt(title),
+                   "evidence_note": _excerpt(q_for_src.get("query_string")) if q_for_src else None,
                    "note": f"本次实际有响应的来源：{sorted(sources_available)}；"
                            f"缺失：{missing}"})
 

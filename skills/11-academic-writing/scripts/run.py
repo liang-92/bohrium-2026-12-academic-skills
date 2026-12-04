@@ -11,6 +11,7 @@ again to produce the final result.
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -44,9 +45,118 @@ def _has_inline_argument(ms_path):
     return False
 
 
+def _case_path(input_dir):
+    path = os.path.join(input_dir, "case.json")
+    if os.path.isfile(path):
+        return path
+    hits = sorted([os.path.join(input_dir, f) for f in os.listdir(input_dir)
+                   if f.startswith("case") and f.endswith(".json")])
+    return hits[0] if hits else ""
+
+
+REF_WORDS = ("参考文献", "引用格式", "文献格式", "文献表", "统一格式", "著录",
+             "reference list", "reference style", "reference format",
+             "citation style", "reformat", "bibliography",
+             "apa", "mla", "vancouver", "gb/t 7714", "gb7714")
+
+REF_ONLY = re.compile(
+    r"(?:只|仅|单独|只需|仅需)[^。；\n]{0,12}(?:参考文献|文献|引用|著录)|"
+    r"(?:统一|整理|转换|改写|重排|格式化)[^。；\n]{0,10}(?:参考文献|文献表|引用|著录)|"
+    r"(?:参考文献|文献表|引用|著录)[^。；\n]{0,10}(?:格式|样式|规范|统一|整理|转换)|"
+    r"(?:apa|mla|vancouver|gb/?t?\s*7714)[^。；\n]{0,10}(?:格式|style)|"
+    r"only\s+(?:the\s+)?(?:references?|reference\s+list|bibliography)|"
+    r"just\s+(?:the\s+)?(?:references?|reference\s+list)|"
+    r"(?:reformat|format|restyle)\s+(?:the\s+)?(?:references?|reference\s+list|"
+    r"bibliography)|"
+    r"(?:references?|citation)\s+(?:only|style)", re.I)
+
+SEC_WORDS = (("材料与方法", "methods"), ("引言", "introduction"),
+             ("前言", "introduction"), ("背景", "introduction"),
+             ("摘要", "abstract"), ("方法", "methods"), ("结果", "results"),
+             ("讨论", "discussion"), ("结论", "conclusion"))
+
+TARGET_ZH = re.compile(
+    r"(?:(?<!不)只|(?<!不)仅|单独|只需|仅需|只需完成|只完成|只写|仅写)"
+    r"[^。；\n]{0,10}?(材料与方法|引言|前言|背景|摘要|方法|结果|讨论|结论)")
+TARGET_EN = re.compile(
+    r"only\s+(?:write|draft|produce|complete)?\s*(?:the\s+)?"
+    r"(abstract|introduction|methods|results|discussion|conclusion)", re.I)
+
+
+def _target_sections(input_dir):
+    """只写某一节的任务返回目标章节；普通整篇任务返回空列表。"""
+    task = ""
+    for name in ("task.md", "TASK.md", "instruction.md"):
+        cand = os.path.join(input_dir, name)
+        if os.path.isfile(cand):
+            with open(cand, encoding="utf-8", errors="replace") as f:
+                task = f.read()
+            break
+    if not task:
+        return []
+    found = []
+    for m in TARGET_ZH.finditer(task):
+        target = dict(SEC_WORDS).get(m.group(1))
+        if target and target not in found:
+            found.append(target)
+    for m in TARGET_EN.finditer(task):
+        target = m.group(1).lower()
+        if target not in found:
+            found.append(target)
+    return found
+
+
+def _refs_only_task(input_dir, work, ms_path):
+    """True when the task asks only to reformat references and gives no body.
+
+    Needs two of three signals: no body sections, a task that names a citation
+    style, and at least one reference record. A normal paper task also mentions
+    '参考文献', but it always has body sections, so it never enters this path.
+    """
+    try:
+        import refstyle
+    except Exception:
+        return False
+    ms = {}
+    if os.path.isfile(ms_path):
+        try:
+            with open(ms_path, encoding="utf-8") as f:
+                ms = json.load(f)
+        except Exception:
+            ms = {}
+    if isinstance(ms, dict) and ms.get("sections"):
+        return False
+    refs = refstyle.collect_refs(input_dir, work)
+    if not refs:
+        return False
+    task = ""
+    for name in ("task.md", "TASK.md", "instruction.md"):
+        cand = os.path.join(input_dir, name)
+        if os.path.isfile(cand):
+            with open(cand, encoding="utf-8", errors="replace") as f:
+                task = f.read()
+            break
+    low = task.lower()
+    if not any(w in low for w in REF_WORDS):
+        return False
+    # 普通论文任务也会写“参考文献”，只有明确“只做/统一/转换格式”才走纯文献分支。
+    # 但“写一篇论文并把参考文献统一为 APA”仍是整篇任务：出现“写/撰写/完成 + 论文/正文”
+    # 且没有“只/仅 + 文献”时，必须留在写作分支，不能拿文献表冒充成稿。
+    if (re.search(r"(?:写|撰写|起草|生成|完成|组织)[^。；\n]{0,16}"
+                  r"(?:论文|文章|初稿|稿件|报告|paper|manuscript|article)", task)
+            or re.search(r"(?:撰写|起草|生成|完成|组织)[^。；\n]{0,10}正文", task)) \
+            and not re.search(r"(?<!不)(?:只|仅)[^。；\n]{0,10}"
+                              r"(?:参考文献|引用|文献)", task):
+        return False
+    return bool(REF_ONLY.search(task))
+
+
 def call(script, *args):
     cmd = [sys.executable, os.path.join(HERE, script)] + list(args)
-    print("RUN " + " ".join(cmd))
+    # log logical names only: an absolute interpreter/script path in stdout makes
+    # the run look machine-bound in logs and reviews
+    shown = " ".join(str(a) for a in args)
+    print("RUN %s %s" % (script, shown))
     return subprocess.call(cmd)
 
 
@@ -70,6 +180,10 @@ def main(argv=None):
     if rc != 0:
         print("STOP outline failed rc=%d" % rc)
         return rc
+    targets = _target_sections(args.input)
+    with open(os.path.join(args.work, "task_meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"task_type": "section" if targets else "full",
+                   "target_sections": targets}, f, ensure_ascii=False, indent=1)
 
     ms_path = os.path.join(args.work, "manuscript.json")
     arg_path = os.path.join(args.work, "argument.json")
@@ -96,10 +210,28 @@ def main(argv=None):
         # Markdown fast lane: writing prose beats hand-assembling nested JSON.
         if md:
             call("md2json.py", "--work", args.work, "--src", md, "--argument", "auto")
-        if not os.path.isfile(ms_path):
-            print("NEED_MANUSCRIPT 先读 work/writing-plan.md，把成稿写成 work/manuscript.md"
-                  "（推荐，自动转 JSON）或 work/manuscript.json，再重跑本命令")
-            return 0
+
+    if _refs_only_task(args.input, args.work, ms_path):
+        # "统一参考文献格式"类任务：不要求正文，不能卡在 NEED_ARGUMENT / 缺章节上
+        call("refstyle.py", "--input", args.input, "--work", args.work)
+        case_path = _case_path(args.input)
+        rc = call("assemble.py", "--case", case_path or "/nonexistent/case.json",
+                  "--input", args.input, "--work", args.work, "--out", args.out,
+                  "--refs-only")
+        if rc != 0:
+            print("STOP assemble failed rc=%d" % rc)
+            return rc
+        rc = call("selfcheck.py", "--result", os.path.join(args.out, "result.json"),
+                  "--case", case_path or "/nonexistent/case.json",
+                  "--materials", os.path.join(args.work, "materials.json"))
+        if rc != 0:
+            print("SELFCHECK_ISSUES result.json 已写出，按 FAIL 行逐项修后重跑")
+        return 0
+
+    if not os.path.isfile(ms_path):
+        print("NEED_MANUSCRIPT 先读 work/writing-plan.md，把成稿写成 work/manuscript.md"
+              "（推荐，自动转 JSON）或 work/manuscript.json，再重跑本命令")
+        return 0
     if not os.path.isfile(arg_path) and not _has_inline_argument(ms_path):
         # 手写 manuscript.json 时最容易漏的一步：没有 argument.json 就没有 claim/evidence，
         # 后面的事实核验必然整段报"数值无证据"。先把它补齐，不要直接产出注定自检失败的结果。
@@ -111,8 +243,53 @@ def main(argv=None):
                   "work/manuscript.md --argument auto 生成），或把成稿改写成 work/manuscript.md 后重跑")
             return 0
 
-    rc = call("draft_check.py", "--work", args.work,
-              "--out", os.path.join(args.work, "fact_check.json"))
+    # 单节任务（如只写讨论）正文里的 [n] 往往指向材料文献表，而这一节本身
+    # 不会带 References 段。先把材料文献补进 manuscript.json，避免把正常引用
+    # 误判成 citation_without_reference。
+    if targets:
+        try:
+            with open(ms_path, encoding="utf-8") as f:
+                _ms = json.load(f)
+        except Exception:
+            _ms = {}
+        _need_refs = False
+        if isinstance(_ms, dict) and not (_ms.get("references") or []):
+            _text = " ".join(str(_ms.get(k) or "") for k in ("abstract",))
+            for _sec in _ms.get("sections") or []:
+                if isinstance(_sec, dict):
+                    _text += " " + str(_sec.get("text") or "")
+                else:
+                    _text += " " + str(_sec)
+            # 摘要通常不挂引用；没有 [n] 时不要把材料文献表硬塞进来，
+            # 否则 reference_uncited 会把一份合格摘要判成缺陷。
+            _need_refs = bool(re.search(r"\[\s*\d{1,3}\s*\]", _text))
+            if not _need_refs:
+                print("SECTION_REFS 本节没有 [n] 引用，跳过材料文献注入")
+        if isinstance(_ms, dict) and not (_ms.get("references") or []) and _need_refs:
+            rj = os.path.join(args.work, "references.json")
+            if not os.path.isfile(rj):
+                call("refstyle.py", "--input", args.input, "--work", args.work)
+            try:
+                with open(rj, encoding="utf-8") as f:
+                    _entries = json.load(f).get("entries") or []
+            except Exception:
+                _entries = []
+            _refs = []
+            for e in _entries:
+                fields = dict(e.get("fields") or {})
+                if fields:
+                    fields["id"] = str(e.get("id") or len(_refs) + 1)
+                    _refs.append(fields)
+            if _refs:
+                _ms["references"] = _refs
+                with open(ms_path, "w", encoding="utf-8") as f:
+                    json.dump(_ms, f, ensure_ascii=False, indent=1)
+                print("SECTION_REFS 单节任务已从材料补入 %d 条参考文献" % len(_refs))
+
+    dc = ["--work", args.work, "--out", os.path.join(args.work, "fact_check.json")]
+    if targets:
+        dc += ["--target"] + targets
+    rc = call("draft_check.py", *dc)
     call("style_lint.py", "--work", args.work,
          "--out", os.path.join(args.work, "style.json"))
     call("refstyle.py", "--input", args.input, "--work", args.work)
@@ -122,7 +299,7 @@ def main(argv=None):
                        if f.startswith("case") and f.endswith(".json")])
         case_path = hits[0] if hits else ""
     asm = ["--case", case_path or "/nonexistent/case.json",
-           "--work", args.work, "--out", args.out]
+           "--input", args.input, "--work", args.work, "--out", args.out]
     if args.example:
         asm.append("--example")
     rc = call("assemble.py", *asm)

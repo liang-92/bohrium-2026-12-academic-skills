@@ -97,8 +97,8 @@ def validate(result, segments=None, require_example=None, path=""):
             errors.append("seg_id sequence does not match segments.json (expected %d, got %d)" % (
                 len(expected), len(got)))
     else:
-        mark("segment_alignment", True, "segments.json not supplied: structural check only")
-        warnings.append("segments.json not found; exact source_text alignment was not verified")
+        mark("segment_alignment", False, "segments.json not supplied: cannot verify one-to-one alignment")
+        errors.append("segments.json not found; pass --segments so translation can be checked one-to-one")
 
     for item in translation:
         seg_id = item.get("seg_id")
@@ -114,6 +114,11 @@ def validate(result, segments=None, require_example=None, path=""):
         if not item.get("target_text") and item.get("translation_status") != "untranslated":
             errors.append("%s: target_text empty but status is %r" % (
                 seg_id, item.get("translation_status")))
+        if item.get("translation_status") not in common.SEG_STATUS:
+            errors.append("%s: translation_status %r not in %s" % (
+                seg_id, item.get("translation_status"), ", ".join(common.SEG_STATUS)))
+        if item.get("translation_status") == "untranslated" and (item.get("target_text") or "").strip():
+            errors.append("%s: translation_status is untranslated but target_text is non-empty" % seg_id)
         if seg_id in seg_by_id and item.get("source_text"):
             if common.norm_space(item["source_text"]) != common.norm_space(seg_by_id[seg_id].get("text", "")):
                 errors.append("%s: source_text differs from segments.json" % seg_id)
@@ -167,6 +172,11 @@ def validate(result, segments=None, require_example=None, path=""):
             errors.append("glossary %r: category missing" % entry.get("source_term"))
         if not entry.get("basis"):
             errors.append("glossary %r: basis missing" % entry.get("source_term"))
+        if not entry.get("first_occurrence"):
+            errors.append("glossary %r: first_occurrence missing" % entry.get("source_term"))
+        elif seg_list and entry.get("first_occurrence") not in seg_by_id:
+            errors.append("glossary %r: first_occurrence %r is not a segment id" % (
+                entry.get("source_term"), entry.get("first_occurrence")))
         if not entry.get("target_term") and entry.get("status") not in ("pending", "untranslated"):
             errors.append("glossary %r: target_term missing while status=%r" % (
                 entry.get("source_term"), entry.get("status")))
@@ -246,6 +256,17 @@ def validate(result, segments=None, require_example=None, path=""):
         if not isinstance(item, dict) or not item.get("reason"):
             errors.append("untranslated entry lacks reason")
     listed_gaps = {i.get("seg_id") for i in untranslated if isinstance(i, dict)}
+    known_ids = {t.get("seg_id") for t in translation}
+    unknown_gaps = [i.get("seg_id") for i in untranslated
+                    if isinstance(i, dict) and i.get("seg_id") not in known_ids]
+    for seg_id in unknown_gaps:
+        errors.append("untranslated entry %r is not a translation seg_id" % seg_id)
+    claimed_translated = [i.get("seg_id") for i in untranslated
+                          if isinstance(i, dict) and i.get("seg_id") in known_ids
+                          and next((t.get("target_text") for t in translation
+                                    if t.get("seg_id") == i.get("seg_id")), "")]
+    for seg_id in claimed_translated:
+        errors.append("untranslated entry %r has a non-empty target_text" % seg_id)
     silent_gaps = [t.get("seg_id") for t in translation
                    if not (t.get("target_text") or "").strip() and t.get("seg_id") not in listed_gaps]
     mark("untranslated_complete", not silent_gaps,

@@ -22,6 +22,7 @@ license: MIT
 适用：
 
 - 已有一轮或多轮检索式及其响应快照，另有一份参考集或种子文献参考文献表，需要回答“覆盖了多少、漏了哪些、为什么漏、下一步补什么”。
+- 触发词：检索覆盖率、遗漏分析、召回率、参考集、检索式审计、gap 归因、补检计划、来源对比、撤稿排除。
 - 需要合并 Crossref、EuropePMC、出版社站点三路结果并做来源对比。
 - 需要审计引用图：哪些参考记录没人引、哪些是桥、哪些记录在命中集却不在图里。
 
@@ -54,13 +55,13 @@ license: MIT
 | `case_id` | 输入案例标识 | 与 `case.json` 一致 |
 | `status` | `success` / `partial` / `cannot_determine` / `refused` | 与第 6 节判定一致 |
 | `status_reason` | 一句话说明状态与边界 | 能看出“完成到哪、卡在哪” |
-| `result` | 主结果封装（case_id/status/queries/records/coverage/citation_graph/iterations/quality/uncertainties/checks/evidence/provenance） | 与顶层同名字段一致 |
+| `result` | 主结果轻量封装（query/record id、coverage 摘要、graph 计数、iterations、补检摘要、quality.stats） | 与顶层同名字段可交叉核对；完整数据在顶层 |
 | `queries` | id、检索式原文、来源、是否执行、报告命中数、目的、轮次 | 未执行必须写 `executed_note` |
 | `records` | 去重后记录：`record_id`、`rank`、DOI、标题、年份、`source_log`、`included`、`reason` | 每条都有来源与取舍理由 |
 | `coverage.seed_set` | 去重后的参考记录（ref_id/doi/title/year/cited_by/status/inclusion_reason） | 分母可逐条回查 |
 | `coverage.matrix` | 检索式 × 来源 × 报告命中/绑定记录/独有记录 | 不把报告命中数当已核验命中 |
 | `coverage.recall_estimate` | 分子、分母、覆盖率、strict 口径、Wilson 95% CI、分来源、分轮次 | 分子 ≤ 分母，口径写明 |
-| `coverage.gaps` | 五类缺口，每条含 `type`、`cause`、`detail`、`evidence`、`actionable` | 每条至少 1 条原文锚点 |
+| `coverage.gaps` | 五类缺口，每条含 `type`、`cause`、`detail`、`evidence`、`actionable` | 每条至少 1 条原文锚点；`quote` 只放输入原文，日志写 `note` |
 | `coverage.omissions` | 逐条参考记录的 hit/review/miss 与归因 | 与 `seed_set` 一一对应 |
 | `citation_graph` | 节点、边、连通分量、割点、桥、孤立节点、图外记录 | 边端点必须存在 |
 | `iterations` | 每轮触发原因、新增命中、累计覆盖率、决策 | 边际收益为 0 时明确停止 |

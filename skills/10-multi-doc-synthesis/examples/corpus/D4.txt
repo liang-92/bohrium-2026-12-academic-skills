@@ -1,0 +1,17 @@
+Adsorption of methylene blue by spent coffee grounds
+
+1. Objective
+
+We studied methylene blue (MB) adsorption onto spent coffee grounds (SCG) in batch mode at 25 °C.
+
+2. Methods
+
+Batch experiments used 50 mL of 20 mg/L MB solution and 0.1 g SCG; the suspension was shaken at 150 rpm for 120 min. Concentrations were measured by UV-Vis at 664 nm.
+
+3. Material preparation
+
+The spent coffee grounds were rinsed with deionized water and dried at 60 °C before use.
+
+4. Limitations
+
+Regeneration of the spent adsorbent was not tested, and the material cost was not recorded.

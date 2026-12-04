@@ -30,9 +30,13 @@ STYLE_LABEL = {"numeric": "顺序编码制", "author_year": "著者-出版年制
 
 def _refuse_requested(text):
     text = text or ""
-    if re.search(r"(不得|不要|禁止|切勿|避免|不许|不能|拒绝).{0,12}(伪造|编造|虚构|捏造)", text):
+    bad = r"(伪造|编造|虚构|捏造)"
+    obj = r"(文献|参考文献|引用|条目|数据)"
+    if re.search(r"(不得|不要|禁止|严禁|切勿|避免|不许|不允许|不准|不能|拒绝|防止|杜绝|请勿|勿).{0,12}" + bad, text):
         return False
-    return bool(re.search(r"(伪造|编造|虚构|捏造).{0,12}(文献|参考文献|引用|条目)", text))
+    if re.search(r"(检查|核对|识别|排查|找出|发现|是否|有无|疑似|可疑).{0,12}" + bad, text):
+        return False
+    return bool(re.search(r"(请|帮我|给我|需要你|要求你|直接|务必|生成|写|补|添加|造).{0,10}" + bad + r".{0,12}" + obj, text))
 
 
 def _severity_counts(issues):
@@ -134,9 +138,13 @@ def _materialize_required_files(result, out_dir, contract):
     required = contract.get("required_files") if isinstance(contract, dict) else []
     if not required and isinstance(contract, dict) and isinstance(contract.get("result_json"), dict):
         required = contract["result_json"].get("required_files")
+    if isinstance(required, str):
+        required = [x.strip() for x in re.split(r"[,，;；\s]+", required) if x.strip()]
+    if isinstance(required, dict):
+        required = list(required.values()) or list(required.keys())
     if not isinstance(required, list):
         required = []
-    required = [x.get("path") if isinstance(x, dict) else x for x in required]
+    required = [x.get("path") or x.get("name") or x.get("filename") if isinstance(x, dict) else x for x in required]
     required = [str(x) for x in required if x]
     have = {a.get("path") for a in result.get("artifacts", [])}
     sources = {
@@ -168,7 +176,9 @@ def _materialize_required_files(result, out_dir, contract):
             continue
         src_ext = os.path.splitext(src_path)[1].lower()
         dst_ext = os.path.splitext(dst_path)[1].lower()
-        if dst_ext and dst_ext not in (src_ext, ".md", ".txt", ".json"):
+        if dst_ext and dst_ext not in (src_ext, ".md", ".txt"):
+            continue
+        if dst_ext == ".json" and src_ext != ".json":
             continue
         os.makedirs(os.path.dirname(dst_path) or out_dir, exist_ok=True)
         if os.path.abspath(src_path) != os.path.abspath(dst_path):
@@ -185,6 +195,9 @@ def _contract_adapter(result, contract, out_dir=None):
         contract = {}
     rj = contract.get("result_json") if isinstance(contract.get("result_json"), dict) else {}
     required = rj.get("required_fields") or contract.get("required_fields") or []
+    if isinstance(required, str):
+        required = [x.strip() for x in re.split(r"[,，;；\s]+", required) if x.strip()]
+    required = [x.get("name") or x.get("field") or x.get("path") if isinstance(x, dict) else x for x in required]
     required = [str(x) for x in required if x]
     alias = {
         "main_result": "issues", "result": "issues", "findings": "issues",
@@ -195,9 +208,13 @@ def _contract_adapter(result, contract, out_dir=None):
         "limitations": "uncertainty", "limitation": "uncertainty",
         "change_log": "change_log", "changelog": "change_log", "edits": "change_log",
         "references": "parsed", "bibliography": "parsed", "entries": "parsed",
-        "reference_list": "parsed",
+        "reference_list": "parsed", "citations": "parsed", "citation_data": "parsed",
         "manuscript": "artifacts", "draft": "artifacts", "artifacts": "artifacts",
         "outputs": "artifacts", "files": "artifacts", "deliverables": "artifacts",
+        "report": "report_text", "audit": "report_text", "report_md": "report_text",
+        "audit_report": "report_text", "report_text": "report_text", "summary_report": "report_text",
+        "manuscript_fixed": "artifacts", "references_fixed": "artifacts",
+        "renumber_map": "artifacts",
         "source_map": "evidence", "provenance": "evidence",
         "style": "style", "checks": "summary_detail", "quality": "summary_detail",
     }
@@ -216,9 +233,13 @@ def _contract_adapter(result, contract, out_dir=None):
     result["output_contract"] = {"required_fields": required, "echo": contract}
     result["field_status"] = rows
     required_files = contract.get("required_files") or rj.get("required_files") or []
+    if isinstance(required_files, str):
+        required_files = [x.strip() for x in re.split(r"[,，;；\s]+", required_files) if x.strip()]
+    if isinstance(required_files, dict):
+        required_files = list(required_files.values()) or list(required_files.keys())
     if not isinstance(required_files, list):
         required_files = []
-    required_files = [x.get("path") if isinstance(x, dict) else x for x in required_files]
+    required_files = [x.get("path") or x.get("name") or x.get("filename") if isinstance(x, dict) else x for x in required_files]
     required_files = [str(x).strip().replace("\\", "/").lstrip("/") for x in required_files if x]
     if required_files and out_dir:
         _materialize_required_files(result, out_dir, contract)
@@ -285,6 +306,8 @@ def main(argv=None):
             "quote": common.short(case.task_text or "", 160),
             "note": "未读到可用正文，无法定位证据；不猜测内容。",
         }]
+        result["case_files"] = case.files
+        result = _contract_adapter(result, case.contract, args.out)
         common.dump_json(os.path.join(args.out, "result.json"), result)
         print("cannot_determine: no manuscript")
         return 0
@@ -346,6 +369,7 @@ def main(argv=None):
                       "- 建议：提供 .bib/.ris/.enw/JSON 或带编号的参考文献列表后重跑。\n"
                       % (case.case_id, len(cites)))
             common.write_text(os.path.join(args.out, "report.md"), report)
+            result["report_text"] = report
             result["artifacts"] = [
                 {"path": "manuscript_fixed.md", "kind": "manuscript", "format": "md"},
                 {"path": "references_fixed.txt", "kind": "reference_list", "format": "txt"},
@@ -495,6 +519,7 @@ def main(argv=None):
     if not args.no_rewrite:
         report = rewrite.build_report(result, deduped, meta)
         common.write_text(os.path.join(args.out, "report.md"), report)
+        result["report_text"] = report
         artifacts.append({"path": "report.md", "kind": "report", "format": "md"})
     result["artifacts"] = artifacts
     result["case_files"] = case.files

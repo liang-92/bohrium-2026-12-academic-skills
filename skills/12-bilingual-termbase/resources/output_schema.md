@@ -27,6 +27,7 @@
 | `evidence` | array | 证据表，见第 7 节 |
 | `uncertainty` | array | `{item, why, next}`，降级时必填 |
 | `change_log` | array | 运行步骤 `{at, action, detail}` |
+| `requests_handled` | array | 仅 C03 出现：`{request_id, kind, request, note}`，逐项说明 6 类请求处理结果 |
 | `run` | object | `input_dir` / `output_dir` / `blocks` / `lexicon_entries` / `network` / `seconds` |
 | `EXAMPLE` | bool | 仅示例结果出现；正式产出不得带此键 |
 
@@ -44,7 +45,7 @@
 | `boundary` | 使用边界 | 与近义术语的分工 |
 | `variants` | 可接受写法 | 不含错译 |
 | `wrong` | 明确错译 | 与 `variants` 不重叠 |
-| `wrong_reason` | 错译原因 | 概念/尺度/语序/范围四类之一 |
+| `wrong_reason` | 错译原因 | 用一句话说明概念/尺度/语序/范围错位，不写“错误”两字了事 |
 | `evidence_ids` | 证据 ID | 至少一条 |
 | `source` | 文献标题 + 位置 | 如 `标题（2024） · p.1 §2 ¶1` |
 | `confidence` | `high` / `medium` / `low` | 单语证据不得为 high（标准译名除外） |
@@ -63,7 +64,7 @@
 | `evidence` / `evidence_ids` | 已有证据，可为空 |
 | `confidence` | 固定 `low` |
 | `status` | 固定 `pending` |
-| `reason` | `no_evidence` / `not_in_lexicon_and_no_definition` / `evidence_not_verified` / `no_evidence_in_materials` / `concept_mismatch` / `access_failed` |
+| `reason` | `no_evidence` / `missing_term_field` / `not_in_lexicon_and_no_definition` / `evidence_not_verified` / `no_evidence_in_materials` / `concept_mismatch` / `access_failed` |
 | `note` | 人读说明 |
 
 ## 4. issues[]
@@ -71,7 +72,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `issue_id` | `I001` 起 |
-| `type` | `concept_mismatch` / `duplicate_term` / `missing_evidence` / `missing_evidence_quote` / `dangling_evidence` / `unverifiable_quote` / `definition_missing` / `definition_too_long` / `boundary_missing` / `variant_conflict` / `not_in_lexicon` |
+| `type` | `concept_mismatch` / `duplicate_term` / `missing_term_field` / `missing_evidence` / `missing_evidence_quote` / `dangling_evidence` / `unverifiable_quote` / `definition_missing` / `definition_too_long` / `boundary_missing` / `variant_conflict` / `not_in_lexicon` |
 | `severity` | `critical` / `major` / `minor` / `info` |
 | `location` | `{row_id, field, quote, locator}` |
 | `problem` | 问题描述 |
@@ -96,4 +97,4 @@
 
 ## 7. evidence[]
 
-`evidence_id` / `term_ids` / `source_id` / `source_title` / `file` / `page` / `section` / `para` / `locator` / `quote` / `kind` / `read_scope`。`quote` 必须逐字可回查，`locator` 至少含页码、章节或段号之一。
+`evidence_id` / `term_ids` / `candidate_ids`（可选，仅待补证证据）/ `source_id` / `source_title` / `file` / `page` / `section` / `para` / `locator` / `quote` / `kind` / `read_scope`。`quote` 必须逐字可回查，`locator` 至少含页码、章节或段号之一。

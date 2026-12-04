@@ -33,7 +33,7 @@ APA 7 不再要求出版地；有版次写 `(2nd ed.)`。
 Liu, Y. (2022). Title of thesis (Doctoral dissertation). Example University. https://...
 ```
 
-或 `[Doctoral dissertation, Example University].`；授予单位缺失时只写 `[Doctoral dissertation].`，不编造。
+或 `(Doctoral dissertation, Example University).`；授予单位缺失时只写 `(Doctoral dissertation).`，不编造。
 
 ### 会议论文
 

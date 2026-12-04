@@ -41,7 +41,10 @@ SPECIFIC_LIM = re.compile(r"样本|例数|设计|随访|剂量|浓度|条件|人
 
 
 def canon_section(heading):
-    h = re.sub(r"^\s*(?:\d+(?:\.\d+)*|[IVXivx]+)[.)、\s]*", "", str(heading)).strip().lower()
+    # strip "1." / "2.3" / "IV." prefixes only when a delimiter follows, so an
+    # English heading such as "Introduction" is not read as Roman numeral "I"
+    h = re.sub(r"^\s*(?:\d+(?:\.\d+)*|[IVX]+|[ivx]+)(?=[.)、\s])\s*[.)、]?\s*",
+               "", str(heading)).strip().lower()
     for canon, names in outline_mod.CANON.items():
         for name in names:
             if str(name).lower() in h:
@@ -177,7 +180,7 @@ def is_stat_convention(text, pos, raw):
     return False
 
 
-def check(manuscript, argument, materials, outline):
+def check(manuscript, argument, materials, outline, targets=None):
     ms = common.normalize_manuscript(manuscript)
     arg = argument if isinstance(argument, dict) else {}
     mats = materials if isinstance(materials, dict) else {}
@@ -187,6 +190,9 @@ def check(manuscript, argument, materials, outline):
     numbers_idx = mats.get("number_index", {})
     units_idx = mats.get("unit_index", {})
     required = outl.get("required_sections") or []
+    # 只写单节的任务：缺其他章节不是缺陷，只有点名的章节才要求齐。
+    target_set = set(targets or [])
+    needed = [s for s in required if not target_set or s in target_set]
     checks = {}
 
     # ---------- sections ----------
@@ -194,7 +200,7 @@ def check(manuscript, argument, materials, outline):
     present = [canon_section(s.get("heading")) for s in sections]
     if str(ms.get("abstract") or "").strip():
         present.append("abstract")
-    missing = [s for s in required if s not in present and s != "references"]
+    missing = [s for s in needed if s not in present and s != "references"]
     checks["sections_complete"] = not missing
     for s in missing:
         _issue(issues, "section_missing", "critical", "manuscript.sections",
@@ -220,12 +226,13 @@ def check(manuscript, argument, materials, outline):
         _issue(issues, "section_order", "major", "manuscript.sections",
                "章节顺序与任务要求不一致", "按 %s 重排" % "→".join(order))
 
-    checks["title_present"] = bool(str(ms.get("title") or "").strip())
+    checks["title_present"] = bool(str(ms.get("title") or "").strip()) or bool(target_set)
     if not checks["title_present"]:
         _issue(issues, "title_missing", "critical", "manuscript.title",
                "标题为空", "给出与材料一致的标题")
     abstract = ms.get("abstract") or ""
-    checks["abstract_present"] = len(abstract.strip()) >= 80
+    checks["abstract_present"] = len(abstract.strip()) >= 80 or (
+        bool(target_set) and "abstract" not in target_set)
     if not checks["abstract_present"]:
         _issue(issues, "abstract_short", "major", "manuscript.abstract",
                "摘要过短或为空（%d 字符）" % len(abstract.strip()),
@@ -244,7 +251,8 @@ def check(manuscript, argument, materials, outline):
         _issue(issues, "reference_duplicate_id", "major",
                "manuscript.references", "重复编号: %s" % dup,
                "合并或重新编号")
-    checks["references_present"] = bool(refs) if "references" in required else True
+    need_refs = "references" in required and (not target_set or "references" in target_set)
+    checks["references_present"] = bool(refs) if need_refs else True
     if not checks["references_present"]:
         _issue(issues, "references_empty", "critical", "manuscript.references",
                "任务要求参考文献但列表为空", "补真实条目；材料没有就标 cannot_determine")
@@ -540,6 +548,10 @@ def check(manuscript, argument, materials, outline):
         clean_for_numbers("\n".join(t.get("caption", "") for t in tabs)))}
     abs_missing = sorted(abs_numbers - all_text_numbers)
     checks["abstract_consistent"] = not abs_missing
+    if target_set and "results" not in target_set:
+        # 只写摘要/方法时没有结果段可比，不能把摘要里的数值判成“正文没出现”。
+        checks["abstract_consistent"] = True
+        abs_missing = []
     for n in abs_missing[:6]:
         _issue(issues, "abstract_number_not_in_results", "major",
                "abstract %s" % n, "摘要数值 %s 未在结果段/表出现" % n,
@@ -547,8 +559,10 @@ def check(manuscript, argument, materials, outline):
 
     # ---------- limitations / ethics ----------
     lims = ms.get("limitations") or arg.get("limitations") or []
-    checks["limitations_specific"] = bool(lims) and all(
+    checks["limitations_specific"] = bool(lims) and any(
         SPECIFIC_LIM.search(str(x)) for x in lims)
+    if target_set and "discussion" not in target_set and not lims:
+        checks["limitations_specific"] = True      # 摘要/方法/结果任务不要求写局限
     if not checks["limitations_specific"]:
         _issue(issues, "limitation_generic", "major", "manuscript.limitations",
                "局限为空或只写套话", "每条落到样本/设计/随访/剂量/人群等具体失效场景")
@@ -581,7 +595,7 @@ def check(manuscript, argument, materials, outline):
     budget = outl.get("section_budget") or {}
     thin = []
     for s in budget:
-        if s.startswith("_"):
+        if s.startswith("_") or (target_set and s not in target_set):
             continue
         b = budget[s]
         body = section_text(ms, s)
@@ -706,6 +720,17 @@ def _selftest():
     cases.append(("!reference_uncited", ms10, good_arg, outl))
     cases.append(("!number_unsourced", ms10, good_arg, outl))
 
+    # 11 English headings: "Introduction" must not be read as Roman numeral "I"
+    assert canon_section("Introduction") == "introduction"
+    assert canon_section("I. Introduction") == "introduction"
+    assert canon_section("IV. Methods") == "methods"
+    ms11 = json.loads(json.dumps(good_ms))
+    for sec, name in zip(ms11["sections"],
+                         ["Introduction", "Methods", "Results",
+                          "Discussion", "Conclusion"]):
+        sec["heading"] = name
+    cases.append(("!section_missing", ms11, good_arg, outl))
+
     ok = True
     for expect, ms, arg, ol in cases:
         res = check(ms, arg, mats, ol)
@@ -724,6 +749,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default="/app/work")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--target", nargs="*", default=None,
+                    help="只写单节任务的目标章节（如 discussion）")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
@@ -732,7 +759,7 @@ def main(argv=None):
     ms = common.read_json(os.path.join(args.work, "manuscript.json"), {}) or {}
     arg = common.read_json(os.path.join(args.work, "argument.json"), {}) or {}
     outl = common.read_json(os.path.join(args.work, "outline.json"), {}) or {}
-    res = check(ms, arg, mats, outl)
+    res = check(ms, arg, mats, outl, targets=args.target)
     out = args.out or os.path.join(args.work, "fact_check.json")
     common.write_json(out, res)
     print("DRAFT_CHECK %s | issues=%d critical=%d major=%d minor=%d"

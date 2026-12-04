@@ -120,6 +120,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                 uncertainty.append({"item": "孔容对应", "why": "旧表无孔容行，材料中也未找到可核验定义", "next": "补充含孔容的原文后再收录"})
                 handled[-1]["note"] = "旧表无孔容行，已生成待补证条目"
                 continue
+            ids = {row.get("term_id") or row.get("row_id", "") for row in rows}
             for row in rows:
                 standard = lex.lookup_zh("孔容")
                 before = row.get("en", "")
@@ -132,7 +133,8 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     row["boundary"] = "与孔径（长度尺度）区分，报告时注明测试方法。"
                     _add_change(changes, row, "fill", "boundary", "", row["boundary"], "补使用边界", "lexicon PM016")
                 row["status"] = "collected"
-            handled[-1]["note"] = f"核对 {len(rows)} 条孔容/孔体积条目"
+            fixed = [c for c in changes if c.get("term_id") in ids and c.get("field") == "en"]
+            handled[-1]["note"] = f"核对 {len(rows)} 条孔容/孔体积条目；" + ("英文已按错译表改正" if fixed else "英文已一致")
 
         elif kind == "merge":
             groups = {}
@@ -143,12 +145,14 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
             for key, group in groups.items():
                 if len(group) < 2:
                     continue
-                canonical = sorted(group, key=lambda t: str(t.get("term_id", "")))[0]
+                canonical = sorted(group, key=lambda t: str(t.get("term_id") or t.get("row_id", "")))[0]
+                canonical_id = canonical.get("term_id") or canonical.get("row_id", "")
                 for extra in group[1:]:
+                    extra_id = extra.get("term_id") or extra.get("row_id", "")
                     _add_change(
                         changes, extra, "merge", "term",
-                        f"{extra.get('term_id')}: {extra.get('zh')} / {extra.get('en')}",
-                        f"merged_into:{canonical.get('term_id')}",
+                        f"{extra_id}: {extra.get('zh')} / {extra.get('en')}",
+                        f"merged_into:{canonical_id}",
                         "重复词形合并，保留稳定 ID",
                         f"merge request {request['request_id']}",
                     )
@@ -174,6 +178,11 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
 
         elif kind == "source_entry":
             sources = case.get("sources") or []
+            if isinstance(sources, dict):
+                sources = [
+                    dict(value, source_id=value.get("source_id") or key) if isinstance(value, dict) else {"source_id": key, "title": str(value)}
+                    for key, value in sources.items()
+                ]
             aliases = []
             if isinstance(sources, list):
                 seen = {}
@@ -203,7 +212,8 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                 uncertainty.append({"item": "同一论文不同入口", "why": "来源索引中未发现重复的 DOI 或标题", "next": "检查 sources.json 是否包含全部入口"})
                 handled[-1]["note"] = "未发现重复 DOI/标题"
             else:
-                handled[-1]["note"] = f"记录 {len(aliases)} 个来源别名"
+                pairs = "、".join(f"{a.get('from')}→{a.get('to')}" for a in aliases)
+                handled[-1]["note"] = f"来源别名已归并：{pairs}"
 
         elif kind == "pore_width":
             rows = _find_exact(terms, ("孔宽", "孔径"), ("pore width", "pore diameter"))
@@ -246,7 +256,9 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                         for item in existing_pending:
                             if item in pending:
                                 pending.remove(item)
-                        _add_change(changes, term, "promote", "status", "pending", "collected", "按请求用原文补证后转入主表", "evidence in corpus")
+                        first_ev = (term.get("evidence") or [{}])[0]
+                        basis = first_ev.get("source_label") or first_ev.get("locator") or "evidence in corpus"
+                        _add_change(changes, term, "promote", "status", "pending", "collected", "按请求用原文补证后转入主表", basis)
                         promoted_id = term["term_id"]
                         for issue in issues:
                             if issue.get("type") == "missing_evidence" and issue.get("location", {}).get("row_id") == promoted_id:

@@ -137,13 +137,13 @@ def manuscript_md(ms):
     if figs:
         out += ["## Figures", ""]
         for f in figs:
-            out.append("**%s.** %s" % (f.get("id", "Fig."), f.get("caption", "")))
+            out.append(_caption_line("figures", f))
         out.append("")
     tabs = ms.get("tables") or []
     if tabs:
         out += ["## Tables", ""]
         for t in tabs:
-            out.append("**%s.** %s" % (t.get("id", "Table"), t.get("caption", "")))
+            out.append(_caption_line("tables", t))
         out.append("")
     refs = ms.get("references") or []
     if refs:
@@ -210,12 +210,94 @@ def review_md(ms, claims, evidence, fact, mats, status):
     return "\n".join(out)
 
 
+def case_refs(case_path, input_root, example=False):
+    """Provenance inputs as paths relative to the input root, never machine paths."""
+    if example or not case_path or not os.path.isfile(case_path):
+        return []
+    try:
+        rel = os.path.relpath(os.path.abspath(case_path),
+                              os.path.abspath(input_root or "."))
+    except ValueError:
+        return [os.path.basename(case_path)]
+    if rel.startswith(".."):
+        return [os.path.basename(case_path)]
+    refs = [rel.replace("\\", "/")]
+    # 除 case.json 外，把 task.md 与 materials 下的实际输入也列成相对路径，
+    # 方便复核“这份稿用了哪些材料”，同时不泄露本机绝对路径。
+    root = os.path.abspath(input_root or ".")
+    for sub in ("task.md", "TASK.md"):
+        p = os.path.join(root, sub)
+        if os.path.isfile(p):
+            refs.append(sub)
+            break
+    mat = os.path.join(root, "materials")
+    if os.path.isdir(mat):
+        for cur, _dirs, files in os.walk(mat):
+            for name in sorted(files):
+                relp = os.path.relpath(os.path.join(cur, name), root).replace("\\", "/")
+                if relp not in refs:
+                    refs.append(relp)
+                if len(refs) >= 30:
+                    break
+            if len(refs) >= 30:
+                break
+    return refs
+
+
+def root_label(path):
+    """Logical name of a root ("input"/"work"/"output"), not a machine path."""
+    base = os.path.basename(os.path.normpath(path or ""))
+    return base or "input"
+
+
+def _caption_line(kind, item):
+    """'Table 1. caption' once; never '**1.** Table 1. caption'."""
+    label = str(item.get("id") or item.get("label") or "").strip()
+    caption = str(item.get("caption") or "").strip()
+    word = "Table" if kind == "tables" else "Fig."
+    m = re.match(r"^((?:Table|Fig(?:ure)?\.?)\s*\d+)[.:]?\s*", caption, re.I)
+    if m:
+        return "**%s.** %s" % (m.group(1), caption[m.end():])
+    if label:
+        return "**%s %s.** %s" % (word, label, caption)
+    return caption
+
+
+def mirror_contract(payload, case):
+    """Map every declared output_contract field into payload["output_contract"]."""
+    fields = contract_fields(case)
+    out, coverage = {}, {"declared": fields, "mapped": {}, "missing": []}
+    for f in fields:
+        target = ALIASES.get(f, f)
+        val, ok = resolve(payload, target)
+        if not (ok and val is not None):
+            # 双语/结构化字段常直接叫 title_en、abstract_en、keywords；先落到稿件对象，
+            # 再退到 result 与顶层，避免契约里出现一个能取到却映射成 null 的字段。
+            for cand in ("manuscript." + f, "result." + f, f):
+                val, ok = resolve(payload, cand)
+                if ok and val is not None:
+                    target = cand
+                    break
+        if ok and val is not None:
+            out[f] = val
+            coverage["mapped"][f] = target
+        else:
+            out[f] = None
+            coverage["missing"].append(f)
+    payload["output_contract"] = out
+    payload["contract_coverage"] = coverage
+    return coverage
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--case", default="/input/case.json")
+    ap.add_argument("--input", default="/input", help="input root, used for provenance")
     ap.add_argument("--work", default="/app/work")
     ap.add_argument("--out", default="/app/output")
     ap.add_argument("--example", action="store_true")
+    ap.add_argument("--refs-only", action="store_true",
+                    help="task asks only for reference formatting: no body required")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
 
@@ -225,6 +307,8 @@ def main(argv=None):
         common.read_json(os.path.join(args.work, "manuscript.json"), {}) or {})
     arg = common.read_json(os.path.join(args.work, "argument.json"), {}) or {}
     arg = arg if isinstance(arg, dict) else {}
+    meta = common.read_json(os.path.join(args.work, "task_meta.json"), {}) or {}
+    targets = meta.get("target_sections") or []
     case = common.read_json(args.case, {}) if os.path.isfile(args.case) else {}
     case_id = str(ms.get("case_id") or find_case_id(case)
                   or case.get("case_id") or case.get("id")
@@ -248,27 +332,96 @@ def main(argv=None):
             "contract_coverage": {"declared": fields, "mapped": {},
                                   "missing": fields},
             "output_contract": {f: None for f in fields},
-            "provenance": {"inputs": [] if args.example else (
-                [args.case] if os.path.isfile(args.case) else []),
-                "scripts": ["scripts/assemble.py"]},
+            "provenance": {"inputs": case_refs(args.case, args.input, args.example),
+                           "input_root": root_label(args.input),
+                           "scripts": ["scripts/assemble.py"]},
             "EXAMPLE": bool(args.example),
         }
         common.write_json(os.path.join(args.out, "result.json"), payload)
         print("ASSEMBLE refused: %s" % refusal["reason"])
         return 0
 
-    if not ms.get("sections"):
+    refs_fmt = common.read_json(os.path.join(args.work, "references.json"), {}) or {}
+    ref_rows = refs_fmt.get("entries") or []
+    if args.refs_only and ref_rows:
+        # "统一参考文献格式" case: a body is not requested, so absence of sections
+        # must not degrade to cannot_determine. Deliver the reformatted list only.
+        formatted = [str(r.get("formatted") or "") for r in ref_rows]
+        refs = ms.get("references") or [
+            {k: r.get(k) for k in ("id", "authors", "year", "title", "journal",
+                                   "volume", "issue", "pages", "doi", "raw")}
+            for r in ref_rows]
+        ms_refs = dict(ms)
+        ms_refs["references"] = refs
+        issues = refs_fmt.get("issues") or []
+        status = "partial" if issues else "success"
+        reason = ("仅完成参考文献格式统一（%d 条，%s），任务未要求正文"
+                  % (len(formatted), refs_fmt.get("style") or "auto"))
+        if issues:
+            reason += "；%d 条存在字段丢失，见 fact-check/references" % len(issues)
+        payload = {
+            "case_id": case_id, "status": status, "status_reason": reason,
+            "task_type": "reference_format",
+            "result": {"manuscript": ms_refs, "argument_map": [], "evidence": [],
+                       "fact_check": {}, "limitations": [],
+                       "references_formatted": formatted,
+                       "references_style": refs_fmt.get("style")},
+            "manuscript": ms_refs, "manuscript_text": "",
+            "argument_map": [], "evidence": [], "fact_check": {},
+            "limitations": [], "references_formatted": formatted,
+            "references_style": refs_fmt.get("style"),
+            "uncertainties": [u for u in [
+                {"item": "文献字段缺失",
+                 "why": "换格式后仍有字段为空（%s）" % "、".join(
+                     sorted({m for r in ref_rows for m in (r.get("missing_fields") or [])})),
+                 "next": "按原文补齐或标注无法取得"}
+                if any(r.get("missing_fields") for r in ref_rows) else None] if u],
+            "checks": {"references_only": True, "references_found": True,
+                       "references_formatted": all(formatted)},
+            "counts": {"references": len(formatted)},
+            "provenance": {"inputs": case_refs(args.case, args.input, args.example),
+                           "input_root": "input" if args.example else root_label(args.input),
+                           "work": ["work/references.json"],
+                           "scripts": ["scripts/refstyle.py", "scripts/assemble.py"]},
+            "EXAMPLE": bool(args.example),
+        }
+        coverage = mirror_contract(payload, case)
+        if coverage["missing"] and payload["status"] == "success":
+            payload["status"] = "partial"
+            payload["status_reason"] = ("output_contract 有字段无法映射：%s"
+                                        % coverage["missing"])
+        payload["checks"]["contract_full"] = not coverage["missing"]
+        common.write_json(os.path.join(args.out, "result.json"), payload)
+        with open(os.path.join(args.out, "references.md"), "w", encoding="utf-8") as fh:
+            fh.write("# 参考文献（%s）\n\n" % (refs_fmt.get("style") or ""))
+            for row in ref_rows:
+                fh.write("- %s\n" % row.get("formatted"))
+        print("ASSEMBLE refs-only | %d entries style=%s issues=%d"
+              % (len(formatted), refs_fmt.get("style"), len(issues)))
+        return 0
+
+    if not ms.get("sections") and not (targets == ["abstract"] and
+                                       str(ms.get("abstract") or "").strip()):
+        fields = contract_fields(case)
         result = {
             "case_id": case_id, "status": "cannot_determine",
             "status_reason": "未找到 manuscript.json 或章节为空；材料索引与骨架已保存，未臆造正文",
             "result": {"manuscript": ms, "argument_map": [], "evidence": [],
                        "fact_check": {}, "limitations": []},
             "manuscript": ms, "argument_map": [], "evidence": [],
-            "fact_check": {}, "limitations": [], "uncertainties": [],
+            "fact_check": {}, "limitations": [],
+            "uncertainties": [{"item": "成稿缺失",
+                               "why": "work/manuscript.json 无 sections，且未发现 "
+                                      "work/manuscript.md；按材料重写前不输出正文",
+                               "next": "把成稿写成 work/manuscript.md（推荐）或 "
+                                       "work/manuscript.json 后重跑 run.py"}],
             "checks": {"material_index": bool(mats), "manuscript": False},
-            "contract_coverage": {"missing": contract_fields(case)},
+            "contract_coverage": {"declared": fields, "mapped": {}, "missing": fields},
+            "output_contract": {f: None for f in fields},
             "EXAMPLE": bool(args.example),
-            "provenance": {"scripts": ["scripts/material_index.py", "scripts/outline.py"]},
+            "provenance": {"inputs": case_refs(args.case, args.input, args.example),
+                           "input_root": root_label(args.input),
+                           "scripts": ["scripts/material_index.py", "scripts/outline.py"]},
         }
         common.write_json(os.path.join(args.out, "result.json"), result)
         print("ASSEMBLE cannot_determine: no manuscript")
@@ -276,7 +429,7 @@ def main(argv=None):
 
     fact = common.read_json(os.path.join(args.work, "fact_check.json"), None)
     if fact is None:
-        fact = draft_check.check(ms, arg, mats, outl)
+        fact = draft_check.check(ms, arg, mats, outl, targets=targets)
         common.write_json(os.path.join(args.work, "fact_check.json"), fact)
 
     claims = arg.get("argument_map") or []
@@ -302,7 +455,9 @@ def main(argv=None):
 
     checks = dict(fact.get("checks") or {})
     checks["manuscript_title"] = bool(ms.get("title"))
-    checks["sections_count"] = len(ms.get("sections") or []) >= 3
+    checks["sections_count"] = (len(ms.get("sections") or []) +
+                                (1 if str(ms.get("abstract") or "").strip() else 0)) >= (
+                                    1 if targets else 3)
     checks["fact_check_all_pass"] = bool(fact.get("all_pass"))
     counts = {"sections": len(ms.get("sections") or []),
               "references": len(ms.get("references") or []),
@@ -311,13 +466,15 @@ def main(argv=None):
     checks["counts"] = counts
 
     status, reason = "success", ""
+    has_body = bool(ms.get("sections")) or (
+        targets == ["abstract"] and str(ms.get("abstract") or "").strip())
     if not fact.get("all_pass"):
         status = "partial"
         crit = [i for i in fact.get("issues") or [] if i["severity"] == "critical"]
         major = [i for i in fact.get("issues") or [] if i["severity"] == "major"]
         reason = "事实核验未全通过：critical %d、major %d（见 fact_check.issues）" \
                  % (len(crit), len(major))
-    elif not (ms.get("title") and ms.get("sections")):
+    elif not (ms.get("title") and has_body):
         status = "partial"
         reason = "稿件结构不完整（缺标题或章节）"
     else:
@@ -343,7 +500,8 @@ def main(argv=None):
         "uncertainties": uncertainties, "checks": checks,
         "counts": counts,
         "provenance": {
-            "inputs": [] if args.example else ([args.case] if os.path.isfile(args.case) else []),
+            "inputs": case_refs(args.case, args.input, args.example),
+            "input_root": "input" if args.example else root_label(args.input),
             "work": ["work/materials.json", "work/outline.json",
                      "work/manuscript.json", "work/argument.json",
                      "work/fact_check.json", "work/style.json",
@@ -359,28 +517,18 @@ def main(argv=None):
     }
     review_text = review_md(ms, claims, evidence, fact, mats, status)
     payload["review_md"] = review_text
+    payload["task_type"] = meta.get("task_type") or "full"
+    payload["target_sections"] = targets
     # review 与 review_md 同源：契约只写 "review" 时不能落一个空串。
     payload["review"] = review_text
 
-    fields = contract_fields(case)
-    contract_out, coverage = {}, {"declared": fields, "mapped": {}, "missing": []}
-    for f in fields:
-        target = ALIASES.get(f, f)
-        val, ok = resolve(payload, target)
-        if ok and val is not None:
-            contract_out[f] = val
-            coverage["mapped"][f] = target
-        else:
-            contract_out[f] = None
-            coverage["missing"].append(f)
-    payload["output_contract"] = contract_out
-    payload["contract_coverage"] = coverage
-    if fields and coverage["missing"] and status == "success":
+    coverage = mirror_contract(payload, case)
+    if coverage["missing"] and status == "success":
         payload["status"] = "partial"
         payload["status_reason"] = ("output_contract 有字段无法映射：%s"
                                     % coverage["missing"])
         checks["contract_full"] = False
-    elif fields:
+    elif coverage["declared"]:
         checks["contract_full"] = not coverage["missing"]
 
     common.write_json(os.path.join(args.out, "result.json"), payload)

@@ -51,12 +51,24 @@ python3 scripts/assemble.py --case /tmp/c11/in/case_article.json --work /tmp/c11
 python3 scripts/selfcheck.py --result /tmp/c11/out/result.json --case /tmp/c11/in/case_article.json --materials /tmp/c11/work/materials.json
 ```
 
-期望：`DRAFT_CHECK PASS issues=0`、`ASSEMBLE success`、`SUMMARY pass=26 fail=0`，exit 0。
+期望：`DRAFT_CHECK PASS issues=0`、`ASSEMBLE success`、`SUMMARY pass=28 fail=0`，exit 0。
+
+## 英文对照示例
+
+`examples_en/` 是同一条链路的英文样本：英文标题、APA 引用、722 词、5 节。
+`python3 scripts/run.py --input examples_en --work <work> --out <out> --example`
+得到 `status=success`、`SUMMARY pass=28 fail=0`、`references_style=apa`；
+APA 姓名往返（`Zhang, L., & Wang, H.` 不被逗号拆散）由 `refstyle.py --selftest` 的
+`apa-names` 用例守住。详见 `examples_en/README.md`。
+
+没有成稿时（如只跑了材料索引）自检输出 `pass=8 fail=1 skip=16`：内容类断言转 `SKIP`，
+只留一条 `manuscript_present` 提示补稿，不再刷一屏 FAIL。
 
 ## 覆盖的分支
 
 - 正例：结构完整、引用双向一致、数值全部有材料出处、表 1 正文引用、局限具体。
-- 反例：`draft_check.py --selftest` 覆盖 section_missing、citation_without_reference、figure_ref_dangling、number_unsourced、planned_as_done 五个方向。
+- 反例：`draft_check.py --selftest` 覆盖 section_missing、citation_without_reference、figure_ref_dangling、number_unsourced、planned_as_done 五个方向；另含英文标题
+  `Introduction` 不被当作罗马数字 `I` 的回归用例。
 - 四态：`assemble.py` 缺 `manuscript.json` 时输出 `cannot_determine`；`draft_check` 有 critical 时输出 `partial`；`status_reason` 说明原因。
 
 ## 边界

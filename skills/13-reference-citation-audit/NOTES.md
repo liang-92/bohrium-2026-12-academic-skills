@@ -3,7 +3,7 @@
 ## 环境
 
 - Python 3.10+，只用标准库。
-- 可选：`pdftotext`（poppler）、`PyMuPDF`、`pdfplumber`，按此顺序尝试；都没有时 PDF 会降级。
+- 可选：`pdftotext`（poppler）、`PyMuPDF`、`pdfplumber`，按此顺序尝试；都没有时用标准库简单文字流回退，扫描件再降级。
 - 平台运行时：Skill 挂载在 `/skills/weekly-skill`，输入 `/input/case.json` + `/input/task.md`，工作目录 `/app/work`，输出 `/app/output`。
 
 ## 入口
@@ -112,3 +112,30 @@ python scripts/selfcheck.py --result examples/example_result.json --json
 - `output_contract` 支持嵌套 `result_json.required_fields/required_files`、文件对象写法；未知字段写入 `field_status`。
 - UTF-16 BOM、`[DB/OL]`、`n.d.`、多作者叙述引用、`fixed_entry`、报告状态与最终状态一致。
 - 按目标体例重排的 `fixed_entry` 只重排已有字段，不补造缺失字段；缺字段仍报 `missing_field`。
+- 修复无 `[J]/[M]` 类型标识的 TeX/纯文本条目只把整段当题名的问题：现按“题名. 刊名/出版社, 年份”切出容器、卷期与页码；学位论文的“PhD thesis/博士学位论文, 学校”拆为 degree/institution。
+- 修复同一括号内多个著者-年引用（`(Smith, 2020; Lee, 2021)`）转数字编号时只保留最后一个的问题；现分别识别并合并为 `[1-2]`，`[1][2]` 也合并。
+- 修复英文紧邻引用 `study[1]`、`(数据)[1]` 因前置字母/括号被拦截的问题；支持 `【1】`、`［1］` 与 `[1][2]`。
+- PDF 在无 `pdftotext`/PyMuPDF/pdfplumber 时增加标准库简单文字流回退；扫描件仍降级，不 OCR、不猜。
+- APA 学位论文改为 `Title (Doctoral dissertation, University).`，不再输出非 APA 的方括号形式；`apa7.md` 同步。
+- 著者-年制转数字编号后，去掉外层中文/英文括号（`（[1]）`→`[1]`），避免正文出现双括号。
+- `output_contract` 列表自动区分字段与文件名；`required_files` 支持字符串、对象、字典三种形态。
+- 强制 `required_files` 的 `name/filename/path` 统一读取，并支持 `corrected_manuscript.md` 等含 manuscript/reference 的别名。
+- `report`/`audit` 字段改映射到 `report_text`，报告正文可直接作为契约字段；未知字段仍在 `field_status` 标注。
+- 体例识别不再盲信 `citation_style`：先看正文实际标记，提示只在无标记或票数相同时兜底。
+- `_split_authors` 修复 `Smith and Lee` 被误并成一名作者；保留 `Smith, John` 的姓-名合并。
+- `load_json` 统一走编码探测（UTF-8/UTF-16/GB18030），避免 BOM/UTF-16 case.json 解析失败。
+- 自检的绝对路径正则修正为能识别 `C:\Users\...` 与 `/Users/...`；相对路径越界时只显示 basename。
+- `_refuse_requested` 收窄：只有明确要求生成/补写伪造文献才拒绝；“检查是否伪造”“不得编造”等审计语境不拒答。
+- GB/T 会议论文、图书章节在已有 DOI 时保留 `DOI:`；APA 会议/章节同样保留 DOI。
+- APA 报告补 `Publisher/Institution` 输出；APA 学位论文句点与括号位置修正。
+- `case.json` 的 `references` 为文件路径列表时按文件读取，不再把文件名当文献正文。
+- `input_files` 支持字典值及 `filename` 字段；扫描输入目录时跳过 `case.json`/`task.md`。
+- 无 `task.md` 时可用 `case.json` 的 `task`/`instruction`/`prompt` 作为任务文本，继续提取契约与体例。
+- GB/T 图书、学位论文、会议、网页、报告的缺字段输出改为条件拼接，避免前导逗号、双句点或空 `//`。
+- APA 期刊无 DOI 但有 URL 时保留 URL；GB/T 网页的年份、访问日期与链接之间标点修正。
+- `examples/` 最后按最新代码重新生成，示例结果仍为 success、13 issues、14 citations、12 refs。
+- `task.md` 未给 `output_contract` 时，从“输出/生成/写入/导出”语句中提取 `.md/.txt/.json/.bib` 等文件名，生成契约别名副本。
+- 契约文本里 `result.json`、`manuscript.md`、`references.txt` 同时出现时，缺失文件检查会排除 `result.json`，不误报。
+- 修复稿件内参考文献段与独立文献库同时存在时未从正文剥掉内嵌段的问题；以独立库为准并写入 uncertainty。
+- `output_contract` 的 `required_fields/required_files` 支持字符串拆分；`required_files` 支持 `path/name/filename`；常见报告/正文/文献/映射字段有别名映射。
+- 新增 `pa_tex_opt`、`pa_plain_book`、`pa_plain_thesis`、`pa_ay_gb_multi`、`pa_adjacent2`、`pa_dual` 等回归。

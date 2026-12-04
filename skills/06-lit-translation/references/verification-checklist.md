@@ -7,7 +7,7 @@
 - [ ] `translation` 段序与 `segments.json` 一致，`source_text` 逐字相同。
 - [ ] 每段 `source_location` 非空：`p.N / Sxxxx` 或 `para:Sxxxx`。
 - [ ] `target_text` 为空时，`translation_status` 必须是 `untranslated`，且 `flags` 含 `no_text_layer` 或已列入 `untranslated`。
-- [ ] `glossary` 每条有 `source_term`、`target_term`、`category`、`basis`；`locked_terms` 全部能在表中找到。
+- [ ] `glossary` 每条有 `source_term`、`target_term`、`category`、`first_occurrence`（真实 `seg_id`）、`basis`；`locked_terms` 全部能在表中找到。
 - [ ] `coverage` 五个桶齐全，`translated ≤ expected`。
 - [ ] `conservation` 六项齐全，`pass` 为 true 或 `not_applicable`。
 - [ ] `untranslated` 每条有具体 `reason`，且覆盖所有空 `target_text` 的段（`untranslated_complete` 通过）；`uncertainties` 不是套话。

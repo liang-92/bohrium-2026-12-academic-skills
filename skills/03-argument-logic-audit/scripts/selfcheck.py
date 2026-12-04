@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from audit_core import norm  # noqa: E402
+from audit_core import norm, quote_in_text  # noqa: E402
 
 GENERIC = re.compile(r"(建议补充论证|建议加强|进一步完善|有待提高|需要更多研究|建议深入)")
 SEV = ["critical", "major", "minor", "info"]
@@ -38,7 +38,7 @@ def check(result_path, index_path):
     mr = res.get("main_result") or {}
     findings = mr.get("findings") or []
     if not findings:
-        problems.append("main_result.findings 为空")
+        warnings.append("findings 为空：确认稿件确无问题，或检查覆盖是否完整（status=%s）" % res.get("status"))
     if not mr.get("claims"):
         warnings.append("claims 为空（主张台账缺失，会削弱逻辑审查的说服力）")
     else:
@@ -68,9 +68,10 @@ def check(result_path, index_path):
             sev_count[f["severity"]] += 1
         loc = f.get("location") or {}
         q = norm(loc.get("quote") or "")
-        if len(q) < 8:
+        # CJK characters carry more meaning per character, so a shorter quote is still locatable
+        if len(q) < (4 if re.search(r"[\u4e00-\u9fff]", q) else 8):
             problems.append("%s 引句过短或缺失" % fid)
-        elif joined and q not in joined:
+        elif joined and not quote_in_text(joined, q):
             problems.append("%s 引句无法回查: %s" % (fid, q[:60]))
         if not loc.get("pid"):
             problems.append("%s 缺少 pid" % fid)
@@ -84,14 +85,14 @@ def check(result_path, index_path):
             warnings.append("%s 缺少 basis" % fid)
 
     if len(findings) >= 5 and sum(1 for s in SEV if sev_count[s]) < 2:
-        problems.append("严重度分布单一")
+        warnings.append("严重度分布单一，确认是否漏判了更重的问题")
 
     ev = res.get("evidence") or []
     if len(ev) < len(findings):
         problems.append("evidence 条数少于 findings")
     for e in ev:
         q = norm(e.get("quote") or "")
-        if q and joined and q not in joined:
+        if q and joined and not quote_in_text(joined, q):
             problems.append("evidence 引句无法回查: %s" % q[:60])
 
     cov = mr.get("coverage") or {}

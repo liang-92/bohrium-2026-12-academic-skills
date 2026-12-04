@@ -45,6 +45,12 @@ def _collect_candidates(explicit=None, cwd=None):
         os.path.join(cwd, "environment", "cases", "*", "input.json"),
         os.path.join(cwd, "cases", "*", "input.json"),
     ]
+    for seed in seeds:
+        if os.path.isdir(seed):
+            patterns.extend([
+                os.path.join(seed, "*", "input.json"),
+                os.path.join(seed, "*", "case.json"),
+            ])
     if os.name != "nt":
         patterns += [
             "/app/environment/cases/*/input.json",
@@ -56,7 +62,7 @@ def _collect_candidates(explicit=None, cwd=None):
     for pattern in patterns:
         found.extend(sorted(glob.glob(pattern)))
     if not found:
-        for path in iter_files(cwd, exts=(".json",), skip_dirs=(".git", "output", "__pycache__", ".venv")):
+        for path in iter_files(cwd, exts=(".json",), skip_dirs=(".git", "output", "__pycache__", ".venv", "examples")):
             if os.path.basename(path) in ("input.json", "case.json"):
                 depth = path[len(cwd):].count(os.sep)
                 if depth <= 4:
@@ -132,6 +138,10 @@ def _load_side_json(input_dir, names):
 def load_case(input_dir, data):
     """Normalise case metadata and side files into one dictionary."""
     data = data or {}
+    if not data:
+        input_json = os.path.join(input_dir, "input.json")
+        if os.path.isfile(input_json):
+            data = load_json(input_json, {}) or {}
     low = lower_keys(data)
     case_id = str(first(low, ["case_id", "id", "case", "name"], os.path.basename(input_dir.rstrip("/\\"))) or "case")
     domain = norm_space(str(first(low, ["domain", "field", "discipline", "领域", "学科", "scope_domain"], "")))
@@ -146,18 +156,62 @@ def load_case(input_dir, data):
     library, library_path = _load_side_json(input_dir, ["existing-library.json", "existing_library.json", "library.json"])
     if library is None:
         library = first(low, ["existing_library", "library", "terms_in", "旧表"], None)
+    if isinstance(library, str):
+        candidate = resolve_material_path(input_dir, library)
+        if os.path.isfile(candidate):
+            library = load_json(candidate, None)
+            library_path = candidate
+        else:
+            library = None
     evidence, evidence_path = _load_side_json(input_dir, ["existing-evidence.json", "existing_evidence.json", "evidence.json"])
     if evidence is None:
         evidence = first(low, ["existing_evidence", "evidence", "证据"], None)
+    if isinstance(evidence, str):
+        candidate = resolve_material_path(input_dir, evidence)
+        evidence = load_json(candidate, None) if os.path.isfile(candidate) else None
+        evidence_path = candidate if evidence is not None else evidence_path
+    if evidence is None and isinstance(library, dict):
+        for key in ("evidence", "records", "evidence_records", "证据"):
+            value = library.get(key)
+            if isinstance(value, dict):
+                for sub in ("evidence", "items", "records", "证据"):
+                    if isinstance(value.get(sub), list):
+                        value = value[sub]
+                        break
+            if isinstance(value, list):
+                evidence = value
+                break
     provenance, provenance_path = _load_side_json(input_dir, ["provenance.json", "prov.json"])
+    if isinstance(provenance, str):
+        candidate = resolve_material_path(input_dir, provenance)
+        if os.path.isfile(candidate):
+            provenance = load_json(candidate, None)
+            provenance_path = candidate
+        else:
+            provenance = {"note": provenance}
     changes_req, changes_path = _load_side_json(input_dir, ["change-requests.json", "change_requests.json", "requests.json"])
     if changes_req is None:
         changes_req = first(low, ["change_requests", "requests", "变更请求"], None)
+    if isinstance(changes_req, str):
+        candidate = resolve_material_path(input_dir, changes_req)
+        changes_req = load_json(candidate, None) if os.path.isfile(candidate) else None
+        changes_path = candidate if changes_req is not None else changes_path
     brief, brief_path = _load_side_json(input_dir, ["brief.json", "task-brief.json"])
     if brief is None:
         embedded_brief = first(low, ["brief", "task_brief", "任务说明"], None)
         if isinstance(embedded_brief, dict):
             brief = embedded_brief
+        elif isinstance(embedded_brief, str):
+            candidate = resolve_material_path(input_dir, embedded_brief)
+            brief = load_json(candidate, None) if os.path.isfile(candidate) else None
+            brief_path = candidate if brief is not None else brief_path
+    if isinstance(brief, list):
+        brief = {"topics": brief}
+    if isinstance(brief, dict):
+        for key in ("brief", "task_brief", "task", "data", "任务说明"):
+            if isinstance(brief.get(key), dict):
+                brief = brief[key]
+                break
     if isinstance(brief, dict):
         if quantity is None:
             fallback_quantity = first(lower_keys(brief), ["target_terms", "quantity_target", "target", "数量目标"], None)
@@ -172,6 +226,18 @@ def load_case(input_dir, data):
     sources, sources_path = _load_side_json(input_dir, ["sources.json", "source-index.json"])
     if sources is None:
         sources = first(low, ["sources", "materials", "来源"], [])
+    if isinstance(sources, str):
+        candidate = resolve_material_path(input_dir, sources)
+        if os.path.isfile(candidate):
+            sources = load_json(candidate, None)
+            sources_path = candidate
+        else:
+            sources = [{"title": sources}]
+    if isinstance(sources, dict):
+        for key in ("sources", "source_cards", "source-cards", "items", "records", "data", "来源"):
+            if isinstance(sources.get(key), list):
+                sources = sources[key]
+                break
 
     inline_materials = first(low, ["materials", "resources", "files", "材料"], [])
     if isinstance(inline_materials, dict):
@@ -183,11 +249,11 @@ def load_case(input_dir, data):
         case_type = "c01_audit"
     else:
         case_type = "c02_build"
-    declared = str(first(low, ["case_type", "stage", "环节"], "")).lower()
+    declared = str(first(low, ["case_type", "case_stage", "stage", "环节"], "")).lower()
     if declared:
         if "c03" in declared or "maintain" in declared or "维护" in declared:
             case_type = "c03_maintain"
-        elif "c01" in declared or "audit" in declared or "评审" in declared:
+        elif "c01" in declared or "audit" in declared or "评审" in declared or "审核" in declared:
             case_type = "c01_audit"
         elif "c02" in declared or "build" in declared or "建表" in declared:
             case_type = "c02_build"

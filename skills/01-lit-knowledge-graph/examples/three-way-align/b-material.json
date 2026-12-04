@@ -1,0 +1,9 @@
+{
+  "case_id": "EXAMPLE-KG-3WAY",
+  "doi": "10.0000/example.b",
+  "title": "Paper B (synthetic): Q235 at 60 wt% zinc",
+  "paragraphs": [
+    {"paragraph_id": "B-P1", "section": "Abstract",
+     "text": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc."}
+  ]
+}

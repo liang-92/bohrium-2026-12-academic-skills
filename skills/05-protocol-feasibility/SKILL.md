@@ -185,6 +185,9 @@ python3 scripts/arithmetic.py --case /input/case.json \
 
 - 预算/时长/样本量/浓度/稀释倍数**一律脚本算**，不得心算。
 - 每个操作数都要 `source`；`value` 与 case.json 里的值不一致会判 `mismatch`，该条 `ok=false`。
+- 单位一致性：`add/sub/max/min` 的操作数单位必须一致，且与结果单位一致；`pct` 的结果单位必须是 `%`。冲突会写进 `unit_check` 并令该条失败。
+- 样本量可反推：`op=power_n`，args 依次为 `delta, sd, alpha, power, k`（k 省略按 2 组），按双侧 Bonferroni 校正算每组所需 n；仍要求每个操作数有 `source`。
+- 功效互算：`op=power_achieved`，args 依次为 `delta, sd, alpha, n, k`（k 省略按 2 组），由每组 n 反算实际功效；与 `power_n` 互为逆运算，便于校验方案里“n 够不够”。
 - 比较不成立（例如总成本超过预算）是**审查发现**，不是算术错误：`compare.passed=false`，同时把对应约束标 `violated`。
 
 ### 第 4 步：装配与机器交叉检查
@@ -224,6 +227,9 @@ python3 scripts/selfcheck.py --result /app/output/result.json --out /app/output/
 - 惩罚：硬约束（对照/设备/时间/参数/伦理）违反 −10/项，软约束违反 −5/项，缺信息 −3/项。
 - `verdict`：硬约束违反且无补救，或分数 <55 → `infeasible`；存在未满足项 → `conditional`；七类全满足 → `feasible`。
 - 同一份方案换人复跑应得到同一分数；分数变化只能来自约束状态或契约数值变化。
+- 校准例 1：设备项硬违反但已写可执行 fix → 设备 18×0=0、硬惩罚 −10、其余六项 82 → 72 分，`conditional`，不能因有 fix 恢复设备分。
+- 校准例 2：只有风险项 `conflict`（方案 4 ℃、原文 −20 ℃）→ 风险 12×0.45=5.4、软惩罚 −5、其余六项 88 → 88.4 分，`conditional`。
+- 校准例 3：七类全 `not_stated` → 100×0.55=55、缺信息 7×3=−21 → 34 分，`infeasible`；不能把“未发现反例”判成可行。
 
 ## 6. 异常与降级（四态判定）
 

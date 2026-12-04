@@ -10,6 +10,7 @@ description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页�
 ## 何时用
 
 - 需要从 PDF 论文里取标题、作者、章节、正文、表格、公式、参考文献，并且要求能标注来源位置。
+- 触发词：PDF 解析、文献解析、论文解析、版面还原、阅读顺序、双栏、表格抽取、合并单元格、跨页续表、公式抽取、参考文献抽取、扫描件 OCR、bbox 回查。
 - 页面上有双栏、跨页续表、合并单元格、扫描页、编码乱码等“普通抽取会错”的情况。
 - 需要对一份已解析结果做质量核查（覆盖率、跨引擎一致性、bbox 合法性、表格网格自洽）。
 - 需要在结果上做定点查询（某章、某表、某公式、关键词），并拿到 block_id 作为引用锚点。
@@ -31,14 +32,25 @@ description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页�
 - `evidence/*.svg`：逐页叠加图，画出每个 block 的 bbox、阅读序号与 block_id（双栏页另画栏间灰带），供人工抽查。
 - `run.json`：本次运行的参数、后端、耗时与事件，便于复现。
 
+| 字段 | 内容 | 复核方式 |
+| --- | --- | --- |
+| `document` | 页数、标题、作者、每页宽高、sha256、实际后端 | 与 `case.json`/PDF 首页对照 |
+| `blocks[]` | block_id、page、bbox、text、type、order、break_reason | 用 bbox 在 `evidence/*.svg` 上定位 |
+| `structure.sections[]` | 章节层级、起止 block、标题原文 | 与正文标题逐条对照 |
+| `tables[]` | 行/列/rowspan/colspan、cell bbox、空单元格 bbox=null | 对照原表与 `tables/table_*.csv` |
+| `formulas[]` | latex、number、raw_text、confidence | 对照原公式与编号 |
+| `references[]` | 编号、原文、block_id | 与文末参考文献逐条对照 |
+| `checks` / `gap_report` | 覆盖率、跨引擎、编码、几何、表格、页序与缺口 | 每条缺口带页码/block_id |
+| `uncertainty` | 阅读顺序、OCR、字体等未决项 | 不把未决项写成确定结论 |
+
 `status` 四态：`success`（无高/中缺口且覆盖率达标）、`partial`（有缺口但已解析部分可用，缺口写进 gap_report）、`cannot_determine`（没有任何可用文本）、`refused`（输入不满足前提，例如加密）。交付给平台时另按 `case.json` 的 `status_enum` 映射（本项目把 `cannot_determine`/`refused` 映射为 `unable`）。
 
 ## 流程
 
 1. 探针：`python scripts/run.py --probe` 打印可用后端、poppler 工具、OCR 引擎与版本；先知道能做什么。
 2. 逐页取字符：优先 PyMuPDF 的 span（带字体、字号、flags），失败回退 pdfplumber，再回退 `pdftotext -bbox-layout`（此时没有字体信息，字号按行高估计并在 uncertainty 标注）。
-3. 版面：按基线聚行、按 x 间距切片段；页眉页脚用“跨页重复（数字归一）”判据剔除，≤2 页时只接受页码行或整页重复的页边行。双栏用 XY-cut，且要求“完整二分”才切，切不动就保持原顺序并记录理由；输出阅读顺序而不是简单按 y 排序。
-4. 语义：段落合并记录断段理由（字号变化/垂直间距/缩进/短行/句末+间距）、连字符还原；标题取首页最大字号合并相邻行，作者行去上标、邮箱、机构词后按人名规则校验；章节标题按“已知标题名/编号/编号+短行/字号+加粗短行”判定，层级 = 1 + 编号里的点数量。
+3. 版面：按基线聚行、按 x 间距切片段；页眉页脚用“跨页重复（数字归一）”判据剔除，≤2 页时只接受页码行或整页重复的页边行。双栏先找栏缝（左右各 ≥3 行、两侧各至少 2 条 ≥3 词的正文行、跨越缝的行 ≤12%、两栏各占页宽 ≥22%），找到就按“通栏行分带 + 带内先左后右”排；找不到栏缝再退回 XY-cut（要求“完整二分”且两侧各有正文行才切）；跨栏时强制断段（`column-change`），切不动就保持原顺序并记录理由。输出阅读顺序而不是简单按 y 排序。
+4. 语义：段落合并记录断段理由（字号变化/垂直间距/缩进/句末+间距）、连字符还原；不单独按“短行”断段，避免段内换行误拆。标题取首页最大字号合并相邻行，作者行去上标、邮箱、机构词后按人名规则校验；章节标题按“已知标题名/编号/编号+短行/字号+加粗短行”判定，层级 = 1 + 编号里的点数量。
 5. 表格：先用矢量线做网格（并查集算 rowspan/colspan，开边即合并），再用“列锚点法”处理无线框表（单元格左边界聚类，允许跳过少量不匹配行以应对表格与参考文献混排）；跨页续表按“同表号 / 续表题注 / 上页到底部下页从顶部且列位置一致”合并，续页重复表头丢弃并记录 `header_repeat_dropped`。单元格文字只接受“单元格尺寸”的 span，跨列长行不塞进表里；没有检出的单元格保留结构位置但 `bbox=null`、`text=""`。
 6. 公式与参考文献：独立公式行输出 LaTeX（希腊字母/上下标/常见符号映射），同时保留 raw_text、置信度与丢字符数；参考文献按编号切分，无编号续行并入上一条。
 7. 扫描页：无文字层且有图 → 渲染 300dpi 后 OCR，OCR 行转成与文字层同构的 span，后续共用同一套版面逻辑；OCR 文本单独写入 `ocr_text.md`。OCR 不改变“这一页原本没有文字层”的事实，checks 里如实记录。
@@ -64,7 +76,9 @@ python scripts/query.py --result ./out/result.json --table 1
 python scripts/query.py --result ./out/result.json --formula 2
 python scripts/query.py --result ./out/result.json --search "PLQY" --limit 5
 
-python scripts/make_demo_pdf.py --out examples/demo.pdf   # 生成 EXAMPLES 用合成样例
+python scripts/make_demo_pdf.py --out examples/demo.pdf   # 生成双栏示例
+python scripts/make_demo_pdf.py --single-out examples/single_column.pdf  # 生成单栏对照
+python scripts/run.py --pdf examples/single_column.pdf --out ./out_single
 ```
 
 ## 边界与降级

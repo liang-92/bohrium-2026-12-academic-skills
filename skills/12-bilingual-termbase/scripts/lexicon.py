@@ -65,11 +65,33 @@ class Lexicon:
         stripped = re.sub(r"[（(].*?[)）]", "", text).strip()
         if stripped in self.by_zh:
             return self.by_zh[stripped]
-        return self.by_zh_norm.get(norm_match(stripped))
+        exact = self.by_zh_norm.get(norm_match(stripped))
+        if exact is not None:
+            return exact
+        target = norm_match(stripped)
+        best = None
+        best_len = 0
+        for entry in self.entries:
+            key = norm_match(entry.get("zh", ""))
+            if key and len(key) > best_len and key in target:
+                best = entry
+                best_len = len(key)
+        return best
 
     def lookup_en(self, text):
         text = (text or "").strip().lower().replace("–", "-")
-        return self.by_en.get(text)
+        exact = self.by_en.get(text)
+        if exact is not None:
+            return exact
+        target = norm_match(text)
+        best = None
+        best_len = 0
+        for entry in self.entries:
+            key = norm_match(entry.get("en", ""))
+            if key and len(key) > best_len and key in target:
+                best = entry
+                best_len = len(key)
+        return best
 
     def find(self, text):
         """Return non-overlapping matches, longest first, as dicts."""

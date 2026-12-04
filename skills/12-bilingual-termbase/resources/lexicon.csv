@@ -16,8 +16,8 @@ PM014,BET比表面积,BET specific surface area,BET SSA,孔结构,按 BET 方程
 PM015,单层吸附容量,monolayer capacity,,吸附基础,表面铺满单分子层所需的吸附量。,BET 方程中的 n_m 或 v_m，不是总孔容。,单层容量,,,high,IUPAC 2015
 PM016,孔容,pore volume,,孔结构,单位质量固体的孔道体积。,与孔径（长度）区分；报告时注明测试方法。,孔体积,孔径,孔径是长度尺度，孔容是体积。,high,学科惯例
 PM017,总孔容,total pore volume,,孔结构,全部孔道的体积，常由饱和附近吸附量换算。,须注明换算假设（如液氮密度）。,总孔体积,,,high,学科惯例
-PM018,微孔孔容,micropore volume,,孔结构,微孔贡献的孔容。,微孔指孔宽不大于 2 nm。,微孔体积,,,high,IUPAC 2015
-PM019,介孔孔容,mesopore volume,,孔结构,介孔贡献的孔容。,介孔指孔宽 2–50 nm。,中孔孔容,,,high,IUPAC 2015
+PM018,微孔孔容,micropore volume,,孔结构,微孔贡献的孔容。,只统计孔宽不大于 2 nm 的孔；与总孔容、介孔孔容分开报告，并注明 t-图法或其它方法。,微孔体积,,,high,IUPAC 2015
+PM019,介孔孔容,mesopore volume,,孔结构,介孔贡献的孔容。,只统计孔宽 2–50 nm 的孔；与微孔孔容、总孔容分开报告，并注明 BJH/DFT 等模型。,中孔孔容,,,high,IUPAC 2015
 PM020,孔径,pore diameter,,孔结构,圆柱形孔道的直径。,狭缝孔应使用孔宽；微孔按 IUPAC 用孔宽描述。,孔直径,孔容,孔容是体积，不是长度。,high,IUPAC 2015
 PM021,孔宽,pore width,,孔结构,狭缝形孔两壁之间的距离。,狭缝孔用孔宽；IUPAC 以孔宽定义微孔（≤2 nm）与介孔（2–50 nm）；孔径仅用于圆柱孔模型。,孔宽度,孔径,孔径用于圆柱孔，狭缝孔混用会改变尺度口径。,high,IUPAC 2015
 PM022,孔径分布,pore size distribution,PSD,孔结构,孔体积或表面积随孔径变化的分布。,须注明是体积基还是表面积基、用哪种模型。,孔分布|孔径大小分布,,,high,IUPAC 2015

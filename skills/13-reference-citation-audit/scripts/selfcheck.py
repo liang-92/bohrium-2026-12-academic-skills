@@ -163,7 +163,7 @@ def validate(result, input_dir="", allow_example=False, result_path=""):
 
     # No machine-local absolute paths in the package.
     for path, text in _iter_strings(result):
-        if re.search(r"[A-Za-z]:\\\\Users\\\\", text) or ("/home/" + "user/") in text:
+        if re.search(r"[A-Za-z]:\\Users\\|/Users/|/home/user/", text):
             errors.append("结果中出现本机绝对路径 %s: %s" % (path, text[:80]))
 
     # Contract fields.

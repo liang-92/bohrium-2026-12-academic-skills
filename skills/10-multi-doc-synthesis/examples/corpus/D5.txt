@@ -1,0 +1,13 @@
+A mini-review of low-cost adsorbents for methylene blue
+
+1. Scope
+
+This mini-review compares low-cost adsorbents for methylene blue removal and identifies gaps in reported regeneration data.
+
+2. Review method
+
+We screened 12 studies published between 2010 and 2020 and extracted material, dose, pH, and equilibrium capacity.
+
+3. Findings
+
+Most studies did not report material cost, and regeneration cycles were rarely quantified.

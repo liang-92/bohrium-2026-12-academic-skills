@@ -69,7 +69,7 @@ python scripts/selfcheck.py --result /app/output/result.json --formal  # 正式�
 运行后在输出目录得到：
 
 ```
-result.json      全量结果（status / terms / candidates / issues / changes / evidence / uncertainty / change_log）
+result.json      全量结果（status / terms / candidates / issues / changes / evidence / uncertainty / change_log / requests_handled）
 terms.json       术语主表
 terms.csv        与 terms.json 同内容，UTF-8
 pending.json     待补证表
@@ -133,10 +133,10 @@ style_rules.md   译名取舍规则
 ## 7. 已知限制
 
 - 词表是领域先验，不覆盖所有子方向；词表外的术语只能靠括注对进入 `pending`，需要人工补证。
-- 只做文本材料；扫描 PDF 没有文字层时读不出内容，会如实降级。
+- 只做可解码文本材料（`.md/.txt/.json/.csv`）；PDF 不默认解析，不 OCR、不猜文字层，需要先转成文本。
 - 引文匹配按空白与全半角归一化，不做语义改写匹配；同义改写不算“逐字”。
 - C03 的请求分类依赖关键词（孔容、合并、入口、孔宽、回滞、全文）；措辞差异过大时可能落到 `unknown`，会在 `uncertainty` 提示人工处理。
-- 数量目标是下限，不是配额；材料不足时输出 `partial`，不凑数。
+- 数量目标是验收基准，不是凑数配额；材料不足时输出 `partial`，不为了达标编造。
 
 ## 8. 目录
 
@@ -144,8 +144,9 @@ style_rules.md   译名取舍规则
 SKILL.md                 技能说明（YAML frontmatter）
 README.md                本文件
 NOTES.md                 设计取舍、自测记录、风险
+SUBMISSION.md            提交说明（好任务 / 好作品 / 好效果）
 scripts/                 common / locate / corpus / lexicon / extract / audit / maintain / pipeline / run / selfcheck
 resources/               lexicon.csv / misconceptions.csv / style_rules.md / output_schema.md / evidence_policy.md
 examples/                c01 / c02 / c03 三个合成示例与 example_result.json
-GITHUB_URL.txt           提交占位
+GITHUB_URL.txt           本作品在公开仓库中的位置
 ```

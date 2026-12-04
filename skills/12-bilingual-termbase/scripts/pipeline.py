@@ -8,7 +8,7 @@ import time
 
 import audit as audit_mod
 import maintain as maintain_mod
-from common import dump_json, norm_match, norm_space, now_iso, sha256_file, write_csv
+from common import dump_json, load_json, norm_match, norm_space, now_iso, sha256_file, write_csv
 from corpus import build_corpus, locator, source_label
 from extract import build_terms, discover_pairs, verify_term_quotes
 from lexicon import default_lexicon_path, load_lexicon
@@ -29,10 +29,12 @@ def _term_id(item):
 def _evidence_records(terms, pending):
     index = {}
     order = []
-    for collection in (terms, pending):
+    for collection, is_term in ((terms, True), (pending, False)):
         for item in collection:
             cleaned = []
             for ev in item.get("evidence", []) or []:
+                if ev.get("quote_verified") is False:
+                    continue
                 block = ev.get("block")
                 quote = norm_space(ev.get("quote", ""))
                 if block is not None:
@@ -57,9 +59,16 @@ def _evidence_records(terms, pending):
                     }
                     index[key] = record
                     order.append(record)
-                tid = _term_id(item)
-                if tid and tid not in record["term_ids"]:
-                    record["term_ids"].append(tid)
+                if is_term:
+                    tid = _term_id(item)
+                    if tid and tid not in record["term_ids"]:
+                        record["term_ids"].append(tid)
+                else:
+                    cid = item.get("candidate_id", "")
+                    if cid:
+                        record.setdefault("candidate_ids", [])
+                        if cid not in record["candidate_ids"]:
+                            record["candidate_ids"].append(cid)
                 cleaned.append(
                     {
                         "evidence_id": record["evidence_id"],
@@ -132,7 +141,7 @@ def _normalize_pending(items):
     return out
 
 
-def _apply_source_aliases(sources, changes):
+def _apply_source_aliases(sources, changes, evidence=None):
     """同一论文的多个入口只保留规范来源；别名记在规范来源的 aliases 字段。"""
     alias_map = {}
     for change in changes:
@@ -145,7 +154,11 @@ def _apply_source_aliases(sources, changes):
     for item in sources:
         sid = item["source_id"]
         canonical = alias_map.get(sid)
-        if not canonical:
+        seen_ids = {sid}
+        while canonical in alias_map and canonical not in seen_ids:
+            seen_ids.add(canonical)
+            canonical = alias_map[canonical]
+        if not canonical or canonical == sid:
             kept.append(item)
             continue
         target = by_id.get(canonical)
@@ -158,6 +171,14 @@ def _apply_source_aliases(sources, changes):
         note = target.get("note", "")
         extra = f"同一论文的另一入口 {sid} 已归并到 {canonical}"
         target["note"] = f"{note}；{extra}" if note else extra
+        if evidence:
+            for record in evidence:
+                if str(record.get("source_id")) == sid:
+                    record["source_id"] = canonical
+                    record["source_title"] = target.get("title", record.get("source_title", ""))
+                    enote = record.get("note", "")
+                    eextra = f"来源入口 {sid} 已归并到 {canonical}"
+                    record["note"] = f"{enote}；{eextra}" if enote else eextra
     return kept
 
 
@@ -177,7 +198,17 @@ def _sources(case, corpus):
             if not isinstance(item, dict):
                 continue
             sid = str(item.get("source_id") or item.get("id") or f"S{index + 1:02d}")
+            if sid.lower() in seen:
+                continue
             title = norm_space(str(item.get("title") or item.get("name") or ""))
+            file_value = str(item.get("file", ""))
+            if os.path.isabs(file_value):
+                try:
+                    relative_file = os.path.relpath(file_value, case.get("input_dir", ""))
+                    file_value = relative_file if not relative_file.startswith("..") else os.path.basename(file_value)
+                except (OSError, ValueError):
+                    file_value = os.path.basename(file_value)
+            access = item.get("access") or ("read" if file_value else "missing")
             out.append(
                 {
                     "source_id": sid,
@@ -187,10 +218,10 @@ def _sources(case, corpus):
                     "venue": item.get("venue", ""),
                     "doi": item.get("doi", ""),
                     "url": item.get("url", ""),
-                    "file": item.get("file", ""),
-                    "access": item.get("access", "read"),
-                    "read_status": item.get("access", "read"),
-                    "read_scope": "source-card 摘录" if "source-card" in str(item.get("file", "")) else "材料正文",
+                    "file": file_value,
+                    "access": access,
+                    "read_status": item.get("read_status") or access,
+                    "read_scope": "未读取" if access in ("missing", "unread", "access_failed") else ("source-card 摘录" if "source-card" in file_value else "材料正文"),
                     "sha256": item.get("sha256") or item.get("hash") or "",
                     "license": item.get("license") or item.get("rights") or "",
                     "version": item.get("version") or "",
@@ -198,29 +229,53 @@ def _sources(case, corpus):
                 }
             )
             seen.add(sid.lower())
+    for item in out:
+        file_value = item.get("file", "")
+        if item.get("access") != "read" or not file_value or str(file_value).startswith(("http://", "https://")):
+            continue
+        candidate = file_value if os.path.isabs(file_value) else os.path.join(case.get("input_dir", ""), file_value)
+        if not os.path.isfile(candidate):
+            item["access"] = "missing"
+            item["read_status"] = "missing"
+            item["read_scope"] = "未读取"
+    by_id = {item["source_id"].lower(): item for item in out}
     for block in corpus:
         sid = block.get("source_id", "")
-        if sid and sid.lower() not in seen:
-            out.append(
-                {
-                    "source_id": sid,
-                    "title": block.get("title", ""),
-                    "authors": "",
-                    "year": block.get("year", ""),
-                    "venue": "",
-                    "doi": "",
-                    "url": "",
-                    "file": block.get("file", ""),
-                    "access": "read",
-                    "read_status": "read",
-                    "read_scope": "source-card 摘录",
-                    "sha256": "",
-                    "license": "",
-                    "version": "",
-                    "note": "由来源卡推断",
-                }
-            )
-            seen.add(sid.lower())
+        if not sid:
+            continue
+        key = sid.lower()
+        if key in by_id:
+            target = by_id[key]
+            if not target.get("title"):
+                target["title"] = block.get("title", "")
+            if not target.get("year"):
+                target["year"] = block.get("year", "")
+            if target.get("access") == "missing" and block.get("file"):
+                target["file"] = block.get("file", "")
+                target["access"] = "read"
+                target["read_status"] = "read"
+                target["read_scope"] = "source-card 摘录" if "source-card" in str(block.get("file", "")) else "材料正文"
+            continue
+        item = {
+            "source_id": sid,
+            "title": block.get("title", ""),
+            "authors": "",
+            "year": block.get("year", ""),
+            "venue": "",
+            "doi": "",
+            "url": "",
+            "file": block.get("file", ""),
+            "access": "read",
+            "read_status": "read",
+            "read_scope": "source-card 摘录",
+            "sha256": "",
+            "license": "",
+            "version": "",
+            "note": "由来源卡推断",
+        }
+        out.append(item)
+        by_id[key] = item
+        seen.add(key)
     for item in out:
         if item.get("sha256") or not item.get("file"):
             continue
@@ -271,6 +326,8 @@ def _topic_score(topic, term):
 
 def annotate_topics(case, terms):
     brief = case.get("brief") or {}
+    if not isinstance(brief, dict):
+        brief = {"topics": brief} if isinstance(brief, list) else {}
     topics = (
         brief.get("topics")
         or brief.get("concepts")
@@ -319,6 +376,11 @@ def _summary_md(result):
             mark = "已覆盖" if item["covered"] else "未覆盖"
             lines.append(f"- {item['topic']}：{mark}（{', '.join(item['term_ids']) or '无'}）")
         lines.append("")
+    if result.get("requests_handled"):
+        lines += ["## 变更请求", "", "| 请求 | 类型 | 处理 |", "|---|---|---|"]
+        for item in result["requests_handled"]:
+            lines.append(f"| {item.get('request_id', '')} | {item.get('kind', '')} | {item.get('note', '')} |")
+        lines.append("")
 
     lines += [
         "## 术语表",
@@ -340,6 +402,12 @@ def _summary_md(result):
             lines.append(
                 f"| {issue['issue_id']} | {issue['type']} | {issue['severity']} | {issue['location'].get('row_id', '')} | {issue['problem']} | {issue['fix']} |"
             )
+    if result.get("changes"):
+        lines.extend(["", "## 修改记录", "", "| ID | 条目 | 操作 | 字段 | 前 | 后 | 依据 |", "|---|---|---|---|---|---|---|"])
+        for item in result["changes"]:
+            lines.append(
+                f"| {item.get('change_id', '')} | {item.get('term_id', '') or '—'} | {item.get('op', '')} | {item.get('field', '')} | {item.get('before', '') or '—'} | {item.get('after', '') or '—'} | {item.get('basis', '')} |"
+            )
     if result["uncertainty"]:
         lines.extend(["", "## 不确定项", ""])
         for item in result["uncertainty"]:
@@ -356,9 +424,9 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         log.append({"at": now_iso(), "action": action, "detail": detail})
 
     if case_data is None:
-        case = load_case(input_dir, {})
-    else:
-        case = load_case(input_dir, case_data)
+        input_json = os.path.join(input_dir, "input.json")
+        case_data = load_json(input_json, {}) if os.path.isfile(input_json) else {}
+    case = load_case(input_dir, case_data or {})
     step("locate_case", f"case_id={case['case_id']}, type={case['case_type']}")
     corpus = build_corpus(input_dir, case)
     step("index_corpus", f"{len(corpus)} blocks from {len({b['file'] for b in corpus})} files")
@@ -403,6 +471,7 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         if bad:
             term["status"] = "pending"
             term["confidence"] = "low"
+            term["note"] = (term.get("note", "") + "；原引文未能在材料中逐字核实，未作为证据输出").strip("；")
     unverified = [t for t in terms if t.get("status") == "pending"]
     terms = [t for t in terms if t.get("status") != "pending"]
     pending = list(pending) + [
@@ -439,7 +508,7 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     pending = _normalize_pending(pending)
     evidence = _evidence_records(terms, pending)
     sources = _sources(case, corpus)
-    sources = _apply_source_aliases(sources, changes)
+    sources = _apply_source_aliases(sources, changes, evidence)
 
     # Status decision
     if not corpus and not terms:
@@ -466,17 +535,36 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         elif not terms:
             status = "partial"
             reason = "未能从材料中确认任何术语"
+        elif pending:
+            status = "partial"
+            reason = f"有 {len(pending)} 条候选待补证"
+        elif not case.get("brief") and not (case.get("raw") or {}).get("topics"):
+            status = "partial"
+            reason = "未提供 brief 主题清单，只能按来源卡建表"
+        elif not topics:
+            status = "partial"
+            reason = "brief 未提供主题清单，无法核对主题覆盖"
         else:
             status = "success"
             reason = f"目标 {target} 条，已产出 {len(terms)} 条可回查术语（均带逐字引句）" if target else f"已产出 {len(terms)} 条可回查术语"
+    elif case["case_type"] == "c01_audit" and not audited.get("rows_total"):
+        status = "partial"
+        reason = "旧表为空，未审核任何行"
+    elif case["case_type"] == "c03_maintain" and not audited.get("rows_total"):
+        status = "partial"
+        reason = "旧表为空，无法维护"
     elif case["case_type"] == "c01_audit":
         status = "partial" if pending else "success"
         reason = f"核对 {audited['rows_total']} 行，保留 {len(terms)} 条，待补证 {len(pending)} 条，问题 {len(issues)} 条"
     else:
-        status = "partial" if uncertainty else "success"
+        status = "partial" if (pending or uncertainty) else "success"
         reason = f"处理 {len(extra.get('requests_handled', []))} 项变更请求，记录 {len(changes)} 处修改"
         if uncertainty:
             reason += "；未解决：" + "；".join(str(item.get("item", "")) for item in uncertainty if item.get("item"))
+
+    if status == "success" and case.get("quantity_target") and len(terms) < int(case["quantity_target"]):
+        status = "partial"
+        reason = f"目标 {case['quantity_target']} 条，当前只有 {len(terms)} 条可回查术语"
 
     if status == "cannot_determine" and not uncertainty:
         uncertainty.append({"item": "输入", "why": reason, "next": "补齐案例材料后重跑"})
@@ -487,12 +575,18 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         if case["case_type"] == "c02_build" and case.get("quantity_target") and len(terms) < case["quantity_target"]:
             uncertainty.append({"item": "数量目标", "why": f"材料只支持 {len(terms)} 条，目标 {case['quantity_target']} 条", "next": "扩充材料或降低目标"})
 
+    if status in ("partial", "cannot_determine") and not uncertainty:
+        uncertainty.append({"item": "降级原因", "why": reason, "next": "补齐材料或证据后复核"})
+
     library_note = ""
     if isinstance(case.get("library"), dict):
         library_note = norm_space(str(case["library"].get("note", "")))
     provenance_note = ""
     if isinstance(case.get("provenance"), dict):
         provenance_note = norm_space(str(case["provenance"].get("note", "")))
+    if not provenance_note and sources:
+        scopes = sorted({str(item.get("read_scope", "")).strip() for item in sources if str(item.get("read_scope", "")).strip()})
+        provenance_note = f"来源 {len(sources)} 条；读取范围：{'、'.join(scopes) if scopes else '未记录'}。"
 
     result = {
         "status": status,

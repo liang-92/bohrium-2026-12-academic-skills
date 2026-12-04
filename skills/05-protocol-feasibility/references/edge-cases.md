@@ -39,6 +39,8 @@
 | 单位不一致（天 vs 小时） | 在 calc_spec 里显式乘 1/24 或 24，并在 `unit` 写目标单位；不静默换算 |
 | 多币种 | 只做同币种比较；换算另立条目并写汇率来源，否则进 `uncertainties` |
 | 比较不成立 | `compare.passed=false` 是审查发现；同步把约束标 `violated`，不要改数让它通过 |
+| 参数域自身互斥（min > max，或 step ≤ 0） | `domain_audit` 记 `malformed_domain`，对应参数约束标 `not_stated` 并进 `missing_info`；不得挑一个端点当合法值 |
+| 方案值落在域外（42 ℃ vs 4–37 ℃） | `domain_audit` 记 `out_of_range`，约束 `violated`；即使有 fix 也要保留越界事实 |
 
 ## 四、状态异常
 

@@ -169,4 +169,5 @@
 - every_plan_has_verdict: pass
 - judgement_present: pass
 - resources_classified: pass
+- domain_definitions_valid: pass
 - output_contract_covered: pass

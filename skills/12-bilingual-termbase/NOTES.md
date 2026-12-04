@@ -35,7 +35,7 @@ $ python3 scripts/run.py --input examples/c02 --out out/c02 --example
 status=success case=c02 terms=19 pending=0 evidence=12
 
 $ python3 scripts/run.py --input examples/c03 --out out/c03 --example
-status=partial case=c03 terms=5 pending=1 evidence=5
+status=partial case=c03 terms=6 pending=0 evidence=6
 
 $ python3 scripts/selfcheck.py --result examples/example_result.json
 ok: True
@@ -56,7 +56,7 @@ $ python3 scripts/selfcheck.py --selftest
 [PASS] no_evidence caught=term_evidence
 ```
 
-Windows 复核（PowerShell 7.6.4 + Python 3.13.7）：`selfcheck.py --result examples\example_result.json` 返回 `ok: True`、退出 0，`--selftest` 10/10；C01/C02/C03 三个示例均能跑通并逐条通过引文核验。Windows 下默认输出目录为当前目录的 `output/`，不会写到系统盘根目录的 `app/output`。
+Windows 复核（2026-12-04，PowerShell 7.6.4 + Python 3.13.7）：`selfcheck.py --result examples\example_result.json` 返回 `ok: True`、退出 0；`--selftest` 10/10；C01/C02/C03 三个示例分别返回 partial（5 条术语、1 条待补证）、success（19 条术语、0 条待补证）、partial（6 条术语、0 条待补证），三份结果逐条通过引文核验；正式模式 C02 通过 `--formal`，无输入与坏输入均降级为 `cannot_determine` 且自检退出 0。Windows 下默认输出目录为当前目录的 `output/`，不会写到系统盘根目录的 `app/output`。
 
 C01 的具体结果：保留 5 条（比表面积、孔容、孔宽、孔径分布、微孔孔容），待补证 1 条（回滞环，无证据 ID），问题 4 条（孔容→pore diameter、孔宽→pore diameter 两处 critical；孔体积与孔容重复 major；回滞环缺证据 major），修改 7 处（孔容英文、孔宽英文、孔体积合并，另补 4 条缺失的使用边界）。
 
@@ -68,23 +68,23 @@ C03 的具体结果：6 条术语、0 条待补证、9 处修改（孔容英文�
 2. 中文分词靠最长匹配与词表，未做句法分析；同一段里出现多个近义术语时，可能只保留最长那个。
 3. 引句匹配只做空白与全半角归一化，不做同义改写；作者改写过的句子不算逐字证据。
 4. C03 的请求分类依赖关键词；措辞差异过大时落到 `unknown`，会写 `uncertainty` 提示人工处理，不自动改表。
-5. 扫描 PDF 无文字层时读不出内容；`corpus.py` 只处理可解码文本，不 OCR，不猜。
+5. PDF 不纳入默认解析（不 OCR，也不猜文字层）；需要先把 PDF 转成 `.md` / `.txt` 再跑。`corpus.py` 只处理可解码文本。
 6. 示例的三套材料是合成的，数字（852 m2/g、0.62 cm3/g 等）只属于示例，不能写进正式结果。
 
 ## 5. 风险
 
-1. **真实案例的材料结构未知**：本包按 `input.json` + `sources.json` + `source-cards/` 的公开描述实现，并做了多路径自动定位与字段别名；若真实案例把材料放在别的文件名下，`corpus.py` 仍会扫描目录内所有 `.md/.txt/.json`，但 `sources.json` 的标题映射可能缺失，`source` 会退化为文件名。需要在真实案例上跑一遍确认。
+1. **真实案例的材料结构未知**：本包按 `input.json` + `sources.json` + `source-cards/` 的公开描述实现，并做了多路径自动定位与字段别名；若真实案例把材料放在别的文件名下，`corpus.py` 仍会扫描目录内所有 `.md/.txt/.json/.csv`，但 `sources.json` 的标题映射可能缺失，`source` 会退化为文件名。需要在真实案例上跑一遍确认。
 2. **词表覆盖不足**：若真实 C02 的 6 个主题偏向 MOF 命名、吸附热力学或分离工艺，词表命中率会下降，主表条数可能少于目标，状态会如实降为 `partial`。这是诚实降级，不是失败；补词表即可。
 3. **旧表错译不在错译表内**：审核仍会用词表逐条比对英文；若错译对不在词表也不在 `misconceptions.csv`，只能标 `not_in_lexicon`，可能漏报一处。已在 NOTES 标为待验。
 4. **数量目标**：C02 目标 6 条，示例产出 19 条（均有证据）。若评审按“目标 6 条”核对，多余条目可能被视为超出范围；但每条都有来源，`topics` 显示 6 个主题全部覆盖，`core_terms` 给出每个主题 1 条代表词，`summary` 说明“目标已满足”。如需严格 6 条，建议在 `brief.json` 明确“只收主题代表词”，由评审二次筛选；本包不自动截断，以免丢掉有证据的下位术语。
-5. **体量**：当前 48 个文件、单文件最大约 34KB，满足 ≤50 / ≤500KB / ≤2MB；新增真实来源卡时注意不要超过 50 个文件。
+5. **体量**：当前 49 个文件、单文件最大约 35KB，满足 ≤50 / ≤500KB / ≤2MB；新增真实来源卡时注意不要超过 50 个文件。
 
 ## 6. 待验项
 
 1. 在真实 C01/C02/C03 材料上跑一遍，确认 `input.json` 字段名与 `source-cards` 结构；若字段不同，补 `locate.py` 的别名表。
 2. 用真实旧表核对 `misconceptions.csv` 是否覆盖其错译对；不足则补行。
 3. 确认真实材料是否提供全文；若只有摘要，`uncertainty` 会按“未取得全文”记录，需确认评审接受这种口径。
-4. Windows 本机已跑 `py scripts\selfcheck.py --result examples\example_result.json` 与 `--selftest`（10/10），路径分隔符与 UTF-8 无差异；换机器时复跑。
+4. Windows 本机已跑三案例、示例结果、`--selftest`（10/10）、正式模式与无输入/坏输入降级，路径分隔符与 UTF-8 无差异；换机器时复跑。
 
 ## 7. 目标与理由
 

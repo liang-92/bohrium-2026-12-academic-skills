@@ -41,11 +41,25 @@ def split_tail(tail):
             "pages": (m.group("pages") or "").strip()}
 
 
+APA_NAME = re.compile(
+    r"([A-Z][A-Za-z'’\-]+(?:\s+[A-Z][A-Za-z'’\-]+)*),\s*([A-Z](?:\.\s*[A-Z])*\.?)")
+
+
 def split_authors(raw):
     """'Zhang L, Wang H.' -> ['Zhang L', 'Wang H']; keeps the source order."""
-    raw = re.sub(r"\s+", " ", (raw or "").strip(" ."))
+    raw = re.sub(r"\s+", " ", (raw or "").strip())
     if not raw:
         return []
+    # APA style ("Zhang, L., & Wang, H.") has commas inside every name, so a
+    # plain comma split would cut given names off; match "Family, I. I." first
+    hits = list(APA_NAME.finditer(raw))
+    if hits:
+        residue = raw
+        for h in hits:
+            residue = residue.replace(h.group(0), "", 1)
+        residue = re.sub(r"[\s,&;.]|and\b", "", residue)
+        if len(residue) <= 2:
+            return ["%s, %s" % (h.group(1), h.group(2)) for h in hits]
     parts = re.split(r"\s*(?:[,;，；]|\band\b|&)\s*", raw)
     return [p.strip(" .") for p in parts if p.strip(" .")]
 
@@ -70,6 +84,9 @@ def initials(name):
 
 def doc_type(rec, tail):
     """GB/T 7714 文献类型标识：J 期刊 / M 专著 / C 会议 / D 学位论文 / EB 电子资源。"""
+    explicit = str(rec.get("kind") or "").strip().upper()
+    if explicit in ("J", "M", "C", "D", "N", "R", "S", "P", "Z", "A", "EB"):
+        return explicit
     raw = (rec.get("raw") or "") + " " + (rec.get("journal") or "")
     if re.search(r"http[s]?://|www\.|Accessed|检索日期", raw, re.I):
         return "EB/OL"
@@ -245,7 +262,14 @@ def format_refs(refs, style):
         rec.setdefault("raw", common.as_text(raw))
         rec["title"] = strip_doi(rec.get("title"), rec.get("doi"))
         rec["journal"] = strip_doi(rec.get("journal"), rec.get("doi"))
+        for key in ("title", "journal"):
+            rec[key] = re.sub(r"\s*\[\s*[A-Z]{1,2}(?:/[A-Z]{2})?\s*\]\s*$",
+                              "", str(rec.get(key) or "")).strip()
         tail = split_tail(rec.get("journal") or "")
+        # 结构化条目常把卷/期/页放在单独字段，journal 里没有；不合并会整段丢字段。
+        for key in ("volume", "issue", "pages"):
+            if not tail.get(key) and str(rec.get(key) or "").strip():
+                tail[key] = str(rec[key]).strip()
         if tail["volume"] and tail["volume"] == str(rec.get("year") or ""):
             tail["volume"] = ""      # 'Proceedings ..., 2018, 2018:12' 的重复年份
         num = str(rec.get("id") or i)
@@ -285,7 +309,8 @@ def pick_style(task_text, explicit="auto"):
     for style, pat in STYLE_HINTS:
         if re.search(pat, low):
             return style
-    return "gb7714"
+    # 没有显式格式线索时按任务语言定默认：中文任务用 GB/T 7714，英文任务用 APA。
+    return "gb7714" if re.search(r"[\u4e00-\u9fff]", task_text or "") else "apa"
 
 
 def collect_refs(input_dir, work):
@@ -304,12 +329,36 @@ def collect_refs(input_dir, work):
                 clean.append(r)
         if clean:
             return clean
+    # 有些案例把文献表直接放进 case.json；没有独立文献文件时从这里取。
+    for name in sorted(os.listdir(input_dir)):
+        if not (name.startswith("case") and name.endswith(".json")):
+            continue
+        obj = common.read_json(os.path.join(input_dir, name), {}) or {}
+
+        def find(node):
+            if isinstance(node, dict):
+                for k, v in node.items():
+                    if k == "references" and isinstance(v, list) and v:
+                        return v
+                    got = find(v)
+                    if got:
+                        return got
+            elif isinstance(node, list):
+                for v in node:
+                    got = find(v)
+                    if got:
+                        return got
+            return None
+
+        found = find(obj)
+        if found:
+            return found
     for root, _dirs, files in os.walk(input_dir):
         for name in sorted(files):
             if re.search(r"(refer|参考|refs|bibli)", name, re.I):
                 text, _note = common.read_text(os.path.join(root, name))
                 lines = [ln.strip() for ln in text.splitlines()
-                         if re.match(r"^\s*(?:\[?\d{1,3}[\].、)]|\d{1,3}\.)", ln)]
+                         if re.match(r"^\s*(?:\[?\d{1,3}[\].、)]\s*|\d{1,3}[.)]\s*|\d{1,3}\s+)", ln)]
                 if lines:
                     return lines
     return []
@@ -348,8 +397,55 @@ def selftest():
             print("FAIL %-9s checks=%s" % (style, checks))
         else:
             print("PASS %-9s entries=%d" % (style, len(rows)))
+    # APA input round-trip: commas inside names must not split given names off
+    apa_in = ["Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 "
+              "diabetes. Journal of Metabolic Research, 12(3), 145-152.",
+              "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions. "
+              "Clinical Endocrinology, 95(2), 88-97."]
+    rows, issues = format_refs(apa_in, "apa")
+    blob = " | ".join(r["formatted"] for r in rows)
+    checks = [len(rows) == 2, not issues,
+              "Zhang, L., & Wang, H." in blob,
+              "Liu, M., & Chen, X." in blob,
+              "Zhang, L, Wang" not in blob]
+    if not all(checks):
+        ok = False
+        print("FAIL %-9s checks=%s blob=%s" % ("apa-names", checks, blob[:120]))
+    else:
+        print("PASS %-9s entries=%d" % ("apa-names", len(rows)))
+    # GB/T 7714 input: 作者. 标题[J]. 期刊, 2020, 12(3): 45-50. 卷期页在年份之后，
+    # 解析器不能把标题吞进 authors，也不能把卷期页当期刊名。
+    gb_in = ["[1] 张三, 李四. 炎症标志物研究[J]. 中华医学杂志, 2020, 12(3): 45-50."]
+    rec = common.parse_reference_line(gb_in[0], 1)
+    rows, issues = format_refs(gb_in, "gb7714")
+    blob = rows[0]["formatted"] if rows else ""
+    checks = [rec.get("title") == "炎症标志物研究",
+              rec.get("journal") == "中华医学杂志",
+              rec.get("volume") == "12" and rec.get("pages") == "45-50",
+              "[J]." in blob and "中华医学杂志, 2020, 12(3): 45-50" in blob,
+              "研究[J]. 中华医学杂志. 12" not in blob]
+    if not all(checks):
+        ok = False
+        print("FAIL %-9s checks=%s blob=%s" % ("gb-parse", checks, blob[:120]))
+    else:
+        print("PASS %-9s entries=%d" % ("gb-parse", len(rows)))
+    # APA/Vancouver 尾置年份：Authors. Title. Journal. 2020;12(3):145-152.
+    tail = ("Zhang L, Wang H. Inflammatory markers in type 2 diabetes: a cohort "
+            "study. J Metab Res. 2020;12(3):145-152.")
+    rec = common.parse_reference_line(tail, 1)
+    checks = [rec.get("authors") == "Zhang L, Wang H",
+              rec.get("title") == "Inflammatory markers in type 2 diabetes: a cohort study",
+              rec.get("journal") == "J Metab Res",
+              rec.get("year") == "2020",
+              rec.get("volume") == "12" and rec.get("issue") == "3",
+              rec.get("pages") == "145-152"]
+    if not all(checks):
+        ok = False
+        print("FAIL %-9s rec=%s" % ("apa-tail", rec))
+    else:
+        print("PASS %-9s year=%s" % ("apa-tail", rec.get("year")))
     if ok:
-        print("SELFTEST pass=4 fail=0")
+        print("SELFTEST pass=7 fail=0")
     else:
         print("SELFTEST fail")
     return 0 if ok else 1

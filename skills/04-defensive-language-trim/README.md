@@ -3,6 +3,11 @@
 清理学术稿件中的**冗余防御性表达**，同时保住**必要科学限定**。逐句最小编辑，
 每条修改可回滚，并用守恒守卫核对数字、单位、引用、图表指向、否定极性与情态强度。
 
+快速开始：`python3 scripts/run.py --input /input --work /app/work --out /app/output`（扫描 → 装配 → 自检）。
+分步执行：`python3 scripts/defensive_scan.py --input /input --work /app/work --out /app/output`
+→ 写 `work/edits.json`（可跳过）→ `python3 scripts/assemble.py --case /input/case.json --work /app/work --out /app/output`。
+只想验证环境：`python3 scripts/selfcheck.py --selftest`，期望 `SELFTEST pass=10 fail=0`。
+
 ## 安装
 
 ```bash
@@ -70,11 +75,20 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --result /app/output/result.json
 ## 自检与示例
 
 ```bash
+python3 scripts/run.py --input examples --work /tmp/c04work --out /tmp/c04out
+# 一键：扫描 → 装配 → 自检；无 edits.json 时自动保守改稿
+
 python3 scripts/selfcheck.py --result examples/example_result.json --case examples/case_mixed.json
 # 期望：SUMMARY pass=27 fail=0 warn=0，exit 0
 
 python3 scripts/selfcheck.py --selftest
 # 期望：SELFTEST pass=10 fail=0，exit 0
+
+python3 scripts/rewrite_guard.py --selftest
+# 期望：SELFTEST pass=3 fail=0（普通删除 / PDF 断词引句 / 数字丢失必失败）
+
+python3 scripts/suggest.py --selftest
+# 期望：SELFTEST pass=2 fail=0（中文/英文句首删除不吞整段、不从单词中间切）
 ```
 
 `--selftest` 会在临时目录里造 10 种输入形状（字符串/数组/嵌套 draft、null、
@@ -85,8 +99,9 @@ python3 scripts/selfcheck.py --selftest
 `examples/` 是**示例，不是正式案例结果**：
 `case_mixed.json` + `draft.md` + `research_record.md` + `edit_requirements.md` 是输入，
 `edits.json` 是判定账，`example_scan.json` 是扫描输出，`example_result.json` 是示意结果
-（含 `"EXAMPLE": true`）。示例覆盖四个分支：全冗余段（P1）、必要限定段（P2）、
-事实力度段（P3/P6）、混合段（P4+P5）——见 `examples/README.md`。
+（含 `"EXAMPLE": true`）。示例覆盖五个分支：全冗余段（P1）、必要限定段（P2）、
+事实力度段（P3/P6）、混合段（P4+P5）、陷阱段（P7，"不能排除选择偏倚"形似双重否定、
+删掉即反转事实，进 `kept[]` 与 `kept_counterexamples[]`）——见 `examples/README.md`。
 
 ## 限制
 
@@ -109,7 +124,7 @@ python3 scripts/selfcheck.py --selftest
 SKILL.md
 README.md
 references/{taxonomy,rewrite-rules,guard-spec,output-contract,checklist}.md
-scripts/{common,defensive_scan,rewrite_guard,suggest,assemble,selfcheck}.py
+scripts/{common,defensive_scan,rewrite_guard,suggest,assemble,selfcheck,run}.py
 examples/{case_mixed.json,draft.md,research_record.md,edit_requirements.md,
           edits.json,example_scan.json,example_result.json,example_revision.md,
           README.md}

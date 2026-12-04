@@ -27,6 +27,49 @@ def read_text(path):
         return fh.read()
 
 
+def _page_text(page):
+    """Reading-order text for one PDF page.
+
+    PyMuPDF's plain text output follows insertion order, so a two-column page comes out
+    alternating left/right. When the page has a clear gutter we order blocks band by band:
+    a full-width block (heading, caption) closes the previous band, then left column, then
+    right column. Any failure falls back to the backend's own sorted text.
+    """
+    try:
+        raw = page.get_text("blocks")
+        width = float(page.rect.width) or 1.0
+    except Exception:  # noqa: BLE001
+        return page.get_text("text")
+    items = []
+    for b in raw:
+        if len(b) < 5 or (len(b) > 6 and b[6] != 0):
+            continue
+        txt = (b[4] or "").strip()
+        if txt:
+            items.append([float(b[0]), float(b[1]), float(b[2]), float(b[3]), txt])
+    if not items:
+        return page.get_text("text")
+    left = [i for i in items if i[2] <= 0.52 * width]
+    right = [i for i in items if i[0] >= 0.48 * width and i not in left]
+    full = [i for i in items if i not in left and i not in right]
+    if len(left) < 3 or len(right) < 3:
+        items.sort(key=lambda i: (round(i[1], 1), i[0]))
+        return "\n".join(i[4] for i in items)
+    import bisect
+    full.sort(key=lambda i: i[1])
+    bounds = [f[1] for f in full]
+
+    def band(item):
+        return bisect.bisect_left(bounds, item[1])
+
+    order = []
+    for idx in range(len(full) + 1):
+        order.extend(sorted([f for f in full if band(f) == idx], key=lambda i: i[1]))
+        order.extend(sorted([i for i in left if band(i) == idx], key=lambda i: (round(i[1], 1), i[0])))
+        order.extend(sorted([i for i in right if band(i) == idx], key=lambda i: (round(i[1], 1), i[0])))
+    return "\n".join(i[4] for i in order)
+
+
 def try_pdf(path, workdir):
     """Extract PDF text with whichever local backend exists; never fake it."""
     out = os.path.join(workdir, "pdf_text.txt")
@@ -38,7 +81,7 @@ def try_pdf(path, workdir):
         doc = fitz.open(path)
         chunks = []
         for i, page in enumerate(doc):
-            chunks.append("\n\n[[page %d]]\n\n" % (i + 1) + page.get_text("text"))
+            chunks.append("\n\n[[page %d]]\n\n" % (i + 1) + _page_text(page))
         text = "\n".join(chunks)
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(text)
@@ -82,15 +125,26 @@ def try_docx(path):
 
 
 LONG_TEXT_MIN = 200
+MANUSCRIPT_KEY = re.compile(r"(manuscript|paper|article|abstract|fulltext|full_text|body_text|"
+                            r"document|content|正文|全文|稿件|论文)", re.I)
+NEVER_TEXT_KEY = re.compile(r"(contract|schema|rubric|prompt|task|instruction|expected|criteria|"
+                            r"evaluation|output)", re.I)
+
+
+GRADER_WORDS = ("rubric", "grader", "grading", "expected", "criteria", "evaluation",
+                "prompt", "instruction", "guideline", "checklist")
+GRADER_STEMS = ("task", "gold", "solution", "answer", "meta", "manifest", "config")
 
 
 def is_grader_file(path):
     """Skip grader-side files (rubric/task/expected) so the audit reads only the manuscript."""
     low = os.path.basename(str(path)).lower()
-    if "rubric" in low or "grader" in low:
+    parts = re.split(r"[._\-]", low)
+    if any(w in low for w in GRADER_WORDS):
         return True
-    stem = low.rsplit(".", 1)[0]
-    return stem in ("task", "expected", "gold", "solution", "answer", "criteria", "evaluation")
+    if any(p in GRADER_STEMS for p in parts):
+        return True
+    return low.rsplit(".", 1)[0] in GRADER_STEMS
 
 
 def collect_strings(obj, path="case", out=None, depth=0):
@@ -116,9 +170,13 @@ def discover_documents(case_path, workdir):
     docs = []
     seen_files = set()
     for jpath, value in collect_strings(case):
-        if is_grader_file(jpath):
+        if is_grader_file(jpath) or NEVER_TEXT_KEY.search(jpath):
             continue
         stripped = value.strip()
+        named = bool(MANUSCRIPT_KEY.search(jpath))
+        if named and len(stripped) >= 40:
+            docs.append({"source": jpath, "text": value})
+            continue
         if len(stripped) >= LONG_TEXT_MIN and "\n" in stripped:
             docs.append({"source": jpath, "text": value})
             continue
@@ -166,6 +224,8 @@ def discover_documents(case_path, workdir):
                 if p in seen_files or not os.path.isfile(p) or is_grader_file(p):
                     continue
                 low = name.lower()
+                if low.startswith("pdf_text") or "case.from-document" in low:
+                    continue
                 if low.endswith((".txt", ".md", ".docx")) and os.path.getsize(p) > 1000:
                     seen_files.add(p)
                     docs.append({"source": p,
@@ -193,7 +253,7 @@ HEAD_PAT = [
     re.compile(r"^(discussion|讨论)\s*$", re.I),
     re.compile(r"^(conclusions?|结论)\s*$", re.I),
     re.compile(r"^(references?|参考文献)\s*$", re.I),
-    re.compile(r"^(\d+(?:\.\d+)*)\s+([A-Z\u4e00-\u9fff][^\n]{2,80})$"),
+    re.compile(r"^(\d+(?:\.\d+)*)\.?\s+([A-Z\u4e00-\u9fff][^\n]{2,80})$"),
 ]
 
 
@@ -205,7 +265,14 @@ def is_heading(line):
         m = pat.match(s)
         if m:
             if m.lastindex and m.lastindex >= 2:
-                return (m.group(1) + " " + m.group(2)).strip()
+                title = (m.group(1) + " " + m.group(2)).strip()
+                if title.endswith("."):
+                    # a numbered reference entry such as "1. Smith J. A study. 2020." is body text
+                    return None
+                if int(re.match(r"\d+", m.group(1)).group()) > 50:
+                    # a line that starts with a year or a large count is not a section number
+                    return None
+                return title
             return m.group(1)
     return None
 
@@ -234,7 +301,7 @@ def segment(docs):
     def emit(text):
         nonlocal idx
         text = norm(text)
-        if len(text) < 12:
+        if len(text) < 12 and not re.match(r"(Table|Figure|Fig\.?|表|图)\s*\d+", text, re.I):
             return
         for piece in _chunks(text):
             idx += 1
@@ -278,21 +345,23 @@ def segment(docs):
 STAT_PATTERNS = {
     "p_value": re.compile(r"\b(?:p|P)\s*(?:=|<|>|≤|≥)\s*[0-9]*\.?[0-9]+(?:e-?\d+)?\b"),
     "ci": re.compile(r"\b9[05]%\s*(?:CI|confidence interval)\b[^;]{0,80}|\bCI\s*[:=]\s*\[[^\]]+\]"),
-    "n": re.compile(r"\b(?:n|N)\s*=\s*\d+\b"),
+    "n": re.compile(r"\b(?:n|N)\s*=\s*\d+\b|(?<!第)\d{2,6}\s*(?:名|例|人|位)(?:患者|受试者|参与者|对象)?"),
     "mean_sd": re.compile(
         r"\b\d+(?:\.\d+)?\s*(?:±|\+/-)\s*\d+(?:\.\d+)?\b"                     # 30.5 ± 2.3
         r"|\b\d+(?:\.\d+)?\s*\(\s*(?:SD|s\.d\.)\s*[=:]?\s*\d+(?:\.\d+)?"  # 30.5 (SD 2.3)
         r"|\bmean\s*(?:of|was|is|=|:)?\s*\d+(?:\.\d+)?\s*"
         r"\(\s*(?:SD|s\.d\.)\s*[=:]?\s*\d+(?:\.\d+)?"                     # mean of 30.5 (SD 2.3)
         r"|\bM\s*=\s*\d+(?:\.\d+)?\s*,\s*SD\s*=\s*\d+(?:\.\d+)?"),             # M = 30.5, SD = 2.3
-    "pct": re.compile(r"\b\d+(?:\.\d+)?\s*%\s*\(\s*(?:n|N)\s*=\s*\d+\s*\)"),
+    "pct": re.compile(r"\d+(?:\.\d+)?\s*[%％]\s*[（(]\s*(?:n|N)\s*=\s*\d+\s*[）)]"),
     "test": re.compile(
-        r"\b(t[- ]test|ANOVA|chi[- ]?square|χ2|Mann[- ]Whitney|Wilcoxon|Kruskal[- ]Wallis|"
-        r"linear regression|logistic regression|mixed[- ]effects|ANCOVA|Fisher)\b", re.I),
+        r"\b(t[- ]tests?|paired t|two[- ]sample t|ANOVAs?|ANCOVA|chi[- ]?square|χ2|Mann[- ]Whitney|"
+        r"Wilcoxon|Kruskal[- ]Wallis|Friedman|McNemar|log[- ]rank|Cox|Kaplan[- ]Meier|"
+        r"linear regression|logistic regression|Poisson|negative binomial|mixed[- ]effects|"
+        r"Pearson|Spearman|Fisher)\b|t检验|t 检验|方差分析|卡方|秩和检验|秩和|回归分析", re.I),
     "mult": re.compile(r"\b(Bonferroni|Holm|Tukey|Dunnett|Scheff[eé]|FDR|Benjamini[- ]Hochberg|false discovery)\b", re.I),
     "power": re.compile(r"\b(power analysis|a priori|G\*Power|effect size|Cohen'?s d|eta[- ]squared|odds ratio|hazard ratio)\b", re.I),
-    "design": re.compile(r"\b(cross[- ]sectional|observational|retrospective|cohort|case[- ]control|survey|randomi[sz]ed)\b", re.I),
-    "causal": re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|due to|because of|determines?)\b", re.I),
+    "design": re.compile(r"\b(cross[- ]sectional|observational|retrospective|cohort|case[- ]control|survey|randomi[sz]ed)\b|横断面|观察性|回顾性|队列|病例对照|随机对照|调查", re.I),
+    "causal": re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|due to|because of|determines?)\b|导致|引起|造成|归因于|决定了|促使", re.I),
 }
 
 CITE_PAT = re.compile(r"\[[0-9]+(?:[,\-–]\s*[0-9]+)*\]|\([A-Z][A-Za-z\-]+(?: et al\.)?,\s*(?:19|20)\d\d\)")
@@ -303,9 +372,18 @@ CLAIM_VERB = re.compile(
 
 
 def sentences(text):
-    # keep it simple: split on . ! ? followed by space + capital / CJK, protect decimals
-    parts = re.split(r"(?<=[.!?。！？])\s+", text)
-    return [p.strip() for p in parts if p.strip()]
+    """Split into sentences: CJK punctuation without a following space, then English enders."""
+    text = text or ""
+    out = []
+    for seg in re.split(r"(?<=[。！？])", text):
+        seg = seg.strip()
+        if not seg:
+            continue
+        for piece in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'(\[])", seg):
+            piece = piece.strip()
+            if piece:
+                out.append(piece)
+    return out
 
 
 def index_blocks(blocks):
@@ -325,18 +403,52 @@ def index_blocks(blocks):
     return items
 
 
+def _loose(text):
+    """Whitespace-free, hyphen-break-free, lower-case form for tolerant quote matching."""
+    s = norm(text).lower()
+    s = re.sub(r"(?<=[a-z])-\s*(?=[a-z])", "", s)
+    return re.sub(r"\s+", "", s)
+
+
+def quote_in_text(text, quote):
+    """True when the quote appears verbatim, or after ignoring spacing, line-break hyphens
+    and ellipsis markers that models insert when they abridge a sentence."""
+    q = norm(quote)
+    if len(q) < 6:
+        return False
+    if q in norm(text):
+        return True
+    hay = _loose(text)
+    if not hay:
+        return False
+    if "…" in quote or "..." in quote:
+        pos = 0
+        for part in re.split(r"(?:…|\.\.\.)+", quote):
+            needle = _loose(part)
+            if not needle:
+                continue
+            hit = hay.find(needle, pos)
+            if hit < 0:
+                return False
+            pos = hit + len(needle)
+        return True
+    return _loose(quote) in hay
+
+
 def verify_quote(blocks, quote):
     q = norm(quote)
     if len(q) < 8:
         return False
     joined = norm(" ".join(b["text"] for b in blocks))
-    return q in joined
+    return quote_in_text(joined, q)
 
 
 def block_for_quote(blocks, quote):
     q = norm(quote)
+    if len(q) < 6:
+        return None
     for b in blocks:
-        if q in norm(b["text"]):
+        if quote_in_text(b["text"], q):
             return b["pid"]
     return None
 

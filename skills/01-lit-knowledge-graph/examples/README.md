@@ -20,9 +20,10 @@
 | `example-case/graph-draft.json` | 手工编写的图草稿（22 节点 / 15 边 / 4 合并决策） |
 | `example-case/paragraph-index.json` | `build_graph.py index` 生成的真实索引 |
 | `example-case/merge-candidates.json` | `align` 输出的跨篇候选（精确/模糊/缩写定义） |
-| `example_result.json` | `pack` 组包 + 4 条真实查询后的示意结果，`"EXAMPLE": true` |
+| `example_result.json` | `pack` 组包 + 5 条真实查询后的示意结果，`"EXAMPLE": true` |
 | `graph.mmd` / `graph.nodes.csv` / `graph.edges.csv` | `export` 生成的可读图与表格视图 |
-| `query-records.json` | 4 条查询的原始执行记录 |
+| `query-records.json` | 5 条查询的原始执行记录（含 1 条无命中） |
+| `three-way-align/` | 三篇同名材料的对齐夹具：1 组候选、1 merge / 2 keep_separate |
 | `README.md` | 本说明 |
 
 ## 复现
@@ -62,5 +63,6 @@ python3 scripts/selfcheck.py --result examples/example_result.json
 2. 22 个节点覆盖 7 类实体，15 条边覆盖 7 类关系；
 3. 4 条合并决策：1 条 `merge`（EIS 全称/缩写），3 条 `keep_separate`（同名不同样品、他人转述、同指标不同测量实例）；
 4. 1 组冲突边（`g-blistering`，两条 `reports` 结论相反，条件不同，均保留）；
-5. 4 条真实执行的查询，含 1 条无命中场景的写法（见 `query-templates.md`）。
+5. 5 条真实执行的查询，其中 1 条 `Method>uses>Dataset` 无命中，保留空 `hits` 与「材料可能未报告」的 `answer`，证明没有伪造结果。
 6. `export` 生成的可读视图：Mermaid 图可直接渲染，CSV 可进 Excel 复核每个节点/边的 `paragraph_id` 与引句。
+7. `three-way-align/` 单独演示三篇同名材料：候选只有一组，决定是 1 条 `merge` + 2 条 `keep_separate`，证明“同名 ≠ 合并”。

@@ -1,7 +1,7 @@
 {
  "case_id": "EXAMPLE-C01",
  "draft_source": "draft.md",
- "chars": 659,
+ "chars": 708,
  "sentences": [
   {
    "pid": 1,
@@ -185,6 +185,17 @@
    "text": "在探索性分析中，干预组的NF-κB通路指标在12周时下降了18%（基线为1.00，12周为0.82），但该分析仅纳入12例受试者，结果应视为假设生成。",
    "start": 584,
    "end": 659
+  },
+  {
+   "pid": 7,
+   "sid": 1,
+   "location": "P7.S1",
+   "text": "本研究的主要局限在于样本量仅42例、随访12周，结果外推需谨慎；此外，不能排除选择偏倚的可能。",
+   "start": 661,
+   "end": 708,
+   "candidate_ids": [
+    "c022"
+   ]
   }
  ],
  "protected": [
@@ -198,10 +209,12 @@
    ],
    "hits": [
     "单中心",
+    "非随机",
     "42例受试者",
     "随访12周"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "设计信息是读者判断证据强度的前提，删掉等于抬高证据等级"
   },
   {
    "location": "P2.S2",
@@ -214,7 +227,8 @@
     "未观察",
     "p = 0.16"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "阴性结果与“无差异”是研究结论的一部分，删掉会反转事实"
   },
   {
    "location": "P2.S3",
@@ -223,9 +237,11 @@
     "authorization"
    ],
    "hits": [
-    "伦理委员会"
+    "伦理委员会",
+    "知情同意"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "伦理、知情同意、资助与利益声明属于合规信息，不可精简"
   },
   {
    "location": "P2.S4",
@@ -236,7 +252,8 @@
    "hits": [
     "队列"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "设计信息是读者判断证据强度的前提，删掉等于抬高证据等级"
   },
   {
    "location": "P3.S1",
@@ -247,7 +264,8 @@
    "hits": [
     "95% CI"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "统计量与不确定性是结论强度的直接依据，删掉等于夸大"
   },
   {
    "location": "P3.S3",
@@ -258,7 +276,8 @@
    "hits": [
     "[12]"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "引注是可追溯性来源，删掉会变成无出处主张"
   },
   {
    "location": "P4.S2",
@@ -269,7 +288,8 @@
    "hits": [
     "42例"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "样本量/例数是可核验事实，删掉会让结论失去规模参照"
   },
   {
    "location": "P6.S1",
@@ -280,7 +300,26 @@
    "hits": [
     "12例受试者"
    ],
-   "record_support": "supported"
+   "record_support": "supported",
+   "keep_reason": "样本量/例数是可核验事实，删掉会让结论失去规模参照"
+  },
+  {
+   "location": "P7.S1",
+   "text": "本研究的主要局限在于样本量仅42例、随访12周，结果外推需谨慎；此外，不能排除选择偏倚的可能。",
+   "criteria": [
+    "sample",
+    "dose_time",
+    "author_stated_limit",
+    "negated_alternative"
+   ],
+   "hits": [
+    "42例",
+    "随访12周",
+    "主要局限在于样本量仅42例、随访",
+    "不能排除选择偏倚"
+   ],
+   "record_support": "supported",
+   "keep_reason": "样本量/例数是可核验事实，删掉会让结论失去规模参照"
   }
  ],
  "candidates": [
@@ -577,18 +616,54 @@
    "note": "与科学内容无关的自我贬抑",
    "recommend": "trim",
    "id": "c021"
+  },
+  {
+   "location": "P7.S1",
+   "type": "double_negation",
+   "label": "双重否定/三重限定",
+   "span": [
+    35,
+    39
+   ],
+   "matched": "不能排除",
+   "confidence": 0.5,
+   "note": "双重否定等于弱肯定，可压成一次肯定；若后接具体混杂因素则降级为待复核；后接具体对象，可能属必要不确定性；该短语与必留信息（sample/dose_time）重叠，只能人工判断",
+   "recommend": "review",
+   "id": "c022",
+   "blocked_by_protected": true
+  }
+ ],
+ "kept_counterexamples": [
+  {
+   "location": "P7.S1",
+   "text": "本研究的主要局限在于样本量仅42例、随访12周，结果外推需谨慎；此外，不能排除选择偏倚的可能。",
+   "looks_like": [
+    {
+     "type": "double_negation",
+     "label": "双重否定/三重限定",
+     "matched": "不能排除"
+    }
+   ],
+   "kept_because": "样本量/例数是可核验事实，删掉会让结论失去规模参照",
+   "criteria": [
+    "sample",
+    "dose_time",
+    "author_stated_limit",
+    "negated_alternative"
+   ],
+   "verdict": "keep"
   }
  ],
  "stats": {
-  "n_sentences": 18,
-  "n_protected": 8,
-  "n_candidates": 21,
+  "n_sentences": 19,
+  "n_protected": 9,
+  "n_candidates": 22,
   "by_type": {
    "vague_scope": 2,
    "modal_adverb": 2,
    "empty_disclaimer": 2,
    "generic_future": 2,
-   "double_negation": 2,
+   "double_negation": 3,
    "generic_reference": 1,
    "straw_man": 1,
    "modal_stack": 1,
@@ -618,7 +693,7 @@
   {
    "rel": "draft.md",
    "role": "draft",
-   "chars": 660,
+   "chars": 709,
    "note": "decoded as utf-8"
   },
   {
@@ -636,7 +711,7 @@
   {
    "rel": "example_result.json",
    "role": "paper",
-   "chars": 15814,
+   "chars": 15863,
    "note": "decoded as utf-8"
   },
   {
@@ -648,7 +723,7 @@
   {
    "rel": "example_scan.json",
    "role": "paper",
-   "chars": 11347,
+   "chars": 12037,
    "note": "decoded as utf-8"
   },
   {

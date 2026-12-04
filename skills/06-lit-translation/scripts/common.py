@@ -321,8 +321,6 @@ def result_checks(result, segments, tolerance=0):
         glossary = []
     for entry in glossary:
         for field in ("source_term", "category", "first_occurrence", "basis"):
-            if field == "first_occurrence":
-                continue
             if not entry.get(field):
                 problems.append("glossary entry %r: field %s missing" % (
                     entry.get("source_term"), field))
@@ -356,6 +354,13 @@ def result_checks(result, segments, tolerance=0):
             problems.append("untranslated entry %r lacks reason" % item.get("seg_id"))
 
     listed_gaps = {item.get("seg_id") for item in untranslated if isinstance(item, dict)}
+    known_ids = {t.get("seg_id") for t in translation}
+    for item in untranslated:
+        if isinstance(item, dict) and item.get("seg_id") not in known_ids:
+            problems.append("untranslated entry %r is not a translation seg_id" % item.get("seg_id"))
+    for item in translation:
+        if (item.get("target_text") or "").strip() and item.get("seg_id") in listed_gaps:
+            problems.append("%s: listed untranslated but target_text is non-empty" % item.get("seg_id"))
     silent_gaps = [t.get("seg_id") for t in translation
                    if not (t.get("target_text") or "").strip()
                    and t.get("seg_id") not in listed_gaps]

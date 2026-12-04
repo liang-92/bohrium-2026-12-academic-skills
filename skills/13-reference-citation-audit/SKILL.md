@@ -1,6 +1,6 @@
 ---
 name: reference-citation-audit
-description: Audit a manuscript's in-text citations against its reference list, repair alignment and entry format, and emit a contract-ready result.json plus editable manuscript and reference files. Use for numeric/顺序编码制, author-year/著者-出版年, footnote, GB/T 7714, APA 7, BibTeX, RIS, EndNote, CSL-JSON, DOCX, PDF and TeX cases.
+description: Audit a manuscript's in-text citations against its reference list, repair alignment and entry format, and emit a contract-ready result.json plus editable manuscript and reference files. Use for numeric/顺序编码制, author-year/著者-出版年, footnote, GB/T 7714, APA 7, BibTeX, RIS, EndNote, CSL-JSON, DOCX, PDF, TeX and HTML cases.
 ---
 
 # 参考文献与引用管理
@@ -36,6 +36,8 @@ python scripts/run.py --input examples/example_case --out examples --example
 优先读取 `/input/case.json`，同时读取 `/input/task.md`。支持：
 
 - `input_files` 声明：`{"path": "...", "role": "manuscript"}`、`{"path": "...", "role": "bibliography"}`。
+- `case.json` 的 `manuscript`/`references` 支持内嵌文本、单文件路径、路径列表；`references` 为路径列表时逐个读取。
+- 无 `task.md` 时可用 `case.json` 的 `task`/`instruction`/`prompt` 提取契约与体例。
 - 未声明时扫描输入目录，按内容判断正文与文献表。
 - 正文与文献表可以在同一个 `.md`/`.docx`/`.pdf`/`.tex` 中，用“参考文献 / References”标题分隔。
 - 文献表格式：纯文本（GB/T 7714、APA）、BibTeX、RIS、EndNote、CSL-JSON、CSV。
@@ -45,7 +47,7 @@ python scripts/run.py --input examples/example_case --out examples --example
 
 写入 `--out` 目录：
 
-- `result.json`：契约结果，含 `status`、`case_id`、`summary`、`issues`、`evidence`、`uncertainty`、`change_log`；并按 `output_contract.required_fields` 补映射。
+- `result.json`：契约结果，含 `status`、`case_id`、`summary`、`issues`、`evidence`、`uncertainty`、`change_log`；并按 `output_contract.required_fields` 补映射。格式/字段类 issue 可带 `fixed_entry`（只按已有字段重排，不补造缺失字段）。
 - `manuscript_fixed.md`：可编辑正文；引用体例转换、编号改写、未解析引用以 HTML 注释保留。
 - `references_fixed.txt`：按目标格式重排的文献表；字段缺失时保留原文，不编造。
 - `report.md`：人可读的问题清单、条目概览与修复建议。
@@ -62,7 +64,7 @@ python scripts/run.py --input examples/example_case --out examples --example
 
 1. 不编造文献、作者、年份、卷期、页码、DOI、访问日期；查不到就写 `not_reported` 或留在 `uncertainty`。
 2. 每条 `issues` 必须有 `location.paragraph` 或 `location.ref_no` 之一，并尽量带原文 `quote`。
-3. 证据引句必须能在原文逐字找到；PDF 扫描件没有文字层时降级为 `cannot_determine`，不猜。
+3. 证据引句必须能在原文逐字找到；PDF 优先用本机 `pdftotext`/PyMuPDF/pdfplumber，缺依赖时用内置的简单文字流提取；扫描件没有文字层时降级为 `cannot_determine`，不猜。
 4. 自动合并只用于 DOI 完全相同，或题名归一化完全相同且首作者相同的条目；近似题名、预印本/正式版只报候选。
 5. 存在缺号、同号、悬空引用时，不自动整体重排；只输出建议映射，避免改变引用语义。
 6. 所有输出路径使用相对路径；不写本机绝对路径。
@@ -79,7 +81,7 @@ python scripts/selfcheck.py --result examples/example_result.json
 ## 目录
 
 - `scripts/common.py`：编码、归一化、DOI/URL/年份、作者姓氏、引句。
-- `scripts/ingest.py`：输入发现、DOCX/PDF/TeX/HTML 抽取、正文/文献表切分。
+- `scripts/ingest.py`：输入发现、DOCX/PDF/TeX/HTML 抽取、正文/文献表切分；PDF 含内置简单文字流回退。
 - `scripts/refparse.py`：BibTeX/RIS/EndNote/CSL-JSON/CSV/纯文本解析与字段来源标注。
 - `scripts/citecheck.py`：段落切分、引用抽取、对齐、编号、作者/年份一致性。
 - `scripts/formatcheck.py`：GB/T 7714 与 APA 7 字段检查与条目重排。

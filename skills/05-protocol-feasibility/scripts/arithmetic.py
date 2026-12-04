@@ -22,7 +22,8 @@ calc_spec.json 结构：
   ]
 }
 
-op: add / sub / mul / div / ceil_div / pct / max / min
+op: add / sub / mul / div / ceil_div / pct / max / min / power_n
+power_n 的参数依次为 delta, sd, alpha, power, k（k 可省，默认 2），按双侧 Bonferroni 校正反推每组 n。
 arg 也可以写 {"ref": "A1"} 引用前一条结果。
 source 写 case.json 的相对路径；确实来自设计假设时写 "assumption: 说明"。
 """
@@ -31,12 +32,13 @@ import argparse
 import json
 import sys
 from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_HALF_UP
+from statistics import NormalDist
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import core  # noqa: E402
 
-OPS = {"add", "sub", "mul", "div", "ceil_div", "pct", "max", "min"}
+OPS = {"add", "sub", "mul", "div", "ceil_div", "pct", "max", "min", "power_n", "power_achieved"}
 CMP = {"<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b, "<": lambda a, b: a < b,
        ">": lambda a, b: a > b, "==": lambda a, b: a == b, "=": lambda a, b: a == b}
 
@@ -104,6 +106,8 @@ def norm_unit(u):
 
 def unit_check(op, args, out_unit):
     """只做保守的单位一致性检查：加减法单位必须一致；百分比输出必须是 %。"""
+    if op in ("power_n", "power_achieved"):
+        return {"status": "not_applicable", "detail": "功效类计算的输入单位不同（效应量/标准差/概率）"}
     units = [norm_unit(a.get("unit")) for a in args if a.get("value") is not None]
     nonempty = [u for u in units if u]
     out = norm_unit(out_unit)
@@ -140,6 +144,33 @@ def compute(op, vals):
         if op == "pct":
             return (q * Decimal(100)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
         return q
+    if op == "power_n":
+        # args: delta, sd, alpha, power, k(可选，默认 2)；返回每组所需 n（双侧、Bonferroni 校正）
+        if len(vals) < 4:
+            return None
+        delta, sd, alpha, power = (float(vals[0]), float(vals[1]), float(vals[2]), float(vals[3]))
+        k = int(vals[4]) if len(vals) >= 5 and vals[4] and vals[4] > 1 else 2
+        if delta <= 0 or sd <= 0 or not (0 < alpha < 1) or not (0 < power < 1) or k < 2:
+            return None
+        alpha_adj = alpha / (k * (k - 1) / 2)
+        nd = NormalDist()
+        z_a = nd.inv_cdf(1 - alpha_adj / 2)
+        z_b = nd.inv_cdf(power)
+        n = (2 * (z_a + z_b) ** 2 * sd ** 2 / delta ** 2)
+        return Decimal(str(n)).to_integral_value(rounding=ROUND_CEILING)
+    if op == "power_achieved":
+        # args: delta, sd, alpha, n, k(可选，默认 2)；由每组 n 反算实际功效（与 power_n 互逆）
+        if len(vals) < 4:
+            return None
+        delta, sd, alpha, n = (float(vals[0]), float(vals[1]), float(vals[2]), float(vals[3]))
+        k = int(vals[4]) if len(vals) >= 5 and vals[4] and vals[4] > 1 else 2
+        if delta <= 0 or sd <= 0 or not (0 < alpha < 1) or n < 2 or k < 2:
+            return None
+        alpha_adj = alpha / (k * (k - 1) / 2)
+        nd = NormalDist()
+        z_a = nd.inv_cdf(1 - alpha_adj / 2)
+        z = delta / (sd * (2.0 / n) ** 0.5) - z_a
+        return Decimal(str(round(nd.cdf(z), 4)))
     if op == "max":
         return max(vals) if vals else None
     if op == "min":
@@ -147,7 +178,9 @@ def compute(op, vals):
     return None
 
 
-OP_SYMBOL = {"add": "+", "sub": "-", "mul": "×", "div": "÷", "ceil_div": "÷(上取整)", "pct": "÷(%)", "max": "max", "min": "min"}
+OP_SYMBOL = {"add": "+", "sub": "-", "mul": "×", "div": "÷", "ceil_div": "÷(上取整)", "pct": "÷(%)",
+             "max": "max", "min": "min", "power_n": "功效反推每组 n",
+             "power_achieved": "每组 n 反算实际功效"}
 
 
 def run_entries(case, entries):

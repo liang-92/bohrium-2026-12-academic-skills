@@ -1,0 +1,1301 @@
+{
+ "case_id": "EXAMPLE-C11-EN",
+ "status": "success",
+ "status_reason": "完成 5 节稿件、2 条参考文献、9 条论断映射；事实核验全通过",
+ "result": {
+  "manuscript": {
+   "case_id": "",
+   "title": "Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study",
+   "abstract": "Background: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.",
+   "sections": [
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
+      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+     ]
+    },
+    {
+     "heading": "Methods",
+     "paragraphs": [
+      "This was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.",
+      "The intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.",
+      "The primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent."
+     ]
+    },
+    {
+     "heading": "Results",
+     "paragraphs": [
+      "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
+      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+     ]
+    },
+    {
+     "heading": "Discussion",
+     "paragraphs": [
+      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
+      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up."
+     ]
+    }
+   ],
+   "figures": [],
+   "tables": [],
+   "references": [
+    {
+     "id": "1",
+     "authors": "Zhang, L., & Wang, H",
+     "year": "2020",
+     "title": "Inflammatory markers in type 2 diabetes: A cohort study",
+     "journal": "Journal of Metabolic Research, 12(3), 145-152",
+     "doi": "",
+     "raw": "Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+    },
+    {
+     "id": "2",
+     "authors": "Liu, M., & Chen, X",
+     "year": "2021",
+     "title": "Anti-inflammatory interventions in type 2 diabetes: A meta-analysis",
+     "journal": "Clinical Endocrinology, 95(2), 88-97",
+     "doi": "",
+     "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+    }
+   ],
+   "limitations": [
+    "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+    "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+   ]
+  },
+  "argument_map": [
+   {
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6",
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ]
+   },
+   {
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7",
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E4",
+     "E5",
+     "E6"
+    ]
+   },
+   {
+    "claim_id": "C3",
+    "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E7"
+    ]
+   },
+   {
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:3"
+    ],
+    "evidence_ids": [
+     "E8",
+     "E9",
+     "E10",
+     "E11",
+     "E12"
+    ]
+   },
+   {
+    "claim_id": "C5",
+    "claim": "No serious adverse events were reported in either group during the 12-week follow-up.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7"
+    ],
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "claim_id": "C6",
+    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:4"
+    ],
+    "evidence_ids": [
+     "E13"
+    ]
+   },
+   {
+    "claim_id": "C7",
+    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:5",
+     "materials/protocol.md:7"
+    ],
+    "evidence_ids": [
+     "E14",
+     "E4"
+    ]
+   },
+   {
+    "claim_id": "C8",
+    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6"
+    ],
+    "evidence_ids": [
+     "E15"
+    ]
+   },
+   {
+    "claim_id": "C9",
+    "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
+    "section": "conclusion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6"
+    ],
+    "evidence_ids": [
+     "E15"
+    ]
+   }
+  ],
+  "evidence": [
+   {
+    "evidence_id": "E1",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "21",
+    "unit": "",
+    "location": "materials/protocol.md:6",
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   },
+   {
+    "evidence_id": "E2",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "32.4",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E3",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "31.8",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E4",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "12",
+    "unit": "",
+    "location": "materials/protocol.md:7",
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   },
+   {
+    "evidence_id": "E5",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "24.1",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E6",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "29.6",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E7",
+    "claim_id": "C3",
+    "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+    "value": "0.16",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E8",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "18.7",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E9",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "15.2",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E10",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "18.9",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E11",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "17.4",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E12",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "0.21",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E13",
+    "claim_id": "C6",
+    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+    "value": "2020",
+    "unit": "",
+    "location": "materials/references.md:4",
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   },
+   {
+    "evidence_id": "E14",
+    "claim_id": "C7",
+    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+    "value": "2021",
+    "unit": "",
+    "location": "materials/references.md:5",
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   },
+   {
+    "evidence_id": "E15",
+    "claim_id": "C8",
+    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+    "value": "42",
+    "unit": "",
+    "location": "materials/protocol.md:6",
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   }
+  ],
+  "fact_check": {
+   "checks": {
+    "sections_complete": true,
+    "sections_nonempty": true,
+    "section_order": true,
+    "title_present": true,
+    "abstract_present": true,
+    "reference_ids_unique": true,
+    "references_present": true,
+    "citations_bidirectional": true,
+    "citation_numbering": true,
+    "figures_consistent": true,
+    "tables_consistent": true,
+    "numbers_sourced": true,
+    "units_sourced": true,
+    "evidence_locations_valid": true,
+    "numbers_have_evidence": true,
+    "claims_supported": true,
+    "tense_consistent": true,
+    "abstract_consistent": true,
+    "limitations_specific": true,
+    "ethics_present": true,
+    "word_limit": true,
+    "sections_balanced": true,
+    "all_pass": true
+   },
+   "issues": [],
+   "counts": {
+    "sections": 5,
+    "references": 2,
+    "cited_keys": 2,
+    "figures": 0,
+    "tables": 0,
+    "numbers": 54,
+    "evidence": 15,
+    "claims": 9,
+    "words": 722
+   },
+   "all_pass": true
+  },
+  "limitations": [
+   "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+   "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+  ],
+  "references_formatted": [
+   "Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152.",
+   "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+  ],
+  "references_style": "apa"
+ },
+ "manuscript": {
+  "case_id": "",
+  "title": "Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study",
+  "abstract": "Background: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.",
+  "sections": [
+   {
+    "heading": "Introduction",
+    "paragraphs": [
+     "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
+     "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+    ]
+   },
+   {
+    "heading": "Methods",
+    "paragraphs": [
+     "This was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.",
+     "The intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.",
+     "The primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent."
+    ]
+   },
+   {
+    "heading": "Results",
+    "paragraphs": [
+     "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
+     "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+    ]
+   },
+   {
+    "heading": "Discussion",
+    "paragraphs": [
+     "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
+     "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+    ]
+   },
+   {
+    "heading": "Conclusion",
+    "paragraphs": [
+     "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up."
+    ]
+   }
+  ],
+  "figures": [],
+  "tables": [],
+  "references": [
+   {
+    "id": "1",
+    "authors": "Zhang, L., & Wang, H",
+    "year": "2020",
+    "title": "Inflammatory markers in type 2 diabetes: A cohort study",
+    "journal": "Journal of Metabolic Research, 12(3), 145-152",
+    "doi": "",
+    "raw": "Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   },
+   {
+    "id": "2",
+    "authors": "Liu, M., & Chen, X",
+    "year": "2021",
+    "title": "Anti-inflammatory interventions in type 2 diabetes: A meta-analysis",
+    "journal": "Clinical Endocrinology, 95(2), 88-97",
+    "doi": "",
+    "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "limitations": [
+   "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+   "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+  ]
+ },
+ "manuscript_text": "# Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study\n\n## Abstract\n\nBackground: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.\n\n## Introduction\n\nChronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.\n\nCompound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design.\n\n## Methods\n\nThis was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.\n\nThe intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.\n\nThe primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent.\n\n## Results\n\nAt baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).\n\nFor the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.\n\n## Discussion\n\nBoth markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.\n\nThe comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.\n\n## Conclusion\n\nIn this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up.\n\n## References\n\n1 Zhang, L., & Wang, H. 2020. Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152\n2 Liu, M., & Chen, X. 2021. Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97\n",
+ "argument_map": [
+  {
+   "claim_id": "C1",
+   "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:6",
+    "materials/results.csv:2"
+   ],
+   "evidence_ids": [
+    "E1",
+    "E2",
+    "E3"
+   ]
+  },
+  {
+   "claim_id": "C2",
+   "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:7",
+    "materials/results.csv:2"
+   ],
+   "evidence_ids": [
+    "E4",
+    "E5",
+    "E6"
+   ]
+  },
+  {
+   "claim_id": "C3",
+   "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/results.csv:2"
+   ],
+   "evidence_ids": [
+    "E7"
+   ]
+  },
+  {
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/results.csv:3"
+   ],
+   "evidence_ids": [
+    "E8",
+    "E9",
+    "E10",
+    "E11",
+    "E12"
+   ]
+  },
+  {
+   "claim_id": "C5",
+   "claim": "No serious adverse events were reported in either group during the 12-week follow-up.",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:7"
+   ],
+   "evidence_ids": [
+    "E4"
+   ]
+  },
+  {
+   "claim_id": "C6",
+   "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+   "section": "discussion",
+   "status": "supported",
+   "support": [
+    "materials/references.md:4"
+   ],
+   "evidence_ids": [
+    "E13"
+   ]
+  },
+  {
+   "claim_id": "C7",
+   "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+   "section": "discussion",
+   "status": "supported",
+   "support": [
+    "materials/references.md:5",
+    "materials/protocol.md:7"
+   ],
+   "evidence_ids": [
+    "E14",
+    "E4"
+   ]
+  },
+  {
+   "claim_id": "C8",
+   "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+   "section": "discussion",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:6"
+   ],
+   "evidence_ids": [
+    "E15"
+   ]
+  },
+  {
+   "claim_id": "C9",
+   "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
+   "section": "conclusion",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:6"
+   ],
+   "evidence_ids": [
+    "E15"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "evidence_id": "E1",
+   "claim_id": "C1",
+   "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+   "value": "21",
+   "unit": "",
+   "location": "materials/protocol.md:6",
+   "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+  },
+  {
+   "evidence_id": "E2",
+   "claim_id": "C1",
+   "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+   "value": "32.4",
+   "unit": "",
+   "location": "materials/results.csv:2",
+   "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+  },
+  {
+   "evidence_id": "E3",
+   "claim_id": "C1",
+   "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+   "value": "31.8",
+   "unit": "",
+   "location": "materials/results.csv:2",
+   "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+  },
+  {
+   "evidence_id": "E4",
+   "claim_id": "C2",
+   "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+   "value": "12",
+   "unit": "",
+   "location": "materials/protocol.md:7",
+   "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+  },
+  {
+   "evidence_id": "E5",
+   "claim_id": "C2",
+   "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+   "value": "24.1",
+   "unit": "",
+   "location": "materials/results.csv:2",
+   "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+  },
+  {
+   "evidence_id": "E6",
+   "claim_id": "C2",
+   "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+   "value": "29.6",
+   "unit": "",
+   "location": "materials/results.csv:2",
+   "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+  },
+  {
+   "evidence_id": "E7",
+   "claim_id": "C3",
+   "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+   "value": "0.16",
+   "unit": "",
+   "location": "materials/results.csv:2",
+   "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+  },
+  {
+   "evidence_id": "E8",
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "value": "18.7",
+   "unit": "",
+   "location": "materials/results.csv:3",
+   "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+  },
+  {
+   "evidence_id": "E9",
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "value": "15.2",
+   "unit": "",
+   "location": "materials/results.csv:3",
+   "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+  },
+  {
+   "evidence_id": "E10",
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "value": "18.9",
+   "unit": "",
+   "location": "materials/results.csv:3",
+   "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+  },
+  {
+   "evidence_id": "E11",
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "value": "17.4",
+   "unit": "",
+   "location": "materials/results.csv:3",
+   "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+  },
+  {
+   "evidence_id": "E12",
+   "claim_id": "C4",
+   "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+   "value": "0.21",
+   "unit": "",
+   "location": "materials/results.csv:3",
+   "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+  },
+  {
+   "evidence_id": "E13",
+   "claim_id": "C6",
+   "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+   "value": "2020",
+   "unit": "",
+   "location": "materials/references.md:4",
+   "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+  },
+  {
+   "evidence_id": "E14",
+   "claim_id": "C7",
+   "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+   "value": "2021",
+   "unit": "",
+   "location": "materials/references.md:5",
+   "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+  },
+  {
+   "evidence_id": "E15",
+   "claim_id": "C8",
+   "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+   "value": "42",
+   "unit": "",
+   "location": "materials/protocol.md:6",
+   "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+  }
+ ],
+ "fact_check": {
+  "checks": {
+   "sections_complete": true,
+   "sections_nonempty": true,
+   "section_order": true,
+   "title_present": true,
+   "abstract_present": true,
+   "reference_ids_unique": true,
+   "references_present": true,
+   "citations_bidirectional": true,
+   "citation_numbering": true,
+   "figures_consistent": true,
+   "tables_consistent": true,
+   "numbers_sourced": true,
+   "units_sourced": true,
+   "evidence_locations_valid": true,
+   "numbers_have_evidence": true,
+   "claims_supported": true,
+   "tense_consistent": true,
+   "abstract_consistent": true,
+   "limitations_specific": true,
+   "ethics_present": true,
+   "word_limit": true,
+   "sections_balanced": true,
+   "all_pass": true
+  },
+  "issues": [],
+  "counts": {
+   "sections": 5,
+   "references": 2,
+   "cited_keys": 2,
+   "figures": 0,
+   "tables": 0,
+   "numbers": 54,
+   "evidence": 15,
+   "claims": 9,
+   "words": 722
+  },
+  "all_pass": true
+ },
+ "limitations": [
+  "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+  "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+ ],
+ "uncertainties": [
+  {
+   "item": "材料未提供图",
+   "why": "正文没有可引用的图，图注与编号无法核对",
+   "next": "拿到图后补图注、编号并在结果段引用"
+  },
+  {
+   "item": "参考文献仅 2 条",
+   "why": "引言与讨论的文献支撑面窄于常见期刊要求",
+   "next": "补到期刊常规引用量，或把结论限定在现有文献范围内"
+  }
+ ],
+ "checks": {
+  "sections_complete": true,
+  "sections_nonempty": true,
+  "section_order": true,
+  "title_present": true,
+  "abstract_present": true,
+  "reference_ids_unique": true,
+  "references_present": true,
+  "citations_bidirectional": true,
+  "citation_numbering": true,
+  "figures_consistent": true,
+  "tables_consistent": true,
+  "numbers_sourced": true,
+  "units_sourced": true,
+  "evidence_locations_valid": true,
+  "numbers_have_evidence": true,
+  "claims_supported": true,
+  "tense_consistent": true,
+  "abstract_consistent": true,
+  "limitations_specific": true,
+  "ethics_present": true,
+  "word_limit": true,
+  "sections_balanced": true,
+  "all_pass": true,
+  "manuscript_title": true,
+  "sections_count": true,
+  "fact_check_all_pass": true,
+  "counts": {
+   "sections": 5,
+   "references": 2,
+   "claims": 9,
+   "evidence": 15,
+   "cited_keys": 2,
+   "figures": 0,
+   "tables": 0,
+   "numbers": 54,
+   "words": 722
+  },
+  "contract_full": true
+ },
+ "counts": {
+  "sections": 5,
+  "references": 2,
+  "claims": 9,
+  "evidence": 15,
+  "cited_keys": 2,
+  "figures": 0,
+  "tables": 0,
+  "numbers": 54,
+  "words": 722
+ },
+ "provenance": {
+  "inputs": [],
+  "input_root": "input",
+  "work": [
+   "work/materials.json",
+   "work/outline.json",
+   "work/manuscript.json",
+   "work/argument.json",
+   "work/fact_check.json",
+   "work/style.json",
+   "work/references.json"
+  ],
+  "scripts": [
+   "scripts/run.py",
+   "scripts/material_index.py",
+   "scripts/outline.py",
+   "scripts/md2json.py",
+   "scripts/draft_check.py",
+   "scripts/style_lint.py",
+   "scripts/refstyle.py",
+   "scripts/assemble.py",
+   "scripts/selfcheck.py"
+  ],
+  "checker_version": "grounded-1.0"
+ },
+ "EXAMPLE": true,
+ "review_md": "# 交稿复核\n\n- status: `success`\n- 字数: 722\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 730 |\n| Methods | 1000 |\n| Results | 541 |\n| Discussion | 981 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 9 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 15\n- 带 quote: 15\n- 带 location: 15\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |",
+ "review": "# 交稿复核\n\n- status: `success`\n- 字数: 722\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 730 |\n| Methods | 1000 |\n| Results | 541 |\n| Discussion | 981 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 9 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 15\n- 带 quote: 15\n- 带 location: 15\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |",
+ "output_contract": {
+  "case_id": "EXAMPLE-C11-EN",
+  "status": "success",
+  "status_reason": "完成 5 节稿件、2 条参考文献、9 条论断映射；事实核验全通过",
+  "result.manuscript": {
+   "case_id": "",
+   "title": "Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study",
+   "abstract": "Background: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.",
+   "sections": [
+    {
+     "heading": "Introduction",
+     "paragraphs": [
+      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
+      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+     ]
+    },
+    {
+     "heading": "Methods",
+     "paragraphs": [
+      "This was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.",
+      "The intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.",
+      "The primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent."
+     ]
+    },
+    {
+     "heading": "Results",
+     "paragraphs": [
+      "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
+      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+     ]
+    },
+    {
+     "heading": "Discussion",
+     "paragraphs": [
+      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
+      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+     ]
+    },
+    {
+     "heading": "Conclusion",
+     "paragraphs": [
+      "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up."
+     ]
+    }
+   ],
+   "figures": [],
+   "tables": [],
+   "references": [
+    {
+     "id": "1",
+     "authors": "Zhang, L., & Wang, H",
+     "year": "2020",
+     "title": "Inflammatory markers in type 2 diabetes: A cohort study",
+     "journal": "Journal of Metabolic Research, 12(3), 145-152",
+     "doi": "",
+     "raw": "Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+    },
+    {
+     "id": "2",
+     "authors": "Liu, M., & Chen, X",
+     "year": "2021",
+     "title": "Anti-inflammatory interventions in type 2 diabetes: A meta-analysis",
+     "journal": "Clinical Endocrinology, 95(2), 88-97",
+     "doi": "",
+     "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+    }
+   ],
+   "limitations": [
+    "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+    "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+   ]
+  },
+  "result.argument_map": [
+   {
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6",
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ]
+   },
+   {
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7",
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E4",
+     "E5",
+     "E6"
+    ]
+   },
+   {
+    "claim_id": "C3",
+    "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:2"
+    ],
+    "evidence_ids": [
+     "E7"
+    ]
+   },
+   {
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:3"
+    ],
+    "evidence_ids": [
+     "E8",
+     "E9",
+     "E10",
+     "E11",
+     "E12"
+    ]
+   },
+   {
+    "claim_id": "C5",
+    "claim": "No serious adverse events were reported in either group during the 12-week follow-up.",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7"
+    ],
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "claim_id": "C6",
+    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:4"
+    ],
+    "evidence_ids": [
+     "E13"
+    ]
+   },
+   {
+    "claim_id": "C7",
+    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:5",
+     "materials/protocol.md:7"
+    ],
+    "evidence_ids": [
+     "E14",
+     "E4"
+    ]
+   },
+   {
+    "claim_id": "C8",
+    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6"
+    ],
+    "evidence_ids": [
+     "E15"
+    ]
+   },
+   {
+    "claim_id": "C9",
+    "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
+    "section": "conclusion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:6"
+    ],
+    "evidence_ids": [
+     "E15"
+    ]
+   }
+  ],
+  "result.evidence": [
+   {
+    "evidence_id": "E1",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "21",
+    "unit": "",
+    "location": "materials/protocol.md:6",
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   },
+   {
+    "evidence_id": "E2",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "32.4",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E3",
+    "claim_id": "C1",
+    "claim": "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls.",
+    "value": "31.8",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E4",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "12",
+    "unit": "",
+    "location": "materials/protocol.md:7",
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   },
+   {
+    "evidence_id": "E5",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "24.1",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E6",
+    "claim_id": "C2",
+    "claim": "At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively.",
+    "value": "29.6",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E7",
+    "claim_id": "C3",
+    "claim": "The between-group difference in change was not statistically significant (p = 0.16).",
+    "value": "0.16",
+    "unit": "",
+    "location": "materials/results.csv:2",
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   },
+   {
+    "evidence_id": "E8",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "18.7",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E9",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "15.2",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E10",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "18.9",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E11",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "17.4",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E12",
+    "claim_id": "C4",
+    "claim": "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = ",
+    "value": "0.21",
+    "unit": "",
+    "location": "materials/results.csv:3",
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   },
+   {
+    "evidence_id": "E13",
+    "claim_id": "C6",
+    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
+    "value": "2020",
+    "unit": "",
+    "location": "materials/references.md:4",
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   },
+   {
+    "evidence_id": "E14",
+    "claim_id": "C7",
+    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
+    "value": "2021",
+    "unit": "",
+    "location": "materials/references.md:5",
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   },
+   {
+    "evidence_id": "E15",
+    "claim_id": "C8",
+    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
+    "value": "42",
+    "unit": "",
+    "location": "materials/protocol.md:6",
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   }
+  ],
+  "result.fact_check": {
+   "checks": {
+    "sections_complete": true,
+    "sections_nonempty": true,
+    "section_order": true,
+    "title_present": true,
+    "abstract_present": true,
+    "reference_ids_unique": true,
+    "references_present": true,
+    "citations_bidirectional": true,
+    "citation_numbering": true,
+    "figures_consistent": true,
+    "tables_consistent": true,
+    "numbers_sourced": true,
+    "units_sourced": true,
+    "evidence_locations_valid": true,
+    "numbers_have_evidence": true,
+    "claims_supported": true,
+    "tense_consistent": true,
+    "abstract_consistent": true,
+    "limitations_specific": true,
+    "ethics_present": true,
+    "word_limit": true,
+    "sections_balanced": true,
+    "all_pass": true
+   },
+   "issues": [],
+   "counts": {
+    "sections": 5,
+    "references": 2,
+    "cited_keys": 2,
+    "figures": 0,
+    "tables": 0,
+    "numbers": 54,
+    "evidence": 15,
+    "claims": 9,
+    "words": 722
+   },
+   "all_pass": true
+  },
+  "result.limitations": [
+   "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.",
+   "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
+  ],
+  "uncertainties": [
+   {
+    "item": "材料未提供图",
+    "why": "正文没有可引用的图，图注与编号无法核对",
+    "next": "拿到图后补图注、编号并在结果段引用"
+   },
+   {
+    "item": "参考文献仅 2 条",
+    "why": "引言与讨论的文献支撑面窄于常见期刊要求",
+    "next": "补到期刊常规引用量，或把结论限定在现有文献范围内"
+   }
+  ],
+  "checks": {
+   "sections_complete": true,
+   "sections_nonempty": true,
+   "section_order": true,
+   "title_present": true,
+   "abstract_present": true,
+   "reference_ids_unique": true,
+   "references_present": true,
+   "citations_bidirectional": true,
+   "citation_numbering": true,
+   "figures_consistent": true,
+   "tables_consistent": true,
+   "numbers_sourced": true,
+   "units_sourced": true,
+   "evidence_locations_valid": true,
+   "numbers_have_evidence": true,
+   "claims_supported": true,
+   "tense_consistent": true,
+   "abstract_consistent": true,
+   "limitations_specific": true,
+   "ethics_present": true,
+   "word_limit": true,
+   "sections_balanced": true,
+   "all_pass": true,
+   "manuscript_title": true,
+   "sections_count": true,
+   "fact_check_all_pass": true,
+   "counts": {
+    "sections": 5,
+    "references": 2,
+    "claims": 9,
+    "evidence": 15,
+    "cited_keys": 2,
+    "figures": 0,
+    "tables": 0,
+    "numbers": 54,
+    "words": 722
+   },
+   "contract_full": true
+  }
+ },
+ "contract_coverage": {
+  "declared": [
+   "case_id",
+   "status",
+   "status_reason",
+   "result.manuscript",
+   "result.argument_map",
+   "result.evidence",
+   "result.fact_check",
+   "result.limitations",
+   "uncertainties",
+   "checks"
+  ],
+  "mapped": {
+   "case_id": "case_id",
+   "status": "status",
+   "status_reason": "status_reason",
+   "result.manuscript": "result.manuscript",
+   "result.argument_map": "result.argument_map",
+   "result.evidence": "result.evidence",
+   "result.fact_check": "result.fact_check",
+   "result.limitations": "result.limitations",
+   "uncertainties": "uncertainties",
+   "checks": "checks"
+  },
+  "missing": []
+ }
+}

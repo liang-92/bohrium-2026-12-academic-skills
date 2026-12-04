@@ -10,19 +10,19 @@
 | `version` | 同题不同版本，DOI 不同（预印本、正式版、勘误） | 参考 DOI 与命中记录 DOI、标题相似度 |
 | `language` | 参考记录语言不在检索式覆盖内 | 参考记录 `language` 与检索式语种 |
 | `publisher_only` | 记录只能从出版社来源命中，Crossref/EuropePMC 未返回 | 记录 `source_log` 全部为 publisher |
-| `metadata_missing` | 缺 DOI 或标题太短，无法构造可靠匹配键；或撤稿/不可得 | DOI 与标题实词数 / 记录状态 |
+| `metadata_missing` | 缺 DOI 或标题太短，无法构造可靠匹配键；或撤稿/不可得 | 标题原文片段；DOI/标题词数写入 `note` |
 
 ## 2. 归因顺序（先排除，再归因）
 
 | 顺序 | 判定 | cause | 产出 |
 | --- | --- | --- | --- |
 | 0 | 参考记录状态为 `retracted` / `withdrawn` / `unavailable` | `retracted_or_unavailable` | 说明“按分母口径单独统计，不计入应检未检” |
-| 1 | 无 DOI，且标题实词 <3 | `metadata_missing` | `doi=null, title_tokens=n` |
+| 1 | 无 DOI，且标题实词 <3 | `metadata_missing` | 标题原文片段；`title_tokens=n` 写入 `note` |
 | 2 | DOI 在待导入队列；或 DOI 在响应池但不在 imported 集合 | `local_import_lag` | `import_state` 的 `last_sync` / `pending_dois` / `pool_dois` |
 | 3 | 参考语言非英文，而所有已执行检索式为 ASCII | `language` | 语言代码 + “检索式均为英文” |
 | 4 | 有主题相关检索式（标题实词覆盖 ≥0.34），其时间窗不覆盖参考年份 | `time_window` | 该检索式原句 + 时间窗 + 参考年份 |
 | 5 | 参考期刊在 `publisher_venues` 且没有 publisher 响应 | `publisher_only` | 期刊名 + 缺失来源 |
-| 6 | 存在同题记录（sim≥0.90）但 DOI 不同 | `version` | 两个 DOI + 相似度 |
+| 6 | 存在同题记录（sim≥0.90）但 DOI 不同 | `version` | 标题原文 + 两个 DOI（写入 `note`） |
 | 6.5 | 最相关检索式未执行/无响应，且其词覆盖率高于任何已执行检索式 | `query_not_executed` | 检索式原句 + 覆盖率 + “未执行”状态 |
 | 7 | 最接近检索式的标题实词覆盖 <0.34 | `query_term_gap` | 检索式原句 + 覆盖率 + 缺失词 |
 | 8 | 最接近检索式限定 `title` / `abstract` 字段 | `field_scope_narrow` | 字段作用域 + 缺失词所在字段 |
@@ -54,7 +54,7 @@
 - `query:Q3`、`query:Q3/field_scope`、`query:Q3/syntax`、`query:Q3/terms`
 - `record:R...`、`import_state/pending`、`import_state/imported`、`source:crossref`
 
-`quote` 必须是输入里能检索到的原文（标题、检索式、状态值、DOI），不能写“数据库覆盖不足”这类无法核对的判断。
+`quote` 必须是输入里能检索到的原文（标题、检索式、状态值、DOI、来源名），不能写“数据库覆盖不足”这类无法核对的判断。统计量、覆盖率和“pending/imported”等运行日志写进 `note`，不要混进 `quote`；截断原文时不加省略号，保证仍是连续子串。
 
 ## 5. 处置动作
 

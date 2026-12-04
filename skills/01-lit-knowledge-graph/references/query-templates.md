@@ -67,14 +67,15 @@ python3 scripts/query_graph.py --graph /app/work/graph-draft.json \
 
 预期返回：该节点的入边与出边、邻居节点；用于人工复核方向是否反了。
 
-## 模板 8｜两跳路径（方法→指标）
+## 模板 8｜两跳路径（实验→发现→指标）
 
 ```bash
 python3 scripts/query_graph.py --graph /app/work/graph-draft.json \
-  --path "Method>uses>Material>measured_by>Metric" --query "材料经什么测量得到指标？"
+  --path "Experiment>reports>Finding>reports_value_of>Metric" \
+  --query "哪个实验报告了哪个发现，该发现对应哪个指标？"
 ```
 
-> 路径中的关系名必须是图里真实存在的类型；不存在时返回 0 命中，这是有效结论（说明图/材料未建立该链路），不是失败。
+预期返回：`Experiment --reports--> Finding --reports_value_of--> Metric` 的两跳链路；用于核对结果归属与指标值是否接上。
 
 ## 结果形态
 

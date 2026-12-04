@@ -11,7 +11,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from audit_core import norm  # noqa: E402
+from audit_core import norm, quote_in_text, block_for_quote  # noqa: E402
 
 SEV = ["critical", "major", "minor", "info"]
 FACETS = ["claim_overreach", "citation_unsupported", "reasoning_gap", "section_mismatch",
@@ -35,20 +35,36 @@ def load(path, default=None):
 
 def contract_required(case):
     oc = (case or {}).get("output_contract") or {}
-    rj = oc.get("result_json") if isinstance(oc, dict) else None
-    if isinstance(rj, dict) and rj.get("required_fields"):
-        return list(rj["required_fields"])
+    holders = [oc, (oc.get("result_json") if isinstance(oc, dict) else None), case]
+    for holder in holders:
+        if not isinstance(holder, dict):
+            continue
+        for key in ("required_fields", "fields", "required"):
+            fields = holder.get(key)
+            if isinstance(fields, list) and fields and all(isinstance(x, str) for x in fields):
+                return list(fields)
     return REQUIRED_DEFAULT
 
 
 def quote_exists(blocks, quote):
     q = norm(quote)
-    if len(q) < 8:
+    # CJK characters carry more meaning per character, so a shorter quote is still locatable
+    if len(q) < (4 if re.search(r"[\u4e00-\u9fff]", q) else 8):
         return False, None
-    for b in blocks:
-        if q in norm(b["text"]):
-            return True, b["pid"]
-    return False, None
+    pid = block_for_quote(blocks, q)
+    return bool(pid), pid
+
+
+def facet_of(f):
+    """Keep rule facet names; accept a face name (facts/citation/...) from the model; else fall back."""
+    fac = f.get("facet")
+    if fac in FACETS:
+        return fac
+    if fac in FACE_LABEL:
+        for rule_facet, face in FACE_MAP.items():
+            if face == fac:
+                return rule_facet
+    return "argument_jump"
 
 
 def normalize(items, blocks, source, dropped, start):
@@ -60,21 +76,23 @@ def normalize(items, blocks, source, dropped, start):
         if not ok:
             dropped.append({"source": source, "quote": quote[:120], "why": "quote not found in source blocks"})
             continue
-        if pid and not loc.get("pid"):
+        if pid and loc.get("pid") != pid:
             loc["pid"] = pid
         block = next((b for b in blocks if b["pid"] == loc.get("pid")), None)
         if block:
-            loc.setdefault("section", block.get("section"))
-            loc.setdefault("page", block.get("page"))
-            loc.setdefault("anchor", ("p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"]))
-                          if block.get("page") else ("%s / %s" % (block.get("section") or "Body", block["pid"])))
+            # rebuild the anchor from the block that really holds the quote
+            loc["section"] = block.get("section")
+            loc["page"] = block.get("page")
+            loc["anchor"] = (("p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"]))
+                             if block.get("page") else
+                             ("%s / %s" % (block.get("section") or "Body", block["pid"])))
         sev = f.get("severity") if f.get("severity") in SEV else "minor"
         fix = (f.get("fix") or "").strip()
         if BAD_FIX.search(fix):
             fix += "（需给出可落地的改法：补什么证据、改哪一句、把哪个结论降级）"
         out.append({
             "id": "F%03d" % (start + len(out)),
-            "facet": f.get("facet") if f.get("facet") in FACETS else "argument_jump",
+            "facet": facet_of(f),
             "type": f.get("type") or "error",
             "severity": sev,
             "location": {"pid": loc.get("pid"), "section": loc.get("section"), "page": loc.get("page"),
@@ -197,8 +215,7 @@ def main(argv=None):
         reasons.append("未覆盖: " + ", ".join(unchecked))
     if dropped:
         reasons.append("%d 条候选引句无法回查" % len(dropped))
-    if not findings:
-        reasons.append("没有可回查的问题条目")
+    # a clean manuscript can legitimately produce zero findings; coverage gaps alone block success
     status = "success" if not reasons else ("partial" if blocks else "unable")
 
     claims = agent.get("claims") or []
@@ -223,14 +240,17 @@ def main(argv=None):
         "claims": claims,
         "state_summary": state_summary,
         "findings": findings,
-        "cross_section": agent.get("cross_section") or [],
+        "cross_section": agent.get("cross_section") or [
+            {"from_pid": f["location"].get("pid"), "to_pid": r.get("pid"),
+             "issue": (f.get("finding") or "")[:80]}
+            for f in findings for r in (f.get("related_locations") or [])][:6],
         "coverage": coverage,
         "checked_notes": agent.get("checked_notes") or {},
         "facet_ledger": [{"face": k, "label": FACE_LABEL[k], "checked": coverage[k]["checked"],
                           "findings": coverage[k]["findings"]} for k in CORE],
         "unchecked": unchecked,
         "severity_counts": counts,
-        "next_actions": agent.get("next_actions") or [],
+        "next_actions": agent.get("next_actions") or [f["fix"] for f in findings[:3] if f.get("fix")],
     }
     evidence = [{"anchor": f["location"].get("anchor"), "quote": f["location"]["quote"],
                  "note": "%s｜%s｜%s" % (f["id"], f["facet"], f["finding"][:60])} for f in findings]
@@ -254,6 +274,14 @@ def main(argv=None):
     alias = {"result": "main_result", "review": "main_result", "output": "main_result",
              "review_report": "main_result", "report": "main_result",
              "source": "sources", "inputs": "sources", "files": "sources"}
+    subfields = {
+        "findings": main_result["findings"], "issues": main_result["findings"],
+        "problems": main_result["findings"], "summary": main_result["summary"],
+        "claims": main_result["claims"], "claim_stat_matrix": main_result["claims"],
+        "severity_counts": counts, "cross_section": main_result["cross_section"],
+        "next_actions": main_result["next_actions"], "coverage": coverage,
+        "state_summary": state_summary, "unchecked": unchecked,
+    }
     field_status = []
     for key in required:
         if key in result:
@@ -262,6 +290,10 @@ def main(argv=None):
         if key in payload:
             result[key] = payload[key]
             field_status.append({"field": key, "mapped_to": key, "source": "payload"})
+            continue
+        if key in subfields:
+            result[key] = subfields[key]
+            field_status.append({"field": key, "mapped_to": "main_result." + key, "source": "subfield"})
             continue
         target = alias.get(key, "main_result")
         result[key] = payload[target]

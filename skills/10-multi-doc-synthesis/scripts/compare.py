@@ -195,9 +195,15 @@ def audit_comparability(dims, grid):
         cells = [c for c in grid if c["dimension_id"] == did and c["status"] == "reported"]
         ctx = [c["context"] for c in cells]
         diffs = []
-        for key in ("task", "metric", "unit", "material", "pollutant", "dataset", "budget"):
+        for key in ("task", "metric", "unit", "material", "pollutant", "dataset", "budget",
+                    "sample_size", "n", "样本量", "dataset_size"):
             vals = sorted({str(c.get(key) or "").strip() for c in ctx if str(c.get(key) or "").strip()})
             if len(vals) > 1:
+                if key in ("sample_size", "n", "样本量", "dataset_size"):
+                    nums = [core.as_decimal(v) for v in vals]
+                    nums = [x for x in nums if x is not None and x > 0]
+                    if len(nums) >= 2 and max(nums) / min(nums) < 2:
+                        continue
                 diffs.append({"key": key, "values": vals})
         # 单位/指标差异只在「指标类/成本类」维度上直接判不可比；
         # 条件、结论等维度跨任务差异属于部分可比，不能一刀切。
@@ -222,6 +228,11 @@ def audit_comparability(dims, grid):
         declared = str(dim.get("comparability") or "partially_comparable")
         if declared not in COMPARABILITY:
             fails.append(f"dimension_{did}_comparability_enum: {declared}")
+        if declared == "comparable" and any(
+                d["key"] in ("sample_size", "n", "样本量", "dataset_size") for d in diffs):
+            fails.append(f"dimension_{did}_declared_comparable_but_sample_size_diff: " +
+                         "; ".join(f"{d['key']}={d['values']}" for d in diffs
+                                   if d['key'] in ("sample_size", "n", "样本量", "dataset_size")))
         if declared == "comparable" and status == "incomparable":
             fails.append(f"dimension_{did}_declared_comparable_but_context_diff: " +
                          "; ".join(f"{d['key']}={d['values']}" for d in diffs))
@@ -348,7 +359,7 @@ def check_conflicts(fill, blocks):
             fails.append(f"conflict_{i}_can_merge: 必须是布尔")
         # true_contradiction 不应在任务/指标/单位不同时使用
         if ctype == "true_contradiction" and ctxs:
-            for key in ("task", "metric", "unit"):
+            for key in ("task", "metric", "unit", "sample_size", "n", "dataset"):
                 vals = {str(x.get(key) or "").strip() for x in ctxs if str(x.get(key) or "").strip()}
                 if len(vals) > 1:
                     fails.append(f"conflict_{i}_true_contradiction_context: {key} 不同 {sorted(vals)}；应先归因为 method/sample/measurement/definition")
@@ -718,6 +729,9 @@ def main():
         result["status_reason"] = (f"{len(documents)} 篇文档、{len(dims)} 维、{counts['cells']} 格；"
                                    f"reported {counts['reported']} / not_reported {counts['not_reported']}；"
                                    f"证据 exact {counts['exact']}；共识 {len(agreements)} 条、冲突 {len(conflicts)} 条")
+    if isinstance(fill, dict) and fill.get("baseline_auto") and result["status"] == "partial":
+        result["status_reason"] = ("基线模式：矩阵由关键词抽句生成，关系层（共识/冲突/整合）未做判断；"
+                                   "空关系层是预期限制，不是已完成的比较结论。" + result["status_reason"])
     core.save_json(args.out, result)
     core.write_text(Path(args.out).with_name("comparison_report.md"), render_report(result))
     print(json.dumps({"status": result["status"], "cells": counts["cells"], "reported": counts["reported"],

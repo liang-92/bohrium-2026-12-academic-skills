@@ -30,7 +30,8 @@
 - [ ] 覆盖率 `numerator ≤ denominator`；`value` 与分子/分母一致；分母 0 时 `value=null`。
 - [ ] `strict` 口径同时给出；`wilson_95ci` 合法。
 - [ ] `matrix.cells` 行数 = 检索式数；`reported_hits` 与 `bound_records` 分开。
-- [ ] 每条 gap 有 `type` / `cause` / `detail` / `actionable` / 至少一条 `anchor + quote`。
+- [ ] 每条 gap 有 `type` / `cause` / `detail` / `actionable` / 至少一条 `anchor + quote`；`quote` 是输入原文，统计串在 `note`。
+- [ ] `result.json` 不超过 500KB；示例紧凑 JSON 约 84KB，避免把内部规范化字段重复输出。
 - [ ] `citation_graph` 边端点都在节点集中；分量规模之和 = 节点数。
 - [ ] `iterations` 轮次连续；`coverage_after` 不下降；`marginal_gain` 非负。
 - [ ] `quality.records` 与 `records` 数量一致；`verification` ∈ `verified` / `unverified` / `conflict`。
@@ -53,7 +54,7 @@
 - [ ] `python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output` 退出码 0。
 - [ ] `README.md` 写了安装、调用、输入输出、限制、自查、复用。
 - [ ] `NOTES.md` 写了自测命令、输出、覆盖分支、已知风险。
-- [ ] `GITHUB_URL.txt` 第一行是 `REPO_URL_PENDING`（汇总方统一替换）。
+- [ ] `GITHUB_URL.txt` 第一行是可匿名访问的仓库本题目录链接（不是 `REPO_URL_PENDING`）。
 - [ ] 资源文件 ≤50 个、单文件 ≤500KB、合计 ≤2MB、无符号链接。
 - [ ] 没有把本机绝对路径写进运行依赖。
 - [ ] 没有复制他人 Skill 原文；方法与实现为本作品自己的。

@@ -45,8 +45,7 @@ def write_text(path, text):
 
 
 def load_json(path):
-    with open(path, "r", encoding="utf-8-sig") as fh:
-        return json.load(fh)
+    return json.loads(read_text(path))
 
 
 def dump_json(path, obj, indent=2):
@@ -273,6 +272,9 @@ def as_list(value):
 
 def relpath(path, root):
     try:
-        return os.path.relpath(path, root).replace("\\", "/")
+        rel = os.path.relpath(path, root).replace("\\", "/")
+        if rel.startswith("../") or rel == "..":
+            return os.path.basename(path)
+        return rel
     except ValueError:
         return os.path.basename(path)

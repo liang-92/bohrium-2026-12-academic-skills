@@ -15,6 +15,7 @@ import os
 import re
 import subprocess
 import zipfile
+import zlib
 from html.parser import HTMLParser
 
 import common
@@ -25,7 +26,7 @@ BIB_EXT = {".bib", ".ris", ".enw", ".nbib", ".ciw", ".csv", ".json"}
 
 REF_HEADING_RE = re.compile(
     r"^\s*(?:#{1,6}\s*)?(?:\*\*|__)?\s*(?:\d+(?:\.\d+)*[.、]?\s*|[一二三四五六七八九十]+[、.]?\s*)?"
-    r"(参考文献|引用文献|文献列表|参考资料|references?|bibliography|works\s+cited|literature\s+cited)"
+    r"(参考文献|引用文献|文献列表|参考资料|参考书目|references?|bibliography|works\s+cited|literature\s+cited)"
     r"\s*(?:\*\*|__)?\s*[:：]?\s*$",
     re.I,
 )
@@ -138,7 +139,110 @@ def pdf_text(path):
             return text
     except Exception:
         pass
+    try:
+        basic = _simple_pdf_text(path)
+        if basic.strip():
+            return basic
+    except Exception:
+        pass
     return ""
+
+
+def _pdf_unescape(raw):
+    out = bytearray()
+    i = 0
+    while i < len(raw):
+        ch = raw[i]
+        if ch != 92:  # backslash
+            out.append(ch)
+            i += 1
+            continue
+        i += 1
+        if i >= len(raw):
+            break
+        c = raw[i]
+        mapping = {110: 10, 114: 13, 116: 9, 98: 8, 102: 12,
+                   40: 40, 41: 41, 92: 92}
+        if c in mapping:
+            out.append(mapping[c])
+            i += 1
+        elif 48 <= c <= 55:
+            oct_digits = chr(c)
+            i += 1
+            for _ in range(2):
+                if i < len(raw) and 48 <= raw[i] <= 55:
+                    oct_digits += chr(raw[i])
+                    i += 1
+                else:
+                    break
+            out.append(int(oct_digits, 8) & 0xff)
+        elif c in (10, 13):
+            i += 1
+            if c == 13 and i < len(raw) and raw[i] == 10:
+                i += 1
+        else:
+            out.append(c)
+            i += 1
+    if out[:2] == b"\xfe\xff":
+        return out[2:].decode("utf-16-be", "replace")
+    if out[:3] == b"\xef\xbb\xbf":
+        return out[3:].decode("utf-8", "replace")
+    try:
+        return out.decode("utf-8")
+    except UnicodeDecodeError:
+        return out.decode("latin-1", "replace")
+
+
+def _simple_pdf_text(path):
+    """Best-effort stdlib fallback for simple, text-layer PDFs.
+
+    It only reads Flate/raw content streams and literal/hex strings.  It never
+    invents text for scanned pages; if no strings are found, callers still
+    return cannot_determine.
+    """
+    with open(path, "rb") as fh:
+        data = fh.read()
+    chunks = []
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S):
+        raw = m.group(1)
+        header = data[max(0, m.start() - 600):m.start()]
+        if b"FlateDecode" in header:
+            try:
+                raw = zlib.decompress(raw)
+            except Exception:
+                continue
+        elif b"ASCII85Decode" in header or b"LZWDecode" in header:
+            continue
+        try:
+            content = raw.decode("latin-1")
+        except Exception:
+            continue
+        if not re.search(r"(?:Tj|TJ|T\*|Td|TD)", content):
+            continue
+        parts = []
+        token_re = re.compile(r"\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|T\*|Td|TD|BT|ET")
+        for tm in token_re.finditer(content):
+            tok = tm.group(0)
+            if tok.startswith("("):
+                parts.append(_pdf_unescape(tok[1:-1].encode("latin-1", "replace")))
+            elif tok.startswith("<"):
+                hx = re.sub(r"\s+", "", tok[1:-1])
+                if len(hx) % 2:
+                    hx += "0"
+                try:
+                    parts.append(_pdf_unescape(bytes.fromhex(hx)))
+                except ValueError:
+                    pass
+            elif tok in ("T*", "Td", "TD", "ET"):
+                parts.append("\n")
+        text = "".join(parts)
+        text = re.sub(r"[ \t]+\n", "\n", text)
+        text = re.sub(r"\n{3,}", "\n\n", text).strip()
+        if text:
+            chunks.append(text)
+    if not chunks:
+        return ""
+    return _add_pdf_pages("\n\f\n".join(chunks))
 
 
 def _add_pdf_pages(raw):
@@ -388,8 +492,15 @@ def _inline_text(value):
         base = s.rstrip("。！？.!? ")
         if not re.search(r"\.(?:md|markdown|txt|text|docx?|pdf|tex|html?|json|csv)$", base, re.I):
             return value
+    if re.search(r"\[\d{1,4}(?:\s*[-–,，]\s*\d{1,4})*\]", s):
+        return value
+    if common.has_cjk(s) and len(s) >= 6 and not re.search(
+            r"\.(?:md|markdown|txt|text|docx?|pdf|tex|html?|json|csv)$", base, re.I):
+        return value
+    if len(s) >= 20 and re.search(r"\s", s) and not re.search(
+            r"\.(?:md|markdown|txt|text|docx?|pdf|tex|html?|json|csv)$", base, re.I):
+        return value
     return ""
-
 
 
 def _json_after_key(text, key):
@@ -466,6 +577,33 @@ class Case:
         }
 
 
+def _contract_from_list(values):
+    names = []
+    for x in values:
+        if isinstance(x, dict):
+            x = x.get("path") or x.get("name") or x.get("filename") or x.get("field") or ""
+        x = str(x).strip()
+        if x:
+            names.append(x)
+    files = [x for x in names if re.search(r"\.[A-Za-z0-9]{1,8}$", x)]
+    fields = [x for x in names if x not in files]
+    return {"required_fields": fields, "required_files": files}
+
+
+def _files_from_task(text):
+    names = []
+    for line in (text or "").splitlines():
+        if not re.search(r"输出|生成|写入|保存|导出|output|write|save|export", line, re.I):
+            continue
+        for m in re.findall(r"(?<![\w/.-])([A-Za-z0-9_./-]+\.(?:md|markdown|txt|text|json|csv|bib|ris|enw|docx|html|htm))", line, re.I):
+            name = m.strip().lstrip("./")
+            if not name or name.lower() in ("case.json", "task.md", "input.json"):
+                continue
+            if name not in names:
+                names.append(name)
+    return names
+
+
 def load_case(input_dir):
     case = Case()
     case.input_dir = os.path.abspath(input_dir)
@@ -489,12 +627,18 @@ def load_case(input_dir):
             if os.path.isfile(p):
                 case.task_text = common.read_text(p)
                 break
-
     cj = case.case_json if isinstance(case.case_json, dict) else {}
+    if not case.task_text:
+        for key in ("task", "instruction", "instructions", "prompt", "description"):
+            value = cj.get(key)
+            if isinstance(value, str) and value.strip():
+                case.task_text = value
+                break
+
     case.case_id = str(cj.get("case_id") or cj.get("caseId") or cj.get("id") or "unknown")
     case.contract = cj.get("output_contract") or {}
     if isinstance(case.contract, list):
-        case.contract = {"required_fields": case.contract}
+        case.contract = _contract_from_list(case.contract)
     if isinstance(case.contract, str):
         try:
             parsed = json.loads(case.contract)
@@ -508,7 +652,7 @@ def load_case(input_dir):
         if isinstance(parsed_contract, dict):
             case.contract = parsed_contract
         elif isinstance(parsed_contract, list):
-            case.contract = {"required_fields": parsed_contract}
+            case.contract = _contract_from_list(parsed_contract)
     elif case.task_text and not (isinstance(case.contract, dict) and
                                  (case.contract.get("required_fields") or
                                   case.contract.get("required_files") or
@@ -516,8 +660,13 @@ def load_case(input_dir):
         parsed_contract = _json_after_key(case.task_text, "output_contract")
         if isinstance(parsed_contract, dict):
             case.contract.update(parsed_contract)
+    if isinstance(case.contract, dict) and not (case.contract.get("required_files") or
+                                                case.contract.get("result_json")):
+        files_from_task = _files_from_task(case.task_text)
+        if files_from_task:
+            case.contract["required_files"] = files_from_task
     if case.case_id in ("unknown", "") and case.task_text:
-        cm = re.search(r'(?:case[\s_-]?id|案例(?:编号|ID))\s*[:：]\s*["\']?([A-Za-z0-9._-]+)',
+        cm = re.search(r'(?:case[\s_-]?id|案例(?:编号|ID))\s*[:：]\s*["\'`]?([A-Za-z0-9._-]+)',
                        case.task_text, re.I)
         if cm:
             case.case_id = cm.group(1).strip()
@@ -544,13 +693,14 @@ def load_case(input_dir):
 
     manuscript_values = []
     for key in ("manuscript", "manuscript_text", "manuscript_content", "draft",
-                "paper", "paper_text", "article", "article_text", "source"):
+                "paper", "paper_text", "article", "article_text", "source",
+                "body", "content", "text", "document", "manuscript_body"):
         if key in cj:
             manuscript_values.append(cj[key])
     bib_values = []
     for key in ("references", "reference", "bibliography", "bibliography_text",
-                "reference_list", "reference_text", "refs", "citations",
-                "citation_data", "参考文献"):
+                "reference_list", "reference_text", "references_text", "refs",
+                "refs_text", "citations", "citation_data", "参考文献"):
         if key in cj:
             bib_values.append(cj[key])
 
@@ -558,16 +708,23 @@ def load_case(input_dir):
     raw_inputs = cj.get("input_files") or cj.get("files") or cj.get("inputs")
     if isinstance(raw_inputs, dict):
         for key, value in raw_inputs.items():
-            if isinstance(value, str):
-                declared.append({"path": value, "role": str(key).lower(), "type": ""})
+            for one in common.as_list(value):
+                if isinstance(one, str):
+                    declared.append({"path": one, "role": str(key).lower().strip(), "type": ""})
+                elif isinstance(one, dict):
+                    declared.append({
+                        "path": one.get("path") or one.get("file") or one.get("name") or one.get("filename") or "",
+                        "role": str(one.get("role") or key).lower().strip(),
+                        "type": str(one.get("type") or "").lower(),
+                    })
     else:
         for item in common.as_list(raw_inputs):
             if isinstance(item, str):
                 declared.append({"path": item, "role": ""})
             elif isinstance(item, dict):
                 declared.append({
-                    "path": item.get("path") or item.get("file") or item.get("name") or "",
-                    "role": str(item.get("role") or item.get("kind") or item.get("type") or "").lower(),
+                    "path": item.get("path") or item.get("file") or item.get("name") or item.get("filename") or "",
+                    "role": str(item.get("role") or item.get("kind") or item.get("type") or "").lower().strip(),
                     "type": str(item.get("type") or "").lower(),
                 })
 
@@ -579,13 +736,15 @@ def load_case(input_dir):
         text = extract_text(path)
         case.files.append({"path": common.relpath(path, case.input_dir), "role": item["role"] or "declared", "chars": len(text)})
         role = item["role"]
-        if role in ("manuscript", "draft", "paper", "source", "正文", "稿件") or (
+        if role in ("manuscript", "draft", "paper", "article", "source", "main",
+                    "document", "text", "body", "content", "正文", "稿件") or (
             not role and _candidate_score(path, text) >= _bib_score(path, text)
         ):
             if not case.manuscript_text or len(text) > len(case.manuscript_text):
                 case.manuscript_text, case.manuscript_path = text, path
-        elif role in ("references", "reference", "bibliography", "refs", "bib", "citation",
-                      "citations", "reference_list", "citation_data", "文献", "文献表") or (
+        elif role in ("references", "reference", "bibliography", "refs", "bib", "bibtex",
+                      "citation", "citations", "reference_list", "citation_data", "ref",
+                      "文献", "文献表") or (
             not role and _bib_score(path, text) > _candidate_score(path, text)
         ):
             if not case.bib_text or _bib_score(path, text) > _bib_score(case.bib_path, case.bib_text):
@@ -603,9 +762,15 @@ def load_case(input_dir):
                     case.manuscript_text = extract_text(path)
                     case.manuscript_path = path
                     case.files.append({"path": common.relpath(path, case.input_dir), "role": "manuscript", "chars": len(case.manuscript_text)})
-        elif isinstance(value, dict) and value.get("text"):
-            case.manuscript_text = str(value["text"])
+        elif isinstance(value, dict) and (value.get("text") or value.get("content")):
+            case.manuscript_text = str(value.get("text") or value.get("content"))
             case.manuscript_path = "(case.json:manuscript)"
+        elif isinstance(value, dict) and value.get("path"):
+            path = _resolve_input_path(case.input_dir, str(value["path"]))
+            if path:
+                case.manuscript_text = extract_text(path)
+                case.manuscript_path = path
+                case.files.append({"path": common.relpath(path, case.input_dir), "role": "manuscript", "chars": len(case.manuscript_text)})
         elif isinstance(value, list) and value and all(isinstance(x, str) for x in value):
             joined = "\n\n".join(x.strip() for x in value if x.strip())
             if joined:
@@ -614,9 +779,33 @@ def load_case(input_dir):
     for value in bib_values:
         if isinstance(value, list):
             if value and all(isinstance(x, str) for x in value):
-                case.bib_text = "\n\n".join(x.strip() for x in value if x.strip())
-                case.bib_path = case.bib_path or "(case.json:references)"
-                case.bib_format = _guess_bib_format(case.bib_text)
+                inline_parts = []
+                file_parts = []
+                for x in value:
+                    x = x.strip()
+                    if not x:
+                        continue
+                    inline = _inline_text(x)
+                    if inline:
+                        inline_parts.append(inline)
+                        continue
+                    path = _resolve_input_path(case.input_dir, x)
+                    if path:
+                        file_parts.append(extract_text(path))
+                        if not case.bib_path:
+                            case.bib_path = path
+                        case.files.append({"path": common.relpath(path, case.input_dir),
+                                           "role": "bibliography", "chars": len(file_parts[-1])})
+                    else:
+                        inline_parts.append(x)
+                if file_parts or inline_parts:
+                    case.bib_text = "\n\n".join([p for p in file_parts + inline_parts if p.strip()])
+                    case.bib_path = case.bib_path or "(case.json:references)"
+                    case.bib_format = _guess_bib_format(case.bib_text)
+                    if file_parts and not inline_parts and case.bib_path and not case.bib_path.startswith("("):
+                        ext = os.path.splitext(case.bib_path)[1].lstrip(".").lower()
+                        if ext:
+                            case.bib_format = ext
             else:
                 case.bib_records = value
                 case.bib_format = "json-records"
@@ -629,10 +818,22 @@ def load_case(input_dir):
                     case.bib_path = case.bib_path or "(case.json:references)"
                     break
             else:
-                if value.get("title") or value.get("author") or value.get("authors"):
+                inline_value = value.get("text") or value.get("content") or value.get("bibliography_text")
+                if isinstance(inline_value, str) and inline_value.strip():
+                    case.bib_text = inline_value
+                    case.bib_path = case.bib_path or "(case.json:references)"
+                    case.bib_format = _guess_bib_format(case.bib_text)
+                elif value.get("title") or value.get("author") or value.get("authors"):
                     case.bib_records = [value]
                     case.bib_format = "json-records"
                     case.bib_path = case.bib_path or "(case.json:references)"
+                elif value.get("path"):
+                    path = _resolve_input_path(case.input_dir, str(value["path"]))
+                    if path:
+                        case.bib_text = extract_text(path)
+                        case.bib_path = path
+                        case.bib_format = os.path.splitext(path)[1].lstrip(".").lower()
+                        case.files.append({"path": common.relpath(path, case.input_dir), "role": "bibliography", "chars": len(case.bib_text)})
         elif isinstance(value, str):
             inline = _inline_text(value)
             if inline:
@@ -649,6 +850,8 @@ def load_case(input_dir):
     for root, dirs, names in os.walk(case.input_dir):
         dirs[:] = [d for d in dirs if d not in (".git", "__pycache__", "node_modules")]
         for name in names:
+            if name.lower() in ("case.json", "task.md"):
+                continue
             ext = os.path.splitext(name)[1].lower()
             if ext not in TEXT_EXT | DOC_EXT | BIB_EXT:
                 continue
@@ -686,6 +889,9 @@ def load_case(input_dir):
         body, refs, heading = split_reference_section(case.manuscript_text)
         if refs:
             case.heading = heading
+            # Always remove the in-manuscript reference section from the body;
+            # a separate bibliography, when present, remains authoritative.
+            case.manuscript_text = body
             if case.bib_text or case.bib_records:
                 case.warnings.append({
                     "item": "duplicate_reference_section",
@@ -693,7 +899,6 @@ def load_case(input_dir):
                     "next": "人工确认两处是否同一版本",
                 })
             else:
-                case.manuscript_text = body
                 case.bib_text = refs
                 case.bib_path = case.manuscript_path + "#references"
                 case.bib_format = "plain"

@@ -57,7 +57,7 @@
 |---|---|---|
 | `id` / `type` / `source` / `target` | 是 | 端点必须是已存在节点；不得自环（自环会被警告） |
 | `source_id` / `paragraph_id` / `quote` | 是 | 证据五件套，同节点 |
-| `direction` | 推荐 | 如 `experiment->finding`；与原文语义一致 |
+| `direction` | 是 | 如 `experiment->finding`；与原文语义一致，缺失直接失败 |
 | `condition` | 推荐 | 否定/限定/条件（only/at 720 h/not under UV） |
 | `conflict` | 否 | true 时必须给 `conflict_group`，且同组 ≥2 条 |
 | `attribution` | 否 | 转述他人时 `cited` |

@@ -1,6 +1,6 @@
 ---
 name: grounded-manuscript-writer
-description: 把输入材料写成可回查的学术论文，适用于原创研究论文、期刊/会议投稿初稿、课程论文、研究报告的成稿与改写；需要摘要、引言、方法、结果、讨论、结论、参考文献齐全，且每个数值、文献、图表引用都能落到材料原文。不适用于纯文献综述（无原始数据）、需要编造数据或代写的请求、以及只做格式转换不写内容的场景。
+description: 把输入材料写成可回查的学术论文，适用于原创研究论文、期刊/会议投稿初稿、课程论文、研究报告的成稿与改写；需要摘要、引言、方法、结果、讨论、结论、参考文献齐全，且每个数值、文献、图表引用都能落到材料原文；也适用于只写单节、只写摘要、中英双语摘要或只统一参考文献格式（GB/T 7714、APA、Vancouver、MLA）的轻量任务。不适用于纯文献综述（无原始数据）、需要编造数据或代写的请求。
 ---
 
 # 接地式学术论文写作
@@ -133,6 +133,8 @@ materials 里的参考文献文件）统一成 GB/T 7714-2015 / APA 7 / Vancouve
 绝不为凑格式编造；每条格式化结果都要通过"原字段逐词仍在"的复核，丢了字段就报
 `reference_field_lost`。产物 `work/references.json` 会被装配成
 `result.references_formatted` 与 `output/references.md`，只做引用格式的案例可直接取用。
+这类案例不需要正文：`run.py` 从 task.md 识别"只/仅/统一/转换+参考文献"或显式样式名后走
+`reference_format` 分支，跳过章节与论证断言，只核验文献表与契约字段。
 
 规则与修复顺序见 `references/fact-check-rules.md`。`critical` 必须先修；`major` 至少修到不影响结论；`minor` 可保留但要在 `uncertainties` 说明。`style_lint` 是建议性的：它给句级改写方向（中式英语、套话、模糊限定、长句、重复），不阻塞交付，不改写事实。
 
@@ -160,6 +162,7 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 ```
 
 28 项断言，覆盖结构、摘要、引用双向、图表、claim、evidence、fact_check、checks 全 true、契约覆盖、局限具体、success 一致性。exit 0 才算通过。
+没有成稿时（`sections` 为空）内容类断言转 `SKIP`，只留 1 条 `manuscript_present`，Summary 形如 `pass=8 fail=1 skip=16`——这是预期降级，补 `work/manuscript.md` 后重跑即可。
 
 ### Step 7：交稿
 
@@ -171,9 +174,9 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 
 | 案例要求 | 怎么写 | 交付字段 |
 |---|---|---|
-| 只写某一节（如讨论） | `manuscript.json` 只放该节；`sections_missing` 由 `outline.required_sections` 决定，任务只点名讨论时不会因为缺引言报 critical | `result.manuscript`、`result.text` |
-| 统一参考文献格式 | 正常写 `manuscript.json` 的 `references`，`refstyle.py` 按 task.md 的 GB/T 7714 / APA / Vancouver / MLA 自动选样式 | `result.references_formatted`、`output/references.md` |
-| 中英双语摘要 | `manuscript.json` 加 `title_en` / `abstract_en`；`assemble` 原样透传，不翻译（翻译由 Agent 写，脚本只核数值与术语一致） | `result.manuscript.abstract_en` |
+| 只写某一节（如讨论） | `manuscript.md/json` 只放该节即可；`run.py` 从 task.md 识别"只写/仅写+节名"，把目标章节传给 `draft_check`，其他章节缺失不算缺陷（`task_type=section`）；本节带 `[n]` 而没写 References 时，自动从材料文献表补条目，避免正常引用被判 `citation_without_reference` | `result.manuscript`、`result.text` |
+| 统一参考文献格式 | 不必写正文；`run.py` 识别"只/仅/统一/转换+参考文献"或 APA/GB 等样式名后走 `reference_format` 分支，`refstyle.py` 按 task.md 自动选样式，缺字段逐条标出 | `result.references_formatted`、`output/references.md` |
+| 中英双语摘要 | `manuscript.json` 加 `title_en` / `abstract_en`；`assemble` 原样透传并映射到 `output_contract`，不翻译（翻译由 Agent 写，脚本只核数值与术语一致） | `result.manuscript.abstract_en`、`output_contract.title_en` |
 | 结构化清单（图表清单、术语表） | 写进 `manuscript.json` 的 `tables`/`figures`/`glossary`，图注编号由 `draft_check` 核对 | `result.manuscript` |
 | 只做引用核对 | 不写正文也可以：`references` 齐全 + `draft_check` 的 `citations_bidirectional` / `reference_title_unsourced` 就是交付依据 | `result.fact_check` |
 
@@ -231,9 +234,9 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 | `scripts/material_index.py` | 递归扫材料、数值/单位/DOI/图注索引、事实卡、brief |
 | `scripts/outline.py` | 章节检测、约束抽取、6 节点骨架、章节字数预算、gaps |
 | `scripts/md2json.py` | Markdown 成稿 → manuscript.json，并自动生成 claim/evidence |
-| `scripts/draft_check.py` | 结构/引用/图表/数值/证据/时态/局限/字数核验；`--selftest` 11 例（含 2 条“不该报”的负例） |
+| `scripts/draft_check.py` | 结构/引用/图表/数值/证据/时态/局限/字数核验；`--selftest` 12 例（含 2 条“不该报”的负例与英文标题回归） |
 | `scripts/style_lint.py` | 中式英语/套话/模糊限定/长句/重复的句级建议；`--selftest` 3 例 |
-| `scripts/refstyle.py` | 参考文献重排为 GB/T 7714 / APA / Vancouver / MLA，带字段保全复核；`--selftest` 4 例 |
+| `scripts/refstyle.py` | 参考文献重排为 GB/T 7714 / APA / Vancouver / MLA，带字段保全复核；`--selftest` 7 例（含 APA 姓名往返、GB 中文条目卷期页解析、APA 尾置年份） |
 | `scripts/assemble.py` | 契约镜像、四态、result.json/manuscript.md/fact-check.md |
 | `scripts/selfcheck.py` | 28 项交付自检 |
 | `references/` | 材料索引、论证骨架、核验规则、输出契约、写作手册 |

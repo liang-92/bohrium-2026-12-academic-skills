@@ -286,8 +286,8 @@ def assemble(args):
         "problems": report["problems"][:20],
     }
     if common.is_under_examples(args.out):
-        if "EXAMPLE" in fill:
-            result["EXAMPLE"] = fill["EXAMPLE"]
+        # 输出落在 examples/ 下就一定是示例：fill 没写标记也要补上，否则 selfcheck 判"示例未标 EXAMPLE"
+        result["EXAMPLE"] = bool(fill.get("EXAMPLE", True))
     else:
         result.pop("EXAMPLE", None)
         if fill.get("EXAMPLE"):
@@ -423,6 +423,9 @@ def check(args):
         if guard["pass"] is False:
             protected_failed.append({"seg_id": item.get("seg_id"),
                                      "missing": guard["missing"]})
+    untranslated_ids = [t.get("seg_id") for t in translation
+                        if not (t.get("target_text") or "").strip()]
+    status_alignment = not (result.get("status") == "success" and untranslated_ids)
     report = {
         "term_consistency_rate": terms["rate"],
         "terms_checked": len(terms["checked"]),
@@ -438,12 +441,15 @@ def check(args):
         "coverage_recomputed": counts,
         "coverage_ok": coverage_ok,
         "untranslated": result.get("untranslated", []),
+        "untranslated_seg_ids": untranslated_ids,
+        "status_alignment": status_alignment,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     hard_fail = bool(terms["missing"] or conflicts or unresolved or mismatches or not coverage_ok)
     hard_fail = hard_fail or bool(declared_missing)
     hard_fail = hard_fail or any(v.get("pass") is False for v in recomputed.values())
     hard_fail = hard_fail or bool(protected_failed)
+    hard_fail = hard_fail or not status_alignment
     if getattr(args, "strict_terms", False):
         hard_fail = hard_fail or bool(term_segments["violations"])
     return 1 if hard_fail else 0

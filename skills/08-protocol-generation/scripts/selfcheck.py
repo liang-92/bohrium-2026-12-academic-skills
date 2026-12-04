@@ -168,6 +168,11 @@ def main():
     power = r.get("power_analysis") if isinstance(r.get("power_analysis"), dict) else {}
     if args.power and Path(args.power).exists():
         power = core.load_json(args.power)
+    if power and power.get("available") is False:
+        # 案例没给 delta/sd/alpha/power：结果已如实写“不可算”，此时不该判 FAIL
+        c.check("power_declared_unavailable", True, "", warn=True)
+        c.check("power_reason", bool(str(power.get("reason") or "").strip()), "power 不可算但没写原因")
+        power = {}
     if power:
         try:
             npg = int(power.get("n_per_group"))
@@ -179,8 +184,13 @@ def main():
             ns = [x for x in ns if x]
             c.check("power_matches_groups", bool(ns) and npg is not None and min(ns) >= npg,
                     f"最小 n={min(ns) if ns else None} < power n={npg}")
-        c.check("power_ok", power.get("achieved_power") is not None and power.get("power_target") is not None
-                and float(power["achieved_power"]) >= float(power["power_target"]) - 0.01, "达到功效低于目标")
+        try:
+            achieved = float(power.get("achieved_power"))
+            target = float(power.get("power_target"))
+        except (TypeError, ValueError):
+            achieved = target = None
+        c.check("power_ok", achieved is not None and target is not None and achieved >= target - 0.01,
+                "达到功效低于目标或功效字段非数值")
 
     checks = r.get("checks") if isinstance(r.get("checks"), dict) else {}
     fails = checks.get("consistency_failures") if isinstance(checks.get("consistency_failures"), list) else []

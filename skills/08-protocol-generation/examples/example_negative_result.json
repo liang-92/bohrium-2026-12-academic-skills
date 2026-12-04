@@ -1,7 +1,7 @@
 {
   "case_id": "EX-08-ALGAE-NEG",
   "status": "partial",
-  "status_reason": "有 8 项未通过：variables_controls_nonempty: controls 为空; groups_has_control: 没有明确的对照组（阴性/阳性/空白/溶剂对照）; readout_success_quant: 成功判据不可量化（需数值/阈值/比较符）; ethics_confirmation: 案例触及伦理/安全，但 confirmations 没有伦理审批或安全备案确认项; risks_at_least_3: 只有 2 条; parameters_in_domain: light_intensity=220 高于上限 200",
+  "status_reason": "有 9 项未通过：variables_controls_nonempty: controls 为空; groups_has_control: 没有明确的对照组（阴性/阳性/空白/溶剂对照）; readout_success_quant: 成功判据不可量化（需数值/阈值/比较符）; ethics_confirmation: 案例触及伦理/安全，但 confirmations 没有伦理审批或安全备案确认项; risks_at_least_3: 只有 2 条; parameters_in_domain: light_intensity=220 高于上限 200",
   "plan": {
     "hypothesis": "以 NaNO3 为唯一氮源时小球藻比生长速率 µ 最高，NH4Cl 与尿素次之，无氮对照最低；NaNO3 与对照的 µ 差异≥0.35 d^-1。",
     "variables": {
@@ -559,6 +559,7 @@
       "missing_info_nonempty": false,
       "gaps_declared": true,
       "resource_math": false,
+      "power_consistency": false,
       "assumption_in_uncertainties": true
     },
     "consistency_failures": [
@@ -569,7 +570,8 @@
       "risks_at_least_3: 只有 2 条",
       "parameters_in_domain: light_intensity=220 高于上限 200",
       "missing_info_nonempty: 至少写 1 条方案本身缺的信息",
-      "resource_math: 250 mL 硼硅玻璃摇瓶: 数量 18 不足以支撑 24（n_total=24, 重复=6）"
+      "resource_math: 250 mL 硼硅玻璃摇瓶: 数量 18 不足以支撑 24（n_total=24, 重复=6）",
+      "power_consistency: 方案分组数 3 ≠ 功效设计 k=4"
     ],
     "evidence": {
       "exact": 2,
@@ -629,6 +631,19 @@
         "status": "ok"
       }
     ],
+    "power_audit": {
+      "available": true,
+      "issues": [
+        "方案分组数 3 ≠ 功效设计 k=4"
+      ],
+      "values": {
+        "n_per_group": "6",
+        "n_total": "24",
+        "k": "4",
+        "achieved_power": "0.88",
+        "power_target": "0.8"
+      }
+    },
     "power": {
       "design": "k_group",
       "n_per_group": 6,
@@ -648,7 +663,7 @@
   },
   "limits": [
     "六要素有 1 项缺口：variables.controls",
-    "一致性检查 8 项未通过：variables_controls_nonempty: controls 为空; groups_has_control: 没有明确的对照组（阴性/阳性/空白/溶剂对照）; readout_success_quant: 成功判据不可量化（需数值/阈值/比较符）; ethics_confirmation: 案例触及伦理/安全，但 confirmations 没有伦理审批或安全备案确认项; risks_at_least_3: 只有 2 条"
+    "一致性检查 9 项未通过：variables_controls_nonempty: controls 为空; groups_has_control: 没有明确的对照组（阴性/阳性/空白/溶剂对照）; readout_success_quant: 成功判据不可量化（需数值/阈值/比较符）; ethics_confirmation: 案例触及伦理/安全，但 confirmations 没有伦理审批或安全备案确认项; risks_at_least_3: 只有 2 条"
   ],
   "sources": {
     "case": "examples/example_negative_case.json",

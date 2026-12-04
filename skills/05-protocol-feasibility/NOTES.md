@@ -1,5 +1,9 @@
 # NOTES — 05 实验方案可行性评估
 
+## 本轮修复（按评审建议）
+
+1. `arithmetic.py` 新增 `op=power_achieved`：由 delta/sd/alpha/每组 n/k 反算实际功效，与 `power_n` 互为逆运算；`unit_check` 对功效类计算统一返回 not_applicable，避免把效应量/概率当同量纲比较。自测：delta=0.5、sd=1、alpha=0.05 时 `power_n` 得 n=63，回代 `power_achieved` 得 0.8013，闭合。
+
 ## 停点
 
 三题计划中的第 1 题已完成：`challenge-2e2c5820` 的 Skill 已可离线运行，示例自检 exit 0。
@@ -11,9 +15,9 @@
 2. `build_result.py` 装配出 3×7=21 条约束、16 条算术（7 条模型规格 + 9 条契约自动核对）、4 条风险、4 条确认项、6 条缺口、12 条版本差异。
 3. 参数域审计抓到 v1 的 42 ℃ 越界；预算核对抓到 v2 的 10500 > 6000；伦理状态判定 v1 未提交、v2 进行中、v3 已批准。
 4. 20 条引句 `exact` 回验、0 near、0 missing；另有 2 条 `not_stated` 约束的缺口说明记为 `declared_gap`（不是引句，不参与回验）。
-5. `selfcheck.py`：`{"passed": 228, "failed": 0, "warned": 1}`，exit 0；唯一 WARN 是示例标记。
+5. `selfcheck.py`：`{"passed": 229, "failed": 0, "warned": 0}`，exit 0；示例标记不再计 WARN。
 6. 三个方案结论拉开：v1 18.6 / v2 15.6 → `infeasible`；v3 83.2 → `conditional`。
-7. `resource_status[]` 把合同资源归到四态：R1 试剂盒「需采购」（货期 5 ≤ 截止 21，`time_ok=true`）、R2 酶标仪与 R3 耗材「已具备」；`resources_classified=true`。
+8. 参数域矛盾负例：`examples/example_malformed_case.json` 把 `incubation_temp_c` 改成 `min=999 > max=0`，运行后 `status=partial`、`domain_definitions_valid=false`、`domain_audit` 记 `malformed_domain`，`parameter_range` 降为 `not_stated` 并进风险/缺口；自检 215/0/2（WARN 为负例预期），摘要见 `examples/example_malformed_expected.json`。
 
 ## 自测命令与输出
 
@@ -27,7 +31,7 @@ python3 scripts/build_result.py --case examples/example_case.json \
 # status=success plans=3 arithmetic=16 evidence(exact/near/missing)=20/0/0 checks_fail=0
 
 python3 scripts/selfcheck.py --result /tmp/ex05/out/result.json
-# {"passed": 228, "failed": 0, "warned": 1}  exit 0
+# {"passed": 229, "failed": 0, "warned": 0}  exit 0
 ```
 
 ## 一键入口
@@ -62,5 +66,7 @@ python3 scripts/selfcheck.py --result /tmp/ex05/out/result.json
 ## 版本
 
 `1.0.0`（2026-12-04）。评分口径、七类权重、惩罚值如需调整，必须同步改 `references/scoring-rubric.md` 与 `scripts/feasibility.py`。
+
+
 
 

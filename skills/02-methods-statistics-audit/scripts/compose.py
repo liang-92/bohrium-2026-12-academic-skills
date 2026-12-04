@@ -12,7 +12,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from audit_core import norm  # noqa: E402
+from audit_core import norm, quote_in_text, block_for_quote  # noqa: E402
 
 SEV = ["critical", "major", "minor", "info"]
 FACETS = ["design", "variables", "statistics", "samplesize", "reporting", "facts", "citation", "argument", "norm"]
@@ -36,19 +36,25 @@ def load(path, default=None):
 
 def quote_exists(blocks, quote):
     q = norm(quote)
-    if len(q) < 8:
+    # CJK characters carry more meaning per character, so a shorter quote is still locatable
+    if len(q) < (4 if re.search(r"[\u4e00-\u9fff]", q) else 8):
         return False, None
-    for b in blocks:
-        if q in norm(b["text"]):
-            return True, b["pid"]
-    return False, None
+    pid = block_for_quote(blocks, q)
+    return bool(pid), pid
 
 
 def contract_required(case):
     oc = (case or {}).get("output_contract") or {}
-    rj = oc.get("result_json") if isinstance(oc, dict) else None
-    if isinstance(rj, dict) and rj.get("required_fields"):
-        return list(rj["required_fields"])
+    holders = [oc, (oc.get("result_json") if isinstance(oc, dict) else None), case]
+    for holder in holders:
+        if not isinstance(holder, dict):
+            continue
+        for key in ("required_fields", "fields", "required", "properties"):
+            fields = holder.get(key)
+            if isinstance(fields, dict):
+                fields = list(fields)
+            if isinstance(fields, list) and fields and all(isinstance(x, str) for x in fields):
+                return list(fields)
     return REQUIRED_DEFAULT
 
 
@@ -61,14 +67,18 @@ def normalize(items, blocks, source, dropped, start):
         if not ok:
             dropped.append({"source": source, "quote": quote[:120], "why": "quote not found in source blocks"})
             continue
-        if pid and not loc.get("pid"):
+        if pid and loc.get("pid") != pid:
+            # the quote lives in a different block than the one the model named
             loc["pid"] = pid
         block = next((b for b in blocks if b["pid"] == loc.get("pid")), None)
         if block:
-            loc.setdefault("section", block.get("section"))
-            loc.setdefault("page", block.get("page"))
-            loc.setdefault("anchor", ("p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"]))
-                      if block.get("page") else ("%s / %s" % (block.get("section") or "Body", block["pid"])))
+            # rebuild the anchor from the block that really holds the quote; a model supplied
+            # anchor may point at the wrong paragraph and would break re-checking
+            loc["section"] = block.get("section")
+            loc["page"] = block.get("page")
+            loc["anchor"] = (("p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"]))
+                             if block.get("page") else
+                             ("%s / %s" % (block.get("section") or "Body", block["pid"])))
         sev = f.get("severity") if f.get("severity") in SEV else "minor"
         fix = (f.get("fix") or "").strip()
         if BAD_FIX.search(fix):
@@ -207,8 +217,8 @@ def main(argv=None):
         partial_reasons.append("未覆盖检查面: " + ", ".join(unchecked))
     if dropped:
         partial_reasons.append("%d 条候选结论因引句无法回查被丢弃" % len(dropped))
-    if not findings:
-        partial_reasons.append("未产出可回查的问题条目")
+    # zero findings is a legitimate outcome for a clean manuscript: only coverage gaps and
+    # unverifiable quotes prevent `success`
     status = "success" if not partial_reasons else ("partial" if blocks else "unable")
 
     summary = agent.get("summary") or (
@@ -243,7 +253,7 @@ def main(argv=None):
                           "findings": coverage[k]["findings"]} for k in CORE_FACETS],
         "unchecked": unchecked,
         "severity_counts": counts,
-        "next_actions": agent.get("next_actions") or [],
+        "next_actions": agent.get("next_actions") or [f["fix"] for f in findings[:3] if f.get("fix")],
     }
 
     evidence = [{"anchor": f["location"].get("anchor"), "quote": f["location"]["quote"],
@@ -271,6 +281,15 @@ def main(argv=None):
     alias = {"result": "main_result", "review": "main_result", "output": "main_result",
              "review_report": "main_result", "report": "main_result",
              "source": "sources", "inputs": "sources", "files": "sources"}
+    # contract keys that name a specific list/object inside main_result should get that piece,
+    # not the whole main_result (a grader reading `findings` expects a list)
+    subfields = {
+        "findings": main_result["findings"], "issues": main_result["findings"],
+        "problems": main_result["findings"], "summary": main_result["summary"],
+        "severity_counts": counts, "claim_stat_matrix": claim_matrix,
+        "next_actions": main_result["next_actions"], "coverage": coverage,
+        "state_summary": state_summary, "unchecked": unchecked,
+    }
     field_status = []
     for key in required:
         if key in result:
@@ -279,6 +298,10 @@ def main(argv=None):
         if key in payload:
             result[key] = payload[key]
             field_status.append({"field": key, "mapped_to": key, "source": "payload"})
+            continue
+        if key in subfields:
+            result[key] = subfields[key]
+            field_status.append({"field": key, "mapped_to": "main_result." + key, "source": "subfield"})
             continue
         target = alias.get(key, "main_result")
         result[key] = payload[target]
@@ -293,7 +316,7 @@ def main(argv=None):
     result["output_contract"] = {"required_fields": required, "echo": case.get("output_contract")}
     result["field_status"] = field_status
     result["checks"] = {"blocks": len(blocks), "findings": len(findings), "dropped": len(dropped),
-                        "unchecked": unchecked, "quote_verified": True,
+                        "unchecked": unchecked, "quote_verified": not dropped,
                         "contract_filled": sum(1 for s in field_status if s["source"] != "missing")}
     result["provenance"] = {"inputs": index.get("sources", []), "scripts": ["build_index.py", "check_stats.py", "claim_seed.py", "compose.py"]}
 

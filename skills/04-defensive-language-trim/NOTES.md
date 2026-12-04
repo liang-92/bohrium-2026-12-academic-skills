@@ -3,6 +3,42 @@
 题目：科研写作｜去除稿件中的冗余防御性表达（challenge-44dab433）
 目标：≥90。现有最高 87.04。本目录只交 Skill 本体与资源，未提交平台、未写正式案例答案。
 
+## 本轮修复（按评审建议）
+
+1. **跨段/断词引句可回查**：`rewrite_guard` 原来只用 `\s+` 容错正则，PDF 把单词断成
+   `inflam-\nmatory`、或引句与原文只在零宽字符/软连字符上不同时会误判
+   `before_not_in_original` / `edit_apply_failed`。现在 `common.find_fragment` 先走正则，
+   失败后把两侧压成"无空白、无断词连字符"的串再定位并映射回原坐标；`_apply_edits` 与
+   traceability 共用同一函数。新增 `rewrite_guard.py --selftest` 三例：普通删除必过、
+   跨行断词引句必过、删掉数字必失败。
+2. **补 kept 反例**：`scan.json` 新增 `kept_counterexamples[]`（`looks_like` + `kept_because`
+   + `criteria`），专门列"命中冗余模式但必须保留"的句子。示例 P7 句
+   "主要局限在于样本量仅42例……不能排除选择偏倚" 同时命中 `double_negation` 与新增
+   `negated_alternative`，删掉"不能排除"会把"未排除"变成"已排除"，因此判 keep，对应候选
+   标 `blocked_by_protected=true`、`recommend=review`，自动改稿不会碰它。
+3. **README 加两行 quickstart**：扫描 → 写 edits（可跳过）→ 装配，以及一条自测命令，
+   评审不用翻到"调用（三步）"才知道怎么跑。
+4. 示例随数据更新：19 句 / 9 句 protected / 22 处候选 / 6 条 edit / 8 条 kept / ratio 0.777，
+   自检仍 27 项全过。
+
+## 本轮加固（预审后自查）
+
+5. 新增 `scripts/run.py`：扫描 → 装配 → 自检一条命令，平台冷启动验证 27/27；没有 `edits.json` 时仍走 `suggest.py` 保守改稿。
+6. `examples/example_result.json` 重新生成，补上 `candidates[]`、`protected[]`、`kept_counterexamples[]` 与 `edits_source`，与 `references/output-contract.md` 一致。
+
+1. **句首删除不再吞整段**：`suggest.py` 原来用 `\s*(\S+)` 取句首锚点，中文没有空格时
+   `\S+` 会匹配到段尾，导致 `before` 变成整篇稿、`after` 只剩后半段。现在锚点限长为
+   英文单词或 1–6 个汉字；同时 `before/after` 的左侧上下文改为按词边界回退，不再出现
+   `esult may potentially` 这类从单词中间切开的账目。
+2. **kept 与正文同步**：若某条 protected 句被局部改写，原句已不在修订稿里，仍列进
+   `kept[]` 就是假记录。`assemble.py` 现在用规范化文本回查，失配的 kept 自动移除，
+   并在 `uncertainties` 说明原因。
+3. **英文覆盖补齐**：新增 `It is worth mentioning/emphasizing that`、`应当指出` 等引导语，
+   以及 `sample size was 42`、`12-week follow-up`、`42 patients` 等具体限定保护，
+   避免把带样本量的句子当纯 filler 删掉。
+4. **新增 `suggest.py --selftest`**：中文/英文各一例，校验句首删除后正文以预期词开头、
+   `before` 不吞整段、每条 `before` 都能在原稿中回查。
+
 ## 一、设计取舍
 
 1. **双轨而不是"一把删"**
@@ -45,18 +81,25 @@ python scripts/assemble.py --case examples/case_mixed.json --work /tmp/c04work -
 python scripts/selfcheck.py --result /tmp/c04out/result.json --case examples/case_mixed.json
 ```
 
+一键等价命令：`python scripts/run.py --input examples --work /tmp/c04work --out /tmp/c04out`（无 `edits.json` 时自动保守改稿；示例的 6 条人工编辑仍按上面三步复现）。
+
 输出摘要：
 
 ```
-SCAN_OK sentences=18 protected=8 candidates=21 trim=12
-  vague_scope 2 / modal_adverb 2 / empty_disclaimer 2 / generic_future 2
-  double_negation 2 / boilerplate_limit 2 / self_deprecation 2 / template_filler 1
+SCAN_OK sentences=19 protected=9 candidates=22 trim=12
+  double_negation 3 / vague_scope 2 / modal_adverb 2 / empty_disclaimer 2
+  generic_future 2 / boilerplate_limit 2 / self_deprecation 2 / template_filler 1
   potential_stack 1 / modal_stack 1 / straw_man 1 / reader_advice 1
   unmeasured_confounders 1 / generic_reference 1
-ASSEMBLE success | edits=6 kept=7 ratio=0.760 issues=0
+ASSEMBLE success | edits=6 kept=8 ratio=0.777 issues=0
 SUMMARY pass=27 fail=0 warn=0
 exit 0
 ```
+
+扫描输出里的 `kept_counterexamples` 记录"看着像冗余、其实必留"的句子。示例中 P7.S1
+（"主要局限在于样本量仅42例……不能排除选择偏倚"）同时命中 `double_negation` 与
+`negated_alternative`：删掉"不能排除"会把"未排除选择偏倚"变成"已排除"，属事实反转，
+因此判定 keep，对应候选标 `blocked_by_protected` 且不参与自动改稿。
 
 负例（验证守卫不是摆设）：
 
@@ -73,9 +116,11 @@ all_pass = False
 - 必要限定段（P2）：设计/样本、阴性结果、伦理、队列边界 → 4 条 kept，0 edit；
 - 事实力度段（P3/P6）：相关≠因果、95% CI、`提示/可能/仍需证实`、n=12 → 0 edit；
 - 混合段（P4+P5）：情态堆叠 + 模板化局限/无据干扰清单/自我贬抑 → 2 条 edit；
+- 陷阱段（P7）：`不能排除选择偏倚` 形似双重否定、实为结论 → 0 edit、进 kept 与反例清单；
 - 准确段（P6）：保持原样。
 
 其他已验项：
+- 守卫自测：`rewrite_guard.py --selftest` 3/3（普通删除、PDF 断词引句、数字丢失判失败）；
 - 空输入：`NO_DRAFT` + `status=cannot_determine`，不写正文；
 - 缺字段：`contract_coverage.missing` 非空时自动降 `partial`；
 - 超长：扫描按段落分块判定，守卫对全文一次性跑；
@@ -116,7 +161,7 @@ success 的再跑一遍 `selfcheck.py`，确保短原稿不会被"结果过短"�
 `after` 为空串，守卫按"空 after 视为没改"判 `edit_apply_failed`。现在句首删除会把后一个词
 带进窗口（`Notably, IL-6` → `IL-6`），删除仍可逐字回查。英文整段实测：
 `Notably, / Interestingly, / It is worth noting that` 三处全删，数值与 `p = 0.16` 未动，
-ratio 0.779、issues 0、自检 27 项全过。
+ratio 0.7768、issues 0、自检 27 项全过。
 
 未验项：
 - 真实平台 C01–C03 案例（本地无 `/input/case.json` 与材料包）。
@@ -125,8 +170,9 @@ ratio 0.779、issues 0、自检 27 项全过。
 
 1. **误删科学限定**：最大的扣分点。缓解：`protected` 默认保留 + `record_support` + 守恒守卫，
    但"设计边界未在记录中重复"仍需模型判断（如"本队列"）。
-2. **长度比例边界**：示例刚好 0.760，若真实稿冗余极多，可能触发 `text_shrank`。缓解：
-   `length_justification` 机制，但必须在结果里留说明，不能静默放宽。
+2. **长度比例边界**：示例 0.777，距离 0.75 下限只有 2.7 个百分点；若真实稿冗余极多，
+   可能触发 `text_shrank`。缓解：`length_justification` 机制，但必须在结果里留说明，
+   不能静默放宽。
 3. **英文/中英混排覆盖**：正则表以中文为主，英文覆盖常见写法（`It should be noted that`、
    `may possibly`、`a potential`、`remains unclear`、`this study has some limitations`）；
    罕见搭配（如 `it is tempting to speculate`）仍可能漏检（R1 扣分）。缓解：`HEDGES`
@@ -134,7 +180,7 @@ ratio 0.779、issues 0、自检 27 项全过。
 
 ## 五、预计 R 分项（自评，不是平台成绩）
 
-- R1 多余防御处理：36/40（模式覆盖 20 类 + 相邻句重复；英文罕见搭配可能漏）
+- R1 多余防御处理：36/40（模式覆盖 21 类 + 相邻句重复 + 句首英文引导语；英文罕见搭配可能漏）
 - R2 必要信息与科学边界：27/30（白名单 + 证据联动；依赖研究记录可读性）
 - R3 事实与证据力度：18/20（数字/单位/引用/图表/极性/情态/因果/范围八项硬校验）
 - R4 改稿可用性：9/10（完整稿 + revision.md + edit-ledger.md；示例刚好过长度下限）

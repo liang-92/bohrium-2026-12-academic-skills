@@ -1,14 +1,14 @@
 {
   "status": "success",
   "status_reason": "目标 6 条，已产出 19 条可回查术语（均带逐字引句）",
-  "case_id": "c02",
+  "case_id": "C02",
   "case_type": "c02_build",
   "domain": "多孔材料的气体吸附与孔结构表征",
-  "scope": "",
+  "scope": "微孔与介孔碳材料、沸石、金属有机框架的氮吸附表征术语",
   "summary": "目标 6 条，已产出 19 条可回查术语（均带逐字引句）",
   "quantity_target": 6,
   "library_note": "",
-  "provenance_note": "",
+  "provenance_note": "来源 4 条；读取范围：source-card 摘录。",
   "topics": [
     {
       "topic": "吸附等温线与等温线类型",
@@ -75,7 +75,7 @@
       "domain": "多孔材料的气体吸附与孔结构表征",
       "definition": "微孔贡献的孔容。",
       "definition_basis": "lexicon_prior",
-      "boundary": "微孔指孔宽不大于 2 nm。",
+      "boundary": "只统计孔宽不大于 2 nm 的孔；与总孔容、介孔孔容分开报告，并注明 t-图法或其它方法。",
       "variants": [
         "微孔体积"
       ],
@@ -287,7 +287,7 @@
       "domain": "多孔材料的气体吸附与孔结构表征",
       "definition": "介孔贡献的孔容。",
       "definition_basis": "lexicon_prior",
-      "boundary": "介孔指孔宽 2–50 nm。",
+      "boundary": "只统计孔宽 2–50 nm 的孔；与微孔孔容、总孔容分开报告，并注明 BJH/DFT 等模型。",
       "variants": [
         "中孔孔容"
       ],
@@ -987,27 +987,27 @@
   "uncertainty": [],
   "change_log": [
     {
-      "at": "2026-12-04T20:07:59+08:00",
+      "at": "2026-12-04T20:26:42+08:00",
       "action": "locate_case",
-      "detail": "case_id=c02, type=c02_build"
+      "detail": "case_id=C02, type=c02_build"
     },
     {
-      "at": "2026-12-04T20:07:59+08:00",
+      "at": "2026-12-04T20:26:42+08:00",
       "action": "index_corpus",
       "detail": "6 blocks from 4 files"
     },
     {
-      "at": "2026-12-04T20:07:59+08:00",
+      "at": "2026-12-04T20:26:42+08:00",
       "action": "load_lexicon",
       "detail": "68 entries"
     },
     {
-      "at": "2026-12-04T20:07:59+08:00",
+      "at": "2026-12-04T20:26:42+08:00",
       "action": "build_terms",
       "detail": "terms=19, candidates=0"
     },
     {
-      "at": "2026-12-04T20:07:59+08:00",
+      "at": "2026-12-04T20:26:42+08:00",
       "action": "write_outputs",
       "detail": "result.json, terms.json, terms.csv, pending.json, sources.json, evidence.json, changes.json, run-log.json, summary.md, style_rules.md"
     }
@@ -1015,7 +1015,7 @@
   "run": {
     "input_dir": "c02",
     "output_dir": ".",
-    "started_at": "2026-12-04T20:07:59+08:00",
+    "started_at": "2026-12-04T20:26:42+08:00",
     "seconds": 0.05,
     "blocks": 6,
     "lexicon_entries": 68,

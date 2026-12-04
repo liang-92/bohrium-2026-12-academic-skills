@@ -13,7 +13,7 @@
 | `figure_table_refs` | `Fig./Figure/Table/图/表/式(Eq.)` 指向数量与编号一致 | 删图注指向、改编号 |
 | `negation_modal` | ①否定极性不得翻转（`not significant`→`significant` 等）；②否定词删除必须逐条记账；③情态等级不得升降 | 删"未"、删"不能"、`可能`→`表明`、`表明`→`证明` |
 | `causal_scope` | ①因果词不得增加；②相关→因果禁止；③`in this cohort/在本队列/in vitro/在本条件下` 不得删除 | `associated with`→`causes`、删"本队列" |
-| `edits_traceable` | `before` 是原文子串（空白容错）、`after` 非空、kind 合法、无重叠、有 reason | 自造句、after 空、两条 edit 改同一处 |
+| `edits_traceable` | `before` 是原文子串（空白容错 + PDF 断词容错）、`after` 非空、kind 合法、无重叠、有 reason | 自造句、after 空、两条 edit 改同一处 |
 | `length` | 0.75 ≤ 改后/原文 ≤ 1.05（有 `length_justification` 时下限 0.65） | 整段重写、删太多、加解释性文字 |
 | `edit_apply_failed` | 按 edits 顺序应用必须成功 | before 找不到 |
 

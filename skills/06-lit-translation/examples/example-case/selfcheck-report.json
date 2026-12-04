@@ -15,11 +15,11 @@
     },
     "translation_list": {
       "pass": true,
-      "detail": "21 entries"
+      "detail": "22 entries"
     },
     "segment_alignment": {
       "pass": true,
-      "detail": "segments=21 translation=21"
+      "detail": "segments=22 translation=22"
     },
     "coverage_consistent": {
       "pass": true,
@@ -75,7 +75,7 @@
     },
     "conservation_ledger": {
       "pass": true,
-      "detail": "21 records for 21 segments"
+      "detail": "22 records for 22 segments"
     },
     "style_lint": {
       "pass": true,
@@ -85,9 +85,9 @@
   "errors": [],
   "warnings": [],
   "stats": {
-    "segments": 21,
-    "translation": 21,
-    "translated": 20,
+    "segments": 22,
+    "translation": 22,
+    "translated": 21,
     "glossary": 21,
     "untranslated": 1,
     "term_conflicts": 1,
@@ -107,8 +107,8 @@
       "translated": 4
     },
     "equations": {
-      "expected": 0,
-      "translated": 0
+      "expected": 1,
+      "translated": 1
     },
     "references": {
       "expected": 2,

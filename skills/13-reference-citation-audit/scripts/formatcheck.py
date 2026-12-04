@@ -293,18 +293,33 @@ def format_entry(entry, target_style="gb7714", number=None):
                 tail += "."
             if doi:
                 tail += " https://doi.org/%s" % doi
+            elif f.get("url"):
+                tail += " %s" % f["url"].strip()
             return (head + tail).strip()
         if etype == "book":
             pub = f.get("publisher", "").strip(" .")
             return ("%s %s." % (head, pub)).strip() if pub else head
+        if etype == "report":
+            pub = (f.get("publisher") or f.get("institution") or "").strip(" .")
+            return ("%s %s." % (head, pub)).strip() if pub else head
         if etype == "thesis":
-            degree = f.get("degree") or "Dissertation"
+            degree = f.get("degree") or "Doctoral dissertation"
             inst = f.get("institution", "")
-            bracket = "[%s, %s]" % (degree, inst) if inst else "[%s]" % degree
-            return ("%s %s." % (head, bracket)).strip()
+            detail = "(%s, %s)" % (degree, inst) if inst else "(%s)" % degree
+            base = ("%s (%s). %s" % (au, year_display, title.rstrip(" ."))).strip()
+            return ("%s %s." % (base, detail)).strip()
         if etype in ("conference", "chapter"):
             container = re.sub(r"^In\s+", "", f.get("container", ""), flags=re.I).strip()
             editors = f.get("editors", "").strip(" .")
+            if not container:
+                tail = ""
+                if f.get("publisher"):
+                    tail = " %s." % f["publisher"].rstrip(".")
+                if doi:
+                    tail += " https://doi.org/%s" % doi
+                elif f.get("url"):
+                    tail += " %s" % f["url"].strip()
+                return (head + tail).strip()
             if etype == "chapter" and editors:
                 tail = " In %s (Ed.), %s" % (editors, container)
             else:
@@ -314,6 +329,10 @@ def format_entry(entry, target_style="gb7714", number=None):
             tail = tail.rstrip(".") + "."
             if f.get("publisher"):
                 tail += " %s" % f["publisher"].rstrip(".") + "."
+            if doi:
+                tail += " https://doi.org/%s" % doi
+            elif f.get("url"):
+                tail += " %s" % f["url"].strip()
             return (head + tail).strip()
         if etype in ("web", "preprint"):
             parts = [head]
@@ -332,7 +351,12 @@ def format_entry(entry, target_style="gb7714", number=None):
     marker = refparse.TYPE_MARKER.get(etype, "[Z]")
     head = "%s%s%s%s" % (prefix, (au + ". ") if au else "", title, marker)
     if etype == "journal":
-        s = "%s. %s%s" % (head, (f.get("container", "") + ", ") if f.get("container") else "", year)
+        container = f.get("container", "").strip()
+        if container and year:
+            pub = "%s, %s" % (container, year)
+        else:
+            pub = container or year
+        s = "%s. %s" % (head, pub) if pub else head + "."
         if f.get("volume"):
             s += ", %s" % f["volume"]
         if f.get("issue"):
@@ -344,23 +368,45 @@ def format_entry(entry, target_style="gb7714", number=None):
             s += " " + _doi_tail_gb(doi)
         return s
     if etype == "book":
-        place = (f.get("place") + ": ") if f.get("place") else ""
-        publisher = (f.get("publisher", "") + ", ") if f.get("publisher") else ""
-        s = "%s. %s%s%s" % (head, place, publisher, year)
+        place = f.get("place", "").strip(" .")
+        publisher = f.get("publisher", "").strip(" .")
+        if place and publisher:
+            pub_part = "%s: %s" % (place, publisher)
+        else:
+            pub_part = publisher or place
+        if pub_part and year:
+            pub_part += ", %s" % year
+        elif year:
+            pub_part = year
+        s = "%s. %s" % (head, pub_part) if pub_part else head + "."
         if pages:
-            s += ": %s" % pages
+            s += (": %s" % pages) if pub_part else (" %s" % pages)
         return s.rstrip(" ,") + "."
     if etype == "thesis":
-        place = (f.get("place") + ": ") if f.get("place") else ""
-        institution = (f.get("institution", "") + ", ") if f.get("institution") else ""
-        return "%s. %s%s%s." % (head, place, institution, year)
+        place = f.get("place", "").strip(" .")
+        institution = f.get("institution", "").strip(" .")
+        if place or institution:
+            geo = ((place + ": ") if place and institution else place) + institution
+            base = "%s. %s" % (head, geo)
+            if year:
+                base += (", %s" % year) if institution else (" %s" % year)
+        else:
+            base = head + "."
+            if year:
+                base += " %s" % year
+        return base.rstrip(" ,") + "."
     if etype == "conference":
         place = (f.get("place") + ": ") if f.get("place") else ""
         publisher = (f.get("publisher", "") + ", ") if f.get("publisher") else ""
-        s = "%s//%s. %s%s%s" % (head, f.get("container", "").strip(), place, publisher, year)
+        container = f.get("container", "").strip()
+        s = (head + "//" + container) if container else head
+        s += ". %s%s%s" % (place, publisher, year)
         if pages:
             s += ": %s" % pages
-        return s.rstrip(" ,") + "."
+        s = s.rstrip(" ,")
+        if doi:
+            s += ". DOI: %s" % doi
+        return s if s.endswith(".") else s + "."
     if etype in ("web", "preprint"):
         acc = f.get("accessed", "")
         date = "(%s)" % year if year else ""
@@ -368,18 +414,35 @@ def format_entry(entry, target_style="gb7714", number=None):
         link = f.get("url", "")
         if not link and doi:
             link = "https://doi.org/%s" % doi
-        tail = ". %s" % link if link else ""
-        text = "%s. %s%s%s" % (head, date, acc_part, tail)
+        text = head + "."
+        if date:
+            text += " " + date
+            if not acc_part:
+                text += "."
+        if acc_part:
+            text += (acc_part if date else " " + acc_part)
+        if link:
+            text += ("." if not text.endswith(".") else "") + " " + link
         return text if text.endswith(".") else text + "."
     if etype == "report":
-        return "%s. %s, %s." % (head, f.get("institution", ""), year)
+        inst = (f.get("institution") or f.get("publisher") or "").strip(" .")
+        if inst and year:
+            return "%s. %s, %s." % (head, inst, year)
+        if inst:
+            return "%s. %s." % (head, inst)
+        return "%s. %s." % (head, year) if year else head + "."
     if etype == "chapter":
         place = (f.get("place") + ": ") if f.get("place") else ""
         publisher = (f.get("publisher", "") + ", ") if f.get("publisher") else ""
-        s = "%s//%s. %s%s%s" % (head, f.get("container", ""), place, publisher, year)
+        container = f.get("container", "").strip()
+        s = (head + "//" + container) if container else head
+        s += ". %s%s%s" % (place, publisher, year)
         if pages:
             s += ": %s" % pages
-        return s.rstrip(" ,") + "."
+        s = s.rstrip(" ,")
+        if doi:
+            s += ". DOI: %s" % doi
+        return s if s.endswith(".") else s + "."
     return head + "."
 
 

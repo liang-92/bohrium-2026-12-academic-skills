@@ -117,6 +117,20 @@
     },
     {
       "seg_id": "S0009",
+      "type": "equation",
+      "section": "3. Results",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "k = A exp(-Ea/(RT)) (2)",
+      "char_count": 23,
+      "merged_from": [],
+      "flags": [],
+      "seq": 9
+    },
+    {
+      "seg_id": "S0010",
       "type": "table_caption",
       "section": "3. Results",
       "page": 1,
@@ -127,10 +141,10 @@
       "char_count": 42,
       "merged_from": [],
       "flags": [],
-      "seq": 9
+      "seq": 10
     },
     {
-      "seg_id": "S0010",
+      "seg_id": "S0011",
       "type": "table_header",
       "section": "3. Results",
       "page": 1,
@@ -139,20 +153,6 @@
       ],
       "text": "| Sample | BET area (m2 g-1) | Coke (wt%) |",
       "char_count": 43,
-      "merged_from": [],
-      "flags": [],
-      "seq": 10
-    },
-    {
-      "seg_id": "S0011",
-      "type": "table_row",
-      "section": "3. Results",
-      "page": 1,
-      "pages": [
-        1
-      ],
-      "text": "| Fresh | 312 | 0.0 |",
-      "char_count": 21,
       "merged_from": [],
       "flags": [],
       "seq": 11
@@ -165,7 +165,7 @@
       "pages": [
         1
       ],
-      "text": "| Spent | 187 | 4.8 |",
+      "text": "| Fresh | 312 | 0.0 |",
       "char_count": 21,
       "merged_from": [],
       "flags": [],
@@ -173,6 +173,20 @@
     },
     {
       "seg_id": "S0013",
+      "type": "table_row",
+      "section": "3. Results",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "| Spent | 187 | 4.8 |",
+      "char_count": 21,
+      "merged_from": [],
+      "flags": [],
+      "seq": 13
+    },
+    {
+      "seg_id": "S0014",
       "type": "figure_caption",
       "section": "3. Results",
       "page": 1,
@@ -183,10 +197,10 @@
       "char_count": 78,
       "merged_from": [],
       "flags": [],
-      "seq": 13
+      "seq": 14
     },
     {
-      "seg_id": "S0014",
+      "seg_id": "S0015",
       "type": "heading",
       "section": "4. Discussion",
       "page": 1,
@@ -197,10 +211,10 @@
       "char_count": 13,
       "merged_from": [],
       "flags": [],
-      "seq": 14
+      "seq": 15
     },
     {
-      "seg_id": "S0015",
+      "seg_id": "S0016",
       "type": "body",
       "section": "4. Discussion",
       "page": 1,
@@ -211,10 +225,10 @@
       "char_count": 141,
       "merged_from": [],
       "flags": [],
-      "seq": 15
+      "seq": 16
     },
     {
-      "seg_id": "S0016",
+      "seg_id": "S0017",
       "type": "heading",
       "section": "5. Conclusion",
       "page": 1,
@@ -225,10 +239,10 @@
       "char_count": 13,
       "merged_from": [],
       "flags": [],
-      "seq": 16
+      "seq": 17
     },
     {
-      "seg_id": "S0017",
+      "seg_id": "S0018",
       "type": "body",
       "section": "5. Conclusion",
       "page": 1,
@@ -239,10 +253,10 @@
       "char_count": 84,
       "merged_from": [],
       "flags": [],
-      "seq": 17
+      "seq": 18
     },
     {
-      "seg_id": "S0018",
+      "seg_id": "S0019",
       "type": "heading",
       "section": "References",
       "page": 1,
@@ -251,20 +265,6 @@
       ],
       "text": "References",
       "char_count": 10,
-      "merged_from": [],
-      "flags": [],
-      "seq": 18
-    },
-    {
-      "seg_id": "S0019",
-      "type": "reference",
-      "section": "References",
-      "page": 1,
-      "pages": [
-        1
-      ],
-      "text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
-      "char_count": 100,
       "merged_from": [],
       "flags": [],
       "seq": 19
@@ -277,14 +277,28 @@
       "pages": [
         1
       ],
-      "text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
-      "char_count": 107,
+      "text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "char_count": 100,
       "merged_from": [],
       "flags": [],
       "seq": 20
     },
     {
       "seg_id": "S0021",
+      "type": "reference",
+      "section": "References",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+      "char_count": 107,
+      "merged_from": [],
+      "flags": [],
+      "seq": 21
+    },
+    {
+      "seg_id": "S0022",
       "type": "body",
       "section": "References",
       "page": 2,
@@ -297,13 +311,14 @@
       "flags": [
         "no_text_layer"
       ],
-      "seq": 21
+      "seq": 22
     }
   ],
   "counts": {
     "title": 1,
     "body": 7,
     "heading": 6,
+    "equation": 1,
     "table_caption": 1,
     "table_header": 1,
     "table_row": 2,

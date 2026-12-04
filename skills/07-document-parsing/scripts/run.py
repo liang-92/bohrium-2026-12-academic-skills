@@ -877,7 +877,7 @@ def build_result(case, case_path, pdf_path, parsed, opts):
                 "elapsed_s": opts.get("elapsed"), "events": run_events,
                 "pages_requested": opts.get("pages"), "ocr": opts.get("ocr_mode")},
         "change_log": run_events,
-        "provenance": {"inputs": [case_path, pdf_path] if case_path or pdf_path else [],
+        "provenance": {"inputs": [p for p in (case_path, pdf_path) if p],
                        "scripts": ["scripts/run.py", "scripts/pk_text.py",
                                    "scripts/pk_table.py", "scripts/pk_sem.py"]},
     }
@@ -886,6 +886,18 @@ def build_result(case, case_path, pdf_path, parsed, opts):
     for b in blocks_all:
         b.pop("_spans", None)
     result["checks"] = checks
+    # provenance 只写相对输入根的路径：换机器复跑时不得出现本机绝对路径
+    root_dir = os.path.dirname(os.path.abspath(case_path)) if case_path else (
+        os.path.dirname(os.path.abspath(pdf_path)) if pdf_path else os.getcwd())
+    rel_inputs = []
+    for p in result["provenance"]["inputs"]:
+        try:
+            rel_inputs.append(os.path.relpath(os.path.abspath(p), root_dir).replace("\\", "/"))
+        except ValueError:
+            rel_inputs.append(os.path.basename(p))
+    result["provenance"]["inputs"] = rel_inputs
+    if str(result.get("case_id") or "").upper().startswith("EXAMPLE"):
+        result["EXAMPLE"] = True
     return result
 
 

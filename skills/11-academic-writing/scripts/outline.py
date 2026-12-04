@@ -87,6 +87,15 @@ def detect_sections(task_text):
                 "conclusion", "references"]
     if "references" not in found:
         found.append("references")
+    # 任务只说“写一篇论文/文章/报告”，除参考文献外没点名任何章节：
+    # 按默认 IMRaD 给骨架；否则会出现“required_sections 只有 references”，
+    # 模型没有正文骨架可写。纯“统一参考文献格式”不会命中写论文的动词。
+    content = [s for s in found if s != "references"]
+    if not content and re.search(
+            r"(?:写|撰写|起草|生成|完成|组织)[^。；\n]{0,16}"
+            r"(?:论文|文章|正文|初稿|稿件|报告|paper|manuscript|article)", task_text, re.I):
+        found = ["abstract", "introduction", "methods", "results", "discussion",
+                 "conclusion", "references"]
     order = ["abstract", "introduction", "methods", "results", "discussion",
              "conclusion", "references"]
     return [s for s in order if s in found]

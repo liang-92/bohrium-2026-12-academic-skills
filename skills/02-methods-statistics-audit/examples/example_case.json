@@ -1,14 +1,29 @@
 {
-  "case_id": "EXAMPLE-NOT-A-REAL-CASE",
-  "note": "最小示例，仅用于演示输出形状；不是正式评测案例，也不得当作真实稿件。",
-  "topic": "研究方法与统计审查",
-  "output_contract": {
-    "result_json": {
-      "required_fields": ["case_id", "status", "main_result", "evidence", "uncertainty", "change_log"],
-      "status_enum": ["success", "partial", "unable"],
-      "evidence_item": {"anchor": "页码/章节/段落/表号/公式编号", "quote": "原文逐字片段", "note": "判定依据"}
-    }
-  },
-  "manuscript": "Abstract\n\nWe surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension. Mean systolic blood pressure was 138.4 ± 15.2 mmHg in the short-sleep group, 131.7 ± 14.8 mmHg in the normal-sleep group, and 129.9 ± 13.9 mmHg in the long-sleep group. The difference across the three groups was significant (p = 0.03).\n\nMethods\n\nThis cross-sectional survey enrolled consecutive attendees over six weeks. Sleep duration was self-reported. Blood pressure was measured once by a trained nurse. Three groups were compared with independent-samples t tests. No adjustment for covariates was performed.\n\nResults\n\nA total of 98 participants had complete data. Short sleepers had a higher systolic pressure than normal sleepers (difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04). The proportion with hypertension was 48.3% (n = 50). Sleep duration remained a significant predictor in a logistic regression model (OR 1.42, p = 0.01).\n\nDiscussion\n\nShort sleep duration causes hypertension and should be targeted by public health programmes. Because the sample was recruited from one clinic, the findings may not generalize.",
-  "materials": []
+ "case_id": "EXAMPLE-NOT-A-REAL-CASE",
+ "note": "最小示例，仅用于演示输出形状；不是正式评测案例，也不得当作真实稿件。",
+ "topic": "研究方法与统计审查",
+ "output_contract": {
+  "result_json": {
+   "required_fields": [
+    "case_id",
+    "status",
+    "main_result",
+    "evidence",
+    "uncertainty",
+    "change_log"
+   ],
+   "status_enum": [
+    "success",
+    "partial",
+    "unable"
+   ],
+   "evidence_item": {
+    "anchor": "页码/章节/段落/表号/公式编号",
+    "quote": "原文逐字片段",
+    "note": "判定依据"
+   }
+  }
+ },
+ "manuscript": "Abstract\n\nWe surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension. Mean systolic blood pressure was 138.4 ± 15.2 mmHg in the short-sleep group, 131.7 ± 14.8 mmHg in the normal-sleep group, and 129.9 ± 13.9 mmHg in the long-sleep group. The difference across the three groups was significant (p = 0.03).\n\nMethods\n\nThis cross-sectional survey enrolled consecutive attendees over six weeks. Sleep duration was self-reported. Blood pressure was measured once by a trained nurse. Three groups were compared with independent-samples t tests. No adjustment for covariates was performed.\n\nResults\n\nA total of 98 participants were analysed. Short sleepers had a higher systolic pressure than normal sleepers (difference 6.7 mmHg, 95% CI -0.4 to 13.8, p = 0.04). The proportion with hypertension was 48.3% (n = 50). Sleep duration remained a significant predictor in a logistic regression model (OR 1.42, p = 0.01).\n\nDiscussion\n\nShort sleep duration causes hypertension and should be targeted by public health programmes. Because the sample was recruited from one clinic, the findings may not generalize.",
+ "materials": []
 }

@@ -131,12 +131,7 @@
     "fix": "摘要首句改为「In this uncontrolled pilot (n=8), X was associated with a reduction in symptom score」；删去 all patients 与 prove。",
     "confidence": 0.95,
     "source": "agent",
-    "related_locations": [
-     {
-      "pid": "P0005",
-      "quote": "Because the study was small, results should be interpreted with caution."
-     }
-    ],
+    "related_locations": [],
     "face": "argument"
    },
    {
@@ -148,7 +143,7 @@
      "pid": "P0001",
      "section": "Abstract",
      "page": null,
-     "anchor": "pNone / Abstract / P0001",
+     "anchor": "Abstract / P0001",
      "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04)."
     },
     "finding": "摘要中的数值在结果/讨论中找不到对应：0.04, 57%。",
@@ -208,7 +203,7 @@
      "pid": "P0005",
      "section": "4 Discussion",
      "page": null,
-     "anchor": "pNone / 4 Discussion / P0005",
+     "anchor": "4 Discussion / P0005",
      "quote": "The reduction in symptom score demonstrates a disease-modifying effect."
     },
     "finding": "观察性/单中心设计却使用「demonstrates」这类强断言，结论强度超出设计。",
@@ -228,7 +223,7 @@
      "pid": "P0005",
      "section": "4 Discussion",
      "page": null,
-     "anchor": "pNone / 4 Discussion / P0005",
+     "anchor": "4 Discussion / P0005",
      "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment [7]."
     },
     "finding": "正文引用编号 [7] 超出参考文献列表（列表最大 [4]），存在悬空引用。",
@@ -245,10 +240,10 @@
     "type": "error",
     "severity": "major",
     "location": {
-     "pid": "P0006",
-     "section": "References",
+     "pid": "P0005",
+     "section": "4 Discussion",
      "page": null,
-     "anchor": "References / P0006",
+     "anchor": "4 Discussion / P0005",
      "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment"
     },
     "finding": "从「单组症状评分下降」直接跳到「优于标准治疗并应替代一线」，中间缺少与标准治疗的比较数据，是充分性误判。",
@@ -268,7 +263,7 @@
      "pid": "P0001",
      "section": "Abstract",
      "page": null,
-     "anchor": "pNone / Abstract / P0001",
+     "anchor": "Abstract / P0001",
      "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04)."
     },
     "finding": "统计报告不完整：未给效应量、未给置信区间。",
@@ -445,7 +440,7 @@
    "note": "F001｜claim_overreach｜8 人、无对照、4 周的开放标签试验，摘要却用 prove 与 in all patients，结论远超设计与样本所能支"
   },
   {
-   "anchor": "pNone / Abstract / P0001",
+   "anchor": "Abstract / P0001",
    "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04).",
    "note": "F002｜fact_error｜摘要中的数值在结果/讨论中找不到对应：0.04, 57%。"
   },
@@ -460,22 +455,22 @@
    "note": "F004｜reasoning_gap｜症状评分下降没有对照与自然史参照，无法排除回归均值、安慰剂效应与同期治疗，不能归因于 X。"
   },
   {
-   "anchor": "pNone / 4 Discussion / P0005",
+   "anchor": "4 Discussion / P0005",
    "quote": "The reduction in symptom score demonstrates a disease-modifying effect.",
    "note": "F005｜claim_overreach｜观察性/单中心设计却使用「demonstrates」这类强断言，结论强度超出设计。"
   },
   {
-   "anchor": "pNone / 4 Discussion / P0005",
+   "anchor": "4 Discussion / P0005",
    "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment [7].",
    "note": "F006｜citation_unsupported｜正文引用编号 [7] 超出参考文献列表（列表最大 [4]），存在悬空引用。"
   },
   {
-   "anchor": "References / P0006",
+   "anchor": "4 Discussion / P0005",
    "quote": "These findings establish that X is superior to standard care and should replace current first-line treatment",
    "note": "F007｜argument_jump｜从「单组症状评分下降」直接跳到「优于标准治疗并应替代一线」，中间缺少与标准治疗的比较数据，是充分性误判。"
   },
   {
-   "anchor": "pNone / Abstract / P0001",
+   "anchor": "Abstract / P0001",
    "quote": "In this pilot study, eight participants received X for four weeks; the median symptom score fell from 7 to 3, a 57% reduction (p = 0.04).",
    "note": "F008｜stats_report｜统计报告不完整：未给效应量、未给置信区间。"
   },

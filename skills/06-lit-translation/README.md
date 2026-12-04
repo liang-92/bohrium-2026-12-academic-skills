@@ -47,6 +47,16 @@ python scripts/consistency.py export --result /app/output/result.json \
   --out /app/output/bilingual.md
 ```
 
+`fill.json` 就绪后可一条命令走完前五步（`--glossary` 省略时自动抽术语）：
+
+```bash
+python scripts/run_all.py --input /input/paper.pdf --case /input/case.json \
+  --fill /app/work/fill.json --glossary /app/work/glossary.json \
+  --work /app/work --out /app/output/result.json
+```
+
+`assemble` 只在 `--out` 位于 `examples/` 下时保留 `EXAMPLE: true`；正式输出路径会剥离示例标记并打印一行 NOTE，避免把示例 fill 直接当正式结果。
+
 ## 输入
 
 - `/input/task.md`：题目说明。
@@ -76,6 +86,7 @@ python scripts/consistency.py export --result /app/output/result.json \
 | `scripts/consistency.py` | `assemble` 组包；`check` 重算术语/逐段锁/符号保护/守恒/覆盖；`export` 双语 Markdown |
 | `scripts/selfcheck.py` | 契约校验、内置中文排版 lint、`--selftest` 九个夹具 |
 | `scripts/style_lint.py` | 中文排版硬规则与提示规则（`--strict` 升级）；不评价语义 |
+| `scripts/run_all.py` | 单入口：prepare → segment → terms → plan → assemble，任一子步非 0 立即退出 |
 
 ## 自测
 
@@ -84,7 +95,7 @@ python scripts/selfcheck.py --result examples/example_result.json
 python scripts/selfcheck.py --selftest
 ```
 
-示例产物带 `"EXAMPLE": true`，材料全部是合成的虚构论文，不是真实文献。
+示例产物带 `"EXAMPLE": true`，材料全部是合成的虚构论文，不是真实文献。`selfcheck` 会自动在结果同目录或 `example-case/`、`work/` 找 `segments.json`；结果被单独拷走时必须显式传 `--segments`，否则会因无法做逐段一一对应而失败。
 
 ## 限制
 
@@ -112,4 +123,4 @@ python scripts/selfcheck.py --selftest
 
 ## 示例
 
-`examples/example-case/` 是一篇两页的合成论文（`paper.md`），覆盖行内公式与编号、引用标记、表格、图注、术语多译名冲突、扫描页无文字层六种情况；`examples/example_result.json` 是对应产物，`examples/README.md` 有完整复现命令。
+`examples/example-case/` 是一篇两页的合成论文（`paper.md`），覆盖行内公式与独立公式及编号、引用标记、表格、图注、术语多译名冲突、扫描页无文字层六种情况；`examples/example_result.json` 是对应产物，`examples/README.md` 有完整复现命令。

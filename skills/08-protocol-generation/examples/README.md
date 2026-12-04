@@ -14,7 +14,7 @@
 | `example_report.md` | 人读报告 |
 | `example_negative_case.json` | 负向案例：同一实验，加入「人体血清样本需伦理审批」触发 |
 | `example_negative_fill.json` | 负向 fill：缺对照、光照 220 越界、18 瓶不足 24、判读「效果明显」、伦理未确认、风险 2 条、missing_info 空 |
-| `example_negative_result.json` | 负向输出：status=partial，8 项失败留痕 |
+| `example_negative_result.json` | 负向输出：status=partial，9 项失败留痕 |
 
 ## 复跑成功示例
 
@@ -69,7 +69,14 @@ python3 scripts/assemble.py --index "$WORK/case_index.json" --skeleton "$WORK/pl
 - `readout_success_quant`（「效果明显改善」不可量化）；
 - `risks_at_least_3`、`missing_info_nonempty`。
 
-`result.status` 应为 `partial`，`checks.consistency_failures` 保留全部失败项；`selfcheck` 对负向示例 exit 1。
+`result.status` 应为 `partial`，`checks.consistency_failures` 保留全部失败项；再用成功示例的 power 复跑自检：
+
+```bash
+python3 scripts/selfcheck.py --result "$WORK/result.json" \
+  --power examples/example_power.json --example --out "$WORK/selfcheck.json"
+```
+
+期望 `{"passed":128,"failed":7}`、exit 1；7 项为负例故意削项（缺对照、缺对照分组、判据不可量化、依据/风险/缺口不足、变量不完整），不是脚本崩溃。
 
 ## 覆盖的设计分支
 
@@ -82,8 +89,9 @@ python3 scripts/assemble.py --index "$WORK/case_index.json" --skeleton "$WORK/pl
 | 规则：对照映射 | G1 `controls_for` | 删除 G1 |
 | 规则：判读可量化 | µ + 阈值 | 「明显改善」 |
 | 规则：伦理确认 | 不触发 | 人体样本触发 |
-| 规则：success 诚实性 | 0 失败 | 8 失败 → partial |
+| 规则：success 诚实性 | 0 失败 | 9 失败 → partial |
 
 ## 注意
 
 示例中的文献 S1/S2、价格 80 元/L、摇床参数均为虚构，仅用于演示；真实案例必须用 `case.json` 给的合同/文献值。
+

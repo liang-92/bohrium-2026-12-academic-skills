@@ -1,0 +1,509 @@
+{
+ "case_id": "EXAMPLE-C11-EN",
+ "case_path": "examples_en/case_en.json",
+ "files": [
+  {
+   "rel": "case_en.json",
+   "role": "other",
+   "chars": 476,
+   "line_count": 22,
+   "text": "{\n  \"case_id\": \"EXAMPLE-C11-EN\",\n  \"task_title\": \"Compound granule and serum IL-6 in type 2 diabetes\",\n  \"language\": \"en\",\n  \"genre\": \"original research article\",\n  \"materials_dir\": \"materials\",\n  \"output_contract\": {\n    \"fields\": [\n      \"case_id\",\n      \"status\",\n      \"status_reason\",\n      \"result.manuscript\",\n      \"result.argument_map\",\n      \"result.evidence\",\n      \"result.fact_check\",\n      \"result.limitations\",\n      \"uncertainties\",\n      \"checks\"\n    ]\n  }\n}\n",
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "task.md",
+   "role": "requirements",
+   "chars": 608,
+   "line_count": 14,
+   "text": "# Task (EXAMPLE, English)\n\nWrite an original research article in English on the effect of a compound granule on serum\nIL-6 and TNF-α in adults with type 2 diabetes.\n\nRequirements:\n\n- Structure: Abstract, Introduction, Methods, Results, Discussion, Conclusion, References.\n- Body length: 700–900 words.\n- References in APA style; in-text citations must match the reference list one to one.\n- State ethics approval and informed consent.\n- Limitations must name the specific failure scenario, not \"small sample size\" alone.\n- Do not invent values, references, or conclusions that are absent from the materials.\n",
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "materials/protocol.md",
+   "role": "protocol",
+   "chars": 740,
+   "line_count": 11,
+   "text": "# Study protocol (EXAMPLE)\n\nDesign: single-centre, non-randomised controlled study.\nParticipants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%.\nExclusion: use of immunosuppressants or glucocorticoids within the previous 3 months.\nSample: 21 participants in the intervention group and 21 in the control group, 42 in total.\nIntervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care.\nPrimary endpoint: change in serum IL-6 from baseline to 12 weeks; secondary endpoint: TNF-α.\nStatistics: between-group comparison by t test, significance level 0.05.\nEthics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent.\n",
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "materials/references.md",
+   "role": "reference",
+   "chars": 415,
+   "line_count": 6,
+   "text": "The entries below are EXAMPLE references. They illustrate APA formatting and field\ncompleteness only; they do not describe real studies.\n\n[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152.\n[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97.\n",
+   "note": "decoded as utf-8"
+  },
+  {
+   "rel": "materials/results.csv",
+   "role": "data",
+   "chars": 164,
+   "line_count": 4,
+   "text": "marker,intervention_baseline,intervention_week12,control_baseline,control_week12,p\nIL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16\nTNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21\n",
+   "note": "decoded as utf-8"
+  }
+ ],
+ "number_index": {
+  "6": [
+   {
+    "rel": "case_en.json",
+    "line": 3,
+    "quote": "\"task_title\": \"Compound granule and serum IL-6 in type 2 diabetes\","
+   },
+   {
+    "rel": "task.md",
+    "line": 4,
+    "quote": "IL-6 and TNF-α in adults with type 2 diabetes."
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 8,
+    "quote": "Primary endpoint: change in serum IL-6 from baseline to 12 weeks; secondary endpoint: TNF-α."
+   },
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "2": [
+   {
+    "rel": "case_en.json",
+    "line": 3,
+    "quote": "\"task_title\": \"Compound granule and serum IL-6 in type 2 diabetes\","
+   },
+   {
+    "rel": "task.md",
+    "line": 4,
+    "quote": "IL-6 and TNF-α in adults with type 2 diabetes."
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 4,
+    "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "700": [
+   {
+    "rel": "task.md",
+    "line": 9,
+    "quote": "- Body length: 700–900 words."
+   }
+  ],
+  "900": [
+   {
+    "rel": "task.md",
+    "line": 9,
+    "quote": "- Body length: 700–900 words."
+   }
+  ],
+  "40": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 4,
+    "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+   }
+  ],
+  "70": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 4,
+    "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+   }
+  ],
+  "7": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 4,
+    "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+   }
+  ],
+  "9": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 4,
+    "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+   }
+  ],
+  "3": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 5,
+    "quote": "Exclusion: use of immunosuppressants or glucocorticoids within the previous 3 months."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "21": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 6,
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 6,
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   }
+  ],
+  "42": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 6,
+    "quote": "Sample: 21 participants in the intervention group and 21 in the control group, 42 in total."
+   }
+  ],
+  "10": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 7,
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   }
+  ],
+  "12": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 7,
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 8,
+    "quote": "Primary endpoint: change in serum IL-6 from baseline to 12 weeks; secondary endpoint: TNF-α."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "0.05": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 9,
+    "quote": "Statistics: between-group comparison by t test, significance level 0.05."
+   }
+  ],
+  "2024": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 10,
+    "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+   }
+  ],
+  "1": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 10,
+    "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "2020": [
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "145": [
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "152": [
+   {
+    "rel": "materials/references.md",
+    "line": 4,
+    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
+   }
+  ],
+  "2021": [
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "95": [
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "88": [
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "97": [
+   {
+    "rel": "materials/references.md",
+    "line": 5,
+    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   }
+  ],
+  "32.4": [
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "24.1": [
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "31.8": [
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "29.6": [
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "0.16": [
+   {
+    "rel": "materials/results.csv",
+    "line": 2,
+    "quote": "IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16"
+   }
+  ],
+  "18.7": [
+   {
+    "rel": "materials/results.csv",
+    "line": 3,
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   }
+  ],
+  "15.2": [
+   {
+    "rel": "materials/results.csv",
+    "line": 3,
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   }
+  ],
+  "18.9": [
+   {
+    "rel": "materials/results.csv",
+    "line": 3,
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   }
+  ],
+  "17.4": [
+   {
+    "rel": "materials/results.csv",
+    "line": 3,
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   }
+  ],
+  "0.21": [
+   {
+    "rel": "materials/results.csv",
+    "line": 3,
+    "quote": "TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21"
+   }
+  ]
+ },
+ "unit_index": {
+  "2d": [
+   {
+    "rel": "case_en.json",
+    "line": 3
+   },
+   {
+    "rel": "task.md",
+    "line": 4
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 4
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 4
+   },
+   {
+    "rel": "materials/references.md",
+    "line": 5
+   }
+  ],
+  "900w": [
+   {
+    "rel": "task.md",
+    "line": 9
+   }
+  ],
+  "9.0%": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 4
+   }
+  ],
+  "3m": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 5
+   }
+  ],
+  "21pa": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 6
+   }
+  ],
+  "10g": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 7
+   }
+  ],
+  "12w": [
+   {
+    "rel": "materials/protocol.md",
+    "line": 7
+   },
+   {
+    "rel": "materials/protocol.md",
+    "line": 8
+   }
+  ]
+ },
+ "dois": [],
+ "figures": [],
+ "tables": [],
+ "headings": [
+  {
+   "rel": "task.md",
+   "line": 1,
+   "text": "Task (EXAMPLE, English)"
+  },
+  {
+   "rel": "materials/protocol.md",
+   "line": 1,
+   "text": "Study protocol (EXAMPLE)"
+  }
+ ],
+ "warnings": [],
+ "stats": {
+  "files": 5,
+  "chars": 2403,
+  "numbers": 33,
+  "units": 7,
+  "dois": 0,
+  "figures": 0,
+  "tables": 0,
+  "facts": 8
+ },
+ "facts": {
+  "design": {
+   "label": "设计",
+   "items": [
+    {
+     "value": "single-centre",
+     "rel": "materials/protocol.md",
+     "line": 3,
+     "quote": "Design: single-centre, non-randomised controlled study."
+    },
+    {
+     "value": "randomised",
+     "rel": "materials/protocol.md",
+     "line": 3,
+     "quote": "Design: single-centre, non-randomised controlled study."
+    }
+   ]
+  },
+  "duration": {
+   "label": "疗程/随访",
+   "items": [
+    {
+     "value": "70 years",
+     "rel": "materials/protocol.md",
+     "line": 4,
+     "quote": "Participants: adults with type 2 diabetes, aged 40–70 years, HbA1c 7.0–9.0%."
+    },
+    {
+     "value": "3 months",
+     "rel": "materials/protocol.md",
+     "line": 5,
+     "quote": "Exclusion: use of immunosuppressants or glucocorticoids within the previous 3 months."
+    },
+    {
+     "value": "12 weeks",
+     "rel": "materials/protocol.md",
+     "line": 7,
+     "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+    }
+   ]
+  },
+  "endpoint": {
+   "label": "终点",
+   "items": [
+    {
+     "value": "Primary endpoint",
+     "rel": "materials/protocol.md",
+     "line": 8,
+     "quote": "Primary endpoint: change in serum IL-6 from baseline to 12 weeks; secondary endpoint: TNF-α."
+    }
+   ]
+  },
+  "ethics": {
+   "label": "伦理",
+   "items": [
+    {
+     "value": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approva",
+     "rel": "materials/protocol.md",
+     "line": 10,
+     "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+    },
+    {
+     "value": "consent.",
+     "rel": "materials/protocol.md",
+     "line": 10,
+     "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+    }
+   ]
+  }
+ }
+}

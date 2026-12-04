@@ -232,12 +232,12 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
 |---|---|
 | `top_fields` | 契约顶层字段齐全 |
 | `status_enum` / `example_flag` | 状态合法；示例必须 `EXAMPLE: true`，正式结果不得为 true |
-| `node_ids_unique` / `edge_ids_unique` | id 唯一 |
+| `node_ids_unique` / `edge_ids_unique` | id 唯一；每条边必须有 `direction`，缺失直接判错 |
 | `evidence_bound` | 每个 `paragraph_id` 在索引中，且 `quote` 是该段子串 |
 | `queries_count` | ≥3 条且 `executed: true`，hits 指向真实 id |
-| `merges_shape` | decision 合法、basis 非空、a/b 都有 |
+| `merges_shape` | decision 合法、basis 与 conflict 非空、a/b 都有 |
 | `conflict_groups` | `conflict: true` 必有组，且组内 ≥2 条 |
-| `coverage_consistent` | 声明计数 == 图内实际计数 |
+| `coverage_consistent` | 声明计数 == 图内实际计数；`coverage.totals` 同查 |
 | `type` 取值 | 节点/边 `type` 必须属于 schema 的 12 类实体 / 10 类关系（`validate_result` 直接报错） | 防止临时造标签 |
 | `graph_linked` | 无孤立节点；`stats.edges_per_node` 给出边/点密度 |
 | `checks_object` / `uncertainties_list` | 结构存在 |
@@ -289,7 +289,7 @@ python scripts/selfcheck.py --selftest
 | 索引 + 候选 | 1–2 次 | 一次调用跑完两个脚本 |
 | 节点 | 3–5 次 | 每批 10–15 段，边读边写 `draft-parts` |
 | 边 | 2–3 次 | 与节点同批完成，先写证据再写关系 |
-| 合并 + 查询 | 1–2 次 | `align` + 3 条查询一条命令链 |
+| 合并 + 查询 | 1–2 次 | `align` + 5 条查询一条命令链（含 1 条无命中） |
 | 组包 + 自检 | 2 次 | 失败只修报错项，不重写全文 |
 
 到 800 秒或第 58 次请求时：停止新增，立即 `pack` 已完成的子图并写 `partial`。

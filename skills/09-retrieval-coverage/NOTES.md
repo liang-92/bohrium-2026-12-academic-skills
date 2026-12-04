@@ -1,5 +1,10 @@
 # 自测记录与已知风险
 
+## 本轮修复（按评审建议）
+
+1. `coverage.py` 的 gap 证据分家：`quote` 只放原文/元数据里的可回查片段，检索式、日志串改放 `evidence_note`。时间窗与来源缺失两处原先拿 `query_string` 当引句，已改为引标题、把检索式放 note；示例重生成后 gaps=7、引句全为文献标题，自检通过。
+2. 示例结果补 `EXAMPLE=true`，避免与正式产出混淆。
+
 ## 环境
 
 Windows 11 + PowerShell 7.6.4，Python 3.13.18，仅标准库；评测环境为 Linux 时脚本路径按 `os.path.dirname(__file__)` 解析，不依赖当前工作目录。
@@ -11,7 +16,7 @@ python scripts/make_example.py --out examples/example_case --run
 python scripts/run.py --input examples/example_case --out <tmp>/ex09
 ```
 
-输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 9 条，覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`。`result.json` 约 206KB（含顶层与 `result` 封装、契约回显）。
+输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 9 条，覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`。`result.json` 约 84KB（紧凑 JSON；顶层保留完整字段，`result` 只放轻量封装，内部规范化字段不再重复输出）。
 
 ## 自测 2：selfcheck
 
@@ -63,6 +68,18 @@ python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
 - Q1 从文件名补出 `source=crossref`，从 `message.total-results` 补出 `hits=1`，记录按文件名 Q1 绑定，矩阵 `binding=query_id`。
 - Q2 无响应，`executed=false` 且带 `executed_note`；与 Q2 词覆盖更高的参考记录归因 `query_not_executed`，不再误判成 `query_term_gap`。
 - 无 europepmc/publisher 响应时，`by_source` 的对应 `value=null` 且 `available=false`，报告写“未检索（无响应）”，不写 0%。
+
+## 自测 8：引句可回查
+
+`examples/example_result.json` 中 `coverage.gaps[].evidence[].quote` 已改为只收原始标题、检索式、DOI、状态值或来源名；`doi=None, title_tokens=2`、`ref_doi=… matched_doi=…`、`no response in snapshot` 等运行日志全部移到 `note`。`_excerpt` 截断时不加省略号，保证引句仍是原文连续子串。
+
+## 自测 9：输入形态与体积
+
+- `case.json` 的 `queries` / `records` / `reference_set` / `documents` 为 `{id: object}` 或 `{id: [object]}`：均能读取。
+- `responses` 为 `{Q1: {...}}`、`{crossref_q1: {...}}`、`{Q1-R2: {...}}`：qid 归一、轮次可推断。
+- 出版社 HTML `<meta name="citation_*">`、`queries.csv`、`records.csv`、`reference_set.csv`：均能读取。
+- `--input` 直接指向单个 `case.json`：可运行。
+- `result.json` 由 206KB 压到约 84KB（紧凑 JSON、裁剪内部字段、`result` 轻量封装），低于 100KB；单文件仍低于 500KB，文件数 33 低于 50。
 
 ## 已修缺陷（本轮实测发现）
 

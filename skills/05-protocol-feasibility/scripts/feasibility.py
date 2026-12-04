@@ -214,6 +214,11 @@ def domain_audit(index, plan_rec):
         mx = fnum(dom.get("max"))
         step = fnum(dom.get("step"))
         allowed = [fnum(x) for x in dom.get("allowed_values", [])]
+        if (mn is not None and mx is not None and mn > mx) or (step is not None and step <= 0):
+            rows.append({"parameter": name, "status": "malformed_domain", "path": dom.get("path", ""),
+                         "detail": f"参数域自身矛盾：min={dom.get('min')} max={dom.get('max')} step={dom.get('step')}",
+                         "values": [n["value"] for n in matched]})
+            continue
         for n in matched:
             v = fnum(n["value"])
             if v is None:
@@ -343,6 +348,15 @@ def apply_auto_flags(constraints, checks, audits):
             c["evidence"] = (c.get("evidence") or "") + f"｜机器核对：{chk['expression']} 不成立（{chk['note']}）"
             changed.append({"facet": facet, "from": c.get("model_state", ""), "by": chk["id"]})
     for a in audits:
+        if a.get("status") == "malformed_domain":
+            c = idx.get("parameter_range")
+            if c and c["state"] != "violated":
+                c.setdefault("model_state", c["state"])
+                c["state"] = "not_stated"
+                c["auto_enforced"] = True
+                c["evidence"] = (c.get("evidence") or "") + f"｜参数域审计：{a.get('detail')}"
+                changed.append({"facet": "parameter_range", "from": c.get("model_state", ""), "by": "domain_audit_malformed"})
+            continue
         if a.get("status") not in ("out_of_range", "off_grid"):
             continue
         c = idx.get("parameter_range")

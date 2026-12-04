@@ -1,0 +1,260 @@
+{
+  "EXAMPLE": true,
+  "example_notice": "示例输入：合成数据，仅用于演示本 Skill 的接口与自检流程，不是平台正式案例。",
+  "case_id": "EX-05-ELISA-001",
+  "title": "血清 IL-6 ELISA 检测方案可行性审查（示例）",
+  "goal": "在 21 天内用同一批血清样本完成 IL-6 检测，比较三个版本的样本量、板数、预算与伦理状态。",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "示例来源摘录：IL-6 ELISA 标准曲线与样本稀释（合成文本）",
+      "year": 2025,
+      "text": "标准曲线建议 7 个浓度点、双复孔；血清样本建议 1:2 起步稀释，高浓度样本按 1:10 复测。板内 CV 应低于 10%。"
+    }
+  ],
+  "contracts": {
+    "currency": "CNY",
+    "budget_cny": 6000,
+    "deadline_days": 21,
+    "plate_reader": {
+      "name": "多功能酶标仪",
+      "wells_per_plate": 96,
+      "capacity_plates_per_day": 6,
+      "lead_time_days": 0,
+      "status": "available"
+    },
+    "resources": [
+      {
+        "resource_id": "R1",
+        "name": "IL-6 ELISA 试剂盒（96 孔/板）",
+        "unit_price_cny_per_plate": 1800,
+        "lead_time_days": 5,
+        "stock_plates": 2,
+        "status": "需采购 3 板，货期 5 天"
+      },
+      {
+        "resource_id": "R2",
+        "name": "多功能酶标仪",
+        "capacity_plates_per_day": 6,
+        "unit_price_cny_per_plate": 0,
+        "lead_time_days": 0,
+        "status": "available"
+      },
+      {
+        "resource_id": "R3",
+        "name": "耗材（枪头、封板膜、缓冲液）",
+        "unit_price_cny_per_plate": 300,
+        "lead_time_days": 3,
+        "status": "available"
+      }
+    ],
+    "sample_availability": {
+      "available_samples": 80,
+      "unit": "aliquot",
+      "note": "血清样本库可提供 80 份 100 μL 分装；每份只解冻一次"
+    },
+    "ethics": {
+      "approval_required": true,
+      "approval_type": "IRB 伦理审查（剩余血清二次使用）",
+      "turnaround_working_days": 15,
+      "status": "未提交"
+    }
+  },
+  "parameter_domains": [
+    {
+      "name": "incubation_temp_c",
+      "min": 999,
+      "max": 0,
+      "step": 1,
+      "unit": "C",
+      "source": "试剂盒说明书"
+    },
+    {
+      "name": "dilution_factor",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "倍",
+      "source": "S1 示例来源"
+    },
+    {
+      "name": "sample_volume_ul",
+      "min": 50,
+      "max": 200,
+      "step": 25,
+      "unit": "uL",
+      "source": "SOP-ELISA-02"
+    }
+  ],
+  "plans": [
+    {
+      "plan_id": "v1",
+      "version": 1,
+      "summary": "40 份样本、3 复孔、2 块板，14 天完成；孵育温度设为 42 ℃。",
+      "hypothesis": "按 1:4 稀释后，40 份样本的 IL-6 浓度可在标准曲线范围内被定量。",
+      "sample_size": 40,
+      "replicates": 3,
+      "duration_days": 14,
+      "budget_cny": 4200,
+      "plates": 2,
+      "parameters": {
+        "incubation_temp_c": 42,
+        "dilution_factor": 4,
+        "sample_volume_ul": 100
+      },
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "解冻样本并按 1:4 稀释",
+          "duration_days": 1
+        },
+        {
+          "step_id": "S2",
+          "action": "包被与封闭",
+          "duration_days": 1
+        },
+        {
+          "step_id": "S3",
+          "action": "加样与孵育（42 ℃）",
+          "duration_days": 2,
+          "temperature_c": 42
+        },
+        {
+          "step_id": "S4",
+          "action": "洗涤、显色与读板",
+          "duration_days": 2
+        },
+        {
+          "step_id": "S5",
+          "action": "数据处理与复测",
+          "duration_days": 8
+        }
+      ],
+      "controls": [
+        "空白孔（不加样本）",
+        "阳性对照（厂家标准品）"
+      ],
+      "risks": "孵育温度高于说明书上限时酶标抗体可能失活，导致信号整体偏低。",
+      "ethics": "伦理审批未提交；计划先做预实验再补审批。",
+      "missing": []
+    },
+    {
+      "plan_id": "v2",
+      "version": 2,
+      "summary": "80 份样本、3 复孔、5 块板（含 2 块标准曲线板），18 天完成。",
+      "hypothesis": "全样本检测可提高统计功效，但需要 5 块板与更长排期。",
+      "sample_size": 80,
+      "replicates": 3,
+      "duration_days": 18,
+      "budget_cny": 10500,
+      "plates": 5,
+      "parameters": {
+        "incubation_temp_c": 37,
+        "dilution_factor": 4,
+        "sample_volume_ul": 100
+      },
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "解冻全部样本",
+          "duration_days": 2
+        },
+        {
+          "step_id": "S2",
+          "action": "5 块板分三批包被",
+          "duration_days": 3
+        },
+        {
+          "step_id": "S3",
+          "action": "加样与 37 ℃ 孵育",
+          "duration_days": 3
+        },
+        {
+          "step_id": "S4",
+          "action": "洗涤、显色与读板",
+          "duration_days": 4
+        },
+        {
+          "step_id": "S5",
+          "action": "数据复核与补测",
+          "duration_days": 6
+        }
+      ],
+      "controls": [
+        "空白孔",
+        "阳性对照（厂家标准品）",
+        "阴性血清对照"
+      ],
+      "risks": "5 块板跨三批包被，批间差异可能引入板间偏差；预算可能超上限。",
+      "ethics": "伦理审批进行中，预计 15 个工作日。",
+      "missing": [
+        "未写样本保存温度"
+      ]
+    },
+    {
+      "plan_id": "v3",
+      "version": 3,
+      "summary": "30 份样本、2 复孔、1 块板，10 天完成；已获伦理批准。",
+      "hypothesis": "在 1:2 稀释与 96 孔单板布局下，30 份样本可完成筛查性检测。",
+      "sample_size": 30,
+      "replicates": 2,
+      "duration_days": 10,
+      "budget_cny": 2100,
+      "plates": 1,
+      "parameters": {
+        "incubation_temp_c": 37,
+        "dilution_factor": 2,
+        "sample_volume_ul": 100
+      },
+      "steps": [
+        {
+          "step_id": "S1",
+          "action": "解冻 30 份样本并 1:2 稀释",
+          "duration_days": 1
+        },
+        {
+          "step_id": "S2",
+          "action": "单板包被与封闭",
+          "duration_days": 1
+        },
+        {
+          "step_id": "S3",
+          "action": "加样与 37 ℃ 孵育",
+          "duration_days": 2
+        },
+        {
+          "step_id": "S4",
+          "action": "洗涤、显色与读板",
+          "duration_days": 2
+        },
+        {
+          "step_id": "S5",
+          "action": "数据处理",
+          "duration_days": 4
+        }
+      ],
+      "controls": [
+        "空白孔",
+        "阳性对照（厂家标准品）"
+      ],
+      "risks": "样本量较小，检测结果只能作筛查性结论；单板布局对边缘效应敏感。",
+      "ethics": "已获伦理批准，批件号 IRB-2026-EX-014。",
+      "missing": [
+        "未写样本量 30 的功效计算依据"
+      ]
+    }
+  ],
+  "output_contract": [
+    "case_id",
+    "status",
+    "status_reason",
+    "plans",
+    "arithmetic",
+    "risks",
+    "confirmations",
+    "missing_info",
+    "version_diff",
+    "uncertainties",
+    "checks"
+  ]
+}

@@ -15,6 +15,8 @@ Temperature-programmed oxidation (TPO) quantified the carbonaceous deposit; elec
 
 The rate constant for coke burn-off is k = 2.5×10-3 s-1 (1). As reported previously [12,14], the apparent activation energy is 85 kJ mol-1. The carbonaceous deposit contained 4.8 wt% carbon after 200 h.
 
+k = A exp(-Ea/(RT)) (2)
+
 Table 1. BET surface area and coke content
 
 | Sample | BET area (m2 g-1) | Coke (wt%) |

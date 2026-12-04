@@ -5,8 +5,8 @@
 ```json
 {
   "case_id": "example-001",
-  "status": "success",
-  "status_reason": "20/21 segments translated; 1 scanned page has no text layer.",
+  "status": "partial",
+  "status_reason": "21/22 segments translated; 1 scanned page has no text layer.",
   "translation": [],
   "glossary": [],
   "glossary_conflicts": [],
@@ -86,7 +86,7 @@
   "paragraphs": {"expected": 14, "translated": 13},
   "figure_captions": {"expected": 1, "translated": 1},
   "table_headers": {"expected": 4, "translated": 4},
-  "equations": {"expected": 0, "translated": 0},
+  "equations": {"expected": 1, "translated": 1},
   "references": {"expected": 2, "translated": 2}
 }
 ```
@@ -97,9 +97,9 @@
 
 ```json
 {
-  "numbers": {"expected": 33, "preserved": 33, "missing": [], "pass": true},
+  "numbers": {"expected": 34, "preserved": 34, "missing": [], "pass": true},
   "units": {"expected": 13, "preserved": 13, "missing": [], "pass": true},
-  "equation_numbers": {"expected": 1, "preserved": 1, "missing": [], "pass": true},
+  "equation_numbers": {"expected": 2, "preserved": 2, "missing": [], "pass": true},
   "citation_markers": {"expected": 3, "preserved": 3, "missing": [], "pass": true},
   "negation": {"expected": 2, "preserved": 2, "missing": [], "pass": true},
   "modality": {"expected": 0, "preserved": 0, "missing": [], "pass": "not_applicable"}

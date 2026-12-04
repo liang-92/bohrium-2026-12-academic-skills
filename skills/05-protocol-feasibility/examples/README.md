@@ -11,6 +11,8 @@
 | `example_fill.json` | 人工写的七类判断与算术规格（演示 fill.json 写法） |
 | `example_result.json` | 由 `build_result.py` 装配出的完整结果 |
 | `example_report.md` | 同一结果的约束矩阵/报告版 |
+| `example_malformed_case.json` | 合成负例：`incubation_temp_c` 参数域 `min=999 > max=0`，触发参数域矛盾 |
+| `example_malformed_expected.json` | 上述负例的预期结果摘要（不存整份 result） |
 
 ## 复跑命令
 
@@ -31,7 +33,7 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" \
     --result /tmp/ex05/out/result.json
 ```
 
-期望：`selfcheck.py` 输出 `{"passed": 228, "failed": 0, "warned": 1}`，exit 0；唯一 WARN 是「示例结果不得当作正式案例」。
+期望：`selfcheck.py` 输出 `{"passed": 229, "failed": 0, "warned": 0}`，exit 0；示例标记由 `example_notice` 断言覆盖。
 
 ## 示例覆盖的分支
 
@@ -42,6 +44,21 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" \
 5. **方案本身缺口**：v3 只有 n=30，没有功效计算；三版都缺风险处置路径。
 
 示例结论：v1、v2 `infeasible`，v3 `conditional`（补功效计算与边缘效应处置后可开工）。
+
+## 负例：参数域自身矛盾
+
+把 `example_case.json` 中 `incubation_temp_c` 的 `min` 改成 999、`max` 改成 0，得到 `example_malformed_case.json`。复跑时仍用 `example_fill.json`：
+
+```bash
+python3 scripts/run_all.py \
+    --case examples/example_malformed_case.json \
+    --task examples/example_task.md \
+    --input-dir examples \
+    --work /tmp/n05 --out /tmp/n05/out \
+    --fill examples/example_fill.json
+```
+
+预期 `status=partial`、`checks_fail=1`、`checks.domain_definitions_valid=false`，`domain_audit` 中 `incubation_temp_c` 的 `status=malformed_domain`，`parameter_range` 被降为 `not_stated` 并写入风险与 `missing_info`；自检 `{"passed": 215, "failed": 0, "warned": 2}`，exit 0（两条 WARN 属负例预期）。完整摘要见 `example_malformed_expected.json`。
 
 ## 不要做的事
 

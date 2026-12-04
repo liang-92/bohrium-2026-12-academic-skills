@@ -29,7 +29,7 @@ def default_out():
     return os.path.join(os.getcwd(), "output")
 
 
-def write_no_input(out_dir, reason):
+def write_no_input(out_dir, reason, example=False):
     os.makedirs(out_dir, exist_ok=True)
     result = {
         "status": "cannot_determine",
@@ -63,6 +63,8 @@ def write_no_input(out_dir, reason):
             "network": "offline",
         },
     }
+    if example:
+        result["EXAMPLE"] = True
     dump_json(os.path.join(out_dir, "result.json"), result)
     for name in ("terms.json", "pending.json", "sources.json", "evidence.json", "changes.json"):
         dump_json(os.path.join(out_dir, name), [])
@@ -77,6 +79,7 @@ def write_no_input(out_dir, reason):
             "inputs": {"input_dir": "", "files": []},
             "outputs": ["result.json", "terms.json", "terms.csv", "pending.json", "sources.json", "evidence.json", "changes.json", "run-log.json", "summary.md", "style_rules.md"],
             "limits": {"network": "offline", "files_read": 0, "blocks": 0},
+            "finished_at": now_iso(),
         },
     )
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as handle:
@@ -109,12 +112,21 @@ def main(argv=None):
             input_dir, _, data = locate_case(case_hint=args.case)
         except (FileNotFoundError, ValueError) as exc:
             out_dir = args.out or default_out()
-            result = write_no_input(out_dir, str(exc))
+            if isinstance(exc, FileNotFoundError):
+                reason = "未找到含 input.json 的案例目录"
+            else:
+                reason = "案例选择不唯一或 --case 未匹配，请用 --input 显式指定"
+            result = write_no_input(out_dir, reason, example=args.example)
             print(f"status={result['status']} case=unknown out={out_dir}")
             return 0
 
     out_dir = args.out or default_out()
-    result = run_case(input_dir, out_dir, case_data=data, case_hint=args.case, example=args.example, lex_path=args.lexicon)
+    try:
+        result = run_case(input_dir, out_dir, case_data=data, case_hint=args.case, example=args.example, lex_path=args.lexicon)
+    except Exception as exc:  # keep a deterministic cannot_determine artifact instead of crashing
+        result = write_no_input(out_dir, f"运行失败：{type(exc).__name__}", example=args.example)
+        print(f"status={result['status']} case=unknown out={out_dir}")
+        return 0
     print(
         f"status={result['status']} case={result['case_id']} terms={len(result['terms'])} "
         f"pending={len(result['candidates'])} evidence={len(result['evidence'])} out={out_dir}"

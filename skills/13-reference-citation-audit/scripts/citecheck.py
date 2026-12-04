@@ -10,9 +10,9 @@ HEADING_RE = re.compile(r"^\s*(#{1,6})\s+(.*\S)\s*$")
 NUMBERED_HEADING_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)[.、]?\s+(\S.{0,38})$")
 LIST_RE = re.compile(r"^\s*(?:[-*•·]|\d+[.)]|[（(]\d+[）)])\s+")
 PAGE_RE = re.compile(r"^\s*\[\[page:(\d+)\]\]\s*$")
-CITE_NUM_RE = re.compile(r"(?<![A-Za-z0-9_\]\)])(?:\[|【)([0-9][0-9\s,，、;；\-–—~]*?)(?:\]|】)(?!\s*\()")
+CITE_NUM_RE = re.compile(r"(?:\[|【|［)([0-9][0-9\s,，、;；\-–—~]*?)(?:\]|】|］)(?!\s*\()")
 CITE_SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
-CITE_FOOT_RE = re.compile(r"\[\^(\d{1,4})\]")
+CITE_FOOT_RE = re.compile(r"\[\^(\d{1,4})\](?!:)")
 CITE_LATEX_RE = re.compile(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{([^{}]+)\}")
 PAREN_RE = re.compile(r"[（(]([^（）()]{2,180}?)[）)]")
 YEAR_TOKEN_RE = re.compile(r"(?:(?:18|19|20)\d{2}[a-z]?|n\.d\.)", re.I)
@@ -262,9 +262,14 @@ def extract_citations(paras, style):
                     continue
                 pieces = [p.strip() for p in re.split(r"[;；]", content) if p.strip()]
                 # APA: (Smith, Lee, & Wang, 2020) is one multi-author citation.
+                multi = len(pieces) > 1
                 if len(pieces) >= 2 and re.match(r"^(?:&|and)\s+", pieces[-1], re.I):
                     pieces = [", ".join(pieces)]
-                for piece in pieces:
+                    multi = False
+                for piece_raw in pieces:
+                    piece = piece_raw
+                    piece_start = text.find(piece_raw, m.start(1))
+                    piece_end = piece_start + len(piece_raw) if piece_start >= 0 else m.end()
                     piece = re.sub(r"[,，]\s*(?:pp?\.?|p\.)\s*[\d\-–—]+", "", piece)
                     piece = re.sub(r"[：:]\s*\d+(?:\s*[-–—]\s*\d+)?\s*$", "", piece)
                     pm = re.match(r"^(?P<auth>.+?)[,，]\s*(?P<year>(?:(?:18|19|20)\d{2}[a-z]?|n\.d\.))\s*$", piece)
@@ -277,21 +282,23 @@ def extract_citations(paras, style):
                         continue
                     if auth.lower() in STOP_NAMES:
                         continue
+                    c_start = piece_start if multi and piece_start >= 0 else m.start()
+                    c_end = piece_end if multi and piece_start >= 0 else m.end()
                     cites.append({
                         "kind": "author_year",
-                        "raw": "(%s)" % content,
+                        "raw": text[c_start:c_end] if multi else "(%s)" % content,
                         "authors_text": auth,
                         "surname": _surname_from_authors(auth),
                         "year": pm.group("year"),
                         "numbers": [],
-                        "start": m.start(),
-                        "end": m.end(),
+                        "start": c_start,
+                        "end": c_end,
                         "paragraph": para["id"],
                         "section": para["section"],
-                        "quote": common.sentence_span(text, m.start(), m.end()),
+                        "quote": common.sentence_span(text, c_start, c_end),
                         "named": None,
                     })
-                    seen_spans.add((m.start(), m.end()))
+                    seen_spans.add((c_start, c_end))
             for m in CN_ORG_NARRATIVE_RE.finditer(text):
                 span = (m.start(), m.end())
                 if any(a <= m.start() < b for a, b in seen_spans):
@@ -432,8 +439,7 @@ def check_latex_keys(cites, entries):
 
 
 def detect_style(case, paras, entries):
-    if case.style_hint in ("numeric", "author_year", "footnote"):
-        return case.style_hint, "case_declared"
+    hint = case.style_hint if case.style_hint in ("numeric", "author_year", "footnote") else ""
     if any(re.search(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{", para["text"])
            for para in paras if para["kind"] != "heading"):
         return "numeric", "latex_keys"
@@ -459,9 +465,15 @@ def detect_style(case, paras, entries):
     if counts["footnote"] and counts["footnote"] >= max(counts["numeric"], counts["author_year"]):
         return "footnote", "manuscript_pattern"
     if counts["numeric"] and counts["numeric"] >= counts["author_year"]:
+        if counts["numeric"] == counts["author_year"] and hint:
+            return hint, "case_declared_tiebreak"
         return "numeric", "manuscript_pattern"
     if counts["author_year"]:
+        if counts["author_year"] == counts["numeric"] and hint:
+            return hint, "case_declared_tiebreak"
         return "author_year", "manuscript_pattern"
+    if hint:
+        return hint, "case_declared"
     raw_bib = getattr(case, "bib_text", "") or ""
     if re.search(r"(?m)^\s*(?:@\w+\s*\{|TY\s{2}-|%[0A-Z]\s|\[\d{1,4}\]|【\d{1,4}】|\d{1,4}[.、)])", raw_bib):
         return "numeric", "reference_marker"

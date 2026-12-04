@@ -1488,6 +1488,16 @@ def write_csvs(out_dir, result):
                               for p in g.get("per_ref") or [] if p["ref_id"] == o["ref_id"]), "")])
 
 
+# ------------------------------------------------------------------ 输出裁剪
+
+RECORD_VIEW_DROP = {"doi_raw", "title_norm", "venue_norm", "merged_from", "_source"}
+
+
+def public_records(records):
+    """只保留契约需要的记录字段；内部规范化/合并痕迹不再重复进 result.json。"""
+    return [{k: v for k, v in r.items() if k not in RECORD_VIEW_DROP} for r in records]
+
+
 # ------------------------------------------------------------------ 主流程
 
 def build_result(input_dir, out_dir, opts):
@@ -1638,12 +1648,13 @@ def build_result(input_dir, out_dir, opts):
     rec = cov["recall_estimate"]
     cover_quote = ((refs[0].get("title") or refs[0].get("doi")) if refs
                    else (case.get("case_id") or case.get("caseId") or case.get("id") or ""))
-    evidence.append({
-        "claim": f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
-                 f'分母来自参考集而非检索结果',
-        "location": "coverage.recall_estimate",
-        "quote": str(cover_quote or ""),
-    })
+    if cover_quote:
+        evidence.append({
+            "claim": f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
+                     f'分母来自参考集而非检索结果',
+            "location": "coverage.recall_estimate",
+            "quote": str(cover_quote),
+        })
     for g in cov["gaps"][:6]:
         if not g.get("evidence"):
             continue
@@ -1721,13 +1732,14 @@ def build_result(input_dir, out_dir, opts):
             "next": "补响应明细后重跑；本次只把命中数用于矩阵，不计入分子",
         })
 
+    records_view = public_records(records)
     result = {
         "case_id": (case.get("case_id") or case.get("caseId") or case.get("id")
                     if isinstance(case, dict) else None) or "unknown",
         "status": status,
         "status_reason": reason,
         "queries": queries,
-        "records": records,
+        "records": records_view,
         "coverage": cov,
         "citation_graph": graph,
         "iterations": iterations,
@@ -1741,30 +1753,31 @@ def build_result(input_dir, out_dir, opts):
                         if isinstance(case, dict) else None) or "unknown",
             "status": status,
             "status_reason": reason,
-            "queries": queries,
-            "records": records,
+            "query_ids": [q["id"] for q in queries],
+            "record_ids": [r["record_id"] for r in records_view],
             "coverage": {
                 "seed_set_version": cov.get("seed_set_version"),
                 "seed_set_frozen": cov.get("seed_set_frozen"),
                 "recall_estimate": cov.get("recall_estimate"),
-                "matrix": cov.get("matrix"),
                 "summary": cov.get("summary"),
                 "gaps": [{k: g.get(k) for k in
-                          ("gap_id", "type", "cause", "cause_label", "count", "detail", "severity")}
+                          ("gap_id", "type", "cause", "count", "detail")}
                          for g in cov.get("gaps") or []],
                 "omissions_count": len(cov.get("omissions") or []),
             },
             "citation_graph": {
                 "stats": graph.get("stats"),
                 "components_count": len(graph.get("components") or []),
-                "bridges": graph.get("bridges") or [],
-                "articulation_points": graph.get("articulation_points") or [],
-                "isolated": graph.get("isolated") or [],
-                "external_records": graph.get("external_records") or [],
+                "bridges_count": len(graph.get("bridges") or []),
+                "isolated_count": len(graph.get("isolated") or []),
+                "external_count": len(graph.get("external_records") or []),
             },
             "iterations": iterations,
-            "supplement_plan": supplement,
-            "quality": quality,
+            "supplement_plan": [{k: p.get(k) for k in
+                                 ("ref_id", "planned_query", "source", "purpose",
+                                  "executed", "related_gap")}
+                                for p in supplement],
+            "quality": quality.get("stats"),
             "uncertainties": uncertainties,
             "checks": checks,
             "evidence": evidence,
@@ -1964,7 +1977,7 @@ def main():
         result.setdefault("uncertainties", []).append(
             {"item": "契约字段映射失败", "why": str(e), "next": "检查 output_contract 结构"})
     with open(os.path.join(args.out, "result.json"), "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=1)
+        json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
     if not args.no_derived:
         try:
             write_markdown(args.out, result)

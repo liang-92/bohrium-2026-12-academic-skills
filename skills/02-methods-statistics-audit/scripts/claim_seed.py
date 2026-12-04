@@ -26,7 +26,7 @@ CLAIM = re.compile(
     r"\b(we (find|found|show|showed|report|conclude)|our (results|findings|data)|"
     r"these (results|findings|data)|the results|significantly|was (associated|higher|lower|greater)|"
     r"remained|predict\w*|increas\w+|decreas\w+|reduc\w+|improv\w+|effective|superior|"
-    r"support\w*|consistent with)\b", re.I)
+    r"support\w*|consistent with)\b|结果显示|结果表明|提示|证实|证明|支持|相关|升高|降低|增加|减少|有效|优于", re.I)
 STAT = re.compile(r"([pP]\s*(?:=|<|>|≤|≥)\s*[0-9]+(?:\.[0-9]+)?|"
                   r"\b(?:95%\s*)?CI[:\s]*[\[\(]?[−\-–]?[0-9.]+(?:\s*(?:to|,|–)\s*[−\-–]?[0-9.]+)?|"
                   r"\b(?:OR|RR|HR|β|beta)\s*[=:]\s*[0-9.]+|"
@@ -51,7 +51,7 @@ def build(index, limit=6):
     items = []
     for it in index["items"]:
         sent = norm(it["sentence"])
-        if not 25 <= len(sent) <= 320:
+        if not 12 <= len(sent) <= 320:
             continue
         if CLAIM.search(sent) or STAT.search(sent):
             items.append(it)

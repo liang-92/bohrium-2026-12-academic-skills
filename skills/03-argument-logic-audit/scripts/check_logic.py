@@ -18,14 +18,17 @@ CLAIM = re.compile(
     r"\b(show|shows|showed|demonstrate|demonstrates|demonstrated|prove|proves|proved|"
     r"establish|establishes|established|confirm|confirms|confirmed|reveal|reveals|"
     r"indicate|indicates|suggest|suggests|find|finds|found|report|reports|conclude|concludes)\b", re.I)
-CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?|due to)\b", re.I)
+CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?)\b|"
+                    r"导致|引起|造成|决定了|使得", re.I)
 ABS = re.compile(r"\b(for the first time|first time|novel|unprecedented|always|never|all patients|"
-                 r"every patient|universally|definitively)\b", re.I)
-OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|survey|case[- ]control|"
-                 r"single[- ]centre|single[- ]center)\b", re.I)
+                 r"every patient|universally|definitively)\b|首次|所有患者|全部患者|无一例外", re.I)
+OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|prospective cohort|cohort|survey|"
+                 r"case[- ]control|single[- ]centre|single[- ]center)\b|横断面|观察性|回顾性|前瞻性队列|"
+                 r"队列研究|病例对照|单中心", re.I)
 HEDGE = re.compile(r"\b(may|might|could|possibly|potentially|suggest|suggests|appears?|likely)\b|"
-                   r"should be interpreted with caution|preliminary|exploratory", re.I)
-STRONG = re.compile(r"\b(demonstrat|prove|establish|confirm|show that|clearly|definitively)\w*\b", re.I)
+                   r"should be interpreted with caution|preliminary|exploratory|可能|或许|提示|似乎|有待", re.I)
+STRONG = re.compile(r"\b(demonstrat|prove|establish|confirm|show that|clearly|definitively)\w*\b|"
+                    r"证明|证实|确定了|明确证明", re.I)
 STRONG_VERB = re.compile(r"\b(proves?|proved|establishes?|established|demonstrates?|demonstrated|"
                          r"confirms?|confirmed)\b", re.I)
 CITE = re.compile(r"\[([0-9]+)(?:[,\-–]\s*[0-9]+)*\]")
@@ -48,7 +51,9 @@ def find_block(index, pid):
 
 
 def anchor(block):
-    return "p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"])
+    if block.get("page"):
+        return "p%s / %s / %s" % (block.get("page"), block.get("section"), block["pid"])
+    return "%s / %s" % (block.get("section") or "Body", block["pid"])
 
 
 def mk(fid, facet, typ, sev, block, quote, finding, basis, fix, conf=0.85, related=None):
@@ -85,6 +90,11 @@ def rule_overreach(index):
     for it in index["items"]:
         if not (CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])):
             continue
+        if HEDGE.search(it["sentence"]) and not ABS.search(it["sentence"]):
+            # a hedged claim is not an overreach
+            continue
+        if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and not STRONG_VERB.search(it["sentence"]):
+            continue
         if section_kind(it["section"]) not in ("abstract", "discussion", "conclusion"):
             continue
         b = find_block(index, it["pid"])
@@ -101,6 +111,7 @@ def rule_overreach(index):
 
 def rule_citation_range(index):
     refs = 0
+    numbered = []
     in_refs = False
     for b in index["blocks"]:
         if section_kind(b["section"]) == "refs":
@@ -109,6 +120,13 @@ def rule_citation_range(index):
             continue
         for m in re.finditer(r"(?:^|\s)\[(\d+)\]", b["text"]):
             refs = max(refs, int(m.group(1)))
+        for m in re.finditer(r"(?:^|\s)(\d{1,3})\.\s+(?:[A-Z][A-Za-z\-]{1,}|"
+                             r"(?:van|de|der|von|del|di|da)\s+[A-Z])", b["text"]):
+            # numbered reference list ("1. Smith J. ...") without square brackets
+            numbered.append(int(m.group(1)))
+    if numbered:
+        limit = max(10, 3 * len(numbered))
+        refs = max([refs] + [n for n in numbered if n <= limit])
     if refs == 0:
         return []
     max_cited = 0
@@ -167,12 +185,18 @@ def rule_promise_delivery(index):
 
 def rule_abstract_numbers(index):
     abs_nums, res_nums = set(), set()
+    abs_items, res_items = [], []
     for it in index["items"]:
         nums = re.findall(r"\d+(?:\.\d+)?%|\d+\.\d+", it["sentence"])
-        if section_kind(it["section"]) == "abstract":
+        kind = section_kind(it["section"])
+        if kind == "abstract":
             abs_nums |= set(nums)
-        elif section_kind(it["section"]) in ("result", "discussion"):
+            if nums:
+                abs_items.append((it, nums))
+        elif kind in ("result", "discussion"):
             res_nums |= set(nums)
+            if nums:
+                res_items.append((it, nums))
     missing = sorted(abs_nums - res_nums)
     if not missing:
         return []
@@ -183,6 +207,35 @@ def rule_abstract_numbers(index):
     b = find_block(index, it["pid"])
     if not b:
         return []
+
+    # L4b：同一指标在摘要与结果各有一个百分数、但取值不同——这是"数值打架"，不是"漏报"
+    def toks(s):
+        return {w for w in re.findall(r"[a-zA-Z\u4e00-\u9fff]{3,}", s.lower())
+                if w not in ("the", "and", "with", "for", "was", "were", "that", "this")}
+
+    abs_pct = [n for n in missing if n.endswith("%")]
+    if abs_pct:
+        a_tok = toks(it["sentence"])
+        best, best_ov = None, 0
+        for rit, rnums in res_items:
+            ov = len(a_tok & toks(rit["sentence"]))
+            if ov > best_ov:
+                best, best_ov = (rit, rnums), ov
+        if best and best_ov >= 2:
+            rit, rnums = best
+            rpct = [n for n in rnums if n.endswith("%") and n not in abs_nums]
+            if rpct and not (set(abs_pct) & set(rpct)):
+                rb = find_block(index, rit["pid"])
+                if rb:
+                    return [mk("R-L4b", "fact_error", "error", "major", b, it["sentence"],
+                               "摘要写 %s，结果段同一指标写 %s，两处数值不一致。"
+                               % (", ".join(abs_pct[:3]), ", ".join(rpct[:3])),
+                               "规则 L4b：同一指标在摘要与结果的取值必须一致",
+                               "以结果表的原始统计量为准回改摘要；若两处口径不同（如 ITT vs PP），在方法或表注写明。",
+                               0.85,
+                               related=[{"pid": rit["pid"], "quote": rit["sentence"],
+                                         "anchor": anchor(rb)}])]
+
     return [mk("R-L4", "fact_error", "insufficient_evidence", "major", b, it["sentence"],
                "摘要中的数值在结果/讨论中找不到对应：%s。" % ", ".join(missing[:5]),
                "规则 L4：摘要数值应能在结果正文或表中复现",
@@ -205,6 +258,9 @@ def rule_hedge_mismatch(index):
             break
     if not disc_hedge:
         return []
+    # only a real inconsistency when both sentences talk about the same content
+    if not _same_metric(abstract_strong["sentence"], disc_hedge["sentence"]):
+        return []
     b = find_block(index, abstract_strong["pid"])
     if not b:
         return []
@@ -218,17 +274,15 @@ def rule_hedge_mismatch(index):
 def rule_table_refs(index):
     declared = {"Table": set(), "Figure": set()}
     for b in index["blocks"]:
-        m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)[.:：|]", b["text"], re.I)
+        m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
         if m:
             declared["Table"].add(int(m.group(2)))
             continue
-        m = re.match(r"^[\s|#>*]*(Figure|Fig\.|图)\s*(\d+)[.:：|]", b["text"], re.I)
+        m = re.match(r"^[\s|#>*]*(Figure|Fig\.|图)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
         if m:
             declared["Figure"].add(int(m.group(2)))
     out = []
     for kind in ("Table", "Figure"):
-        if not declared[kind]:
-            continue
         cited, where = set(), {}
         for it in index["items"]:
             for m in TABLE_REF.finditer(it["sentence"]):
@@ -238,6 +292,18 @@ def rule_table_refs(index):
                 cited.add(int(m.group(2)))
                 where.setdefault(int(m.group(2)), it)
         missing = sorted(n for n in cited if n not in declared[kind])
+        if missing and not declared[kind]:
+            for n in missing[:2]:
+                it = where.get(n)
+                b = find_block(index, it["pid"]) if it else None
+                if not b:
+                    continue
+                out.append(mk("R-L6", "fact_error", "error", "minor", b, it["sentence"],
+                              "正文引用了 %s %d，材料中没有检出对应的%s题注或表体。" % (kind, n, kind),
+                              "规则 L6：图表引用编号必须真实存在",
+                              "补图/表及题注，或删去该引用；若在补充材料，正文注明 Supplementary。",
+                              0.8))
+            continue
         for n in missing[:2]:
             it = where.get(n)
             b = find_block(index, it["pid"]) if it else None
@@ -257,10 +323,10 @@ def rule_numbering_gap(index):
     declared = {"Table": set(), "Figure": set()}
     first_block = {"Table": None, "Figure": None}
     for b in index["blocks"]:
-        m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)[.:：|]", b["text"], re.I)
+        m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
         kind = "Table" if m else None
         if not m:
-            m = re.match(r"^[\s|#>*]*(Figure|Fig\.|图)\s*(\d+)[.:：|]", b["text"], re.I)
+            m = re.match(r"^[\s|#>*]*(Figure|Fig\.|图)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
             kind = "Figure" if m else None
         if not m:
             continue
@@ -294,8 +360,14 @@ def rule_reference_gap(index):
         return []
     nums = []
     for b in ref_blocks:
-        for m in re.finditer(r"(?:^|\n)\s*\[?(\d{1,3})[\]\.]\s+\S", b["text"]):
+        for m in re.finditer(r"(?:^|\s)\[?(\d{1,3})[\]\.]\s+(?:[A-Z][A-Za-z\-]{1,}|"
+                             r"(?:van|de|der|von|del|di|da)\s+[A-Z])", b["text"]):
             nums.append(int(m.group(1)))
+    if len(nums) < 3:
+        return []
+    # a lone large number is usually a volume or a page, not a reference entry
+    limit = max(10, 3 * len(nums))
+    nums = [n for n in nums if n <= limit]
     if len(nums) < 3:
         return []
     seen, dup, gap = set(), set(), []
@@ -351,10 +423,63 @@ def rule_stats_reporting(index):
                0.8)]
 
 
+DIR_UP = re.compile(r"\b(increas\w+|higher|greater|rose|risen|elevated|improved)\b|升高|增加|提高|上升|增高", re.I)
+DIR_DOWN = re.compile(r"\b(decreas\w+|lower|reduced?|fell|fallen|declined?)\b|降低|下降|减少|减低", re.I)
+NEGATED = re.compile(r"\b(no|not|without|neither|nor)\b|未见|无显著|未|没有", re.I)
+
+
+CJK_STOP = set("的了在与和后前中是有无未见显著差异统计学意义治疗组患者结果方法表示升高增加提高上升增高降低下降减少减低")
+
+
+def _same_metric(a, b):
+    """True when two sentences talk about the same measure (English tokens or shared CJK content)."""
+    if len(_keywords(a) & _keywords(b)) >= 2:
+        return True
+    ca = {c for c in a if "\u4e00" <= c <= "\u9fff"} - CJK_STOP
+    cb = {c for c in b if "\u4e00" <= c <= "\u9fff"} - CJK_STOP
+    return len(ca & cb) >= 4
+
+
+def rule_direction_conflict(index):
+    """L10: the abstract and the results report opposite directions for the same measure."""
+    abstract = [it for it in index["items"] if section_kind(it["section"]) == "abstract"]
+    body = [it for it in index["items"] if section_kind(it["section"]) in ("result", "discussion")]
+    if not abstract or not body:
+        return []
+    out = []
+    for a in abstract:
+        sa = a["sentence"]
+        up_a, down_a = bool(DIR_UP.search(sa)), bool(DIR_DOWN.search(sa))
+        if up_a == down_a or NEGATED.search(sa):
+            continue
+        ka = _keywords(sa)
+        for b in body:
+            sb = b["sentence"]
+            up_b, down_b = bool(DIR_UP.search(sb)), bool(DIR_DOWN.search(sb))
+            if up_b == down_b or NEGATED.search(sb):
+                continue
+            if (up_a and up_b) or (down_a and down_b):
+                continue
+            if not _same_metric(sa, sb):
+                continue
+            block = find_block(index, a["pid"])
+            if not block:
+                continue
+            out.append(mk("R-L10", "fact_error", "error", "major", block, sa,
+                          "摘要写「%s」，结果段对同一指标写「%s」，方向相反。"
+                          % ((DIR_UP.search(sa) or DIR_DOWN.search(sa)).group(0),
+                             (DIR_UP.search(sb) or DIR_DOWN.search(sb)).group(0)),
+                          "规则 L10：同一指标在摘要与结果的效应方向必须一致",
+                          "以结果表为准回改摘要方向；若两处指标或口径不同，在摘要与表注写明各自定义。",
+                          0.75, related=[{"pid": b["pid"], "quote": sb, "anchor": anchor(b)}]))
+            return out
+    return out
+
+
 def run(index):
     findings = []
     for fn in (rule_overreach, rule_citation_range, rule_promise_delivery,
-               rule_abstract_numbers, rule_hedge_mismatch, rule_table_refs,
+               rule_abstract_numbers, rule_direction_conflict, rule_hedge_mismatch, rule_table_refs,
                rule_numbering_gap, rule_reference_gap, rule_stats_reporting):
         findings.extend(fn(index))
     by_key, uniq = {}, []
@@ -385,7 +510,8 @@ def main(argv=None):
     json.dump({"rule_findings": findings, "count": len(findings),
                "rules": ["L1 主张越级", "L2 悬空引用", "L3 承诺未交付",
                          "L4 摘要数值不可复现", "L5 模态强度不一致", "L6 图表编号不存在",
-                         "L7 图表编号跳号", "L8 参考文献编号异常", "L9 统计报告不完整"]},
+                         "L7 图表编号跳号", "L8 参考文献编号异常", "L9 统计报告不完整",
+                         "L10 摘要/结果方向相反"]},
               open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({"rule_findings": len(findings), "out": args.out}, ensure_ascii=False))
     return 0

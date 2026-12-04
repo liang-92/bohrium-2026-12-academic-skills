@@ -39,6 +39,19 @@ python3 "$SKILL/scripts/selfcheck.py" --result /app/output/result.json
 
 `selfcheck` exit 0 表示 28 项断言全过。`draft_check` 的 `all_pass=false` 时，`assemble` 自动把状态降为 `partial`，不会假装成功。
 
+## 任务类型分流
+
+`run.py` 先读 `task.md` 判断产物类型，再决定要查哪些项：
+
+| 任务说法 | `task_type` | 行为 |
+|---|---|---|
+| 写整篇论文（默认） | `full` | 六节齐全、摘要 ≥80 字、参考文献、图表与数值全查 |
+| "只写讨论/仅写方法/只要摘要" | `section` | 只要求点名的章节；其他章节缺失不算缺陷，`target_sections` 记录目标；只写摘要时允许 `sections=[]` |
+| "统一参考文献格式/只改引用格式" | `reference_format` | 不要求正文，只输出 `references_formatted`、`references_style`，逐条标缺失字段 |
+| 双语（`title_en`/`abstract_en`） | `full` | 契约里的 `title_en`/`abstract_en`/`glossary` 等字段从稿件对象镜像到 `output_contract`，不落 `null` |
+
+整篇任务即使写了"参考文献"也不会误判成纯格式任务——只有明确的"只/仅/统一/转换/APA"等说法才走 `reference_format`，否则缺稿仍如实 `cannot_determine`。
+
 ## 输入
 
 - `/input/case.json`：案例元信息，可能含 `output_contract.fields`。
@@ -61,6 +74,7 @@ result.evidence[] {claim, value, location, quote}
 result.fact_check {checks, issues, counts, all_pass}
 result.limitations[]
 result.references_formatted[], result.references_style   # 引用格式任务时附带
+task_type, target_sections                                # full / section / reference_format
 uncertainties[], checks, contract_coverage, output_contract, provenance, EXAMPLE
 ```
 
@@ -93,25 +107,32 @@ uncertainties[], checks, contract_coverage, output_contract, provenance, EXAMPLE
 
 ## 示例
 
-`examples/` 是 EXAMPLE-C11 全链路演示，含案例、任务、材料、成稿、论证、结果快照。复现命令与期望输出见 `examples/README.md`。示例中所有文献、批号、数值均为合成演示数据，`example_result.json` 标 `EXAMPLE: true`，不得当作真实研究引用。
+`examples/` 是 EXAMPLE-C11 全链路演示（中文），`examples_en/` 是英文对照（APA、5 节、722 词），含案例、任务、材料、成稿、结果快照。复现命令与期望输出见两个目录下的 `README.md`。示例中所有文献、批号、数值均为合成演示数据，`example_result.json` / `example_result_en.json` 标 `EXAMPLE: true`，不得当作真实研究引用。
 
 ## 自测
 
 ```bash
 python3 scripts/draft_check.py --selftest
-# PASS ×11，exit 0
+# PASS ×12（含英文标题 "Introduction" 不被当成罗马数字 "I"），exit 0
 python3 scripts/style_lint.py --selftest
 # PASS ×3，exit 0
 python3 scripts/refstyle.py --selftest
-# PASS ×4（GB/T 7714 / APA / Vancouver / MLA），exit 0
+# PASS ×6（GB/T 7714 / APA / Vancouver / MLA / APA 姓名往返 / GB 中文条目卷期页解析），exit 0
 
 python3 scripts/selfcheck.py --result examples/example_result.json \
   --case examples/case_article.json --materials examples/example_materials.json
 # SUMMARY pass=28 fail=0，exit 0
 
+python3 scripts/selfcheck.py --result examples_en/example_result_en.json \
+  --case examples_en/case_en.json --materials examples_en/example_materials_en.json
+# SUMMARY pass=28 fail=0，references_style=apa，exit 0
+
 python3 scripts/selfcheck.py --selftest
 # SELFTEST pass=15 fail=0，exit 0
 ```
+
+没有成稿时 `selfcheck` 不再刷一屏 FAIL：内容类断言显示 `SKIP`，只留 1 条
+`manuscript_present` 说明"补稿后重跑"，Summary 形如 `pass=8 fail=1 skip=16`。
 
 `selfcheck.py --selftest` 起四个临时工程端到端跑 `run.py`：Markdown 快车道（含
 `result.manuscript.title`/`review` 这类点路径契约）、空输入、`work/manuscript.json`
@@ -142,4 +163,6 @@ examples/{case_article.json,task.md,manuscript.json,argument.json,README.md,
           example_result.json,example_materials.json,example_fact_check.json,
           example_outline.json,example_writing_plan.md,example_review.md,
           example_references.md,example_manuscript.md,materials/*}
+examples_en/{case_en.json,task.md,manuscript_en.md,README.md,
+             example_result_en.json,example_materials_en.json,materials/*}
 ```

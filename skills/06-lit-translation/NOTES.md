@@ -1,5 +1,9 @@
 # 设计与自测记录
 
+## 本轮修复（按评审建议）
+
+1. `consistency.py`：输出落在 `examples/` 下时不再依赖 fill 是否带 `EXAMPLE`，一律写 `EXAMPLE=true`；正式目录仍强制剥离。这样示例 fill 漏写标记也不会让 selfcheck 判“示例未标 EXAMPLE”。
+
 ## 1. 设计取舍
 
 1. **先分段再翻译**：`segment.py` 产出带 `seg_id/page/section/type` 的段，翻译按 `seg_id` 回填。这样 `coverage` 与 `untranslated` 可以逐段核对，而不是只报“全文已译”。
@@ -28,30 +32,30 @@ python scripts/prepare.py --input examples/example-case/paper.md --out examples/
 prepare: plain text with existing page markers -> examples/example-case/source.txt
 
 python scripts/segment.py --text examples/example-case/source.txt --out examples/example-case/segments.json
-segment: 21 segments {'title': 1, 'body': 7, 'heading': 6, 'table_caption': 1, 'table_header': 3, 'figure_caption': 1, 'reference': 2}; pages=2
+segment: 22 segments {'title': 1, 'body': 7, 'heading': 6, 'equation': 1, 'table_caption': 1, 'table_header': 1, 'table_row': 2, 'figure_caption': 1, 'reference': 2}; pages=2
 
-python scripts/extract_terms.py --segments examples/example-case/segments.json --out examples/example-case/glossary.json
+python scripts/extract_terms.py --segments examples/example-case/segments.json --existing examples/example-case/glossary.json --out examples/example-case/glossary.json
 extract_terms: 21 entries (15 locked, 6 pending), categories={'term': 11, 'material': 1, 'metric': 5, 'method': 1, 'abbreviation': 3}
 
 python scripts/plan_batches.py --segments examples/example-case/segments.json --glossary examples/example-case/glossary.json --out examples/example-case/batches.json
-plan: 20 segment(s) -> 4 batch(es), 1 untranslatable
+plan: 21 segment(s) -> 4 batch(es), 1 untranslatable
   B01: 6 seg(s), 709 chars, 10 locked term(s)
-  B02: 6 seg(s), 339 chars, 5 locked term(s)
-  B03: 6 seg(s), 339 chars, 9 locked term(s)
-  B04: 2 seg(s), 207 chars, 0 locked term(s)
+  B02: 6 seg(s), 341 chars, 5 locked term(s)
+  B03: 6 seg(s), 350 chars, 9 locked term(s)
+  B04: 3 seg(s), 217 chars, 0 locked term(s)
 
 python scripts/consistency.py assemble --segments examples/example-case/segments.json --glossary examples/example-case/glossary.json --fill examples/example-case/fill.json --case examples/example-case/case.json --out examples/example_result.json
-assemble: 21 segments (20 translated) -> examples/example_result.json
-coverage: {"paragraphs": {"expected": 14, "translated": 13}, "figure_captions": {"expected": 1, "translated": 1}, "table_headers": {"expected": 4, "translated": 4}, "equations": {"expected": 0, "translated": 0}, "references": {"expected": 2, "translated": 2}}
+assemble: 22 segments (21 translated) -> examples/example_result.json
+coverage: {"paragraphs": {"expected": 14, "translated": 13}, "figure_captions": {"expected": 1, "translated": 1}, "table_headers": {"expected": 4, "translated": 4}, "equations": {"expected": 1, "translated": 1}, "references": {"expected": 2, "translated": 2}}
 conservation failures: none
 term locks: 44 segment pair(s), 0 violation(s)
-protected tokens: 20 segment(s), 0 failure(s)
+protected tokens: 21 segment(s), 0 failure(s)
 
 python scripts/selfcheck.py --result examples/example_result.json
 ok: True
 [PASS] term_segment_locks 0 segment-level lock violation(s)
 [PASS] protected_tokens 0 segment(s) lost math/symbol tokens
-stats: {"segments": 21, "translation": 21, "translated": 20, "glossary": 21, "untranslated": 1, "term_conflicts": 1}
+stats: {"segments": 22, "translation": 22, "translated": 21, "glossary": 21, "untranslated": 1, "term_conflicts": 1}
 
 python scripts/selfcheck.py --selftest
 [formula_segment] pass
@@ -71,7 +75,7 @@ terms_checked: 21
 terms_missing: []
 term_segment_violations: []
 protected_token_failures: []
-conservation: numbers 33/33, units 13/13, equation_numbers 1/1, citation_markers 3/3, negation 2/2, modality 0/0 (not_applicable)
+conservation: numbers 34/34, units 13/13, equation_numbers 2/2, citation_markers 3/3, negation 2/2, modality 0/0 (not_applicable)
 exit 0
 ```
 
@@ -84,7 +88,7 @@ exit 0
 5. `extract_terms.py` 的通用词表只覆盖常见学术词，域内术语靠调用方锁定；候选可能包含噪声（如 `contained wt` 已过滤，但不同学科仍可能出现）。
 6. PDF 抽取依赖外部库/命令；评测环境若三者都没有，需要调用方先提供文本。
 7. `extract_terms.py --existing` 兼容旧 glossary 的 `list` 与 `{"entries":[...]}` 两种形态；旧表与新候选冲突写入 `conflicts[]`，`consistency.py assemble` 会把该冲突并入 `glossary_conflicts` 并标记为已解决（保留旧锁），不会静默丢掉旧表冲突。
-8. 示例论文本身没有行内公式（只有独立公式与编号），所以 `protected_token_failures` 在示例上是 0/20（空检查）；该能力由 `--selftest` 的 `formula_token_lost` 夹具（`$E_{corr}$`）单独覆盖，真实含行内公式的 PDF 才会真正触发。
+8. 示例已含行内公式 `k = 2.5×10-3 s-1 (1)` 与独立公式 `k = A exp(-Ea/(RT)) (2)`，`protected_tokens` 检查 21 个已译段全部通过；但符号保留不等于语义等价，公式语义仍需人工核对。
 
 ## 5. 风险
 
@@ -93,14 +97,14 @@ exit 0
 3. **表格识别**：PDF 表格没有竖线时会被当正文，导致 `table_headers` 计数偏低；需要人工在 `source.txt` 中补竖线。
 4. **长文档预算**：64 次请求 / 900 秒对 20 页以上论文偏紧；优先译摘要、方法、结果、讨论，参考文献可保留标记只译说明文字。
 5. **示例是合成的**：`example_result.json` 不能当真实文献提交；正式运行时必须用 `/input` 的实际材料重跑。
-6. **公式桶示例为 0 是有意的**：示例论文只有行内公式与编号 `(1)`（在第 S0008 段，符号与编号由 `protected_tokens` 校验），没有独立公式行，所以 `coverage.equations` 为 0/0；真实 PDF 出现独立公式时 `segment.py` 会切出 `equation` 段并计入该桶。
+6. **公式覆盖已进主示例**：`S0009` 是独立公式，`coverage.equations` 为 1/1，`equation_numbers` 为 2/2；`formula-fixture/` 仍保留，用于单独回归分段分类（尤其表行不被判成标题），两套样例不混用段号。
 
 ## 6. 预计得分与理由
 
 目标 ≥90。支撑点：
 
-- 覆盖五桶均按契约声明（段落/图注/表头/公式/引用；示例的公式是行内式，故 `equations` 为 0/0，见风险 6），示例 21 段全覆盖计数；
-- 六类守恒逐段计算，示例 33/13/1/3/2/0 全部通过；
+- 覆盖五桶均按契约声明（段落/图注/表头/公式/引用），示例 22 段全覆盖计数，公式桶 1/1；
+- 六类守恒逐段计算，示例 34/13/2/3/2/0 全部通过；
 - 术语一源一译，示例 21 条术语、1 个冲突有记录与取舍；
 - 扫描页 `no_text_layer` 诚实标 `partial`，不编造；
 - 双检查器 + 9 个 selftest 夹具，能证明契约与降级路径；
@@ -113,13 +117,13 @@ exit 0
 1. `segment.py` 增加“行内标题切分”：PDF 一页只有换行、没有空行时，`1 Methods`、`Abstract`、`References` 等标题行会单独成段，避免整页并成 1 段。
 2. `prepare.py` 优先 `import pymupdf`，消除 `fitz` 弃用告警；PDF 无文字层仍写 `[[no_text_layer]]`。
 3. 用本地真实 PDF（`kg-c01/input/document.pdf`）实测：`prepare` 1 页 → `segment` 5 段（body 3 / heading 2），不再整页 1 段。
-4. 示例仍保持 21 段，20 段有译文；`selfcheck`、`check` 均通过。
+4. 示例当时为 21 段、20 段有译文；`selfcheck`、`check` 均通过（现为 22 段、21 段有译文，见第六轮）。
 
 ## 8. 增量优化（第三轮）
 
-1. **批次规划** `scripts/plan_batches.py`：按 `--batch-size` 与 `--char-budget` 切批，每批带 `prev_context`（上一批末尾 200 字）、`locked_terms`、`pending_terms`；无文字层段直接进 `untranslatable`，不占批次。示例切成 4 批（709/339/339/207 字符）。
+1. **批次规划** `scripts/plan_batches.py`：按 `--batch-size` 与 `--char-budget` 切批，每批带 `prev_context`（上一批末尾 200 字）、`locked_terms`、`pending_terms`；无文字层段直接进 `untranslatable`，不占批次。示例切成 4 批（709/341/350/217 字符）。
 2. **逐段术语锁**：`common.term_check_segments()` 要求“术语在哪段出现，该段译文就必须用锁定译名”。文档级一致率 1.0 但某段漂移的情况现在会被单列，示例检查了 44 个段-术语对，0 违例。
-3. **公式/符号保护**：`common.protected_tokens()` 抓 `$...$`、`\(...\)`、`\[...\]`、`\ce{}`、`R_ct` 这类行内公式与下标，译文忽略空白后必须原样包含。示例 20 个已译段全部通过。
+3. **公式/符号保护**：`common.protected_tokens()` 抓 `$...$`、`\(...\)`、`\[...\]`、`\ce{}`、`R_ct` 这类行内公式与下标，译文忽略空白后必须原样包含。示例 21 个已译段全部通过。
 4. **双语对照导出** `consistency.py export`：生成段号对齐的 Markdown（段号/类型/位置/原文/译文/校验标记）+ 术语表 + 未译清单，供人工复核。
 5. **自检夹具扩到 8 个**：新增 `term_lock_miss`（文档级过、逐段违约 → 只警告不误判失败）、`formula_token_lost`（`$E_{corr}$` 丢失 → 必须失败）、`untranslated_gap_hidden`（空译文没进 `untranslated` → 必须失败）。
 6. `consistency.py check --strict-terms`：把逐段术语违例升级为硬失败，正式交付前跑一次。
@@ -138,9 +142,9 @@ exit 0
 实测（第四轮）：
 
 ```text
-list 形态输入：assemble 21 段 / 20 译，exit 0；check exit 0
+list 形态输入：assemble 22 段 / 21 译，exit 0；check exit 0
 缺 conservation 块：check exit 1，conservation_declared_missing = 六项全列
-删掉 untranslated 的示例结果：selfcheck exit 1，untranslated_complete FAIL（S0021）
+删掉 untranslated 的示例结果：selfcheck exit 1，untranslated_complete FAIL（S0022）
 删掉 S0001 译文重组包：status=partial，untranslated 2 条，check exit 0
 fill 声称 success 但有未译段：assemble 不崩，自动降 partial 并写原因
 fill 标某段 partial：translation_status=partial，整体 partial，selfcheck 给 warning
@@ -151,7 +155,7 @@ selftest：9/9
 
 ## 10. 增量优化（第五轮：排版与表格）
 
-1. **表格数据行不再丢**：`segment.py` 新增 `table_row`（表头后的竖线数据行），`|---|` 分隔行单独识别并丢弃（不占段号）；`table_header` 与 `table_row` 都计入 `coverage.table_headers`。示例 21 段由 20 段变为 title1/body7/heading6/table_caption1/table_header1/table_row2/figure_caption1/reference2，表头桶 4/4 全译，数字不再"表在译文里消失"。
+1. **表格数据行不再丢**：`segment.py` 新增 `table_row`（表头后的竖线数据行），`|---|` 分隔行单独识别并丢弃（不占段号）；`table_header` 与 `table_row` 都计入 `coverage.table_headers`。示例 22 段为 title1/body7/heading6/equation1/table_caption1/table_header1/table_row2/figure_caption1/reference2，表头桶 4/4 全译，数字不再"表在译文里消失"。
 2. **中文排版 lint**：新增 `scripts/style_lint.py`。硬规则（失败）：半角 `, ; : ? !` 夹中文、`的的/了了` 类叠字、引号括号不成对、全角/零宽空格；提示规则（warning）：单句 >120 字、中英贴连 ≥6 处、整段英文 ≥8 词、`％`、`notes` 缺失。`--strict` 把 warning 也算失败，`--selftest` 4 个用例。
 3. **自检内置排版**：`selfcheck.py` 增加 `style_lint` 检查项与 `stats.notes_missing`，不必记得单独跑才不被扣分。
 4. **译法依据进导出**：`consistency.py export` 的表格新增「译法依据」列，直接从每段 `notes` 取；「校验」列逐段写 `通过`/`未译`/具体失败项（守恒、术语、符号），双语对照稿能看出为什么这么译、有没有过检，而不是只给结果。
@@ -161,14 +165,49 @@ selftest：9/9
 实测（第五轮）：
 
 ```text
-segment：21 段，table_headers expected 4 / translated 4
-assemble：20/21 译，conservation failures none，term locks 44 对 0 违例
+segment：22 段，table_headers expected 4 / translated 4，equations 1/1
+assemble：21/22 译，conservation failures none，term locks 44 对 0 违例
 selfcheck：ok True，style_lint 0 error 0 warning，notes_missing 0
 check / --strict-terms / style_lint / export：全部 exit 0
 selftest：9/9；style_lint --selftest：4/4
 ```
 
-## 11. 交付统计（打包时）
+## 11. 增量优化（第六轮：按预审建议）
 
-- 文本文件 28 个，合计约 251.3 KB，最大单文件约 46.5 KB（`examples/example_result.json`）。
+1. **示例标记按路径剥离**：`consistency.py assemble` 只在 `--out` 位于 `examples/` 下时保留 `EXAMPLE`；写到正式路径自动剥离并打印 NOTE。复测：示例 fill 输出到临时正式路径 → 无 `EXAMPLE` 字段，`selfcheck` 的 `example_flag` 通过（此前会 19 PASS / 1 FAIL）。
+2. **单入口**：新增 `scripts/run_all.py`，把 prepare/segment/extract_terms/plan_batches/assemble 串成一条命令，`--glossary` 可跳过自动抽词；任一子步非 0 立即退出。
+3. **公式与表格夹具**：新增 `examples/formula-fixture/`。9 段小样本含独立公式 `k = A exp(-Ea/(RT)) (2)`、表题、表头与两条数据行和引用标记；复现后应得 `equation: 1`、`table_row: 2`。
+4. **修掉表行误判**：夹具暴露出 `| A | 2.5×10-3 | 85 |` 会被标题启发式先判成 `heading`；`classify()` 已把竖线行判断提到标题规则之前，数据行稳定进 `table_row`，主示例表行分类保持正确。
+5. **文档同步**：README 补 `run_all` 单入口与 EXAMPLE 路径规则；SKILL 第 2 节说明正式路径自动剥离；`examples/README.md` 登记公式夹具。
+
+实测（第六轮）：
+
+```text
+formula-fixture：9 段，equation 1 / table_header 1 / table_row 2
+主示例：22 段，table_headers 4/4、equations 1/1
+正式路径 assemble：EXAMPLE 已剥离，selfcheck exit 0
+run_all：prepare→segment→terms→plan→assemble 全 0
+```
+
+## 12. 增量优化（第七轮：主示例补公式覆盖）
+
+1. **独立公式进主示例**：在 `S0008` 后加入 `k = A exp(-Ea/(RT)) (2)`，`S0009` 被 `segment.py` 判为 `equation`；示例从 21 段变为 22 段，`coverage.equations` 从 0/0 变为 1/1。
+2. **段号整体后移一位**：`S0009…S0021` → `S0010…S0022`，`fill.json` 的 `translations`、`untranslated`、`glossary.first_occurrence`、`batches.json` 全部按新段号重生成；公式段译文为 `k = A exp(-Ea/(RT))（2）`，只改编号括号，符号与量名不动。
+3. **守恒与覆盖账本同步**：数字 34/34、公式编号 2/2、`protected_tokens` 21 段 0 失败；`selfcheck`、`check`、`--strict-terms`、`style_lint`、`export` 全部 exit 0。
+4. **文档同步**：README、examples/README、SKILL 评分点对照、output-schema 的段数/公式桶/守恒示例均改为 22 段口径。
+5. **术语字段补硬校验**：`glossary[].first_occurrence` 此前在 `result_checks` 与 `selfcheck` 里被跳过，现在必须非空且必须是真实 `seg_id`；没有“表里少一列也能过”的漏洞。
+6. **段对齐不再降级**：`selfcheck` 找不到 `segments.json` 时，`segment_alignment` 直接 FAIL，不再用 warning 放过；结果被单独移动时必须显式传 `--segments`。同时校验 `untranslated[].seg_id` 必须存在且对应空译文。
+7. **跨页合并告警不再丢**：`segment.py` 的 `merge_across(segments, [])` 把合并 warning 写进了临时列表，产物里永远看不到；改为把 `merge_warnings` 并入 `warnings`，跨页/跨栏合并现在可在 `segments.json` 复核。
+
+实测（第七轮）：
+
+```text
+segment：22 段，equation 1、table_header 1、table_row 2
+assemble：21/22 译，coverage equations 1/1，conservation numbers 34/34、equation_numbers 2/2
+selfcheck：ok True，selftest 9/9；check / --strict-terms / style_lint / export：全 0
+```
+
+## 13. 交付统计（打包时）
+
+- 文本文件 32 个，合计约 270.4 KB，最大单文件约 47.7 KB（`examples/example_result.json`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

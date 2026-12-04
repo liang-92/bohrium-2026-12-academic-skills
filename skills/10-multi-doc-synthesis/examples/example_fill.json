@@ -1,45 +1,944 @@
 {
   "case_id": "EX-10-MB-001",
   "documents": [
-    {"doc_id": "D1", "title": "Rice-husk biochar for methylene blue adsorption", "year": 2021, "venue": "Example Environmental Journal", "source_path": "examples/corpus/D1.txt"},
-    {"doc_id": "D2", "title": "Re-evaluation of rice-husk biochar for methylene blue adsorption", "year": 2022, "venue": "Example Water Journal", "source_path": "examples/corpus/D2.txt"},
-    {"doc_id": "D3", "title": "Photocatalytic degradation of methylene blue by TiO2 P25", "year": 2023, "venue": "Example Catalysis Journal", "source_path": "examples/corpus/D3.txt"}
+    {
+      "doc_id": "D1",
+      "title": "Rice-husk biochar for methylene blue adsorption",
+      "year": 2021,
+      "venue": "Example Environmental Journal",
+      "source_path": "examples/corpus/D1.txt"
+    },
+    {
+      "doc_id": "D2",
+      "title": "Re-evaluation of rice-husk biochar for methylene blue adsorption",
+      "year": 2022,
+      "venue": "Example Water Journal",
+      "source_path": "examples/corpus/D2.txt"
+    },
+    {
+      "doc_id": "D3",
+      "title": "Photocatalytic degradation of methylene blue by TiO2 P25",
+      "year": 2023,
+      "venue": "Example Catalysis Journal",
+      "source_path": "examples/corpus/D3.txt"
+    },
+    {
+      "doc_id": "D4",
+      "title": "Adsorption of methylene blue by spent coffee grounds",
+      "year": 2020,
+      "venue": "Example Biomass Journal",
+      "source_path": "examples/corpus/D4.txt"
+    },
+    {
+      "doc_id": "D5",
+      "title": "A mini-review of low-cost adsorbents for methylene blue",
+      "year": 2024,
+      "venue": "Example Review Journal",
+      "source_path": "examples/corpus/D5.txt"
+    }
   ],
   "dimensions": [
-    {"dimension_id": "research_question", "name": "研究问题", "definition": "论文要回答的主问题/目标", "comparability": "partially_comparable", "comparability_basis": "D1/D2 同为吸附，D3 为光催化降解；任务不同，不能合并效应量"},
-    {"dimension_id": "material", "name": "材料/对象", "definition": "吸附剂、催化剂、样品或研究对象", "comparability": "partially_comparable", "comparability_basis": "D1/D2 为同一稻壳生物炭，D3 为 TiO2 P25；材料不同，只能定性比较"},
-    {"dimension_id": "method_setting", "name": "方法与体系", "definition": "实验方法、反应体系、模型", "comparability": "partially_comparable", "comparability_basis": "D1/D2 批式吸附同协议，D3 为紫外光催化；体系不同"},
-    {"dimension_id": "conditions", "name": "关键条件", "definition": "pH、温度、时间、剂量、光照等", "comparability": "partially_comparable", "comparability_basis": "D1/D2 pH 5-7、25 °C；D3 pH 7、25 °C、UV 365 nm；仅部分重叠"},
-    {"dimension_id": "evaluation_metric", "name": "评价指标", "definition": "主指标、单位与口径", "comparability": "incomparable", "comparability_basis": "D1/D2 为 qmax（mg/g），D3 为降解率（%）；指标和单位不同，不能换算或合并"},
-    {"dimension_id": "main_conclusion", "name": "主要结论", "definition": "结论方向与强度", "comparability": "partially_comparable", "comparability_basis": "D1/D2 可比较 pH 方向；D3 只能作为不同任务的旁证"},
-    {"dimension_id": "limitations", "name": "局限", "definition": "作者明确写的局限/未做项", "comparability": "partially_comparable", "comparability_basis": "D1/D2 写了再生未测；D3 未写局限"},
-    {"dimension_id": "budget", "name": "成本/预算", "definition": "材料、能耗或实验成本", "comparability": "partially_comparable", "comparability_basis": "D1/D2 给材料成本 USD/kg；D3 未报告，不能比较"}
+    {
+      "dimension_id": "research_question",
+      "name": "研究问题",
+      "definition": "论文要回答的主问题/目标",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 同为吸附，D3 为光催化降解；任务不同，不能合并效应量"
+    },
+    {
+      "dimension_id": "material",
+      "name": "材料/对象",
+      "definition": "吸附剂、催化剂、样品或研究对象",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 为同一稻壳生物炭，D3 为 TiO2 P25；材料不同，只能定性比较"
+    },
+    {
+      "dimension_id": "method_setting",
+      "name": "方法与体系",
+      "definition": "实验方法、反应体系、模型",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 批式吸附同协议，D3 为紫外光催化；体系不同"
+    },
+    {
+      "dimension_id": "conditions",
+      "name": "关键条件",
+      "definition": "pH、温度、时间、剂量、光照等",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 pH 5-7、25 °C；D3 pH 7、25 °C、UV 365 nm；仅部分重叠"
+    },
+    {
+      "dimension_id": "evaluation_metric",
+      "name": "评价指标",
+      "definition": "主指标、单位与口径",
+      "comparability": "incomparable",
+      "comparability_basis": "D1/D2 为 qmax（mg/g），D3 为降解率（%）；指标和单位不同，不能换算或合并"
+    },
+    {
+      "dimension_id": "main_conclusion",
+      "name": "主要结论",
+      "definition": "结论方向与强度",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 可比较 pH 方向；D3 只能作为不同任务的旁证"
+    },
+    {
+      "dimension_id": "limitations",
+      "name": "局限",
+      "definition": "作者明确写的局限/未做项",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 写了再生未测；D3 未写局限"
+    },
+    {
+      "dimension_id": "budget",
+      "name": "成本/预算",
+      "definition": "材料、能耗或实验成本",
+      "comparability": "partially_comparable",
+      "comparability_basis": "D1/D2 给材料成本 USD/kg；D3 未报告，不能比较"
+    }
   ],
   "matrix": [
-    {"doc_id": "D1", "dimension_id": "research_question", "value": "methylene blue adsorption onto rice-husk biochar", "unit": "text", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0003", "page": 1}, "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments.", "context": {"task": "adsorption", "metric": "task", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "material", "value": "rice-husk biochar (RHBC)", "unit": "text", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0003", "page": 1}, "quote": "rice-husk biochar (RHBC)", "context": {"task": "adsorption", "metric": "material", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "method_setting", "value": "batch adsorption; Langmuir isotherm", "unit": "text", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0005", "page": 1}, "quote": "Batch adsorption was performed with 0.1 g biochar in 100 mL of 50 mg/L MB solution at 25 °C, 120 rpm, for 24 h.", "context": {"task": "adsorption", "metric": "method", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "conditions", "value": "pH 5-7; 25 °C; 24 h; 120 rpm; 50 mg/L MB", "unit": "pH/°C/h/rpm/mg/L", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0005", "page": 1}, "quote": "The pH was adjusted to 5, 6, or 7 with HCl or NaOH.", "context": {"task": "adsorption", "metric": "conditions", "unit": "pH/°C/h/rpm/mg/L", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "evaluation_metric", "value": "qmax = 120 mg/g", "unit": "mg/g", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0007", "page": 1}, "quote": "The Langmuir qmax was 120 mg/g.", "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "main_conclusion", "value": "qmax increases with pH; effective low-cost adsorbent", "unit": "text", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0009", "page": 1}, "quote": "qmax increases with pH in the tested range.", "context": {"task": "adsorption", "metric": "direction", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "limitations", "value": "spent biochar regeneration not tested; material cost 12 USD/kg", "unit": "text", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0011", "page": 1}, "quote": "Spent biochar regeneration was not tested.", "context": {"task": "adsorption", "metric": "limitation", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D1", "dimension_id": "budget", "value": "12 USD/kg", "unit": "USD/kg", "status": "reported", "location": {"source_document_id": "D1", "paragraph_id": "p0011", "page": 1}, "quote": "The material cost was 12 USD/kg.", "context": {"task": "adsorption", "metric": "material_cost", "unit": "USD/kg", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": "12 USD/kg"}},
-    {"doc_id": "D2", "dimension_id": "research_question", "value": "re-evaluation of MB adsorption on same rice-husk biochar", "unit": "text", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0003", "page": 1}, "quote": "Using the same rice-husk biochar (RHBC) from the same supplier, we measured MB adsorption in batch.", "context": {"task": "adsorption", "metric": "task", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "material", "value": "same rice-husk biochar (RHBC)", "unit": "text", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0003", "page": 1}, "quote": "the same rice-husk biochar (RHBC) from the same supplier", "context": {"task": "adsorption", "metric": "material", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "method_setting", "value": "batch adsorption; same protocol; Langmuir isotherm", "unit": "text", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0005", "page": 1}, "quote": "The Langmuir model was fitted with the same protocol.", "context": {"task": "adsorption", "metric": "method", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "conditions", "value": "pH 5-7; 25 °C; 24 h; 120 rpm; 50 mg/L MB", "unit": "pH/°C/h/rpm/mg/L", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0005", "page": 1}, "quote": "The pH was adjusted to 5, 6, or 7 with HCl or NaOH.", "context": {"task": "adsorption", "metric": "conditions", "unit": "pH/°C/h/rpm/mg/L", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "evaluation_metric", "value": "qmax = 95 mg/g", "unit": "mg/g", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0007", "page": 1}, "quote": "The qmax was 95 mg/g", "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "main_conclusion", "value": "qmax decreases with pH; moderate adsorbent", "unit": "text", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0009", "page": 1}, "quote": "qmax decreases with pH in the tested range.", "context": {"task": "adsorption", "metric": "direction", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "limitations", "value": "regeneration not tested; material cost 14 USD/kg", "unit": "text", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0011", "page": 1}, "quote": "Regeneration was not tested.", "context": {"task": "adsorption", "metric": "limitation", "unit": "text", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D2", "dimension_id": "budget", "value": "14 USD/kg", "unit": "USD/kg", "status": "reported", "location": {"source_document_id": "D2", "paragraph_id": "p0011", "page": 1}, "quote": "The material cost was 14 USD/kg.", "context": {"task": "adsorption", "metric": "material_cost", "unit": "USD/kg", "material": "rice-husk biochar", "pollutant": "methylene blue", "budget": "14 USD/kg"}},
-    {"doc_id": "D3", "dimension_id": "research_question", "value": "photocatalytic degradation of MB by TiO2 P25", "unit": "text", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0003", "page": 1}, "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm.", "context": {"task": "photocatalytic degradation", "metric": "task", "unit": "text", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "material", "value": "TiO2 P25", "unit": "text", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0005", "page": 1}, "quote": "0.5 g/L TiO2 P25 was suspended in 20 mg/L MB solution", "context": {"task": "photocatalytic degradation", "metric": "material", "unit": "text", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "method_setting", "value": "photocatalysis under UV 365 nm; pseudo-first-order kinetics", "unit": "text", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0005", "page": 1}, "quote": "The suspension was irradiated with UV 365 nm for 60 min.", "context": {"task": "photocatalytic degradation", "metric": "method", "unit": "text", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "conditions", "value": "pH 7; 25 °C; 60 min; 0.5 g/L TiO2; 20 mg/L MB; UV365", "unit": "pH/°C/min/g/L/mg/L/nm", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0005", "page": 1}, "quote": "at pH 7 and 25 °C", "context": {"task": "photocatalytic degradation", "metric": "conditions", "unit": "pH/°C/min/g/L/mg/L/nm", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "evaluation_metric", "value": "degradation rate = 95%", "unit": "%", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0007", "page": 1}, "quote": "The degradation rate was 95% at 60 min.", "context": {"task": "photocatalytic degradation", "metric": "degradation_rate", "unit": "%", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "main_conclusion", "value": "95% MB degradation within 60 min under UV 365 nm", "unit": "text", "status": "reported", "location": {"source_document_id": "D3", "paragraph_id": "p0009", "page": 1}, "quote": "TiO2 P25 photocatalysis degraded 95% of MB within 60 min under UV 365 nm.", "context": {"task": "photocatalytic degradation", "metric": "degradation_rate", "unit": "%", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}},
-    {"doc_id": "D3", "dimension_id": "limitations", "value": "", "unit": "", "status": "not_reported", "location": null, "quote": "", "context": {"task": "photocatalytic degradation", "metric": "limitation", "unit": "text", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}, "note": "全文无 Limitations 段，作者未报告研究局限"},
-    {"doc_id": "D3", "dimension_id": "budget", "value": "", "unit": "", "status": "not_reported", "location": null, "quote": "", "context": {"task": "photocatalytic degradation", "metric": "material_cost", "unit": "USD/kg", "material": "TiO2 P25", "pollutant": "methylene blue", "budget": ""}, "note": "未给材料或能耗成本，无法与 D1/D2 的 USD/kg 比较"}
+    {
+      "doc_id": "D1",
+      "dimension_id": "research_question",
+      "value": "methylene blue adsorption onto rice-husk biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments.",
+      "context": {
+        "task": "adsorption",
+        "metric": "task",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "material",
+      "value": "rice-husk biochar (RHBC)",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "rice-husk biochar (RHBC)",
+      "context": {
+        "task": "adsorption",
+        "metric": "material",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "method_setting",
+      "value": "batch adsorption; Langmuir isotherm",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Batch adsorption was performed with 0.1 g biochar in 100 mL of 50 mg/L MB solution at 25 °C, 120 rpm, for 24 h.",
+      "context": {
+        "task": "adsorption",
+        "metric": "method",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "conditions",
+      "value": "pH 5-7; 25 °C; 24 h; 120 rpm; 50 mg/L MB",
+      "unit": "pH/°C/h/rpm/mg/L",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "The pH was adjusted to 5, 6, or 7 with HCl or NaOH.",
+      "context": {
+        "task": "adsorption",
+        "metric": "conditions",
+        "unit": "pH/°C/h/rpm/mg/L",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "evaluation_metric",
+      "value": "qmax = 120 mg/g",
+      "unit": "mg/g",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0007",
+        "page": 1
+      },
+      "quote": "The Langmuir qmax was 120 mg/g.",
+      "context": {
+        "task": "adsorption",
+        "metric": "qmax",
+        "unit": "mg/g",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "main_conclusion",
+      "value": "qmax increases with pH; effective low-cost adsorbent",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "qmax increases with pH in the tested range.",
+      "context": {
+        "task": "adsorption",
+        "metric": "direction",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "limitations",
+      "value": "spent biochar regeneration not tested; material cost 12 USD/kg",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0011",
+        "page": 1
+      },
+      "quote": "Spent biochar regeneration was not tested.",
+      "context": {
+        "task": "adsorption",
+        "metric": "limitation",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D1",
+      "dimension_id": "budget",
+      "value": "12 USD/kg",
+      "unit": "USD/kg",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D1",
+        "paragraph_id": "p0011",
+        "page": 1
+      },
+      "quote": "The material cost was 12 USD/kg.",
+      "context": {
+        "task": "adsorption",
+        "metric": "material_cost",
+        "unit": "USD/kg",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": "12 USD/kg"
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "research_question",
+      "value": "re-evaluation of MB adsorption on same rice-husk biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "Using the same rice-husk biochar (RHBC) from the same supplier, we measured MB adsorption in batch.",
+      "context": {
+        "task": "adsorption",
+        "metric": "task",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "material",
+      "value": "same rice-husk biochar (RHBC)",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "the same rice-husk biochar (RHBC) from the same supplier",
+      "context": {
+        "task": "adsorption",
+        "metric": "material",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "method_setting",
+      "value": "batch adsorption; same protocol; Langmuir isotherm",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "The Langmuir model was fitted with the same protocol.",
+      "context": {
+        "task": "adsorption",
+        "metric": "method",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "conditions",
+      "value": "pH 5-7; 25 °C; 24 h; 120 rpm; 50 mg/L MB",
+      "unit": "pH/°C/h/rpm/mg/L",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "The pH was adjusted to 5, 6, or 7 with HCl or NaOH.",
+      "context": {
+        "task": "adsorption",
+        "metric": "conditions",
+        "unit": "pH/°C/h/rpm/mg/L",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "evaluation_metric",
+      "value": "qmax = 95 mg/g",
+      "unit": "mg/g",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0007",
+        "page": 1
+      },
+      "quote": "The qmax was 95 mg/g",
+      "context": {
+        "task": "adsorption",
+        "metric": "qmax",
+        "unit": "mg/g",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "main_conclusion",
+      "value": "qmax decreases with pH; moderate adsorbent",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "qmax decreases with pH in the tested range.",
+      "context": {
+        "task": "adsorption",
+        "metric": "direction",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "limitations",
+      "value": "regeneration not tested; material cost 14 USD/kg",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0011",
+        "page": 1
+      },
+      "quote": "Regeneration was not tested.",
+      "context": {
+        "task": "adsorption",
+        "metric": "limitation",
+        "unit": "text",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D2",
+      "dimension_id": "budget",
+      "value": "14 USD/kg",
+      "unit": "USD/kg",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D2",
+        "paragraph_id": "p0011",
+        "page": 1
+      },
+      "quote": "The material cost was 14 USD/kg.",
+      "context": {
+        "task": "adsorption",
+        "metric": "material_cost",
+        "unit": "USD/kg",
+        "material": "rice-husk biochar",
+        "pollutant": "methylene blue",
+        "budget": "14 USD/kg"
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "research_question",
+      "value": "photocatalytic degradation of MB by TiO2 P25",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm.",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "task",
+        "unit": "text",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "material",
+      "value": "TiO2 P25",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "0.5 g/L TiO2 P25 was suspended in 20 mg/L MB solution",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "material",
+        "unit": "text",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "method_setting",
+      "value": "photocatalysis under UV 365 nm; pseudo-first-order kinetics",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "The suspension was irradiated with UV 365 nm for 60 min.",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "method",
+        "unit": "text",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "conditions",
+      "value": "pH 7; 25 °C; 60 min; 0.5 g/L TiO2; 20 mg/L MB; UV365",
+      "unit": "pH/°C/min/g/L/mg/L/nm",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "at pH 7 and 25 °C",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "conditions",
+        "unit": "pH/°C/min/g/L/mg/L/nm",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "evaluation_metric",
+      "value": "degradation rate = 95%",
+      "unit": "%",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0007",
+        "page": 1
+      },
+      "quote": "The degradation rate was 95% at 60 min.",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "degradation_rate",
+        "unit": "%",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "main_conclusion",
+      "value": "95% MB degradation within 60 min under UV 365 nm",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D3",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "TiO2 P25 photocatalysis degraded 95% of MB within 60 min under UV 365 nm.",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "degradation_rate",
+        "unit": "%",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": null,
+      "quote": "",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "limitation",
+        "unit": "text",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "全文无 Limitations 段，作者未报告研究局限"
+    },
+    {
+      "doc_id": "D3",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": null,
+      "quote": "",
+      "context": {
+        "task": "photocatalytic degradation",
+        "metric": "material_cost",
+        "unit": "USD/kg",
+        "material": "TiO2 P25",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "未给材料或能耗成本，无法与 D1/D2 的 USD/kg 比较"
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "research_question",
+      "value": "methylene blue adsorption onto spent coffee grounds",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "We studied methylene blue (MB) adsorption onto spent coffee grounds (SCG) in batch mode at 25 °C.",
+      "context": {
+        "task": "adsorption",
+        "metric": "task",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "material",
+      "value": "spent coffee grounds (SCG)",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "p0007",
+        "page": 1
+      },
+      "quote": "The spent coffee grounds were rinsed with deionized water and dried at 60 °C before use.",
+      "context": {
+        "task": "adsorption",
+        "metric": "material",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "method_setting",
+      "value": "batch adsorption; 50 mL, 0.1 g, 150 rpm, 120 min",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Batch experiments used 50 mL of 20 mg/L MB solution and 0.1 g SCG; the suspension was shaken at 150 rpm for 120 min.",
+      "context": {
+        "task": "adsorption",
+        "metric": "method",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "conditions",
+      "value": "25 °C, pH not adjusted, 120 min, 0.1 g/50 mL",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Batch experiments used 50 mL of 20 mg/L MB solution and 0.1 g SCG; the suspension was shaken at 150 rpm for 120 min.",
+      "context": {
+        "task": "adsorption",
+        "metric": "conditions",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "limitations",
+      "value": "regeneration not tested; material cost not recorded",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "Regeneration of the spent adsorbent was not tested, and the material cost was not recorded.",
+      "context": {
+        "task": "adsorption",
+        "metric": "limitations",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "research_question",
+      "value": "compare low-cost adsorbents for methylene blue removal",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "This mini-review compares low-cost adsorbents for methylene blue removal and identifies gaps in reported regeneration data.",
+      "context": {
+        "task": "review",
+        "metric": "task",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "method_setting",
+      "value": "mini-review; 12 studies, 2010-2020",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "We screened 12 studies published between 2010 and 2020 and extracted material, dose, pH, and equilibrium capacity.",
+      "context": {
+        "task": "review",
+        "metric": "method",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D4 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D4 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D4",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D4 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D4",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "spent coffee grounds",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D5",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D5 原文未报告该维度（该文只覆盖方法与材料，无结果/成本数据）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D5",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    }
   ],
   "agreements": [
     {
@@ -47,9 +946,21 @@
       "statement": "D1、D2、D3 都以亚甲基蓝（MB）为目标污染物，污染物层面可对齐；但任务与材料不同，不能据此合并效应量。",
       "strength": "strong",
       "support": [
-        {"doc_id": "D1", "paragraph_id": "p0003", "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments."},
-        {"doc_id": "D2", "paragraph_id": "p0003", "quote": "Using the same rice-husk biochar (RHBC) from the same supplier, we measured MB adsorption in batch."},
-        {"doc_id": "D3", "paragraph_id": "p0003", "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm."}
+        {
+          "doc_id": "D1",
+          "paragraph_id": "p0003",
+          "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments."
+        },
+        {
+          "doc_id": "D2",
+          "paragraph_id": "p0003",
+          "quote": "Using the same rice-husk biochar (RHBC) from the same supplier, we measured MB adsorption in batch."
+        },
+        {
+          "doc_id": "D3",
+          "paragraph_id": "p0003",
+          "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm."
+        }
       ]
     },
     {
@@ -57,8 +968,16 @@
       "statement": "D1 与 D2 使用同一稻壳生物炭、同一批式吸附协议和同一 Langmuir 拟合，材料与方法层面可逐格对照。",
       "strength": "strong",
       "support": [
-        {"doc_id": "D1", "paragraph_id": "p0005", "quote": "Batch adsorption was performed with 0.1 g biochar in 100 mL of 50 mg/L MB solution at 25 °C, 120 rpm, for 24 h."},
-        {"doc_id": "D2", "paragraph_id": "p0005", "quote": "The Langmuir model was fitted with the same protocol."}
+        {
+          "doc_id": "D1",
+          "paragraph_id": "p0005",
+          "quote": "Batch adsorption was performed with 0.1 g biochar in 100 mL of 50 mg/L MB solution at 25 °C, 120 rpm, for 24 h."
+        },
+        {
+          "doc_id": "D2",
+          "paragraph_id": "p0005",
+          "quote": "The Langmuir model was fitted with the same protocol."
+        }
       ]
     }
   ],
@@ -67,8 +986,34 @@
       "topic": "pH 对 qmax 的方向",
       "type": "true_contradiction",
       "positions": [
-        {"doc_id": "D1", "claim": "在 pH 5-7 内，qmax 随 pH 升高而增加", "evidence": {"doc_id": "D1", "paragraph_id": "p0009", "quote": "qmax increases with pH in the tested range."}, "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g"}},
-        {"doc_id": "D2", "claim": "在 pH 5-7 内，qmax 随 pH 升高而下降", "evidence": {"doc_id": "D2", "paragraph_id": "p0009", "quote": "qmax decreases with pH in the tested range."}, "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g"}}
+        {
+          "doc_id": "D1",
+          "claim": "在 pH 5-7 内，qmax 随 pH 升高而增加",
+          "evidence": {
+            "doc_id": "D1",
+            "paragraph_id": "p0009",
+            "quote": "qmax increases with pH in the tested range."
+          },
+          "context": {
+            "task": "adsorption",
+            "metric": "qmax",
+            "unit": "mg/g"
+          }
+        },
+        {
+          "doc_id": "D2",
+          "claim": "在 pH 5-7 内，qmax 随 pH 升高而下降",
+          "evidence": {
+            "doc_id": "D2",
+            "paragraph_id": "p0009",
+            "quote": "qmax decreases with pH in the tested range."
+          },
+          "context": {
+            "task": "adsorption",
+            "metric": "qmax",
+            "unit": "mg/g"
+          }
+        }
       ],
       "resolution": "同材料、同任务、同协议、同 pH 区间，方向相反；不能归因为材料/任务/指标差异，保留为真实矛盾。需第三方同协议重复，并核验 pH 缓冲与吸附平衡时间。",
       "can_merge": false
@@ -77,8 +1022,34 @@
       "topic": "qmax 绝对值",
       "type": "measurement_diff",
       "positions": [
-        {"doc_id": "D1", "claim": "Langmuir qmax = 120 mg/g", "evidence": {"doc_id": "D1", "paragraph_id": "p0007", "quote": "The Langmuir qmax was 120 mg/g."}, "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g"}},
-        {"doc_id": "D2", "claim": "Langmuir qmax = 95 mg/g", "evidence": {"doc_id": "D2", "paragraph_id": "p0007", "quote": "The qmax was 95 mg/g"}, "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g"}}
+        {
+          "doc_id": "D1",
+          "claim": "Langmuir qmax = 120 mg/g",
+          "evidence": {
+            "doc_id": "D1",
+            "paragraph_id": "p0007",
+            "quote": "The Langmuir qmax was 120 mg/g."
+          },
+          "context": {
+            "task": "adsorption",
+            "metric": "qmax",
+            "unit": "mg/g"
+          }
+        },
+        {
+          "doc_id": "D2",
+          "claim": "Langmuir qmax = 95 mg/g",
+          "evidence": {
+            "doc_id": "D2",
+            "paragraph_id": "p0007",
+            "quote": "The qmax was 95 mg/g"
+          },
+          "context": {
+            "task": "adsorption",
+            "metric": "qmax",
+            "unit": "mg/g"
+          }
+        }
       ],
       "resolution": "同材料同协议但实验室/批次不同，qmax 差 25 mg/g；归因为测量与批次差异，不做平均，需原始等温线与第三方复核。",
       "can_merge": false
@@ -87,8 +1058,34 @@
       "topic": "任务与评价指标",
       "type": "method_diff",
       "positions": [
-        {"doc_id": "D1", "claim": "吸附容量 qmax（mg/g）", "evidence": {"doc_id": "D1", "paragraph_id": "p0003", "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments."}, "context": {"task": "adsorption", "metric": "qmax", "unit": "mg/g"}},
-        {"doc_id": "D3", "claim": "光催化降解率（%）", "evidence": {"doc_id": "D3", "paragraph_id": "p0003", "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm."}, "context": {"task": "photocatalytic degradation", "metric": "degradation_rate", "unit": "%"}}
+        {
+          "doc_id": "D1",
+          "claim": "吸附容量 qmax（mg/g）",
+          "evidence": {
+            "doc_id": "D1",
+            "paragraph_id": "p0003",
+            "quote": "We investigated adsorption of methylene blue (MB) onto rice-husk biochar (RHBC) using batch experiments."
+          },
+          "context": {
+            "task": "adsorption",
+            "metric": "qmax",
+            "unit": "mg/g"
+          }
+        },
+        {
+          "doc_id": "D3",
+          "claim": "光催化降解率（%）",
+          "evidence": {
+            "doc_id": "D3",
+            "paragraph_id": "p0003",
+            "quote": "We studied photocatalytic degradation of MB using TiO2 P25 under UV 365 nm."
+          },
+          "context": {
+            "task": "photocatalytic degradation",
+            "metric": "degradation_rate",
+            "unit": "%"
+          }
+        }
       ],
       "resolution": "任务（吸附 vs 光催化）与指标（qmax mg/g vs 降解率 %）不同，单位不可换算；D3 只作旁证，不进入 qmax 的定量共识。",
       "can_merge": false
@@ -96,29 +1093,136 @@
   ],
   "synthesis": {
     "certainty": [
-      {"statement": "D1 与 D2 使用同一稻壳生物炭、同一批式吸附协议和同一 Langmuir 拟合，材料与方法层面可直接对照。", "support": ["D1", "D2"], "evidence_refs": ["D1:material", "D2:material", "D1:method_setting", "D2:method_setting"]},
-      {"statement": "三篇论文都以亚甲基蓝为目标污染物，但 D3 的任务是光催化降解，不能与吸附容量合并。", "support": ["D1", "D2", "D3"], "evidence_refs": ["D1:research_question", "D2:research_question", "D3:research_question"]}
+      {
+        "statement": "D1 与 D2 使用同一稻壳生物炭、同一批式吸附协议和同一 Langmuir 拟合，材料与方法层面可直接对照。",
+        "support": [
+          "D1",
+          "D2"
+        ],
+        "evidence_refs": [
+          "D1:material",
+          "D2:material",
+          "D1:method_setting",
+          "D2:method_setting"
+        ]
+      },
+      {
+        "statement": "三篇论文都以亚甲基蓝为目标污染物，但 D3 的任务是光催化降解，不能与吸附容量合并。",
+        "support": [
+          "D1",
+          "D2",
+          "D3"
+        ],
+        "evidence_refs": [
+          "D1:research_question",
+          "D2:research_question",
+          "D3:research_question"
+        ]
+      }
     ],
     "conditional": [
-      {"statement": "在 pH 5-7、25 °C、同一稻壳生物炭条件下，pH 对 qmax 的方向存在真实矛盾；只有第三方同协议重复后才能判定方向。", "condition": "同一材料、同一批式吸附协议、pH 5-7、25 °C", "support": ["D1", "D2"], "evidence_refs": ["D1:main_conclusion", "D2:main_conclusion"]},
-      {"statement": "D3 的 95% 降解率只在 UV 365 nm、60 min、pH 7 条件下成立，不能外推到吸附体系。", "condition": "UV 365 nm、60 min、pH 7、0.5 g/L TiO2", "support": ["D3"], "evidence_refs": ["D3:main_conclusion", "D3:conditions"]}
+      {
+        "statement": "在 pH 5-7、25 °C、同一稻壳生物炭条件下，pH 对 qmax 的方向存在真实矛盾；只有第三方同协议重复后才能判定方向。",
+        "condition": "同一材料、同一批式吸附协议、pH 5-7、25 °C",
+        "support": [
+          "D1",
+          "D2"
+        ],
+        "evidence_refs": [
+          "D1:main_conclusion",
+          "D2:main_conclusion"
+        ]
+      },
+      {
+        "statement": "D3 的 95% 降解率只在 UV 365 nm、60 min、pH 7 条件下成立，不能外推到吸附体系。",
+        "condition": "UV 365 nm、60 min、pH 7、0.5 g/L TiO2",
+        "support": [
+          "D3"
+        ],
+        "evidence_refs": [
+          "D3:main_conclusion",
+          "D3:conditions"
+        ]
+      }
     ],
     "unresolved": [
-      {"question": "pH 5-7 范围内 qmax 随 pH 升高还是降低？", "why": "D1/D2 同材料同协议但方向相反，现有证据无法归因", "what_needed": "第三方同协议重复实验，核验 pH 缓冲、吸附平衡时间与生物炭批次"},
-      {"question": "稻壳生物炭与 TiO2 的成本-效果能否比较？", "why": "指标不同（mg/g vs %），且 D3 未报告成本", "what_needed": "统一为每去除 1 g MB 的材料+能耗成本，并补 D3 成本数据"}
+      {
+        "question": "pH 5-7 范围内 qmax 随 pH 升高还是降低？",
+        "why": "D1/D2 同材料同协议但方向相反，现有证据无法归因",
+        "what_needed": "第三方同协议重复实验，核验 pH 缓冲、吸附平衡时间与生物炭批次"
+      },
+      {
+        "question": "稻壳生物炭与 TiO2 的成本-效果能否比较？",
+        "why": "指标不同（mg/g vs %），且 D3 未报告成本",
+        "what_needed": "统一为每去除 1 g MB 的材料+能耗成本，并补 D3 成本数据"
+      }
     ]
   },
   "coverage": [
-    {"doc_id": "D1", "blocks_total": 11, "blocks_read": 11, "sections_read": ["Abstract", "2. Methods", "3. Results", "4. Conclusion", "Limitations"], "dimensions_reported": 8, "dimensions_not_reported": 0},
-    {"doc_id": "D2", "blocks_total": 11, "blocks_read": 11, "sections_read": ["Abstract", "2. Methods", "3. Results", "4. Conclusion", "Limitations"], "dimensions_reported": 8, "dimensions_not_reported": 0},
-    {"doc_id": "D3", "blocks_total": 9, "blocks_read": 9, "sections_read": ["Abstract", "2. Methods", "3. Results", "4. Conclusion"], "dimensions_reported": 6, "dimensions_not_reported": 2}
+    {
+      "doc_id": "D1",
+      "blocks_total": 11,
+      "blocks_read": 11,
+      "sections_read": [
+        "Abstract",
+        "2. Methods",
+        "3. Results",
+        "4. Conclusion",
+        "Limitations"
+      ],
+      "dimensions_reported": 8,
+      "dimensions_not_reported": 0
+    },
+    {
+      "doc_id": "D2",
+      "blocks_total": 11,
+      "blocks_read": 11,
+      "sections_read": [
+        "Abstract",
+        "2. Methods",
+        "3. Results",
+        "4. Conclusion",
+        "Limitations"
+      ],
+      "dimensions_reported": 8,
+      "dimensions_not_reported": 0
+    },
+    {
+      "doc_id": "D3",
+      "blocks_total": 9,
+      "blocks_read": 9,
+      "sections_read": [
+        "Abstract",
+        "2. Methods",
+        "3. Results",
+        "4. Conclusion"
+      ],
+      "dimensions_reported": 6,
+      "dimensions_not_reported": 2
+    }
   ],
   "uncertainties": [
-    {"uncertainty": "示例语料为合成文本，不代表真实文献或真实数值", "impact": "只能验证格式与流程，不能作为领域结论", "resolution": "正式案例必须用平台给的原文"},
-    {"uncertainty": "D1/D2 的 qmax 差异可能来自测量与批次，原文未给原始等温线", "impact": "无法复算 qmax，只能比较报告值", "resolution": "向作者索取原始等温线或第三方重复"}
+    {
+      "uncertainty": "示例语料为合成文本，不代表真实文献或真实数值",
+      "impact": "只能验证格式与流程，不能作为领域结论",
+      "resolution": "正式案例必须用平台给的原文"
+    },
+    {
+      "uncertainty": "D1/D2 的 qmax 差异可能来自测量与批次，原文未给原始等温线",
+      "impact": "无法复算 qmax，只能比较报告值",
+      "resolution": "向作者索取原始等温线或第三方重复"
+    }
   ],
   "missing_info": [
-    {"item": "D1/D2 原始等温线数据", "why": "无法复算 qmax 与 Langmuir 参数", "impact": "只能做报告值对比，不能判定方法差异"},
-    {"item": "D3 成本/能耗数据", "why": "原文未报告", "impact": "无法与 D1/D2 做成本-效果比较"}
+    {
+      "item": "D1/D2 原始等温线数据",
+      "why": "无法复算 qmax 与 Langmuir 参数",
+      "impact": "只能做报告值对比，不能判定方法差异"
+    },
+    {
+      "item": "D3 成本/能耗数据",
+      "why": "原文未报告",
+      "impact": "无法与 D1/D2 做成本-效果比较"
+    }
   ]
 }

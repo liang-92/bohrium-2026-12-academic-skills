@@ -1,5 +1,9 @@
 # NOTES — 08 实验方案生成与优化
 
+## 本轮修复（按评审建议）
+
+1. 自检误判：案例没有 delta/sd/alpha/power 时，`run_all` 会如实写 `power_analysis = {available: false, reason: ...}`，但 `selfcheck.py` 仍按 n_per_group 判 power_n，把“诚实声明不可算”判成 FAIL。现改为 available=false 时只校验 reason 非空并记 WARN，不再要求 n。实测同一份产出从 159 通过 / 3 失败变为 161 通过 / 0 失败。
+
 ## 状态
 
 - 提交目录：`submissions/challenge-cf1995b5/`
@@ -17,8 +21,8 @@
    - 多组 k=4、Δ=0.25 → n=9，Bonferroni α'=0.0083；
    - 配对：Δ=0.2、σ_diff=0.25 → n=18，功效 0.8224。
 4. `consistency.py`：成功示例 188 项检查、0 失败；能抓缺假设、缺判据、缺对照、对照组未映射混杂因素、参数越界/离格、资源不足、伦理未确认、风险不足、missing_info 空。
-5. `assemble.py`：成功示例 status=success，契约覆盖 1.0，证据 3 exact；负向示例 status=partial，8 项失败原样保留。
-6. `selfcheck.py`：成功示例 162 项、0 失败；负向示例 6+ 项失败，exit 1；能抓 `status=success` 但有失败项的不诚实情况。
+5. `assemble.py`：成功示例 status=success，契约覆盖 1.0，证据 3 exact；负向示例 status=partial，9 项失败原样保留。
+6. `selfcheck.py`：成功示例 162 项、0 失败；负向示例 `{"passed":128,"failed":7}`，7 项（缺对照/对照分组/定量判据/依据数/风险数/缺口/变量完整性）均为负例故意削项，exit 1；能抓 `status=success` 但有失败项的不诚实情况。
 7. 端到端链路：parse → design_builder → power → consistency → assemble → selfcheck 全部跑通，单次总耗时 < 3 s。
 8. `run_all.py` 一键入口：full 模式（示例）`status=success`、consistency 188/0、selfcheck 162/0/0；baseline 模式（不给 fill）`status=partial`、六要素缺口与「未做功效」进 `limits`，自检失败项对应缺失的模型判断，不伪造结论。
 9. 中文键案例（`研究目标` / `材料` / `约束` / `候选方案` / `参数域`）与纯文字方案（`plans: ["…"]`）实测：可识别为文本方案，核心缺失时 `status=cannot_determine`（不再用 `failed`，且 `limits`/`missing_info` 写明缺什么）。

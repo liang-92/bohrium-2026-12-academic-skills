@@ -120,11 +120,11 @@ python scripts/selfcheck.py --result examples/example_result.json
 `GITHUB_URL.txt` 当前为：
 
 ```
-REPO_URL_PENDING
+https://github.com/liang-92/bohrium-2026-12-academic-skills/tree/main/skills/14-paper-notes-anchored
 SKILL.md
 ```
 
-说明仓库尚未发布（本包按任务要求不推 GitHub）。若发布，把第一行替换为公开仓库 URL，第二行保持 `SKILL.md`；不要填私有链接。
+仓库已公开，链接指向 skill 子目录；第二行保持 `SKILL.md`，不要填私有链接。
 
 ## 7 建议的评审演示（5 分钟）
 

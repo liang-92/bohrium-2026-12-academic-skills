@@ -25,6 +25,42 @@ def _compress(nums):
     return ",".join(out)
 
 
+def _merge_adjacent_numeric(text):
+    """Merge [1]; [2] / [1], [2] left by separate author-year pieces."""
+    pat = re.compile(r"\[([0-9][0-9,\-–\s]*)\]\s*(?:[;；,，、]\s*)?\[([0-9][0-9,\-–\s]*)\]")
+
+    def nums(expr):
+        out = []
+        for part in re.split(r"[,，]", expr):
+            part = part.strip()
+            if not part:
+                continue
+            m = re.match(r"^(\d+)\s*[-–]\s*(\d+)$", part)
+            if m:
+                a, b = int(m.group(1)), int(m.group(2))
+                if a <= b and b - a <= 300:
+                    out.extend(range(a, b + 1))
+                continue
+            if part.isdigit():
+                out.append(int(part))
+        return out
+
+    def repl(m):
+        merged = nums(m.group(1)) + nums(m.group(2))
+        return "[%s]" % _compress(merged) if merged else m.group(0)
+
+    prev = None
+    while prev != text:
+        prev = text
+        text = pat.sub(repl, text)
+    return text
+
+
+def _strip_numeric_parens(text):
+    """Remove author-year parentheses left around a numeric citation."""
+    return re.sub(r"[（(]\s*(\[[0-9][0-9,\-–\s]*\])\s*[）)]", r"\1", text)
+
+
 def _para_map(cites):
     out = {}
     for c in cites:
@@ -80,7 +116,9 @@ def apply_numeric(mapping, cites_by_para, paras, merge_map=None):
             changed += 1
             return "[%s]" % _compress(new)
 
-        out[para["id"]] = _replace_paragraph(para["text"], items, resolver)
+        out[para["id"]] = _strip_numeric_parens(
+            _merge_adjacent_numeric(_replace_paragraph(para["text"], items, resolver))
+        )
     return out, changed
 
 
@@ -219,7 +257,9 @@ def to_numeric(cites_by_para, paras, entries):
                 return "%s [%d]" % (prefix, n) if prefix else "[%d]" % n
             return "[%d]" % n
 
-        out[para["id"]] = _replace_paragraph(para["text"], items, resolver)
+        out[para["id"]] = _strip_numeric_parens(
+            _merge_adjacent_numeric(_replace_paragraph(para["text"], items, resolver))
+        )
 
     for e in entries:
         if e.get("ref_no") is None:
@@ -364,6 +404,10 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
         c.get("kind") in ("numeric", "footnote", "numeric_superscript") and
         c.get("raw", "").strip() != "[%s]" % _compress(c.get("numbers") or [])
         for c in cites
+    )
+    needs_citation_norm = needs_citation_norm or any(
+        re.search(r"\[[0-9][^\]]*\]\s*(?:[;；,，、]\s*)?\[[0-9]", p.get("text", ""))
+        for p in paras
     )
     if style == "numeric" and target_style in ("apa", "apa7"):
         texts, changed = to_author_year(cites_by_para, paras, entries)

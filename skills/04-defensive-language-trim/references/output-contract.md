@@ -15,6 +15,8 @@
 | `kept[]` | array | 见下；准确稿也要给判据（可为空数组，但需说明"无需保留项"） |
 | `conservation` | object | `guard-spec.md` 的八项 + `all_pass` |
 | `evidence[]` | array | `claim / location / quote`，覆盖 kept 的 material basis |
+| `candidates[] / protected[]` | array | 扫描阶段的候选与保护句，供逐条复核；契约点名时可直接取用 |
+| `kept_counterexamples[]` | array | "形似冗余但必须保留"的反例，含 `kept_because` |
 | `uncertainties[]` | array | `item / why / next` |
 | `checks` | object | 脚本断言名 → true/false；success 时全 true |
 | `output_contract` | object | 镜像声明字段；键名逐字一致 |
@@ -41,9 +43,12 @@
 ```json
 {"id":"k01","location":"P2.S1","criterion":"sample_limit|design_limit|condition_limit|
  dose_time_limit|negative_result|stat_uncertainty|attribution|ethics_or_authorization|
- translation_lock|author_stated_limit|fact_strength_scope|other",
+ translation_lock|author_stated_limit|negated_alternative|fact_strength_scope|other",
  "text":"原句","basis":"研究记录第2行/作者声明/设计边界","record_support":"supported|absent|unknown"}
 ```
+
+`scan.json` 另有 `kept_counterexamples[]`（`location/text/looks_like/kept_because/criteria/verdict`）：
+命中冗余模式但同时是必留信息的反例，对应候选标 `blocked_by_protected=true`。
 
 ## 状态判定
 

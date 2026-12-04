@@ -2,8 +2,8 @@
   "case_id": null,
   "batch_size": 6,
   "char_budget": 3000,
-  "segments_total": 21,
-  "segments_planned": 20,
+  "segments_total": 22,
+  "segments_planned": 21,
   "batches": [
     {
       "batch_id": "B01",
@@ -85,7 +85,7 @@
         "S0011",
         "S0012"
       ],
-      "chars": 339,
+      "chars": 341,
       "prev_context": "dation (TPO) quantified the carbonaceous deposit; electrochemical impedance spectroscopy (EIS) was not used in this study. The catalyst contained 2.1 wt% Pd and was reduced at 300 °C for 2 h under H2.",
       "locked_terms": [
         {
@@ -129,8 +129,8 @@
         "S0017",
         "S0018"
       ],
-      "chars": 339,
-      "prev_context": "| Spent | 187 | 4.8 |",
+      "chars": 350,
+      "prev_context": "| Fresh | 312 | 0.0 |",
       "locked_terms": [
         {
           "source_term": "catalyst",
@@ -189,10 +189,11 @@
       "batch_id": "B04",
       "seg_ids": [
         "S0019",
-        "S0020"
+        "S0020",
+        "S0021"
       ],
-      "chars": 207,
-      "prev_context": "References",
+      "chars": 217,
+      "prev_context": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
       "locked_terms": [],
       "pending_terms": [],
       "instruction": "Translate only these seg_ids, keep every number/unit/formula/citation marker, and use the locked terms verbatim. Write one entry per seg_id into fill.json."
@@ -200,7 +201,7 @@
   ],
   "untranslatable": [
     {
-      "seg_id": "S0021",
+      "seg_id": "S0022",
       "reason": "no_text_layer"
     }
   ],

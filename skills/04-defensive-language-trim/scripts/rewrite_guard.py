@@ -54,7 +54,8 @@ ALLOWED_KINDS = {"redundant_defensive", "necessary_hedge_kept",
 KEPT_CRITERIA = {"sample_limit", "design_limit", "condition_limit",
                  "dose_time_limit", "negative_result", "stat_uncertainty",
                  "attribution", "ethics_or_authorization", "translation_lock",
-                 "author_stated_limit", "fact_strength_scope", "other"}
+                 "author_stated_limit", "fact_strength_scope",
+                 "negated_alternative", "other"}
 
 
 def _counter(regex_or_iter):

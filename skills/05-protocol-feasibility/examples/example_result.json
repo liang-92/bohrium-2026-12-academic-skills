@@ -1114,6 +1114,10 @@
       "op": "add",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "1800",
@@ -1142,6 +1146,10 @@
       "op": "mul",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "2",
@@ -1179,6 +1187,10 @@
       "op": "mul",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "5",
@@ -1217,6 +1229,10 @@
       "op": "add",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "15",
@@ -1256,6 +1272,10 @@
       "op": "mul",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "30",
@@ -1284,6 +1304,10 @@
       "op": "add",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "60",
@@ -1321,6 +1345,10 @@
       "op": "mul",
       "ok": true,
       "errors": [],
+      "unit_check": {
+        "status": "consistent",
+        "detail": "单位未发现冲突"
+      },
       "operands": [
         {
           "value": "1",
@@ -1674,8 +1702,8 @@
     "contract_numbers_used": 15,
     "domains_used": 3,
     "materials": {
-      "files": 6,
-      "chars": 9661,
+      "files": 8,
+      "chars": 9694,
       "note": "输入材料已汇总为 source_pool，用于引句逐字回验；不把材料当合同数值来源"
     }
   },
@@ -2058,6 +2086,7 @@
     "every_plan_has_verdict": true,
     "judgement_present": true,
     "resources_classified": true,
+    "domain_definitions_valid": true,
     "output_contract_covered": true
   },
   "constraint_matrix": {
@@ -2169,7 +2198,7 @@
       "selfcheck.py"
     ],
     "skill_version": "1.0.0",
-    "generated_at": "2026-12-04T09:36:21+00:00",
+    "generated_at": "2026-12-04T13:07:34+00:00",
     "note": "示例输入为合成数据，价格/样本量/审批状态均不代表真实实验室"
   },
   "EXAMPLE": true,
@@ -2177,7 +2206,7 @@
   "change_log": [
     {
       "change": "由 fill.json 装配为 result.json；机器自动核对与参数域审计结果一并写入",
-      "at": "2026-12-04T09:36:21+00:00"
+      "at": "2026-12-04T13:07:34+00:00"
     }
   ],
   "contract_gaps": [],
@@ -3323,6 +3352,10 @@
         "op": "add",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "1800",
@@ -3351,6 +3384,10 @@
         "op": "mul",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "2",
@@ -3388,6 +3425,10 @@
         "op": "mul",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "5",
@@ -3426,6 +3467,10 @@
         "op": "add",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "15",
@@ -3465,6 +3510,10 @@
         "op": "mul",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "30",
@@ -3493,6 +3542,10 @@
         "op": "add",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "60",
@@ -3530,6 +3583,10 @@
         "op": "mul",
         "ok": true,
         "errors": [],
+        "unit_check": {
+          "status": "consistent",
+          "detail": "单位未发现冲突"
+        },
         "operands": [
           {
             "value": "1",
@@ -4124,6 +4181,7 @@
       "every_plan_has_verdict": true,
       "judgement_present": true,
       "resources_classified": true,
+      "domain_definitions_valid": true,
       "output_contract_covered": true
     }
   }

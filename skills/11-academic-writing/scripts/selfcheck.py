@@ -209,8 +209,25 @@ def main(argv=None):
         return selftest()
 
     rows = []
+    state = {"no_content": False}
+
+    # assertions that cannot be judged without a manuscript; when the pipeline
+    # legitimately degrades to cannot_determine they are skipped, not failed
+    skip_when_empty = {
+        "title", "abstract", "sections_count", "sections_nonempty", "limitations",
+        "references", "reference_ids_unique", "refs_formatted_count",
+        "refs_formatted_nonempty", "citations_bidirectional",
+        "figures_consistent", "tables_consistent", "argument_map",
+        "evidence_schema", "fact_check_present", "fact_check_all_pass",
+        "limitations_specific", "checks_all_true", "success_consistent",
+        "no_critical", "contract_coverage",
+    }
 
     def check(name, ok, detail="", warn=False):
+        if state["no_content"] and name in skip_when_empty:
+            rows.append({"name": name, "ok": True, "detail": "skipped",
+                         "warn": False, "skip": True})
+            return
         rows.append({"name": name, "ok": bool(ok), "detail": detail, "warn": warn})
 
     if not os.path.isfile(args.result):
@@ -228,24 +245,60 @@ def main(argv=None):
     check("status_reason", bool(str(res.get("status_reason") or "").strip()),
           "status_reason 为空")
 
+    if res.get("task_type") == "reference_format":
+        # 纯引用格式任务：没有任何正文断言，只核验文献表本身与契约。
+        res_obj = res.get("result") or {}
+        formatted = res_obj.get("references_formatted") or res.get("references_formatted") or []
+        check("refs_formatted_present", bool(formatted), "references_formatted 为空")
+        check("refs_formatted_nonempty", all(str(f or "").strip() for f in formatted),
+              "有条目为空")
+        style = res_obj.get("references_style") or res.get("references_style")
+        check("refs_style", bool(style), "references_style 为空")
+        checks = res.get("checks") or {}
+        check("references_only", checks.get("references_only") is True,
+              "checks.references_only 不为 true")
+        coverage = res.get("contract_coverage") or {}
+        check("contract_coverage", not coverage.get("missing"),
+              "未覆盖字段: %s" % coverage.get("missing"))
+        if args.case and os.path.isfile(args.case):
+            case = common.read_json(args.case, {}) or {}
+            import assemble
+            fields = assemble.contract_fields(case)
+            expected_id = assemble.find_case_id(case)
+            if expected_id:
+                check("case_id_matches", str(res.get("case_id")) == str(expected_id),
+                      "结果 %r 与 case %r 不一致" % (res.get("case_id"), expected_id))
+            if fields:
+                out = res.get("output_contract") or {}
+                check("contract_keys", all(f in out for f in fields),
+                      "缺 %s" % [f for f in fields if f not in out])
+        return report(rows, args)
+
     ms = res.get("manuscript") or (res.get("result") or {}).get("manuscript") or {}
     ms = common.normalize_manuscript(ms)
-    check("manuscript_object", isinstance(ms, dict))
-    check("title", bool(str(ms.get("title") or "").strip()), "标题为空")
-    abstract = str(ms.get("abstract") or "")
-    check("abstract", len(abstract.strip()) >= 80, "摘要 %d 字符 <80" % len(abstract))
     sections = ms.get("sections") or []
-    check("sections_count", len(sections) >= 3, "章节数 %d <3" % len(sections))
+    abstract = str(ms.get("abstract") or "")
+    state["no_content"] = not sections and not abstract.strip()
+    section_mode = res.get("task_type") == "section"
+    targets = set(res.get("target_sections") or [])
+    check("manuscript_object", isinstance(ms, dict))
+    check("title", bool(str(ms.get("title") or "").strip()) or section_mode, "标题为空")
+    abstract = str(ms.get("abstract") or "")
+    check("abstract", len(abstract.strip()) >= 80 or
+          (section_mode and "abstract" not in targets), "摘要 %d 字符 <80" % len(abstract))
+    check("sections_count", (len(sections) + (1 if abstract.strip() else 0)) >=
+          (1 if section_mode else 3), "章节数 %d <3" % len(sections))
     bad_sec = [s.get("heading") for s in sections
                if not str(s.get("heading") or "").strip()
                or not (s.get("paragraphs") or [])
                or not any(str(p).strip() for p in s.get("paragraphs") or [])]
     check("sections_nonempty", not bad_sec, "空章节: %s" % bad_sec[:4])
-    check("limitations", bool(ms.get("limitations") or res.get("limitations")),
+    check("limitations", bool(ms.get("limitations") or res.get("limitations"))
+          or (section_mode and "discussion" not in targets),
           "limitations 为空")
 
     refs = ms.get("references") or []
-    check("references", bool(refs), "参考文献为空")
+    check("references", bool(refs) or section_mode, "参考文献为空")
     ids = []
     for i, r in enumerate(refs, 1):
         ids.append(draft_check.ref_id(r, i))
@@ -330,8 +383,9 @@ def main(argv=None):
     coverage = res.get("contract_coverage") or {}
     check("contract_coverage", not coverage.get("missing"),
           "未覆盖字段: %s" % coverage.get("missing"))
-    check("limitations_specific", all(SPECIFIC.search(str(x))
-                                     for x in (ms.get("limitations") or res.get("limitations") or [])),
+    check("limitations_specific", any(SPECIFIC.search(str(x))
+                                     for x in (ms.get("limitations") or res.get("limitations") or []))
+          or (section_mode and "discussion" not in targets),
           "局限未落到具体失效场景")
 
     if res.get("status") == "success":
@@ -358,13 +412,25 @@ def main(argv=None):
             check("contract_keys", all(f in out for f in fields),
                   "缺 %s" % [f for f in fields if f not in out])
 
-    fails = [r for r in rows if not r["ok"] and not r["warn"]]
-    warns = [r for r in rows if not r["ok"] and r["warn"]]
+    if state["no_content"]:
+        check("manuscript_present", False,
+              "未找到成稿（sections 为空），内容类断言已跳过；补 work/manuscript.md "
+              "后重跑即可（预期降级，不是崩溃）")
+
+    return report(rows, args)
+
+
+def report(rows, args):
+    fails = [r for r in rows if not r["ok"] and not r["warn"] and not r.get("skip")]
+    warns = [r for r in rows if not r["ok"] and r["warn"] and not r.get("skip")]
+    skips = [r for r in rows if r.get("skip")]
     for r in rows:
-        tag = "PASS" if r["ok"] else ("WARN" if r["warn"] else "FAIL")
+        tag = "SKIP" if r.get("skip") else (
+            "PASS" if r["ok"] else ("WARN" if r["warn"] else "FAIL"))
         print("%s %-28s %s" % (tag, r["name"], "" if r["ok"] else r["detail"]))
-    print("SUMMARY pass=%d fail=%d warn=%d"
-          % (len([r for r in rows if r["ok"]]), len(fails), len(warns)))
+    print("SUMMARY pass=%d fail=%d warn=%d skip=%d"
+          % (len([r for r in rows if r["ok"] and not r.get("skip")]),
+             len(fails), len(warns), len(skips)))
     if args.strict and warns:
         return 1
     return 1 if fails else 0

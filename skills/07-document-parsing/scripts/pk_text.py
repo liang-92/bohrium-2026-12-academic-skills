@@ -369,7 +369,10 @@ def xy_cut(lines, depth=0, cuts=None):
         g0, g1 = max(gaps, key=lambda g: g[1] - g[0])
         left = [l for l in lines if l["x1"] <= g0 + 0.6]
         right = [l for l in lines if l["x0"] >= g1 - 0.6]
-        if len(left) >= 2 and len(right) >= 2 and len(left) + len(right) == len(lines):
+        left_prose = sum(1 for l in left if len((l.get("text") or "").split()) >= 3)
+        right_prose = sum(1 for l in right if len((l.get("text") or "").split()) >= 3)
+        if (len(left) >= 2 and len(right) >= 2 and len(left) + len(right) == len(lines)
+                and left_prose >= 2 and right_prose >= 2):
             cuts.append({"x0": round(g0, 1), "x1": round(g1, 1), "depth": depth})
             return xy_cut(left, depth + 1, cuts) + xy_cut(right, depth + 1, cuts)
 
@@ -392,9 +395,16 @@ def _find_gutter(lines, page_w):
     xy_cut 要求"完整二分"（整页没有任何行跨越缝隙），遇到通栏标题、通栏摘要、
     跨栏图表时永远切不开，退回 y 序就会把左右栏按行号交替拼起来。这里单独识别栏缝，
     再由 _order_two_columns 按"通栏行分带 + 带内先左后右"排序。
+
+    额外要求两侧都有至少 2 条“像正文”的行（>=3 词），避免单栏页里的多列表格
+    被当成两栏，导致同一段被 column-change 拆开。
     """
     if len(lines) < 6:
         return None
+
+    def prose_lines(group):
+        return [l for l in group if len((l.get("text") or "").split()) >= 3]
+
     edges = sorted({round(v, 1) for l in lines for v in (l["x0"], l["x1"])})
     best = None
     for a, b in zip(edges, edges[1:]):
@@ -403,6 +413,8 @@ def _find_gutter(lines, page_w):
         left = [l for l in lines if l["x1"] <= a + 1.0]
         right = [l for l in lines if l["x0"] >= b - 1.0]
         if len(left) < 3 or len(right) < 3:
+            continue
+        if len(prose_lines(left)) < 2 or len(prose_lines(right)) < 2:
             continue
         cross = len(lines) - len(left) - len(right)
         if cross > 0.12 * len(lines):
@@ -494,8 +506,6 @@ def should_break_paragraph(prev, cur, col_gap, col_width):
         return True, "indent"
     if indent < -0.95 * size:
         return True, "outdent"
-    if prev["x1"] < prev["x0"] + 0.55 * col_width and (col_gap is None or gap > 0.32 * size):
-        return True, "short-line"
     if prev["text"].endswith((".", "?", "!", "。", "？", "！")) and gap > 0.34 * size and len(prev["text"]) > 58:
         return True, "sentence-end+gap"
     return False, ""

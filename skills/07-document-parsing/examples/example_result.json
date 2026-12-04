@@ -1,2102 +1,2038 @@
 {
- "case_id": "EXAMPLE-DEMO",
- "status": "partial",
- "status_detail": "partial",
- "status_reason": "EXAMPLE：存在高/中等级缺口：no_text_layer, structure_not_reconstructed；已解析部分可用，缺口已写入 gap_report",
- "document": {
-  "page_count": 2,
-  "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
-  "authors": [
-   "A. Example",
-   "B. Sample",
-   "C. Demo"
-  ],
-  "authors_uncertain": false,
-  "abstract": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is",
-  "keywords": [],
-  "doi": null,
-  "language": "en",
-  "sha256": "a5c54f3b9a8202337abf94b38d9ae95f1a0d59f6007efa2dae610e626ac5a822",
-  "backend": "pymupdf",
-  "pages": [
-   {
-    "page": 1,
-    "width": 595.0,
-    "height": 842.0,
-    "n_columns": 4,
-    "gutters": [
-     {
-      "x0": 205.6,
-      "x1": 307.0
-     },
-     {
-      "x0": 344.0,
-      "x1": 391.0
-     },
-     {
-      "x0": 417.5,
-      "x1": 468.0
-     }
-    ],
-    "rule": "xy-cut",
-    "blocks": [
-     "p01-b001",
-     "p01-b002",
-     "p01-b003",
-     "p01-b004",
-     "p01-b005",
-     "p01-b006",
-     "p01-b007",
-     "p01-b008",
-     "p01-b009",
-     "p01-b010",
-     "p01-b011",
-     "p01-b012",
-     "p01-b013",
-     "p01-b014",
-     "p01-b015"
-    ],
-    "no_text_layer": false,
-    "body_size": 10.0
-   },
-   {
-    "page": 2,
-    "width": 595.0,
-    "height": 842.0,
-    "n_columns": 1,
-    "gutters": [],
-    "rule": "y-order",
-    "blocks": [
-     "p02-b001",
-     "p02-b002",
-     "p02-b003",
-     "p02-b004",
-     "p02-b005",
-     "p02-b006",
-     "p02-b007",
-     "p02-b008",
-     "p02-b009",
-     "p02-b010",
-     "p02-b011"
-    ],
-    "no_text_layer": false,
-    "body_size": 10.3
-   }
-  ]
- },
- "blocks": [
-  {
-   "block_id": "p01-b001",
-   "page": 1,
-   "bbox": [
-    50.0,
-    34.88,
-    461.6,
-    56.91
-   ],
-   "text": "EXAMPLE · A Synthetic Two-Column Demo Document",
-   "type": "title",
-   "role": "paper-title",
-   "font_size": 16.0,
-   "bold": true,
-   "n_lines": 1,
-   "order": 1,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "heading_level": 1,
-   "level_basis": "font-size",
-   "level": 1,
-   "global_order": 1,
-   "section_path": []
-  },
-  {
-   "block_id": "p01-b002",
-   "page": 1,
-   "bbox": [
-    50.0,
-    62.33,
-    183.05,
-    74.69
-   ],
-   "text": "A. Example, B. Sample, C. Demo",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 9.0,
-   "bold": false,
-   "n_lines": 1,
-   "order": 2,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 2,
-   "section_path": []
-  },
-  {
-   "block_id": "p01-b003",
-   "page": 1,
-   "bbox": [
-    50.0,
-    75.4,
-    203.85,
-    86.39
-   ],
-   "text": "Example Institute of Document Engineering",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 8.0,
-   "bold": false,
-   "n_lines": 1,
-   "order": 3,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "font-size-change",
-   "break_at": [
-    75.4,
-    50.0
-   ],
-   "hyphen_merged": [],
-   "global_order": 3,
-   "section_path": []
-  },
-  {
-   "block_id": "p01-b004",
-   "page": 1,
-   "bbox": [
-    50.0,
-    92.23,
-    94.62,
-    107.38
-   ],
-   "text": "Abstract",
-   "type": "title",
-   "role": "heading",
-   "font_size": 11.0,
-   "bold": true,
-   "n_lines": 1,
-   "order": 4,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "heading_level": 1,
-   "level_basis": "known-name",
-   "level": 1,
-   "global_order": 4,
-   "section_path": []
-  },
-  {
-   "block_id": "p01-b005",
-   "page": 1,
-   "bbox": [
-    50.0,
-    109.25,
-    205.63,
-    187.99
-   ],
-   "text": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 6,
-   "order": 5,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 5,
-   "section_path": [
-    "Abstract"
-   ]
-  },
-  {
-   "block_id": "p01-b006",
-   "page": 1,
-   "bbox": [
-    50.0,
-    178.23,
-    123.34,
-    193.38
-   ],
-   "text": "1 Introduction",
-   "type": "title",
-   "role": "heading",
-   "font_size": 11.0,
-   "bold": true,
-   "n_lines": 1,
-   "order": 6,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "heading_level": 1,
-   "level_basis": "numbering",
-   "level": 1,
-   "global_order": 6,
-   "section_path": []
-  },
-  {
-   "block_id": "p01-b007",
-   "page": 1,
-   "bbox": [
-    50.0,
-    187.25,
-    205.64,
-    286.99
-   ],
-   "text": "not a real paper and must never be Reading order in a two-column cited as evidence. layout must follow the left column to its bottom before jumping to the right column. A naive top-tobottom sort interleaves the two columns and destroys every sentence that spans a line break.",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 9,
-   "order": 7,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [
-    [
-     "leaves the two",
-     "bottom sort in"
-    ]
-   ],
-   "global_order": 7,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b008",
-   "page": 1,
-   "bbox": [
-    50.0,
-    291.25,
-    200.03,
-    343.99
-   ],
-   "text": "The demo therefore repeats long paragraphs on both sides so that any column mix-up is immediately visible in body.md.",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 4,
-   "order": 8,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "sentence-end+gap",
-   "break_at": [
-    291.25,
-    50.0
-   ],
-   "hyphen_merged": [],
-   "global_order": 8,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b009",
-   "page": 1,
-   "bbox": [
-    307.0,
-    109.25,
-    471.54,
-    174.99
-   ],
-   "text": "The right column continues the argument. Numbers such as 12.3%, 19.2% and 30.1% are placed here so that a table reader can check whether values leaked into prose.",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 5,
-   "order": 9,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "indent",
-   "break_at": [
-    109.25,
-    307.0
-   ],
-   "hyphen_merged": [],
-   "global_order": 9,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b010",
-   "page": 1,
-   "bbox": [
-    307.0,
-    179.25,
-    449.83,
-    205.99
-   ],
-   "text": "Equation (1) is a display formula and must be extracted with its",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 2,
-   "order": 10,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "sentence-end+gap",
-   "break_at": [
-    179.25,
-    307.0
-   ],
-   "hyphen_merged": [],
-   "global_order": 10,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b011",
-   "page": 1,
-   "bbox": [
-    347.0,
-    198.18,
-    427.66,
-    213.29
-   ],
-   "text": "E = m c^2 (1)",
-   "type": "formula",
-   "role": "display-equation",
-   "font_size": 11.0,
-   "bold": false,
-   "n_lines": 1,
-   "order": 11,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 11,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b012",
-   "page": 1,
-   "bbox": [
-    307.0,
-    205.25,
-    343.68,
-    218.99
-   ],
-   "text": "number:",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 1,
-   "order": 12,
-   "column": 1,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 12,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b013",
-   "page": 1,
-   "bbox": [
-    307.0,
-    219.25,
-    452.91,
-    284.99
-   ],
-   "text": "Below the equation sits Table 1. Its header merges the first two cells, so a correct reader must report colspan=2 for that cell and keep three logical columns.",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.0,
-   "bold": false,
-   "n_lines": 5,
-   "order": 13,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "short-line",
-   "break_at": [
-    219.25,
-    307.0
-   ],
-   "hyphen_merged": [],
-   "global_order": 13,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b014",
-   "page": 1,
-   "bbox": [
-    310.0,
-    485.4,
-    468.72,
-    496.39
-   ],
-   "text": "Table 1. Example measurements (synthetic).",
-   "type": "caption",
-   "role": "table-caption",
-   "font_size": 8.0,
-   "bold": false,
-   "n_lines": 1,
-   "order": 14,
-   "column": 3,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 14,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p01-b015",
-   "page": 1,
-   "bbox": [
-    310.0,
-    390.0,
-    538.0,
-    478.0
-   ],
-   "text": "[TABLE 1] Table 1. Example measurements (synthetic).",
-   "type": "table",
-   "role": "table",
-   "font_size": 0,
-   "bold": false,
-   "n_lines": 4,
-   "table_id": "p1T1",
-   "order": 15,
-   "column": 3,
-   "global_order": 15,
-   "section_path": [
-    "1 Introduction"
-   ]
-  },
-  {
-   "block_id": "p02-b001",
-   "page": 2,
-   "bbox": [
-    59.74,
-    68.14,
-    348.84,
-    84.21
-   ],
-   "text": "EXAMPLE - Scanned page (no text layer)",
-   "type": "title",
-   "role": "heading",
-   "font_size": 12.54,
-   "bold": false,
-   "n_lines": 1,
-   "order": 16,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "heading_level": 1,
-   "level_basis": "font-size",
-   "level": 1,
-   "global_order": 16,
-   "section_path": []
-  },
-  {
-   "block_id": "p02-b002",
-   "page": 2,
-   "bbox": [
-    59.02,
-    126.2,
-    424.66,
-    139.39
-   ],
-   "text": "layer, either OCR it or say clearly that it cannot read it. It must never invent",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.29,
-   "bold": false,
-   "n_lines": 1,
-   "order": 17,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 17,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b003",
-   "page": 2,
-   "bbox": [
-    59.74,
-    143.95,
-    267.51,
-    154.27
-   ],
-   "text": "characters that are not visible in the pixels.",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 8.05,
-   "bold": false,
-   "n_lines": 1,
-   "order": 18,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "font-size-change",
-   "break_at": [
-    143.95,
-    59.74
-   ],
-   "hyphen_merged": [],
-   "global_order": 18,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b004",
-   "page": 2,
-   "bbox": [
-    59.5,
-    181.14,
-    214.25,
-    190.26
-   ],
-   "text": "Table 2. A tiny table inside the scan.",
-   "type": "caption",
-   "role": "table-caption",
-   "font_size": 7.11,
-   "bold": false,
-   "n_lines": 1,
-   "order": 19,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 19,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b005",
-   "page": 2,
-   "bbox": [
-    58.3,
-    214.25,
-    82.77,
-    227.44
-   ],
-   "text": "Step",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 10.29,
-   "bold": false,
-   "n_lines": 1,
-   "order": 20,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "",
-   "break_at": null,
-   "hyphen_merged": [],
-   "global_order": 20,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b006",
-   "page": 2,
-   "bbox": [
-    103.17,
-    214.25,
-    149.23,
-    226.48
-   ],
-   "text": "Onset (K)",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 9.54,
-   "bold": false,
-   "n_lines": 1,
-   "order": 21,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "font-size-change",
-   "break_at": [
-    214.25,
-    103.17
-   ],
-   "hyphen_merged": [],
-   "global_order": 21,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b007",
-   "page": 2,
-   "bbox": [
-    169.86,
-    214.25,
-    213.53,
-    226.48
-   ],
-   "text": "Loss (%)",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 9.54,
-   "bold": false,
-   "n_lines": 1,
-   "order": 22,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "indent",
-   "break_at": [
-    214.25,
-    169.86
-   ],
-   "hyphen_merged": [],
-   "global_order": 22,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b008",
-   "page": 2,
-   "bbox": [
-    150.43,
-    233.92,
-    172.74,
-    246.16
-   ],
-   "text": "12.3",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 9.54,
-   "bold": false,
-   "n_lines": 1,
-   "order": 23,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "vertical-gap",
-   "break_at": [
-    233.92,
-    150.43
-   ],
-   "hyphen_merged": [],
-   "global_order": 23,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b009",
-   "page": 2,
-   "bbox": [
-    94.53,
-    234.16,
-    113.72,
-    245.68
-   ],
-   "text": "421",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 8.98,
-   "bold": false,
-   "n_lines": 1,
-   "order": 24,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "outdent",
-   "break_at": [
-    234.16,
-    94.53
-   ],
-   "hyphen_merged": [],
-   "global_order": 24,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b010",
-   "page": 2,
-   "bbox": [
-    94.77,
-    254.07,
-    114.2,
-    265.59
-   ],
-   "text": "693",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 8.98,
-   "bold": false,
-   "n_lines": 1,
-   "order": 25,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "vertical-gap",
-   "break_at": [
-    254.07,
-    94.77
-   ],
-   "hyphen_merged": [],
-   "global_order": 25,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  },
-  {
-   "block_id": "p02-b011",
-   "page": 2,
-   "bbox": [
-    150.67,
-    254.55,
-    172.5,
-    265.83
-   ],
-   "text": "19.2",
-   "type": "paragraph",
-   "role": "",
-   "font_size": 8.8,
-   "bold": false,
-   "n_lines": 1,
-   "order": 26,
-   "column": 0,
-   "sup": false,
-   "sub": false,
-   "break_reason": "indent",
-   "break_at": [
-    254.55,
-    150.67
-   ],
-   "hyphen_merged": [],
-   "global_order": 26,
-   "section_path": [
-    "EXAMPLE - Scanned page (no text layer)"
-   ]
-  }
- ],
- "structure": {
-  "sections": [
-   {
-    "section_id": "p01-b004",
-    "title": "Abstract",
-    "level": 1,
-    "start_block": "p01-b004",
-    "start_page": 1,
-    "start_order": 4,
-    "heading_block": "p01-b004",
-    "end_block": "p01-b006",
-    "end_page": 1,
-    "end_order": 6,
-    "n_blocks": 3
-   },
-   {
-    "section_id": "p01-b006",
-    "title": "1 Introduction",
-    "level": 1,
-    "start_block": "p01-b006",
-    "start_page": 1,
-    "start_order": 6,
-    "heading_block": "p01-b006",
-    "end_block": "p01-b015",
-    "end_page": 1,
-    "end_order": 15,
-    "n_blocks": 11,
-    "end_clamped_to_text_layer": true
-   }
-  ]
- },
- "tables": [
-  {
-   "page": 1,
-   "bbox": [
-    310.0,
-    390.0,
-    538.0,
-    478.0
-   ],
-   "n_rows": 4,
-   "n_cols": 3,
-   "cells": [
-    {
-     "row": 0,
-     "col": 0,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      310.0,
-      390.0,
-      387.0,
-      412.0
-     ],
-     "text": "Group"
-    },
-    {
-     "row": 0,
-     "col": 1,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      387.0,
-      390.0,
-      464.0,
-      412.0
-     ],
-     "text": "Metric"
-    },
-    {
-     "row": 0,
-     "col": 2,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      464.0,
-      390.0,
-      538.0,
-      412.0
-     ],
-     "text": "Value"
-    },
-    {
-     "row": 1,
-     "col": 0,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      310.0,
-      412.0,
-      387.0,
-      434.0
-     ],
-     "text": "alpha"
-    },
-    {
-     "row": 1,
-     "col": 1,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      387.0,
-      412.0,
-      464.0,
-      434.0
-     ],
-     "text": "12.3"
-    },
-    {
-     "row": 1,
-     "col": 2,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      464.0,
-      412.0,
-      538.0,
-      434.0
-     ],
-     "text": "low"
-    },
-    {
-     "row": 2,
-     "col": 0,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      310.0,
-      434.0,
-      387.0,
-      456.0
-     ],
-     "text": "beta"
-    },
-    {
-     "row": 2,
-     "col": 1,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      387.0,
-      434.0,
-      464.0,
-      456.0
-     ],
-     "text": "19.2"
-    },
-    {
-     "row": 2,
-     "col": 2,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      464.0,
-      434.0,
-      538.0,
-      456.0
-     ],
-     "text": "mid"
-    },
-    {
-     "row": 3,
-     "col": 0,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      310.0,
-      456.0,
-      387.0,
-      478.0
-     ],
-     "text": "gamma"
-    },
-    {
-     "row": 3,
-     "col": 1,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      387.0,
-      456.0,
-      464.0,
-      478.0
-     ],
-     "text": "30.1"
-    },
-    {
-     "row": 3,
-     "col": 2,
-     "rowspan": 1,
-     "colspan": 1,
-     "bbox": [
-      464.0,
-      456.0,
-      538.0,
-      478.0
-     ],
-     "text": "high"
-    }
-   ],
-   "detection": "ruled_grid",
-   "confidence": 0.9,
-   "table_id": "p1T1",
-   "page_height": 842.0,
-   "page_width": 595.0,
-   "caption": "Table 1. Example measurements (synthetic).",
-   "caption_block": null,
-   "caption_bbox": [
-    310.0,
-    485.4,
-    468.72,
-    496.39
-   ],
-   "table_no": "1",
-   "markdown": "| Group | Metric | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
-   "html": "<table>\n<tr>\n<th>Group</th>\n<th>Metric</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>alpha</td>\n<td>12.3</td>\n<td>low</td>\n</tr>\n<tr>\n<td>beta</td>\n<td>19.2</td>\n<td>mid</td>\n</tr>\n<tr>\n<td>gamma</td>\n<td>30.1</td>\n<td>high</td>\n</tr>\n</table>",
-   "csv": "Group,Metric,Value\nalpha,12.3,low\nbeta,19.2,mid\ngamma,30.1,high\n",
-   "table_no_source": "caption",
-   "merge_log": [],
-   "data_rows": 3
-  }
- ],
- "formulas": [
-  {
-   "formula_id": "E1",
-   "page": 1,
-   "bbox": [
-    347.0,
-    198.18,
-    427.66,
-    213.29
-   ],
-   "block_id": "p01-b011",
-   "number": "1",
-   "raw_text": "E = m c^2 (1)",
-   "latex": "E = m c\\^2 (1)",
-   "latex_confidence": "high",
-   "dropped_chars": 0,
-   "transformed_rules": 0,
-   "latex_reason": null
-  }
- ],
- "references": [],
- "figures": [],
- "evidence_index": {
-  "p01-b001": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    34.88,
-    461.6,
-    56.91
-   ],
-   "quote": "EXAMPLE · A Synthetic Two-Column Demo Document"
-  },
-  "p01-b002": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    62.33,
-    183.05,
-    74.69
-   ],
-   "quote": "A. Example, B. Sample, C. Demo"
-  },
-  "p01-b003": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    75.4,
-    203.85,
-    86.39
-   ],
-   "quote": "Example Institute of Document Engineering"
-  },
-  "p01-b004": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    92.23,
-    94.62,
-    107.38
-   ],
-   "quote": "Abstract"
-  },
-  "p01-b005": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    109.25,
-    205.63,
-    187.99
-   ],
-   "quote": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is"
-  },
-  "p01-b006": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    178.23,
-    123.34,
-    193.38
-   ],
-   "quote": "1 Introduction"
-  },
-  "p01-b007": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    187.25,
-    205.64,
-    286.99
-   ],
-   "quote": "not a real paper and must never be Reading order in a two-column cited as evidence. layout must follow the left column to its bottom before jumping to the right column. A naive top-tobottom sort interleaves the two columns and destroys every sentence that spans a line break."
-  },
-  "p01-b008": {
-   "page": 1,
-   "bbox": [
-    50.0,
-    291.25,
-    200.03,
-    343.99
-   ],
-   "quote": "The demo therefore repeats long paragraphs on both sides so that any column mix-up is immediately visible in body.md."
-  },
-  "p01-b009": {
-   "page": 1,
-   "bbox": [
-    307.0,
-    109.25,
-    471.54,
-    174.99
-   ],
-   "quote": "The right column continues the argument. Numbers such as 12.3%, 19.2% and 30.1% are placed here so that a table reader can check whether values leaked into prose."
-  },
-  "p01-b010": {
-   "page": 1,
-   "bbox": [
-    307.0,
-    179.25,
-    449.83,
-    205.99
-   ],
-   "quote": "Equation (1) is a display formula and must be extracted with its"
-  },
-  "p01-b011": {
-   "page": 1,
-   "bbox": [
-    347.0,
-    198.18,
-    427.66,
-    213.29
-   ],
-   "quote": "E = m c^2 (1)"
-  },
-  "p01-b012": {
-   "page": 1,
-   "bbox": [
-    307.0,
-    205.25,
-    343.68,
-    218.99
-   ],
-   "quote": "number:"
-  },
-  "p01-b013": {
-   "page": 1,
-   "bbox": [
-    307.0,
-    219.25,
-    452.91,
-    284.99
-   ],
-   "quote": "Below the equation sits Table 1. Its header merges the first two cells, so a correct reader must report colspan=2 for that cell and keep three logical columns."
-  },
-  "p01-b014": {
-   "page": 1,
-   "bbox": [
-    310.0,
-    485.4,
-    468.72,
-    496.39
-   ],
-   "quote": "Table 1. Example measurements (synthetic)."
-  },
-  "p01-b015": {
-   "page": 1,
-   "bbox": [
-    310.0,
-    390.0,
-    538.0,
-    478.0
-   ],
-   "quote": "[TABLE 1] Table 1. Example measurements (synthetic)."
-  },
-  "p02-b001": {
-   "page": 2,
-   "bbox": [
-    59.74,
-    68.14,
-    348.84,
-    84.21
-   ],
-   "quote": "EXAMPLE - Scanned page (no text layer)"
-  },
-  "p02-b002": {
-   "page": 2,
-   "bbox": [
-    59.02,
-    126.2,
-    424.66,
-    139.39
-   ],
-   "quote": "layer, either OCR it or say clearly that it cannot read it. It must never invent"
-  },
-  "p02-b003": {
-   "page": 2,
-   "bbox": [
-    59.74,
-    143.95,
-    267.51,
-    154.27
-   ],
-   "quote": "characters that are not visible in the pixels."
-  },
-  "p02-b004": {
-   "page": 2,
-   "bbox": [
-    59.5,
-    181.14,
-    214.25,
-    190.26
-   ],
-   "quote": "Table 2. A tiny table inside the scan."
-  },
-  "p02-b005": {
-   "page": 2,
-   "bbox": [
-    58.3,
-    214.25,
-    82.77,
-    227.44
-   ],
-   "quote": "Step"
-  },
-  "p02-b006": {
-   "page": 2,
-   "bbox": [
-    103.17,
-    214.25,
-    149.23,
-    226.48
-   ],
-   "quote": "Onset (K)"
-  },
-  "p02-b007": {
-   "page": 2,
-   "bbox": [
-    169.86,
-    214.25,
-    213.53,
-    226.48
-   ],
-   "quote": "Loss (%)"
-  },
-  "p02-b008": {
-   "page": 2,
-   "bbox": [
-    150.43,
-    233.92,
-    172.74,
-    246.16
-   ],
-   "quote": "12.3"
-  },
-  "p02-b009": {
-   "page": 2,
-   "bbox": [
-    94.53,
-    234.16,
-    113.72,
-    245.68
-   ],
-   "quote": "421"
-  },
-  "p02-b010": {
-   "page": 2,
-   "bbox": [
-    94.77,
-    254.07,
-    114.2,
-    265.59
-   ],
-   "quote": "693"
-  },
-  "p02-b011": {
-   "page": 2,
-   "bbox": [
-    150.67,
-    254.55,
-    172.5,
-    265.83
-   ],
-   "quote": "19.2"
-  }
- },
- "checks": {
-  "coverage": [
-   {
-    "page": 1,
-    "chars_raw": 1037,
-    "chars_extracted": 1036,
-    "ratio": 0.999,
-    "note": null
-   },
-   {
-    "page": 2,
-    "chars_raw": 200,
-    "chars_extracted": 200,
-    "ratio": null,
-    "note": "ocr_reconstructed"
-   }
-  ],
-  "cross_engine": [
-   {
-    "page": 1,
-    "engine": "pdftotext",
-    "agreement": 0.9922,
-    "detail": "tokens_main=193, tokens_second=194, overlap=192"
-   },
-   {
-    "page": 2,
-    "engine": "ocr-only",
-    "agreement": null,
-    "detail": "OCR 重建页，无像素级外的第二文字引擎可对照"
-   }
-  ],
-  "encoding": [
-   {
-    "page": 1,
-    "cid": 0,
-    "replacement": 0,
-    "private_use": 0,
-    "control": 0,
-    "has_issue": false,
-    "samples": []
-   },
-   {
-    "page": 2,
-    "cid": 0,
-    "replacement": 0,
-    "private_use": 0,
-    "control": 0,
-    "has_issue": false,
-    "samples": []
-   }
-  ],
-  "no_text_layer": [
-   {
-    "page": 1,
-    "no_text_layer": false,
-    "ocr_attempted": false,
-    "ocr_engine": null
-   },
-   {
-    "page": 2,
-    "no_text_layer": true,
-    "ocr_attempted": true,
-    "ocr_engine": "rapidocr"
-   }
-  ],
-  "geometry": [
-   {
-    "block_id": "p01-b001",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b002",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b003",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b004",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b005",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b006",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b007",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b008",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b009",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b010",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b011",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b012",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b013",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b014",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p01-b015",
-    "page": 1,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b001",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b002",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b003",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b004",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b005",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b006",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b007",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b008",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b009",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b010",
-    "page": 2,
-    "ok": true
-   },
-   {
-    "block_id": "p02-b011",
-    "page": 2,
-    "ok": true
-   }
-  ],
-  "decisions": [
-   {
-    "type": "paragraph-break",
-    "block_id": "p01-b003",
-    "reason": "font-size-change",
-    "at": [
-     75.4,
-     50.0
-    ]
-   },
-   {
-    "type": "hyphen-merge",
-    "block_id": "p01-b007",
-    "pairs": [
-     [
-      "leaves the two",
-      "bottom sort in"
-     ]
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p01-b008",
-    "reason": "sentence-end+gap",
-    "at": [
-     291.25,
-     50.0
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p01-b009",
-    "reason": "indent",
-    "at": [
-     109.25,
-     307.0
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p01-b010",
-    "reason": "sentence-end+gap",
-    "at": [
-     179.25,
-     307.0
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p01-b013",
-    "reason": "short-line",
-    "at": [
-     219.25,
-     307.0
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b003",
-    "reason": "font-size-change",
-    "at": [
-     143.95,
-     59.74
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b006",
-    "reason": "font-size-change",
-    "at": [
-     214.25,
-     103.17
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b007",
-    "reason": "indent",
-    "at": [
-     214.25,
-     169.86
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b008",
-    "reason": "vertical-gap",
-    "at": [
-     233.92,
-     150.43
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b009",
-    "reason": "outdent",
-    "at": [
-     234.16,
-     94.53
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b010",
-    "reason": "vertical-gap",
-    "at": [
-     254.07,
-     94.77
-    ]
-   },
-   {
-    "type": "paragraph-break",
-    "block_id": "p02-b011",
-    "reason": "indent",
-    "at": [
-     254.55,
-     150.67
-    ]
-   }
-  ],
-  "tables": [
-   {
-    "table_id": "p1T1",
-    "page": 1,
-    "n_rows": 4,
-    "n_cols": 3,
-    "filled_ratio": 1.0,
-    "detection": "ruled_grid",
-    "confidence": 0.9
-   }
-  ],
-  "page_order": [
-   {
-    "page": 1,
-    "printed_numbers": []
-   },
-   {
-    "page": 2,
-    "printed_numbers": []
-   }
-  ],
-  "page_order_warning": false,
-  "totals": {
-   "pages": 2,
-   "blocks": 26,
-   "tables": 1,
-   "sections": 3,
-   "references": 0,
-   "formulas": 1,
-   "coverage_min": 0.999,
-   "encoding_pages": 0,
-   "no_text_layer_pages": 1
-  },
-  "gap_from_coverage": [],
-  "gap_from_table": []
- },
- "uncertainty": [
-  {
-   "item": "no_text_layer",
-   "page": 2,
-   "why": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
-   "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
-   "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
-  },
-  {
-   "item": "structure_not_reconstructed",
-   "page": 2,
-   "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-   "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-   "next": "需要章节结构时对照原页图像人工标注"
-  }
- ],
- "gap_report": [
-  {
-   "page": 2,
-   "kind": "no_text_layer",
-   "severity": "medium",
-   "detail": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
-   "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
-   "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填",
-   "resolved_by": "rapidocr"
-  },
-  {
-   "page": 2,
-   "kind": "structure_not_reconstructed",
-   "severity": "medium",
-   "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-   "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-   "next": "需要章节结构时对照原页图像人工标注"
-  }
- ],
- "continuity": [],
- "case_contract": {
   "case_id": "EXAMPLE-DEMO",
   "status": "partial",
-  "main_result": {
-   "document": {
+  "status_detail": "partial",
+  "status_reason": "存在高/中等级缺口：no_text_layer, structure_not_reconstructed；已解析部分可用，缺口已写入 gap_report",
+  "document": {
+    "page_count": 2,
     "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
     "authors": [
-     "A. Example",
-     "B. Sample",
-     "C. Demo"
+      "A. Example",
+      "B. Sample",
+      "C. Demo"
     ],
     "authors_uncertain": false,
-    "page_count": 2,
+    "abstract": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is not a real paper and must never be cited as evidence.",
+    "keywords": [],
+    "doi": null,
     "language": "en",
-    "doi": null
-   },
-   "sections": [
+    "sha256": "7db4fe5ca308a3b540bcac2f3ddefa02445d06a3ef2e3aa470ad6ad327632a8b",
+    "backend": "pymupdf",
+    "pages": [
+      {
+        "page": 1,
+        "width": 595.0,
+        "height": 842.0,
+        "n_columns": 2,
+        "gutters": [
+          {
+            "x0": 205.6,
+            "x1": 307.0
+          }
+        ],
+        "rule": "gutter-columns",
+        "blocks": [
+          "p01-b001",
+          "p01-b002",
+          "p01-b003",
+          "p01-b004",
+          "p01-b005",
+          "p01-b006",
+          "p01-b007",
+          "p01-b008",
+          "p01-b009",
+          "p01-b010",
+          "p01-b011",
+          "p01-b012",
+          "p01-b013",
+          "p01-b014"
+        ],
+        "no_text_layer": false,
+        "body_size": 10.0
+      },
+      {
+        "page": 2,
+        "width": 595.0,
+        "height": 842.0,
+        "n_columns": 1,
+        "gutters": [],
+        "rule": "y-order",
+        "blocks": [
+          "p02-b001",
+          "p02-b002",
+          "p02-b003",
+          "p02-b004",
+          "p02-b005",
+          "p02-b006",
+          "p02-b007",
+          "p02-b008",
+          "p02-b009",
+          "p02-b010",
+          "p02-b011"
+        ],
+        "no_text_layer": false,
+        "body_size": 10.3
+      }
+    ]
+  },
+  "blocks": [
     {
-     "level": 1,
-     "title": "Abstract",
-     "page": 1,
-     "start_block": "p01-b004",
-     "end_block": "p01-b006"
+      "block_id": "p01-b001",
+      "page": 1,
+      "bbox": [
+        50.0,
+        34.88,
+        461.6,
+        56.91
+      ],
+      "text": "EXAMPLE · A Synthetic Two-Column Demo Document",
+      "type": "title",
+      "role": "paper-title",
+      "font_size": 16.0,
+      "bold": true,
+      "n_lines": 1,
+      "order": 1,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "heading_level": 1,
+      "level_basis": "font-size",
+      "level": 1,
+      "global_order": 1,
+      "section_path": []
     },
     {
-     "level": 1,
-     "title": "1 Introduction",
-     "page": 1,
-     "start_block": "p01-b006",
-     "end_block": "p01-b015"
-    }
-   ],
-   "section_count": 2,
-   "tables": [
+      "block_id": "p01-b002",
+      "page": 1,
+      "bbox": [
+        50.0,
+        62.33,
+        183.05,
+        74.69
+      ],
+      "text": "A. Example, B. Sample, C. Demo",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 9.0,
+      "bold": false,
+      "n_lines": 1,
+      "order": 2,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 2,
+      "section_path": []
+    },
     {
-     "table_id": "p1T1",
-     "table_no": "1",
-     "caption": "Table 1. Example measurements (synthetic).",
-     "pages": [
-      1
-     ],
-     "n_rows": 4,
-     "n_cols": 3,
-     "header": [
-      "Group",
-      "Metric",
-      "Value"
-     ],
-     "preview_rows": [
-      [
-       "alpha",
-       "12.3",
-       "low"
+      "block_id": "p01-b003",
+      "page": 1,
+      "bbox": [
+        50.0,
+        75.4,
+        203.85,
+        86.39
       ],
-      [
-       "beta",
-       "19.2",
-       "mid"
+      "text": "Example Institute of Document Engineering",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 8.0,
+      "bold": false,
+      "n_lines": 1,
+      "order": 3,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "font-size-change",
+      "break_at": [
+        75.4,
+        50.0
       ],
-      [
-       "gamma",
-       "30.1",
-       "high"
+      "hyphen_merged": [],
+      "global_order": 3,
+      "section_path": []
+    },
+    {
+      "block_id": "p01-b004",
+      "page": 1,
+      "bbox": [
+        50.0,
+        92.23,
+        94.62,
+        107.38
+      ],
+      "text": "Abstract",
+      "type": "title",
+      "role": "heading",
+      "font_size": 11.0,
+      "bold": true,
+      "n_lines": 1,
+      "order": 4,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "heading_level": 1,
+      "level_basis": "known-name",
+      "level": 1,
+      "global_order": 4,
+      "section_path": []
+    },
+    {
+      "block_id": "p01-b005",
+      "page": 1,
+      "bbox": [
+        50.0,
+        109.25,
+        205.64,
+        213.99
+      ],
+      "text": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is not a real paper and must never be cited as evidence.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 8,
+      "order": 5,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 5,
+      "section_path": [
+        "Abstract"
       ]
-     ],
-     "detection": "ruled_grid"
-    }
-   ],
-   "formulas": [
+    },
     {
-     "formula_id": "E1",
-     "number": "1",
-     "latex": "E = m c\\^2 (1)",
-     "page": 1,
-     "block_id": "p01-b011",
-     "raw_text": "E = m c^2 (1)"
+      "block_id": "p01-b006",
+      "page": 1,
+      "bbox": [
+        50.0,
+        229.23,
+        123.34,
+        244.38
+      ],
+      "text": "1 Introduction",
+      "type": "title",
+      "role": "heading",
+      "font_size": 11.0,
+      "bold": true,
+      "n_lines": 1,
+      "order": 6,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "heading_level": 1,
+      "level_basis": "numbering",
+      "level": 1,
+      "global_order": 6,
+      "section_path": []
+    },
+    {
+      "block_id": "p01-b007",
+      "page": 1,
+      "bbox": [
+        50.0,
+        248.25,
+        197.28,
+        339.99
+      ],
+      "text": "Reading order in a two-column layout must follow the left column to its bottom before jumping to the right column. A naive top-tobottom sort interleaves the two columns and destroys every sentence that spans a line break.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 7,
+      "order": 7,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [
+        [
+          "leaves the two",
+          "bottom sort in"
+        ]
+      ],
+      "global_order": 7,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b008",
+      "page": 1,
+      "bbox": [
+        50.0,
+        344.25,
+        200.03,
+        396.99
+      ],
+      "text": "The demo therefore repeats long paragraphs on both sides so that any column mix-up is immediately visible in body.md.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 4,
+      "order": 8,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "sentence-end+gap",
+      "break_at": [
+        344.25,
+        50.0
+      ],
+      "hyphen_merged": [],
+      "global_order": 8,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b009",
+      "page": 1,
+      "bbox": [
+        307.0,
+        109.25,
+        471.54,
+        174.99
+      ],
+      "text": "The right column continues the argument. Numbers such as 12.3%, 19.2% and 30.1% are placed here so that a table reader can check whether values leaked into prose.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 5,
+      "order": 9,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "column-change",
+      "break_at": [
+        109.25,
+        307.0
+      ],
+      "hyphen_merged": [],
+      "global_order": 9,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b010",
+      "page": 1,
+      "bbox": [
+        307.0,
+        179.25,
+        449.83,
+        205.99
+      ],
+      "text": "Equation (1) is a display formula and must be extracted with its",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 2,
+      "order": 10,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "sentence-end+gap",
+      "break_at": [
+        179.25,
+        307.0
+      ],
+      "hyphen_merged": [],
+      "global_order": 10,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b011",
+      "page": 1,
+      "bbox": [
+        347.0,
+        198.18,
+        427.66,
+        213.29
+      ],
+      "text": "E = m c^2 (1)",
+      "type": "formula",
+      "role": "display-equation",
+      "font_size": 11.0,
+      "bold": false,
+      "n_lines": 1,
+      "order": 11,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 11,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b012",
+      "page": 1,
+      "bbox": [
+        307.0,
+        205.25,
+        452.91,
+        284.99
+      ],
+      "text": "number: Below the equation sits Table 1. Its header merges the first two cells, so a correct reader must report colspan=2 for that cell and keep three logical columns.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.0,
+      "bold": false,
+      "n_lines": 6,
+      "order": 12,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 12,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b013",
+      "page": 1,
+      "bbox": [
+        310.0,
+        485.4,
+        468.72,
+        496.39
+      ],
+      "text": "Table 1. Example measurements (synthetic).",
+      "type": "caption",
+      "role": "table-caption",
+      "font_size": 8.0,
+      "bold": false,
+      "n_lines": 1,
+      "order": 13,
+      "column": 1,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 13,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p01-b014",
+      "page": 1,
+      "bbox": [
+        310.0,
+        390.0,
+        538.0,
+        478.0
+      ],
+      "text": "[TABLE 1] Table 1. Example measurements (synthetic).",
+      "type": "table",
+      "role": "table",
+      "font_size": 0,
+      "bold": false,
+      "n_lines": 4,
+      "table_id": "p1T1",
+      "order": 14,
+      "column": 1,
+      "global_order": 14,
+      "section_path": [
+        "1 Introduction"
+      ]
+    },
+    {
+      "block_id": "p02-b001",
+      "page": 2,
+      "bbox": [
+        59.74,
+        68.14,
+        348.84,
+        84.21
+      ],
+      "text": "EXAMPLE - Scanned page (no text layer)",
+      "type": "title",
+      "role": "heading",
+      "font_size": 12.54,
+      "bold": false,
+      "n_lines": 1,
+      "order": 15,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "heading_level": 1,
+      "level_basis": "font-size",
+      "level": 1,
+      "global_order": 15,
+      "section_path": []
+    },
+    {
+      "block_id": "p02-b002",
+      "page": 2,
+      "bbox": [
+        59.02,
+        126.2,
+        424.66,
+        139.39
+      ],
+      "text": "layer, either OCR it or say clearly that it cannot read it. It must never invent",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.29,
+      "bold": false,
+      "n_lines": 1,
+      "order": 16,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 16,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b003",
+      "page": 2,
+      "bbox": [
+        59.74,
+        143.95,
+        267.51,
+        154.27
+      ],
+      "text": "characters that are not visible in the pixels.",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 8.05,
+      "bold": false,
+      "n_lines": 1,
+      "order": 17,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "font-size-change",
+      "break_at": [
+        143.95,
+        59.74
+      ],
+      "hyphen_merged": [],
+      "global_order": 17,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b004",
+      "page": 2,
+      "bbox": [
+        59.5,
+        181.14,
+        214.25,
+        190.26
+      ],
+      "text": "Table 2. A tiny table inside the scan.",
+      "type": "caption",
+      "role": "table-caption",
+      "font_size": 7.11,
+      "bold": false,
+      "n_lines": 1,
+      "order": 18,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 18,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b005",
+      "page": 2,
+      "bbox": [
+        58.3,
+        214.25,
+        82.77,
+        227.44
+      ],
+      "text": "Step",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 10.29,
+      "bold": false,
+      "n_lines": 1,
+      "order": 19,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "",
+      "break_at": null,
+      "hyphen_merged": [],
+      "global_order": 19,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b006",
+      "page": 2,
+      "bbox": [
+        103.17,
+        214.25,
+        149.23,
+        226.48
+      ],
+      "text": "Onset (K)",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 9.54,
+      "bold": false,
+      "n_lines": 1,
+      "order": 20,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "font-size-change",
+      "break_at": [
+        214.25,
+        103.17
+      ],
+      "hyphen_merged": [],
+      "global_order": 20,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b007",
+      "page": 2,
+      "bbox": [
+        169.86,
+        214.25,
+        213.53,
+        226.48
+      ],
+      "text": "Loss (%)",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 9.54,
+      "bold": false,
+      "n_lines": 1,
+      "order": 21,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "indent",
+      "break_at": [
+        214.25,
+        169.86
+      ],
+      "hyphen_merged": [],
+      "global_order": 21,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b008",
+      "page": 2,
+      "bbox": [
+        150.43,
+        233.92,
+        172.74,
+        246.16
+      ],
+      "text": "12.3",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 9.54,
+      "bold": false,
+      "n_lines": 1,
+      "order": 22,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "vertical-gap",
+      "break_at": [
+        233.92,
+        150.43
+      ],
+      "hyphen_merged": [],
+      "global_order": 22,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b009",
+      "page": 2,
+      "bbox": [
+        94.53,
+        234.16,
+        113.72,
+        245.68
+      ],
+      "text": "421",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 8.98,
+      "bold": false,
+      "n_lines": 1,
+      "order": 23,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "outdent",
+      "break_at": [
+        234.16,
+        94.53
+      ],
+      "hyphen_merged": [],
+      "global_order": 23,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b010",
+      "page": 2,
+      "bbox": [
+        94.77,
+        254.07,
+        114.2,
+        265.59
+      ],
+      "text": "693",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 8.98,
+      "bold": false,
+      "n_lines": 1,
+      "order": 24,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "vertical-gap",
+      "break_at": [
+        254.07,
+        94.77
+      ],
+      "hyphen_merged": [],
+      "global_order": 24,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
+    },
+    {
+      "block_id": "p02-b011",
+      "page": 2,
+      "bbox": [
+        150.67,
+        254.55,
+        172.5,
+        265.83
+      ],
+      "text": "19.2",
+      "type": "paragraph",
+      "role": "",
+      "font_size": 8.8,
+      "bold": false,
+      "n_lines": 1,
+      "order": 25,
+      "column": 0,
+      "sup": false,
+      "sub": false,
+      "break_reason": "indent",
+      "break_at": [
+        254.55,
+        150.67
+      ],
+      "hyphen_merged": [],
+      "global_order": 25,
+      "section_path": [
+        "EXAMPLE - Scanned page (no text layer)"
+      ]
     }
-   ],
-   "references": {
-    "count": 0,
-    "first_entries": []
-   },
-   "figures": [],
-   "counts": {
-    "pages": 2,
-    "blocks": 26,
-    "tables": 1,
-    "sections": 3,
-    "references": 0,
-    "formulas": 1,
-    "coverage_min": 0.999,
-    "encoding_pages": 0,
-    "no_text_layer_pages": 1
-   },
-   "status": "partial"
-  },
-  "evidence": [
-   {
-    "claim": "论文标题",
-    "anchor": "p1 title block",
-    "quote": "EXAMPLE · A Synthetic Two-Column Demo Document",
-    "note": "来自首页最大字号标题块"
-   },
-   {
-    "claim": "作者",
-    "anchor": "p1 author zone",
-    "quote": "A. Example",
-    "note": "标题之后、摘要之前的作者区"
-   },
-   {
-    "claim": "作者",
-    "anchor": "p1 author zone",
-    "quote": "B. Sample",
-    "note": "标题之后、摘要之前的作者区"
-   },
-   {
-    "claim": "作者",
-    "anchor": "p1 author zone",
-    "quote": "C. Demo",
-    "note": "标题之后、摘要之前的作者区"
-   },
-   {
-    "claim": "章节 Abstract",
-    "anchor": "p1 p01-b004",
-    "quote": "Abstract",
-    "note": "层级 1"
-   },
-   {
-    "claim": "章节 1 Introduction",
-    "anchor": "p1 p01-b006",
-    "quote": "1 Introduction",
-    "note": "层级 1"
-   },
-   {
-    "claim": "表 1 结构 4×3",
-    "anchor": "p1 p1T1 cell(0,0)",
-    "quote": "Group",
-    "note": "detection=ruled_grid"
-   },
-   {
-    "claim": "公式 1",
-    "anchor": "p1 p01-b011",
-    "quote": "E = m c^2 (1)",
-    "note": "LaTeX 置信度 high"
-   }
   ],
-  "uncertainty": [
-   {
-    "item": "no_text_layer",
-    "page": 2,
-    "why": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
-    "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
-    "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
-   },
-   {
-    "item": "structure_not_reconstructed",
-    "page": 2,
-    "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-    "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-    "next": "需要章节结构时对照原页图像人工标注"
-   }
-  ],
-  "change_log": [
-   "OCR page 2 via rapidocr conf=0.799"
-  ]
- },
- "field_status": {
-  "case_id": {
-   "method": "alias:case_id",
-   "confidence": 1.0,
-   "empty": false
+  "structure": {
+    "sections": [
+      {
+        "section_id": "p01-b004",
+        "title": "Abstract",
+        "level": 1,
+        "start_block": "p01-b004",
+        "start_page": 1,
+        "start_order": 4,
+        "heading_block": "p01-b004",
+        "end_block": "p01-b006",
+        "end_page": 1,
+        "end_order": 6,
+        "n_blocks": 3
+      },
+      {
+        "section_id": "p01-b006",
+        "title": "1 Introduction",
+        "level": 1,
+        "start_block": "p01-b006",
+        "start_page": 1,
+        "start_order": 6,
+        "heading_block": "p01-b006",
+        "end_block": "p01-b014",
+        "end_page": 1,
+        "end_order": 14,
+        "n_blocks": 10,
+        "end_clamped_to_text_layer": true
+      }
+    ]
   },
-  "status": {
-   "method": "alias:status",
-   "confidence": 1.0,
-   "empty": false
-  },
-  "main_result": {
-   "method": "compose:main_result",
-   "confidence": 1.0,
-   "empty": false
-  },
-  "evidence": {
-   "method": "alias:evidence",
-   "confidence": 1.0,
-   "empty": false
-  },
-  "uncertainty": {
-   "method": "alias:uncertainty",
-   "confidence": 1.0,
-   "empty": false
-  },
-  "change_log": {
-   "method": "alias:change_log",
-   "confidence": 1.0,
-   "empty": false
-  }
- },
- "contract_unmapped": [],
- "run": {
-  "version": "1.0.0",
-  "backend": "pymupdf",
-  "elapsed_s": 7.49,
-  "events": [
-   "OCR page 2 via rapidocr conf=0.799"
-  ],
-  "pages_requested": null,
-  "ocr": "auto"
- },
- "change_log": [
-  "OCR page 2 via rapidocr conf=0.799"
- ],
- "provenance": {
-  "inputs": [
-   "examples\\demo_case\\case.json",
-   "examples\\demo_case\\demo.pdf"
-  ],
-  "scripts": [
-   "scripts/run.py",
-   "scripts/pk_text.py",
-   "scripts/pk_table.py",
-   "scripts/pk_sem.py"
-  ]
- },
- "evidence": [
-  {
-   "claim": "论文标题",
-   "anchor": "p1 title block",
-   "quote": "EXAMPLE · A Synthetic Two-Column Demo Document",
-   "note": "来自首页最大字号标题块"
-  },
-  {
-   "claim": "作者",
-   "anchor": "p1 author zone",
-   "quote": "A. Example",
-   "note": "标题之后、摘要之前的作者区"
-  },
-  {
-   "claim": "作者",
-   "anchor": "p1 author zone",
-   "quote": "B. Sample",
-   "note": "标题之后、摘要之前的作者区"
-  },
-  {
-   "claim": "作者",
-   "anchor": "p1 author zone",
-   "quote": "C. Demo",
-   "note": "标题之后、摘要之前的作者区"
-  },
-  {
-   "claim": "章节 Abstract",
-   "anchor": "p1 p01-b004",
-   "quote": "Abstract",
-   "note": "层级 1"
-  },
-  {
-   "claim": "章节 1 Introduction",
-   "anchor": "p1 p01-b006",
-   "quote": "1 Introduction",
-   "note": "层级 1"
-  },
-  {
-   "claim": "表 1 结构 4×3",
-   "anchor": "p1 p1T1 cell(0,0)",
-   "quote": "Group",
-   "note": "detection=ruled_grid"
-  },
-  {
-   "claim": "公式 1",
-   "anchor": "p1 p01-b011",
-   "quote": "E = m c^2 (1)",
-   "note": "LaTeX 置信度 high"
-  }
- ],
- "main_result": {
-  "document": {
-   "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
-   "authors": [
-    "A. Example",
-    "B. Sample",
-    "C. Demo"
-   ],
-   "authors_uncertain": false,
-   "page_count": 2,
-   "language": "en",
-   "doi": null
-  },
-  "sections": [
-   {
-    "level": 1,
-    "title": "Abstract",
-    "page": 1,
-    "start_block": "p01-b004",
-    "end_block": "p01-b006"
-   },
-   {
-    "level": 1,
-    "title": "1 Introduction",
-    "page": 1,
-    "start_block": "p01-b006",
-    "end_block": "p01-b015"
-   }
-  ],
-  "section_count": 2,
   "tables": [
-   {
-    "table_id": "p1T1",
-    "table_no": "1",
-    "caption": "Table 1. Example measurements (synthetic).",
-    "pages": [
-     1
-    ],
-    "n_rows": 4,
-    "n_cols": 3,
-    "header": [
-     "Group",
-     "Metric",
-     "Value"
-    ],
-    "preview_rows": [
-     [
-      "alpha",
-      "12.3",
-      "low"
-     ],
-     [
-      "beta",
-      "19.2",
-      "mid"
-     ],
-     [
-      "gamma",
-      "30.1",
-      "high"
-     ]
-    ],
-    "detection": "ruled_grid"
-   }
+    {
+      "page": 1,
+      "bbox": [
+        310.0,
+        390.0,
+        538.0,
+        478.0
+      ],
+      "n_rows": 4,
+      "n_cols": 3,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            310.0,
+            390.0,
+            387.0,
+            412.0
+          ],
+          "text": "Group"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            387.0,
+            390.0,
+            464.0,
+            412.0
+          ],
+          "text": "Metric"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            464.0,
+            390.0,
+            538.0,
+            412.0
+          ],
+          "text": "Value"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            310.0,
+            412.0,
+            387.0,
+            434.0
+          ],
+          "text": "alpha"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            387.0,
+            412.0,
+            464.0,
+            434.0
+          ],
+          "text": "12.3"
+        },
+        {
+          "row": 1,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            464.0,
+            412.0,
+            538.0,
+            434.0
+          ],
+          "text": "low"
+        },
+        {
+          "row": 2,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            310.0,
+            434.0,
+            387.0,
+            456.0
+          ],
+          "text": "beta"
+        },
+        {
+          "row": 2,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            387.0,
+            434.0,
+            464.0,
+            456.0
+          ],
+          "text": "19.2"
+        },
+        {
+          "row": 2,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            464.0,
+            434.0,
+            538.0,
+            456.0
+          ],
+          "text": "mid"
+        },
+        {
+          "row": 3,
+          "col": 0,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            310.0,
+            456.0,
+            387.0,
+            478.0
+          ],
+          "text": "gamma"
+        },
+        {
+          "row": 3,
+          "col": 1,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            387.0,
+            456.0,
+            464.0,
+            478.0
+          ],
+          "text": "30.1"
+        },
+        {
+          "row": 3,
+          "col": 2,
+          "rowspan": 1,
+          "colspan": 1,
+          "bbox": [
+            464.0,
+            456.0,
+            538.0,
+            478.0
+          ],
+          "text": "high"
+        }
+      ],
+      "detection": "ruled_grid",
+      "confidence": 0.9,
+      "table_id": "p1T1",
+      "page_height": 842.0,
+      "page_width": 595.0,
+      "caption": "Table 1. Example measurements (synthetic).",
+      "caption_block": null,
+      "caption_bbox": [
+        310.0,
+        485.4,
+        468.72,
+        496.39
+      ],
+      "table_no": "1",
+      "markdown": "| Group | Metric | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
+      "html": "<table>\n<tr>\n<th>Group</th>\n<th>Metric</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>alpha</td>\n<td>12.3</td>\n<td>low</td>\n</tr>\n<tr>\n<td>beta</td>\n<td>19.2</td>\n<td>mid</td>\n</tr>\n<tr>\n<td>gamma</td>\n<td>30.1</td>\n<td>high</td>\n</tr>\n</table>",
+      "csv": "Group,Metric,Value\nalpha,12.3,low\nbeta,19.2,mid\ngamma,30.1,high\n",
+      "table_no_source": "caption",
+      "merge_log": [],
+      "data_rows": 3
+    }
   ],
   "formulas": [
-   {
-    "formula_id": "E1",
-    "number": "1",
-    "latex": "E = m c\\^2 (1)",
-    "page": 1,
-    "block_id": "p01-b011",
-    "raw_text": "E = m c^2 (1)"
-   }
+    {
+      "formula_id": "E1",
+      "page": 1,
+      "bbox": [
+        347.0,
+        198.18,
+        427.66,
+        213.29
+      ],
+      "block_id": "p01-b011",
+      "number": "1",
+      "raw_text": "E = m c^2 (1)",
+      "latex": "E = m c\\^2 (1)",
+      "latex_confidence": "high",
+      "dropped_chars": 0,
+      "transformed_rules": 0,
+      "latex_reason": null
+    }
   ],
-  "references": {
-   "count": 0,
-   "first_entries": []
-  },
+  "references": [],
   "figures": [],
-  "counts": {
-   "pages": 2,
-   "blocks": 26,
-   "tables": 1,
-   "sections": 3,
-   "references": 0,
-   "formulas": 1,
-   "coverage_min": 0.999,
-   "encoding_pages": 0,
-   "no_text_layer_pages": 1
+  "evidence_index": {
+    "p01-b001": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        34.88,
+        461.6,
+        56.91
+      ],
+      "quote": "EXAMPLE · A Synthetic Two-Column Demo Document"
+    },
+    "p01-b002": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        62.33,
+        183.05,
+        74.69
+      ],
+      "quote": "A. Example, B. Sample, C. Demo"
+    },
+    "p01-b003": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        75.4,
+        203.85,
+        86.39
+      ],
+      "quote": "Example Institute of Document Engineering"
+    },
+    "p01-b004": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        92.23,
+        94.62,
+        107.38
+      ],
+      "quote": "Abstract"
+    },
+    "p01-b005": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        109.25,
+        205.64,
+        213.99
+      ],
+      "quote": "This synthetic document exists only to exercise the parser: two columns, a ruled table with a merged header cell, one numbered equation, and a scanned second page without any text layer. It is not a real paper and must never be cited as evidence."
+    },
+    "p01-b006": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        229.23,
+        123.34,
+        244.38
+      ],
+      "quote": "1 Introduction"
+    },
+    "p01-b007": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        248.25,
+        197.28,
+        339.99
+      ],
+      "quote": "Reading order in a two-column layout must follow the left column to its bottom before jumping to the right column. A naive top-tobottom sort interleaves the two columns and destroys every sentence that spans a line break."
+    },
+    "p01-b008": {
+      "page": 1,
+      "bbox": [
+        50.0,
+        344.25,
+        200.03,
+        396.99
+      ],
+      "quote": "The demo therefore repeats long paragraphs on both sides so that any column mix-up is immediately visible in body.md."
+    },
+    "p01-b009": {
+      "page": 1,
+      "bbox": [
+        307.0,
+        109.25,
+        471.54,
+        174.99
+      ],
+      "quote": "The right column continues the argument. Numbers such as 12.3%, 19.2% and 30.1% are placed here so that a table reader can check whether values leaked into prose."
+    },
+    "p01-b010": {
+      "page": 1,
+      "bbox": [
+        307.0,
+        179.25,
+        449.83,
+        205.99
+      ],
+      "quote": "Equation (1) is a display formula and must be extracted with its"
+    },
+    "p01-b011": {
+      "page": 1,
+      "bbox": [
+        347.0,
+        198.18,
+        427.66,
+        213.29
+      ],
+      "quote": "E = m c^2 (1)"
+    },
+    "p01-b012": {
+      "page": 1,
+      "bbox": [
+        307.0,
+        205.25,
+        452.91,
+        284.99
+      ],
+      "quote": "number: Below the equation sits Table 1. Its header merges the first two cells, so a correct reader must report colspan=2 for that cell and keep three logical columns."
+    },
+    "p01-b013": {
+      "page": 1,
+      "bbox": [
+        310.0,
+        485.4,
+        468.72,
+        496.39
+      ],
+      "quote": "Table 1. Example measurements (synthetic)."
+    },
+    "p01-b014": {
+      "page": 1,
+      "bbox": [
+        310.0,
+        390.0,
+        538.0,
+        478.0
+      ],
+      "quote": "[TABLE 1] Table 1. Example measurements (synthetic)."
+    },
+    "p02-b001": {
+      "page": 2,
+      "bbox": [
+        59.74,
+        68.14,
+        348.84,
+        84.21
+      ],
+      "quote": "EXAMPLE - Scanned page (no text layer)"
+    },
+    "p02-b002": {
+      "page": 2,
+      "bbox": [
+        59.02,
+        126.2,
+        424.66,
+        139.39
+      ],
+      "quote": "layer, either OCR it or say clearly that it cannot read it. It must never invent"
+    },
+    "p02-b003": {
+      "page": 2,
+      "bbox": [
+        59.74,
+        143.95,
+        267.51,
+        154.27
+      ],
+      "quote": "characters that are not visible in the pixels."
+    },
+    "p02-b004": {
+      "page": 2,
+      "bbox": [
+        59.5,
+        181.14,
+        214.25,
+        190.26
+      ],
+      "quote": "Table 2. A tiny table inside the scan."
+    },
+    "p02-b005": {
+      "page": 2,
+      "bbox": [
+        58.3,
+        214.25,
+        82.77,
+        227.44
+      ],
+      "quote": "Step"
+    },
+    "p02-b006": {
+      "page": 2,
+      "bbox": [
+        103.17,
+        214.25,
+        149.23,
+        226.48
+      ],
+      "quote": "Onset (K)"
+    },
+    "p02-b007": {
+      "page": 2,
+      "bbox": [
+        169.86,
+        214.25,
+        213.53,
+        226.48
+      ],
+      "quote": "Loss (%)"
+    },
+    "p02-b008": {
+      "page": 2,
+      "bbox": [
+        150.43,
+        233.92,
+        172.74,
+        246.16
+      ],
+      "quote": "12.3"
+    },
+    "p02-b009": {
+      "page": 2,
+      "bbox": [
+        94.53,
+        234.16,
+        113.72,
+        245.68
+      ],
+      "quote": "421"
+    },
+    "p02-b010": {
+      "page": 2,
+      "bbox": [
+        94.77,
+        254.07,
+        114.2,
+        265.59
+      ],
+      "quote": "693"
+    },
+    "p02-b011": {
+      "page": 2,
+      "bbox": [
+        150.67,
+        254.55,
+        172.5,
+        265.83
+      ],
+      "quote": "19.2"
+    }
   },
-  "status": "partial"
- },
- "artifacts": [
-  "result.json",
-  "doc.md",
-  "coverage.json",
-  "evidence/",
-  "body.md",
-  "structure.md",
-  "tables/table_1.md",
-  "formulas.md"
- ],
- "EXAMPLE": true,
- "example_note": "合成样例（examples/demo.pdf）的解析结果，仅用于演示与自检，不是真实论文，不得当作正式案例结论。"
+  "checks": {
+    "coverage": [
+      {
+        "page": 1,
+        "chars_raw": 1037,
+        "chars_extracted": 1036,
+        "ratio": 0.999,
+        "note": null
+      },
+      {
+        "page": 2,
+        "chars_raw": 200,
+        "chars_extracted": 200,
+        "ratio": null,
+        "note": "ocr_reconstructed"
+      }
+    ],
+    "cross_engine": [
+      {
+        "page": 1,
+        "engine": "pdftotext",
+        "agreement": 0.9922,
+        "detail": "tokens_main=193, tokens_second=194, overlap=192"
+      },
+      {
+        "page": 2,
+        "engine": "ocr-only",
+        "agreement": null,
+        "detail": "OCR 重建页，无像素级外的第二文字引擎可对照"
+      }
+    ],
+    "encoding": [
+      {
+        "page": 1,
+        "cid": 0,
+        "replacement": 0,
+        "private_use": 0,
+        "control": 0,
+        "has_issue": false,
+        "samples": []
+      },
+      {
+        "page": 2,
+        "cid": 0,
+        "replacement": 0,
+        "private_use": 0,
+        "control": 0,
+        "has_issue": false,
+        "samples": []
+      }
+    ],
+    "no_text_layer": [
+      {
+        "page": 1,
+        "no_text_layer": false,
+        "ocr_attempted": false,
+        "ocr_engine": null
+      },
+      {
+        "page": 2,
+        "no_text_layer": true,
+        "ocr_attempted": true,
+        "ocr_engine": "rapidocr"
+      }
+    ],
+    "geometry": [
+      {
+        "block_id": "p01-b001",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b002",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b003",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b004",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b005",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b006",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b007",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b008",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b009",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b010",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b011",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b012",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b013",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p01-b014",
+        "page": 1,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b001",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b002",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b003",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b004",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b005",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b006",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b007",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b008",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b009",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b010",
+        "page": 2,
+        "ok": true
+      },
+      {
+        "block_id": "p02-b011",
+        "page": 2,
+        "ok": true
+      }
+    ],
+    "decisions": [
+      {
+        "type": "paragraph-break",
+        "block_id": "p01-b003",
+        "reason": "font-size-change",
+        "at": [
+          75.4,
+          50.0
+        ]
+      },
+      {
+        "type": "hyphen-merge",
+        "block_id": "p01-b007",
+        "pairs": [
+          [
+            "leaves the two",
+            "bottom sort in"
+          ]
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p01-b008",
+        "reason": "sentence-end+gap",
+        "at": [
+          344.25,
+          50.0
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p01-b009",
+        "reason": "column-change",
+        "at": [
+          109.25,
+          307.0
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p01-b010",
+        "reason": "sentence-end+gap",
+        "at": [
+          179.25,
+          307.0
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b003",
+        "reason": "font-size-change",
+        "at": [
+          143.95,
+          59.74
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b006",
+        "reason": "font-size-change",
+        "at": [
+          214.25,
+          103.17
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b007",
+        "reason": "indent",
+        "at": [
+          214.25,
+          169.86
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b008",
+        "reason": "vertical-gap",
+        "at": [
+          233.92,
+          150.43
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b009",
+        "reason": "outdent",
+        "at": [
+          234.16,
+          94.53
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b010",
+        "reason": "vertical-gap",
+        "at": [
+          254.07,
+          94.77
+        ]
+      },
+      {
+        "type": "paragraph-break",
+        "block_id": "p02-b011",
+        "reason": "indent",
+        "at": [
+          254.55,
+          150.67
+        ]
+      }
+    ],
+    "tables": [
+      {
+        "table_id": "p1T1",
+        "page": 1,
+        "n_rows": 4,
+        "n_cols": 3,
+        "filled_ratio": 1.0,
+        "detection": "ruled_grid",
+        "confidence": 0.9
+      }
+    ],
+    "page_order": [
+      {
+        "page": 1,
+        "printed_numbers": []
+      },
+      {
+        "page": 2,
+        "printed_numbers": []
+      }
+    ],
+    "page_order_warning": false,
+    "totals": {
+      "pages": 2,
+      "blocks": 25,
+      "tables": 1,
+      "sections": 3,
+      "references": 0,
+      "formulas": 1,
+      "coverage_min": 0.999,
+      "encoding_pages": 0,
+      "no_text_layer_pages": 1
+    },
+    "gap_from_coverage": [],
+    "gap_from_table": []
+  },
+  "uncertainty": [
+    {
+      "item": "no_text_layer",
+      "page": 2,
+      "why": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
+      "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
+      "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
+    },
+    {
+      "item": "structure_not_reconstructed",
+      "page": 2,
+      "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
+      "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
+      "next": "需要章节结构时对照原页图像人工标注"
+    }
+  ],
+  "gap_report": [
+    {
+      "page": 2,
+      "kind": "no_text_layer",
+      "severity": "medium",
+      "detail": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
+      "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
+      "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填",
+      "resolved_by": "rapidocr"
+    },
+    {
+      "page": 2,
+      "kind": "structure_not_reconstructed",
+      "severity": "medium",
+      "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
+      "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
+      "next": "需要章节结构时对照原页图像人工标注"
+    }
+  ],
+  "continuity": [],
+  "case_contract": {
+    "case_id": "EXAMPLE-DEMO",
+    "status": "partial",
+    "main_result": {
+      "document": {
+        "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
+        "authors": [
+          "A. Example",
+          "B. Sample",
+          "C. Demo"
+        ],
+        "authors_uncertain": false,
+        "page_count": 2,
+        "language": "en",
+        "doi": null
+      },
+      "sections": [
+        {
+          "level": 1,
+          "title": "Abstract",
+          "page": 1,
+          "start_block": "p01-b004",
+          "end_block": "p01-b006"
+        },
+        {
+          "level": 1,
+          "title": "1 Introduction",
+          "page": 1,
+          "start_block": "p01-b006",
+          "end_block": "p01-b014"
+        }
+      ],
+      "section_count": 2,
+      "tables": [
+        {
+          "table_id": "p1T1",
+          "table_no": "1",
+          "caption": "Table 1. Example measurements (synthetic).",
+          "pages": [
+            1
+          ],
+          "n_rows": 4,
+          "n_cols": 3,
+          "header": [
+            "Group",
+            "Metric",
+            "Value"
+          ],
+          "preview_rows": [
+            [
+              "alpha",
+              "12.3",
+              "low"
+            ],
+            [
+              "beta",
+              "19.2",
+              "mid"
+            ],
+            [
+              "gamma",
+              "30.1",
+              "high"
+            ]
+          ],
+          "detection": "ruled_grid"
+        }
+      ],
+      "formulas": [
+        {
+          "formula_id": "E1",
+          "number": "1",
+          "latex": "E = m c\\^2 (1)",
+          "page": 1,
+          "block_id": "p01-b011",
+          "raw_text": "E = m c^2 (1)"
+        }
+      ],
+      "references": {
+        "count": 0,
+        "first_entries": []
+      },
+      "figures": [],
+      "counts": {
+        "pages": 2,
+        "blocks": 25,
+        "tables": 1,
+        "sections": 3,
+        "references": 0,
+        "formulas": 1,
+        "coverage_min": 0.999,
+        "encoding_pages": 0,
+        "no_text_layer_pages": 1
+      },
+      "status": "partial"
+    },
+    "evidence": [
+      {
+        "claim": "论文标题",
+        "anchor": "p1 title block",
+        "quote": "EXAMPLE · A Synthetic Two-Column Demo Document",
+        "note": "来自首页最大字号标题块"
+      },
+      {
+        "claim": "作者",
+        "anchor": "p1 author zone",
+        "quote": "A. Example",
+        "note": "标题之后、摘要之前的作者区"
+      },
+      {
+        "claim": "作者",
+        "anchor": "p1 author zone",
+        "quote": "B. Sample",
+        "note": "标题之后、摘要之前的作者区"
+      },
+      {
+        "claim": "作者",
+        "anchor": "p1 author zone",
+        "quote": "C. Demo",
+        "note": "标题之后、摘要之前的作者区"
+      },
+      {
+        "claim": "章节 Abstract",
+        "anchor": "p1 p01-b004",
+        "quote": "Abstract",
+        "note": "层级 1"
+      },
+      {
+        "claim": "章节 1 Introduction",
+        "anchor": "p1 p01-b006",
+        "quote": "1 Introduction",
+        "note": "层级 1"
+      },
+      {
+        "claim": "表 1 结构 4×3",
+        "anchor": "p1 p1T1 cell(0,0)",
+        "quote": "Group",
+        "note": "detection=ruled_grid"
+      },
+      {
+        "claim": "公式 1",
+        "anchor": "p1 p01-b011",
+        "quote": "E = m c^2 (1)",
+        "note": "LaTeX 置信度 high"
+      }
+    ],
+    "uncertainty": [
+      {
+        "item": "no_text_layer",
+        "page": 2,
+        "why": "该页无文字层，已用 rapidocr 重建（置信度 0.799）",
+        "impact": "该页文本为 OCR 结果，字符级可能有误差；数字与专有名词需抽查",
+        "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
+      },
+      {
+        "item": "structure_not_reconstructed",
+        "page": 2,
+        "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
+        "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
+        "next": "需要章节结构时对照原页图像人工标注"
+      }
+    ],
+    "change_log": [
+      "OCR page 2 via rapidocr conf=0.799"
+    ]
+  },
+  "field_status": {
+    "case_id": {
+      "method": "alias:case_id",
+      "confidence": 1.0,
+      "empty": false
+    },
+    "status": {
+      "method": "alias:status",
+      "confidence": 1.0,
+      "empty": false
+    },
+    "main_result": {
+      "method": "compose:main_result",
+      "confidence": 1.0,
+      "empty": false
+    },
+    "evidence": {
+      "method": "alias:evidence",
+      "confidence": 1.0,
+      "empty": false
+    },
+    "uncertainty": {
+      "method": "alias:uncertainty",
+      "confidence": 1.0,
+      "empty": false
+    },
+    "change_log": {
+      "method": "alias:change_log",
+      "confidence": 1.0,
+      "empty": false
+    }
+  },
+  "contract_unmapped": [],
+  "run": {
+    "version": "1.0.0",
+    "backend": "pymupdf",
+    "elapsed_s": 6.61,
+    "events": [
+      "OCR page 2 via rapidocr conf=0.799"
+    ],
+    "pages_requested": null,
+    "ocr": "auto"
+  },
+  "change_log": [
+    "OCR page 2 via rapidocr conf=0.799"
+  ],
+  "provenance": {
+    "inputs": [
+      "case.json",
+      "demo.pdf"
+    ],
+    "scripts": [
+      "scripts/run.py",
+      "scripts/pk_text.py",
+      "scripts/pk_table.py",
+      "scripts/pk_sem.py"
+    ]
+  },
+  "EXAMPLE": true,
+  "evidence": [
+    {
+      "claim": "论文标题",
+      "anchor": "p1 title block",
+      "quote": "EXAMPLE · A Synthetic Two-Column Demo Document",
+      "note": "来自首页最大字号标题块"
+    },
+    {
+      "claim": "作者",
+      "anchor": "p1 author zone",
+      "quote": "A. Example",
+      "note": "标题之后、摘要之前的作者区"
+    },
+    {
+      "claim": "作者",
+      "anchor": "p1 author zone",
+      "quote": "B. Sample",
+      "note": "标题之后、摘要之前的作者区"
+    },
+    {
+      "claim": "作者",
+      "anchor": "p1 author zone",
+      "quote": "C. Demo",
+      "note": "标题之后、摘要之前的作者区"
+    },
+    {
+      "claim": "章节 Abstract",
+      "anchor": "p1 p01-b004",
+      "quote": "Abstract",
+      "note": "层级 1"
+    },
+    {
+      "claim": "章节 1 Introduction",
+      "anchor": "p1 p01-b006",
+      "quote": "1 Introduction",
+      "note": "层级 1"
+    },
+    {
+      "claim": "表 1 结构 4×3",
+      "anchor": "p1 p1T1 cell(0,0)",
+      "quote": "Group",
+      "note": "detection=ruled_grid"
+    },
+    {
+      "claim": "公式 1",
+      "anchor": "p1 p01-b011",
+      "quote": "E = m c^2 (1)",
+      "note": "LaTeX 置信度 high"
+    }
+  ],
+  "main_result": {
+    "document": {
+      "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
+      "authors": [
+        "A. Example",
+        "B. Sample",
+        "C. Demo"
+      ],
+      "authors_uncertain": false,
+      "page_count": 2,
+      "language": "en",
+      "doi": null
+    },
+    "sections": [
+      {
+        "level": 1,
+        "title": "Abstract",
+        "page": 1,
+        "start_block": "p01-b004",
+        "end_block": "p01-b006"
+      },
+      {
+        "level": 1,
+        "title": "1 Introduction",
+        "page": 1,
+        "start_block": "p01-b006",
+        "end_block": "p01-b014"
+      }
+    ],
+    "section_count": 2,
+    "tables": [
+      {
+        "table_id": "p1T1",
+        "table_no": "1",
+        "caption": "Table 1. Example measurements (synthetic).",
+        "pages": [
+          1
+        ],
+        "n_rows": 4,
+        "n_cols": 3,
+        "header": [
+          "Group",
+          "Metric",
+          "Value"
+        ],
+        "preview_rows": [
+          [
+            "alpha",
+            "12.3",
+            "low"
+          ],
+          [
+            "beta",
+            "19.2",
+            "mid"
+          ],
+          [
+            "gamma",
+            "30.1",
+            "high"
+          ]
+        ],
+        "detection": "ruled_grid"
+      }
+    ],
+    "formulas": [
+      {
+        "formula_id": "E1",
+        "number": "1",
+        "latex": "E = m c\\^2 (1)",
+        "page": 1,
+        "block_id": "p01-b011",
+        "raw_text": "E = m c^2 (1)"
+      }
+    ],
+    "references": {
+      "count": 0,
+      "first_entries": []
+    },
+    "figures": [],
+    "counts": {
+      "pages": 2,
+      "blocks": 25,
+      "tables": 1,
+      "sections": 3,
+      "references": 0,
+      "formulas": 1,
+      "coverage_min": 0.999,
+      "encoding_pages": 0,
+      "no_text_layer_pages": 1
+    },
+    "status": "partial"
+  },
+  "artifacts": [
+    "result.json",
+    "doc.md",
+    "coverage.json",
+    "evidence/",
+    "body.md",
+    "structure.md",
+    "tables/table_1.md",
+    "formulas.md"
+  ]
 }

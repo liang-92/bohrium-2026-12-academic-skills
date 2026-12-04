@@ -21,18 +21,20 @@ references/
   layout-and-tables.md    版面与表格算法细节
   backends-and-ocr.md     后端回退、探针与 OCR 安装
 examples/
-  demo.pdf                EXAMPLES 用合成样例（不是真实论文）
+  demo.pdf                EXAMPLES 用合成样例（双栏 + 扫描页，不是真实论文）
+  single_column.pdf       单栏对照样例（验证不会被误判成双栏）
   example_case.json       样例 case（最小契约）
-  example_result.json     样例输出（顶层 EXAMPLE=true，不得冒充正式案例）
+  example_result.json     双栏样例输出（顶层 EXAMPLE=true，不得冒充正式案例）
+  single_column_result.json 单栏对照输出（success，10 块，1 表）
   README.md               示例说明
-GITHUB_URL.txt            公开仓库地址（未发布时 REPO_URL_PENDING）
+GITHUB_URL.txt            公开仓库本题目录链接（未发布时才写 REPO_URL_PENDING）
 NOTES.md                  开发记录、已知边界与实测结论
 ```
 
 ## 设计取舍
 
 1. 先保真，再求全。每个 block 的 bbox 只来自引擎或 OCR；合并单元格只改 `rowspan/colspan`；没检出的单元格保留结构位置但 `bbox=null`。这样任何一条结论都能回到原页坐标。
-2. 阅读顺序是一等公民。双栏用“完整二分”的 XY-cut，切不动就保留原顺序并记 `uncertainty.reading_order`；表格块按 y 插回所在栏，不重排全页。
+2. 阅读顺序是一等公民。双栏先找栏缝并按“通栏行分带、带内先左后右”排序，找不到可靠栏缝才回退完整二分 XY-cut；仍切不动就保留原顺序并记 `uncertainty.reading_order`；表格块按 y 插回所在栏，不重排全页。
 3. 表格分两条路径：有矢量线走网格（并查集算合并），无线框走“列锚点”（按单元格左边界聚类，允许跳过少量不匹配行，以应对表格与参考文献混排）。跨页续表要过“同表号 / 续表题注 / 几何位置”三选一，续页重复表头丢弃。
 4. 扫描页不猜字。无文字层且有图 → 300dpi 渲染 + OCR（tesseract 或 rapidocr）；OCR 行转成与文字层同构的 span，共用同一套版面逻辑，OCR 原文另出 `ocr_text.md`。OCR 不可用就 `partial`/`unable` 并写明原因。
 5. 校验是独立脚本。`check.py` 不依赖解析流程，可以拿任何符合契约的 result.json 复核；`run.py` 内部的 checks 只是把“这次解析的自证”写进结果。
@@ -42,6 +44,7 @@ NOTES.md                  开发记录、已知边界与实测结论
 ```bash
 python scripts/run.py --probe
 python scripts/run.py --input /input --out /app/output
+python scripts/run.py --pdf examples/single_column.pdf --out ./out_single
 python scripts/check.py --result /app/output/result.json --case /input/case.json
 python scripts/selfcheck.py --result examples/example_result.json
 ```

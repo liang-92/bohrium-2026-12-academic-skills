@@ -153,7 +153,16 @@ def auto_risks(plan_evals):
                 "source": "auto:" + c["id"],
             })
         for a in p["domain_audit"]:
-            if a.get("status") in ("out_of_range", "off_grid"):
+            if a.get("status") == "malformed_domain":
+                rows.append({
+                    "risk": f"{p['plan_id']} 参数域自身矛盾：{a['parameter']}",
+                    "trigger": a.get("detail", ""),
+                    "mitigation": "向案例方确认有效上下限/步长，确认前不得把该参数判为满足",
+                    "residual": "参数域未修正前，相关参数约束只能按未写明处理",
+                    "likelihood": "high", "impact": "validity",
+                    "source": "auto:domain_audit",
+                })
+            elif a.get("status") in ("out_of_range", "off_grid"):
                 rows.append({
                     "risk": f"{p['plan_id']} 参数越界：{a['parameter']}",
                     "trigger": f"{a.get('value')} {a.get('detail')}",
@@ -527,6 +536,8 @@ def main():
     auto_filled_total = sum(1 for p in plan_evals for c in p["constraints"] if c.get("auto_filled"))
     checks["judgement_present"] = bool(plan_evals) and not baseline_mode
     checks["resources_classified"] = all(r["classification"] != "未说明" for r in resource_rows if r["declared_status"].strip())
+    checks["domain_definitions_valid"] = all(
+        a.get("status") != "malformed_domain" for p in plan_evals for a in p["domain_audit"])
 
     # 7) 输出契约覆盖
     contract = index.get("output_contract", [])

@@ -82,6 +82,52 @@ def parse_reference_line(raw, idx=1):
     dm = re.search(r"\b(10\.\d{4,9}/[^\s,;]+)", text)
     if dm:
         rec["doi"] = dm.group(1).rstrip(".")
+    # GB/T 7714: 作者. 标题[J]. 期刊, 2020, 12(3): 45-50.  Year comes *after* the
+    # journal here, so the author-year branch below would swallow the title into
+    # "authors". Parse the explicit [J]/[M]/[D] shape first.
+    gb = re.match(
+        r"^(?P<authors>.+?)[.。]\s*(?P<title>.+?)\s*"
+        r"\[\s*(?P<kind>[A-Z]{1,2}(?:/[A-Z]{2})?)\s*\][.。]?\s*"
+        r"(?P<rest>.+)$", text)
+    if gb and gb.group("rest").strip():
+        rec["authors"] = re.sub(r"\s+", " ", gb.group("authors")).strip(" .,，、")
+        rec["title"] = gb.group("title").strip(" .,，、")
+        rec["kind"] = gb.group("kind").split("/")[0]
+        rest = gb.group("rest").strip()
+        ym = re.search(r"\b((?:19|20)\d{2})\b", rest)
+        if ym:
+            rec["year"] = ym.group(1)
+            rec["journal"] = rest[:ym.start()].strip(" .,，、;；:")
+            after = rest[ym.end():].strip(" .,，、;；")
+            vm = re.match(r"[,，]?\s*(\d+)\s*(?:\((\d+)\))?\s*"
+                          r"(?::\s*([0-9\-–—]+))?", after)
+            if vm:
+                rec["volume"] = vm.group(1)
+                rec["issue"] = vm.group(2) or ""
+                rec["pages"] = (vm.group(3) or "").replace("–", "-")
+        else:
+            rec["journal"] = rest.strip(" .,，、")
+        return rec
+    # APA/Vancouver 常见尾置年份：Authors. Title. Journal. 2020;12(3):145-152.
+    # 年份在最后，若走下面的通用分支，作者段会把标题和期刊一起吞掉。
+    apa = re.match(
+        r"^(?P<head>.+?)[.。]\s*(?P<year>(?:19|20)\d{2})\s*"
+        r"(?:[;,]?\s*(?P<vol>\d+)\s*(?:\((?P<iss>\d+)\))?\s*"
+        r"(?::\s*(?P<pages>[0-9\-–—]+))?)?\s*[.。]?\s*$", text)
+    if apa:
+        head = apa.group("head").strip(" .。")
+        segs = [s.strip() for s in re.split(r"(?<=[.。])\s+", head)
+                if s.strip()]
+        if len(segs) >= 2:
+            rec["authors"] = segs[0].strip(" .,，、")
+            rec["title"] = segs[1].strip(" .,，、")
+            rec["journal"] = re.sub(
+                r"\s+", " ", " ".join(segs[2:])).strip(" .,，、") if len(segs) > 2 else ""
+            rec["year"] = apa.group("year")
+            rec["volume"] = apa.group("vol") or ""
+            rec["issue"] = apa.group("iss") or ""
+            rec["pages"] = (apa.group("pages") or "").replace("–", "-")
+            return rec
     years = re.findall(r"\b(19|20)\d{2}\b", text)
     ym = re.search(r"\b((?:19|20)\d{2})\b", text)
     if ym:

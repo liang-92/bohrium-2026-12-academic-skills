@@ -43,7 +43,7 @@
      "anchor": "Abstract / P0001",
      "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension."
     },
-    "finding": "同一口径下样本量互相矛盾（n=50, n=98, n=120；role=unclear），读者无法判断分析用的是哪个 n。",
+    "finding": "同一口径下样本量互相矛盾（n=50, n=120；role=unclear），读者无法判断分析用的是哪个 n。",
     "basis": "规则 S6：同一口径（入组/分析/每组）的 n 必须一致，跨口径须显式说明",
     "fix": "统一 n 口径：分别写清入组、完成、纳入分析三个数并说明剔除与缺失；正文与表注同步修改。",
     "confidence": 0.85,
@@ -366,7 +366,7 @@
   {
    "anchor": "Abstract / P0001",
    "quote": "We surveyed 120 patients attending a single outpatient clinic to examine whether sleep duration causes hypertension.",
-   "note": "F002｜reporting｜同一口径下样本量互相矛盾（n=50, n=98, n=120；role=unclear），读者无法判断分析用的是哪个 n"
+   "note": "F002｜reporting｜同一口径下样本量互相矛盾（n=50, n=120；role=unclear），读者无法判断分析用的是哪个 n。"
   },
   {
    "anchor": "Methods / P0002",

@@ -110,7 +110,7 @@ python3 scripts/selfcheck.py --result examples/example_negative_result.json \
   --power examples/example_power.json --example
 ```
 
-期望：exit 1，且失败项包含 `groups_has_control`、`parameters_in_domain`、`resource_math`、`ethics_confirmation`。负向示例用于证明检查器真的会抓，不是装饰。
+期望：`{"passed":128,"failed":7}`、exit 1；7 项为负例故意削项（缺对照、缺对照分组、判据不可量化、依据/风险/缺口不足、变量不完整），另在 result 层包含 `parameters_in_domain`、`resource_math`、`ethics_confirmation` 失败。负向示例用于证明检查器真的会抓，不是装饰。
 
 ## 边界
 
@@ -129,4 +129,5 @@ python3 scripts/selfcheck.py --result examples/example_negative_result.json \
 ## 复用
 
 `core.py`、`arithmetic.py` 可被其他方案类 Skill 复用（读写、归一化、引句回验、Decimal 算术、参数提取）。复用时保持目录内相对导入，不跨目录引用。
+
 

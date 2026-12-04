@@ -17,7 +17,7 @@ DECISIONS = ("merge", "keep_separate")
 STATUSES = ("success", "partial", "cannot_determine", "refused")
 
 NODE_REQUIRED = ("id", "type", "label", "source_id", "paragraph_id", "quote")
-EDGE_REQUIRED = ("id", "type", "source", "target", "source_id", "paragraph_id", "quote")
+EDGE_REQUIRED = ("id", "type", "source", "target", "source_id", "paragraph_id", "quote", "direction")
 
 # Closed vocabulary: must stay in sync with references/entity-relation-schema.md.
 ENTITY_TYPES = ("Problem", "Method", "Material", "Dataset", "Experiment", "Finding",
@@ -294,6 +294,8 @@ def validate_result(result, index=None, require_example=None, path=None):
             errors.append("%s: decision must be merge|keep_separate" % prefix)
         if not str(merge.get("basis") or "").strip():
             errors.append("%s: basis missing" % prefix)
+        if not str(merge.get("conflict") or "").strip():
+            errors.append("%s: conflict is not classified" % prefix)
         for key in ("a", "b"):
             if not merge.get(key):
                 errors.append("%s: %s missing" % (prefix, key))
@@ -328,11 +330,20 @@ def validate_result(result, index=None, require_example=None, path=None):
     if not ok_cov:
         errors.append("coverage counts do not match graph; recompute them")
 
+    declared_totals = coverage.get("totals") if isinstance(coverage, dict) else None
+    ok_totals = (isinstance(declared_totals, dict)
+                 and declared_totals.get("nodes") == len(nodes)
+                 and declared_totals.get("edges") == len(edges))
+    mark("coverage_totals", ok_totals, "declared %s vs nodes=%d edges=%d" % (
+        declared_totals, len(nodes), len(edges)))
+    if not ok_totals:
+        errors.append("coverage.totals does not match graph; recompute them")
+
     declared_p = coverage.get("paragraphs") if isinstance(coverage, dict) else None
-    if index and not isinstance(declared_p, dict):
-        mark("coverage_paragraphs", False, "coverage.paragraphs missing while an index was supplied")
-        errors.append("coverage.paragraphs is required when the paragraph index is available")
-    elif index and isinstance(declared_p, dict):
+    if not isinstance(declared_p, dict):
+        mark("coverage_paragraphs", False, "coverage.paragraphs missing")
+        errors.append("coverage.paragraphs is required (total/covered/uncovered)")
+    elif index:
         paras = index.get("paragraphs", [])
         anchored = {(n.get("source_id"), str(n.get("paragraph_id"))) for n in nodes if isinstance(n, dict)}
         anchored |= {(e.get("source_id"), str(e.get("paragraph_id"))) for e in edges if isinstance(e, dict)}

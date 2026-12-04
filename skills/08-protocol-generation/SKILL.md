@@ -190,6 +190,8 @@ python3 scripts/assemble.py \
 
 装配器会：归一化、资源算术、证据引句回验（exact/near/missing）、契约覆盖、状态判定，并生成 `plan_report.md`。
 
+功效互算：`checks.power_audit` 机械核对 `n_total = n_per_group × k`、各分组 n ≥ `n_per_group`、分组数 = k、`achieved_power ≥ power_target`、`n_per_group ≥ analytic_n_per_group`；任一矛盾写入 `consistency_failures`，不能仍判 success。需要自行复算时用 `arithmetic.py` 的 `op=power_n`（args: delta, sd, alpha, power, k），加减法还会检查单位一致性。
+
 ### 步骤 6：独立自检，exit 0 才算完成
 
 ```bash

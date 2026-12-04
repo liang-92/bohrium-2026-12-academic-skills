@@ -10,6 +10,7 @@
 
 用法：
   python scripts/make_demo_pdf.py --out examples/demo.pdf
+  python scripts/make_demo_pdf.py --single-out examples/single_column.pdf
 """
 
 import argparse
@@ -109,10 +110,54 @@ def demo_page2(doc):
     tmp.close()
 
 
+def single_column_demo(path):
+    """单栏对照样例：与 demo.pdf 的双栏页对照，验证阅读顺序不会被误切。"""
+    doc = pymupdf.open()
+    page = doc.new_page(width=W, height=H)
+    put(page, 50, 52, "EXAMPLE — A Synthetic Single-Column Document", 16, "hebo")
+    put(page, 50, 74, "A. Example, B. Sample", 9)
+    put(page, 50, 104, "Abstract", 11, "hebo")
+    y = column(page, 50, 120, [
+        "This one-column page is the control case for the two-column demo. Every line runs "
+        "across the full text width, so a correct parser must keep the paragraph in reading "
+        "order and must not invent a gutter where none exists.",
+        "The page also contains a small table and one section heading. It is synthetic and "
+        "must never be cited as a real paper.",
+    ], width=78)
+    put(page, 50, y + 12, "1 Method", 11, "hebo")
+    y = column(page, 50, y + 30, [
+        "A single-column layout should be ordered by baseline from top to bottom. Short lines "
+        "at paragraph ends are still part of the preceding paragraph unless the vertical gap "
+        "is larger than the normal leading.",
+        "The next paragraph starts after a visible blank gap so the paragraph splitter has a "
+        "positive control as well.",
+    ], width=78)
+    x0, x1, x2 = 50, 300, 540
+    ys = [y + 24, y + 46, y + 68, y + 90]
+    for yy in ys:
+        page.draw_line((x0, yy), (x2, yy), color=(0, 0, 0), width=0.8)
+    for xx in (x0, x1, x2):
+        page.draw_line((xx, ys[0]), (xx, ys[-1]), color=(0, 0, 0), width=0.8)
+    rows = [("Group", "Value"), ("alpha", "12.3"), ("beta", "19.2")]
+    for i, row in enumerate(rows):
+        for j, txt in enumerate(row):
+            put(page, [x0, x1][j] + 4, ys[i] + 14, txt, 9, "hebo" if i == 0 else "helv")
+    put(page, x0, ys[-1] + 16, "Table 1. Single-column control values (synthetic).", 8)
+    doc.set_metadata({"title": "EXAMPLE synthetic single-column control", "author": "pdf-structure-parser"})
+    doc.save(path, deflate=True)
+    doc.close()
+    print(f"written {path}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join("examples", "demo.pdf"))
+    ap.add_argument("--single-out", default=None)
     args = ap.parse_args()
+    if args.single_out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.single_out)), exist_ok=True)
+        single_column_demo(args.single_out)
+        return
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     doc = pymupdf.open()
     p1 = doc.new_page(width=W, height=H)

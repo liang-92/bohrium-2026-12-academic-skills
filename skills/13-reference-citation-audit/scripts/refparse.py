@@ -167,6 +167,7 @@ def _split_authors(text):
         return []
     s = re.sub(r"\bet\s+al\.?", "", s, flags=re.I)
     s = re.sub(r"(等|等人)$", "", s)
+    has_conjunction = bool(re.search(r"\band\b|&", s, re.I))
     s = s.replace("&", ",")
     if common.has_cjk(s):
         parts = [p.strip(" .。") for p in re.split(r"[,，、;；]", s) if p.strip(" .。")]
@@ -195,7 +196,7 @@ def _split_authors(text):
             all(re.fullmatch(r"[A-Za-z][A-Za-z\-'’]+", p or "") for p in parts)):
         parts = ["%s, %s" % (parts[i], parts[i + 1])
                  for i in range(0, len(parts), 2)]
-    if (len(parts) == 2 and
+    if (len(parts) == 2 and not has_conjunction and ";" not in s and
             all(re.fullmatch(r"[A-Z][A-Za-z\-'’]+", p or "") for p in parts)):
         parts = ["%s, %s" % (parts[0], parts[1])]
     return [p.strip(" .") for p in parts if p and p.strip(" .") not in ("et al", "等")]
@@ -203,10 +204,10 @@ def _split_authors(text):
 
 def _strip_number(raw):
     s = raw.strip()
-    m = re.match(r"^\s*(?:[-*+]\s+)?(?:\*\*|__)?\s*(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(?:\*\*|__)?\s*", s)
+    m = re.match(r"^\s*(?:[-*+]\s+)?(?:\*\*|__)?\s*(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|［(\d{1,4})］|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(?:\*\*|__)?\s*", s)
     if not m:
         return re.sub(r"^\s*[-*+]\s+", "", s), None
-    no = m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5)
+    no = m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5) or m.group(6)
     return s[m.end():].strip(), int(no)
 
 
@@ -390,7 +391,15 @@ def _tail_fields(tail, etype):
                 pub = ""
             out["year"] = m.group("year")
             if etype == "thesis":
-                out["institution"] = pub
+                dm = re.match(
+                    r"^(?P<degree>(?:Ph\.?\s*D\.?|Doctoral|Master(?:'?s)?|Master)\s*"
+                    r"(?:thesis|dissertation)|博士(?:学位)?论文|硕士(?:学位)?论文)\s*[,，]\s*(?P<inst>.+)$",
+                    pub, re.I)
+                if dm:
+                    out["degree"] = dm.group("degree").strip()
+                    out["institution"] = dm.group("inst").strip(" .")
+                else:
+                    out["institution"] = pub
             elif etype == "report":
                 out["institution"] = pub
             else:
@@ -600,6 +609,15 @@ def extract_plain_fields(raw, ref_no=None):
             else:
                 title = head
                 warnings.append("authors_title_split_uncertain")
+        # Many plain/BibTeX-derived lists have no [J]/[M] marker:
+        # "Smith, J. A title. Journal, 2020, 1(2): 1-9."  Split the trailing
+        # container/locator from the title before _tail_fields runs.
+        if not marker and not apa_mode:
+            tm = re.match(r"^(.+)[.。]\s+([^.\n]{2,}?[,，]\s*(?:(?:18|19|20)\d{2}|n\.d\.).*)$",
+                          title.strip(), re.S)
+            if tm:
+                title = tm.group(1).strip(" .。")
+                tail = tm.group(2).strip(" .。")
     fields["authors"] = authors
     fields["title"] = title.strip(" .。")
 

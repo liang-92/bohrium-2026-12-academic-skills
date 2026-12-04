@@ -1,0 +1,2901 @@
+{
+  "passed": 482,
+  "failed": 0,
+  "warned": 0,
+  "items": [
+    {
+      "name": "result_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_case_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_status_reason",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_documents",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_dimensions",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_matrix",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_agreements",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_conflicts",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_synthesis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_coverage",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_uncertainties",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_checks",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "status_enum",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "documents_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_doc_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_title",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_year",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_venue",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_0_source_path",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_doc_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_title",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_year",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_venue",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_1_source_path",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_doc_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_title",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_year",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_venue",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_2_source_path",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_doc_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_title",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_year",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_venue",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_3_source_path",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_doc_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_title",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_year",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_venue",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_4_source_path",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dimensions_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_0_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_1_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_1_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_1_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_1_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_1_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_1_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_2_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_2_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_2_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_2_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_2_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_2_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_3_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_3_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_3_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_3_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_3_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_3_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_4_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_4_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_4_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_4_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_4_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_4_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_5_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_5_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_5_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_5_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_5_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_5_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_6_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_6_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_6_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_6_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_6_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_6_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "dim_7_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_7_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_7_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_7_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_7_comparability",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_7_comparability_basis",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "matrix_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_0_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_1_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_1_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_2_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_2_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_3_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_3_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_4_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_4_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_5_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_5_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_6_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_6_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_7_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_7_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_8_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_8_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_9_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_9_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_10_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_10_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_11_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_11_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_12_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_12_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_13_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_13_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_14_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_14_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_15_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_15_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_16_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_16_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_17_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_17_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_18_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_18_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_19_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_19_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_20_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_20_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_21_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_21_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_22_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_22_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_22_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_22_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_22_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_23_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_23_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_23_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_23_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_23_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_24_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_24_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_25_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_25_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_26_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_26_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_27_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_27_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_28_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_28_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_28_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_28_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_28_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_29_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_29_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_29_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_29_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_29_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_30_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_30_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_31_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_31_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_31_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_31_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_31_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_32_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_32_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_33_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_33_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_33_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_33_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_33_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_34_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_loc_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_loc_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_34_evidence",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_35_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_35_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_35_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_35_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_35_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_36_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_36_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_36_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_36_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_36_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_37_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_37_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_37_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_37_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_37_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_38_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_38_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_38_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_38_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_38_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "cell_39_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_39_dim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_39_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_39_note",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "cell_39_quote_empty",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "doc_D3_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D1_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D2_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D4_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D5_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_material_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_method_setting_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_main_conclusion_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_conditions_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_research_question_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_budget_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_limitations_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_evaluation_metric_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "matrix_full_grid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "matrix_no_duplicates",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreements_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_0_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_1_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_2_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_0_support_2_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_support_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_support_0_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_support_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "agreement_1_support_1_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_type",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_positions",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_resolution",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_can_merge",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_0_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_0_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_1_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_0_pos_1_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_type",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_positions",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_resolution",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_can_merge",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_0_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_0_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_1_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_1_pos_1_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_type",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_positions",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_resolution",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_can_merge",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_0_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_0_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_0_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_1_claim",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_1_quote",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conflict_2_pos_1_pid",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "synthesis_certainty_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "synthesis_conditional_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "synthesis_unresolved_nonempty",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_0_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_0_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_0_refs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_1_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_1_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "certainty_1_refs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_0_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_0_condition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_0_refs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_1_statement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_1_condition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "conditional_1_refs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_0_question",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_0_why",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_0_need",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_1_question",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_1_why",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "unresolved_1_need",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_docs",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_0_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_0_read",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_1_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_1_read",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_2_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_2_read",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_3_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_3_read",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_4_doc",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "coverage_4_read",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "status_honest",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "example_notice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "example_notice_text",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "limits_present",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "sources_present",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    }
+  ],
+  "failures": [],
+  "warnings": []
+}

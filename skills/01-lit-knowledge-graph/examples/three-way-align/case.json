@@ -1,0 +1,10 @@
+{
+  "case_id": "EXAMPLE-KG-3WAY",
+  "synthetic": true,
+  "note": "FICTIONAL three-material alignment fixture. Not real publications.",
+  "materials": [
+    {"source_id": "a", "file": "a-material.json"},
+    {"source_id": "b", "file": "b-material.json"},
+    {"source_id": "c", "file": "c-material.json"}
+  ]
+}

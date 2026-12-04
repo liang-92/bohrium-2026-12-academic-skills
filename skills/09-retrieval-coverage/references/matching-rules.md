@@ -6,7 +6,7 @@
 
 | 对象 | 规则 | 失败时 |
 | --- | --- | --- |
-| DOI | 去 `https://doi.org/`、`http://dx.doi.org/`、`doi:` 前缀；去尾随 `.` `,` `;` `)`；小写；正则 `10.\d{4,9}/…` 校验 | 返回 null，不猜 |
+| DOI | 去 `https://doi.org/`、`http://dx.doi.org/`、`doi:` 前缀；去尾随 `.` `,` `;` `)`；小写；正则 `10\.\d{1,9}/\S+` 校验 | 返回 null，不猜 |
 | 标题 | 去 HTML/JATS 标签；NFKC；小写；只保留字母、数字、CJK；空白折叠 | 空标题不参与匹配 |
 | 作者 | `Family, Given` 取逗号前；`Family Initial` 识别末段缩写；复姓保留 `van der` / `de la`；去 Jr./III 与上标 | 返回空串，不做拼音猜测 |
 | 年份 | 支持 `year` / `pubYear` / `issued.date-parts[0][0]` / `published-print` | 无年份不参与年份判定 |
@@ -34,10 +34,9 @@
 
 两套口径同时给出：
 
-- 可匹配口径：参考集去重后，满足“有 DOI”或“标题实词 ≥3”的记录数。主 `value` 用这套。
+- 可匹配口径：参考集去重后，满足“有 DOI”或“标题实词 ≥3”，且状态不是 `retracted` / `withdrawn` / `unavailable` 的记录数。主 `value` 用这套。
 - 严格口径：全部去重参考记录数。`strict` 字段给出。
-
-被排除的记录写入 `excluded_from_denominator`，原因固定为“无 DOI 且标题实词 <3，无法构造匹配键”。撤稿/不可得记录不排除出分母，但在归因里单列 `retracted_or_unavailable`，不当作检索失败。
+- 撤稿/不可得记录保留在参考集和严格口径，但不计入可匹配分母；`excluded_from_denominator` 会写明“撤稿/不可得，保留在参考集与严格口径”；无 DOI 且标题实词 <3 的记录另写“无法构造匹配键”。
 
 分母绝不使用检索结果反推；`records` 只影响分子。
 

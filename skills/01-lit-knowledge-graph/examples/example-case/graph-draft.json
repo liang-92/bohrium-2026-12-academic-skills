@@ -2,7 +2,7 @@
   "EXAMPLE": true,
   "case_id": "EXAMPLE-KG-01",
   "status": "success",
-  "status_reason": "Both synthetic materials indexed (8 paragraphs); every node and edge is anchored to a paragraph id and a verbatim quote; three queries executed.",
+  "status_reason": "Both synthetic materials indexed (8 paragraphs); every node and edge is anchored to a paragraph id and a verbatim quote; five queries executed (one intentionally unmatched).",
   "graph": {
     "nodes": [
       {

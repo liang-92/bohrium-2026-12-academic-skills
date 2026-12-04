@@ -1,0 +1,18 @@
+{
+  "case": "example_malformed_case.json",
+  "input_note": "合成负例：把 example_case.json 的 incubation_temp_c 参数域改成 min=999、max=0，制造参数域自身矛盾；其余输入与 example_fill.json 不变。",
+  "invocation": "python3 scripts/run_all.py --case examples/example_malformed_case.json --task examples/example_task.md --input-dir examples --work /tmp/n05 --out /tmp/n05/out --fill examples/example_fill.json",
+  "expected": {
+    "status": "partial",
+    "checks_fail": 1,
+    "checks.domain_definitions_valid": false,
+    "malformed_domain": "参数域自身矛盾：min=999 max=0 step=1",
+    "parameter_range_state": "not_stated",
+    "selfcheck": {
+      "passed": 215,
+      "failed": 0,
+      "warned": 2
+    },
+    "warn_note": "两条 WARN 为负例预期：方案原文不含完整参数域审句、且存在未满足约束，不是自检失败。"
+  }
+}

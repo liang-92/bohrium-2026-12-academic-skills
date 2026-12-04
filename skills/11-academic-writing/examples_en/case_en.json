@@ -1,0 +1,21 @@
+{
+  "case_id": "EXAMPLE-C11-EN",
+  "task_title": "Compound granule and serum IL-6 in type 2 diabetes",
+  "language": "en",
+  "genre": "original research article",
+  "materials_dir": "materials",
+  "output_contract": {
+    "fields": [
+      "case_id",
+      "status",
+      "status_reason",
+      "result.manuscript",
+      "result.argument_map",
+      "result.evidence",
+      "result.fact_check",
+      "result.limitations",
+      "uncertainties",
+      "checks"
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-04T20:49:21",
+  "case": "case.json",
+  "sources": [
+    {
+      "source_id": "a",
+      "file": "a-material.json",
+      "paragraph_count": 1,
+      "meta": {
+        "doi": "10.0000/example.a",
+        "title": "Paper A (synthetic): AA2024 at 80 wt% zinc"
+      }
+    },
+    {
+      "source_id": "b",
+      "file": "b-material.json",
+      "paragraph_count": 1,
+      "meta": {
+        "doi": "10.0000/example.b",
+        "title": "Paper B (synthetic): Q235 at 60 wt% zinc"
+      }
+    },
+    {
+      "source_id": "c",
+      "file": "c-material.json",
+      "paragraph_count": 1,
+      "meta": {
+        "doi": "10.0000/example.c",
+        "title": "Paper C (synthetic): AA2024 at 80 wt% zinc"
+      }
+    }
+  ],
+  "paragraphs": [
+    {
+      "source_id": "c",
+      "paragraph_id": "C-P1",
+      "order": 1,
+      "section": "Abstract",
+      "text": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+      "json_path": "$/paragraphs[0]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "b",
+      "paragraph_id": "B-P1",
+      "order": 2,
+      "section": "Abstract",
+      "text": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc.",
+      "json_path": "$/paragraphs[0]",
+      "synthetic_id": false
+    },
+    {
+      "source_id": "a",
+      "paragraph_id": "A-P1",
+      "order": 3,
+      "section": "Abstract",
+      "text": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+      "json_path": "$/paragraphs[0]",
+      "synthetic_id": false
+    }
+  ],
+  "warnings": [],
+  "detected": {
+    "text_keys": [
+      "text"
+    ],
+    "other_keys_sample": [
+      "case_id",
+      "doi",
+      "paragraph_id",
+      "paragraphs",
+      "section",
+      "title"
+    ]
+  },
+  "contract_fields": []
+}

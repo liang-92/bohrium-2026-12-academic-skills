@@ -105,6 +105,7 @@
                 "source_value": "2", "verified": "verified"}],
   "result": "4200",
   "unit": "CNY",
+  "unit_check": {"status": "consistent", "detail": "单位未发现冲突"},
   "ok": true,
   "compare": {"op": "<=", "limit": "6000", "passed": true,
               "limit_source": {"source": "contracts.budget_cny", "value": "6000", "verified": "verified"}}
@@ -112,6 +113,8 @@
 ```
 
 `ok=true` 只表示「算术成立且操作数来源可回验」；`compare.passed=false` 是审查发现（超预算/超期），由 `constraints` 的 `violated` 表达。
+
+`op=power_n` 用 args `[delta, sd, alpha, power, k]` 反推每组所需 n（双侧、Bonferroni 校正）；仍要求每个操作数带 `source`。`add/sub/max/min` 会检查操作数单位一致，`pct` 要求结果单位为 `%`，冲突写入 `unit_check` 并令该条 `ok=false`。
 
 ### checks 固定键
 

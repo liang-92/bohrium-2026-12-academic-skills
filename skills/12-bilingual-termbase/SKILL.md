@@ -34,7 +34,7 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
 
 | 文件 | 内容 |
 | --- | --- |
-| `result.json` | 顶层 `status` / `status_reason` / `case_id` / `case_type` / `domain` / `summary` / `terms` / `candidates` / `issues` / `changes` / `style_rules` / `sources` / `evidence` / `uncertainty` / `change_log` / `run` |
+| `result.json` | 顶层 `status` / `status_reason` / `case_id` / `case_type` / `domain` / `summary` / `terms` / `candidates` / `issues` / `changes` / `style_rules` / `sources` / `evidence` / `uncertainty` / `change_log` / `requests_handled`（C03） / `run` |
 | `terms.json` | 术语主表数组，字段见下 |
 | `terms.csv` | 与 `terms.json` 同内容，UTF-8，逗号分隔 |
 | `pending.json` | 待补证表：`candidate_id` / `zh` / `en` / `reason` / `note` / `evidence_ids` |
@@ -42,7 +42,7 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
 | `evidence.json` | 逐条证据：`evidence_id` / `source_id` / `quote` / `locator` / `term_ids` |
 | `changes.json` | 修改记录：`change_id` / `term_id` / `op` / `field` / `before` / `after` / `reason` / `basis` |
 | `run-log.json` | 步骤、输入文件、输出文件、限制与耗时 |
-| `summary.md` | 人读摘要：状态、术语表、待补证、问题、不确定项 |
+| `summary.md` | 人读摘要：状态、主题覆盖、变更请求、术语表、待补证、问题、修改记录、不确定项 |
 | `style_rules.md` | 本领域译名取舍规则（随包复制） |
 
 `terms[]` 每条：
@@ -85,7 +85,7 @@ Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退
 内部顺序固定为：**定位输入 → 建语料索引 → 载入词表与错译表 → 抽取/审核/维护 → 写输出**；自检由 `selfcheck.py` 单独执行，不混在生成流程里。
 
 1. `locate.py`：定位 `input.json`，归一化 `sources`、旧表、旧证据、变更请求。
-2. `corpus.py`：把 `.md/.txt/.json` 材料切成带 `file/page/section/para` 的块；frontmatter、页码标记、标题层级都保留。
+2. `corpus.py`：把 `.md/.txt/.json/.csv` 材料切成带 `file/page/section/para` 的块；frontmatter、页码标记、标题层级都保留。
 3. `lexicon.py`：内置 68 条领域词表，按最长匹配避免“微孔孔容”被拆成“孔容”。
 4. `extract.py`：同一段中英并现记 `parallel_quote`；同来源双语记 `same_source_bilingual`；单语但有标准依据记 `standard_prior`；只有括注没有定义的进待补证。
 5. `audit.py`（C01/C03）：查重复、错译、缺证据、悬空证据、引文不可回查、定义过长、边界缺失。
@@ -105,7 +105,7 @@ Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退
 2. **位置四选一**：页码、章节号、段号、图表编号至少给一个；`source` 字段必须是“文献标题 + 位置”。
 3. **单语证据**：只有中文或只有英文时，`confidence` 不得为 `high`，除非译名来自 IUPAC/GB 标准；`note` 写明单语。
 4. **定义自述**：`definition` 不超过 40 字，不搬原文长句；原文长句只放 `evidence.quote`。
-5. **别名与错译分开**：`variants` 放可接受写法；`wrong` 放明确错误并写 `wrong_reason`（概念错位、尺度错位、语序错位、范围错位四类之一）。
+5. **别名与错译分开**：`variants` 放可接受写法；`wrong` 放明确错误并写 `wrong_reason`（说明概念/尺度/语序/范围错位，不写“错误”两字了事）。
 6. **四类阅读状态**：`missing`（未提供）、`unread`（有但未读）、`access_failed`（读取失败）、`concept_mismatch`（概念确实不对应）；不用“已核对”掩盖未读。
 7. **不编造**：不写没有出处的页码、DOI、作者、数值；找不到就 `not_reported`。
 

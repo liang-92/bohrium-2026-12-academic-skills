@@ -33,6 +33,7 @@ CRITERION_MAP = {
     "citation": "attribution", "authorization": "ethics_or_authorization",
     "translation_lock": "translation_lock",
     "author_stated_limit": "author_stated_limit",
+    "negated_alternative": "negated_alternative",
 }
 
 
@@ -101,7 +102,7 @@ def _window_fix(draft, pos, frag, repl):
         want = "an" if word[0].lower() in "aeiou" else "a"
         return pos, frag, repl.strip()[:art_tail.start()] + want + " "
     if repl == "" and at_start and word and word[0].islower():
-        lead = "" if (left and left[-1:].isspace()) else ws
+        lead = "" if (pos == 0 or (left and left[-1:].isspace())) else ws
         return pos, frag + ws + word, lead + word[0].upper() + word[1:]
     return pos, frag, repl
 
@@ -116,7 +117,12 @@ def _abs_span(draft, sent, cand):
     if not frag:
         return None, ""
     base = sent.get("start") or 0
-    pos = draft.find(frag, max(0, base - 2))
+    # 句内 span 已知时直接定位，避免同一句里重复短语被 find() 命中前一处。
+    if hi <= len(s) and s[lo:hi] == frag and draft[base + lo:base + hi] == frag:
+        return base + lo, frag
+    pos = draft.find(frag, base)
+    if pos < 0:
+        pos = draft.find(frag, max(0, base - 2))
     if pos < 0:
         pos = s.find(frag)
         if pos < 0:
@@ -158,13 +164,22 @@ def build(draft, scan, min_conf=0.8):
         rest = draft[pos + len(frag2):]
         if repl2.endswith(" ") and rest[:1] in (" ", "\t"):
             repl2 = repl2.rstrip()          # avoid "an  anti-inflammatory"
-        left = max(0, pos - 6)
+        # 台账里的 before/after 要能被作者逐条核对，不能从单词中间切断。
+        m = re.search(r"(\S+)\s*$", draft[:pos])
+        if m and pos - m.start() <= 12:
+            left = m.start()
+        else:
+            left = max(0, pos - 6)
+            while left > 0 and draft[left - 1].isalnum() and draft[left].isalnum():
+                left -= 1
         before = draft[left:pos] + frag2
         after = draft[left:pos] + repl2
         if not repl2 and pos == 0:
             # 句首删引导语时左侧没有上下文，after 会变成空串，守卫会判
-            # edit_apply_failed。把后面的第一个词带进来，删除仍然可回查。
-            nxt = re.match(r"\s*(\S+)", rest)
+            # edit_apply_failed。把后面的一个短锚点带进来，删除仍然可回查。
+            # \S+ 在中文里会吞掉整段，必须限长。
+            nxt = re.match(r"\s*([A-Za-z][A-Za-z'’\-]*|[\u4e00-\u9fff]{1,6}|.{1,6})",
+                           rest)
             if nxt:
                 before = frag2 + nxt.group(0)
                 after = nxt.group(1)
@@ -216,12 +231,45 @@ def prune(draft, edits, min_ratio=0.75):
     return kept
 
 
+def selftest():
+    """回归：句首删除不得把整段吞进 before，也不得从单词中间切断。"""
+    import defensive_scan
+    cases = [
+        ("值得注意的是，样本量为42例。结果可能潜在增加。", "样本量为42例", "zh-lead"),
+        ("It is important to note that the result improved.", "The result", "en-lead"),
+    ]
+    ok = True
+    total = 0
+    for draft, want_start, name in cases:
+        sents, _prot, cands = defensive_scan.scan_text(draft, "")
+        scan = {"sentences": sents, "candidates": cands}
+        edits = build(draft, scan, 0.8)
+        total += 1
+        revised, _applied, problems = rewrite_guard._apply_edits(draft, edits)
+        bad_before = [e for e in edits if len(e["before"]) >= len(draft)
+                      and len(draft) > 20]
+        good = (bool(edits) and not problems and revised.startswith(want_start)
+                and not bad_before and all(e["before"] in draft for e in edits))
+        if not good:
+            ok = False
+            print("FAIL %-9s problems=%s start=%r before=%s"
+                  % (name, problems, revised[:12],
+                     [len(e["before"]) for e in edits]))
+        else:
+            print("PASS %-9s edits=%d" % (name, len(edits)))
+    print("SELFTEST pass=%d fail=%d" % (total if ok else 0, 0 if ok else total))
+    return 0 if ok else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default="/app/work")
     ap.add_argument("--out", default="")
     ap.add_argument("--min-conf", type=float, default=0.8)
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
 
     draft_obj = common.read_json(os.path.join(args.work, "draft.json"), {}) or {}
     scan = common.read_json(os.path.join(args.work, "scan.json"), {}) or {}

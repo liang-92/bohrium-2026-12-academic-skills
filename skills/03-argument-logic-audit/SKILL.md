@@ -3,7 +3,7 @@ name: argument-logic-audit
 description: >-
   Audit a manuscript's argument structure and return evidence-anchored findings: claims and their evidence, reasoning gaps, overreach, citation support, section-to-section consistency, each with the exact sentence and a fix the author can apply. Use when a task asks for a logic/argument review, claim-evidence check, reviewer report on reasoning, or consistency audit between abstract, results and discussion.
   中文触发：论文逻辑与论证审查 / 主张与证据核对 / 推理链审查 / 章节一致性审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.2.0
+version: 1.3.0
 license: MIT
 ---
 
@@ -65,7 +65,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 **1. 建索引。** `build_index.py`。块数为 0 → 见"异常处理"。`--case` 给 `.pdf/.txt/.md/.docx` 时按单文档直投处理（内部包成最小 `case.json`），不必手工造 case 文件。
 
-**2. 跑规则。** `check_logic.py` 覆盖九条：主张越级（L1）、悬空引用（L2）、承诺未交付（L3）、摘要数值不可复现（L4）、模态强度不一致（L5）、图表编号不存在（L6）、图表编号跳号（L7）、参考文献编号异常（L8）、统计报告不完整（L9）。规则结果要逐条回原文确认语境。
+**2. 跑规则。** `check_logic.py` 覆盖十一条：主张越级（L1）、悬空引用（L2）、承诺未交付（L3）、摘要数值不可复现（L4）、摘要与结果同指标数值打架（L4b）、模态强度不一致（L5）、图表编号不存在（L6）、图表编号跳号（L7）、参考文献编号异常（L8）、统计报告不完整（L9）、摘要与结果方向相反（L10）。规则结果要逐条回原文确认语境。
 
 **2b. 主张候选兜底。** `claims_seed.py` 从摘要/结论/讨论里按断言动词抽 3–8 条候选主张，带上 pid、章节、强度档、段落内证据（表号/图号/引用号/p 值），`seeded=true` 标明"待模型确认"。作用有二：预算耗尽或模型没写台账时，结果里不会出现空 `claims`；模型写台账时，它与自己抽的条目对表，避免漏掉讨论段的强断言。
 
@@ -190,7 +190,8 @@ references/false-positive-guard.md
 references/output-schema.md
 scripts/audit_core.py              # 解析/分块/引句回查（与统计审查同源）
 scripts/build_index.py
-scripts/check_logic.py             # 规则 L1–L9
+scripts/check_logic.py             # 规则 L1–L10（含 L4b）
+scripts/selftest.py                 # 离线自测：python3 scripts/selftest.py 应输出 PASS n/n
 scripts/claims_seed.py             # 主张候选兜底（seeded=true）
 scripts/compose.py
 scripts/selfcheck.py

@@ -30,11 +30,13 @@ python3 scripts/run.py --input /input --out /app/output --no-derived
 
 ## 输出结构
 
-`result.json` 顶层：`case_id`、`status`、`status_reason`、`queries`、`records`、`coverage`、`citation_graph`、`iterations`、`supplement_plan`、`quality`、`uncertainties`、`checks`、`evidence`、`provenance`、`change_log`、`result`（主结果封装），另有 `output_contract` 与 `field_status` 记录契约映射。`coverage.recall_estimate` 里同时给 `value`、`wilson_95ci`、`by_source`、`by_iteration`、`excluded_from_denominator`，以及撤稿/不可得记录的排除理由。
+`result.json` 顶层：`case_id`、`status`、`status_reason`、`queries`、`records`、`coverage`、`citation_graph`、`iterations`、`supplement_plan`、`quality`、`uncertainties`、`checks`、`evidence`、`provenance`、`change_log`、`result`（轻量主结果封装：query/record id、coverage 摘要、graph 计数、iterations 与补检摘要），另有 `output_contract` 与 `field_status` 记录契约映射。`coverage.recall_estimate` 里同时给 `value`、`wilson_95ci`、`by_source`、`by_iteration`、`excluded_from_denominator`，以及撤稿/不可得记录的排除理由。
+
+`result.json` 采用紧凑 JSON，重复的内部规范化字段（`title_norm`、`venue_norm`、`doi_raw`、`merged_from` 等）不再输出；示例约 84KB，避免在 records 增多时无谓逼近单文件上限。
 
 ## 状态
 
-`success` 覆盖率算出且遗漏全部归类；`partial` 有未归因遗漏/来源无响应/检索式未执行/匹配待裁决；`cannot_determine` 没有参考集（没有分母）或只有参考集没有检索过程；`refused` 既没有检索式也没有检索结果、也没有参考集。
+`success` 覆盖率算出且遗漏全部归类、全部检索式有执行状态、无来源缺响应、无待裁决；`partial` 有未归因遗漏/来源无响应/检索式未执行/匹配待裁决；`cannot_determine` 没有参考集（没有分母）、可匹配分母为 0（全部撤稿/不可得或元数据不足），或只有参考集没有检索过程；`refused` 既没有检索式也没有检索结果、也没有参考集。
 
 ## 自检
 
@@ -52,6 +54,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output
 3. **归因要有证据**：每条缺口带参考记录标题原文与被牵连检索式原句，`every_gap_has_evidence` 兜底；归不到因就写 `unexplained` 并把状态降为 `partial`。
 4. **补检不许空转**：`marginal_gain` 按新增命中算，来源集合不变就是 0，报告会直接显示 0。
 5. **契约自适应**：读 `output_contract` 补字段，陌生字段名映射后记 `field_status`，不留 null。
+6. **引句可回查**：`evidence[].quote` 只放原始标题、检索式、DOI、状态值或来源名；运行日志与统计串放 `note`，截断不加省略号，避免“看起来像原文但检索不到”。
 
 ## 三个差异点
 

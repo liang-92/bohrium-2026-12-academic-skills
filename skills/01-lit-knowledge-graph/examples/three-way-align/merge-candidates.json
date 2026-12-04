@@ -1,0 +1,36 @@
+{
+  "cross_paper_label_pairs": [
+    {
+      "normalized_label": "zinc-rich epoxy primer",
+      "nodes": [
+        {
+          "id": "n-a",
+          "label": "zinc-rich epoxy primer",
+          "type": "Method",
+          "source_id": "a",
+          "paragraph_id": "A-P1"
+        },
+        {
+          "id": "n-b",
+          "label": "zinc-rich epoxy primer",
+          "type": "Method",
+          "source_id": "b",
+          "paragraph_id": "B-P1"
+        },
+        {
+          "id": "n-c",
+          "label": "zinc-rich epoxy primer",
+          "type": "Method",
+          "source_id": "c",
+          "paragraph_id": "C-P1"
+        }
+      ],
+      "default_decision": "keep_separate",
+      "decision_hint": "merge only if definition, material, dataset and condition all agree"
+    }
+  ],
+  "fuzzy_pairs": [],
+  "abbreviation_pairs": [],
+  "same_source_duplicates": [],
+  "note": "label matches are candidates, not decisions; fuzzy and abbreviation pairs need extra scrutiny"
+}

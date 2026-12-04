@@ -1,7 +1,7 @@
 {
   "case_id": "EXAMPLE-TR-01",
   "status": "partial",
-  "status_reason": "20 of 21 segments translated; page 2 is a scanned page without a text layer and is reported as untranslated.",
+  "status_reason": "21 of 22 segments translated; page 2 is a scanned page without a text layer and is reported as untranslated.",
   "translation": [
     {
       "seg_id": "S0001",
@@ -143,9 +143,23 @@
     {
       "seg_id": "S0009",
       "seq": 9,
-      "type": "table_caption",
+      "type": "equation",
       "section": "3. Results",
       "source_location": "p.1 / S0009",
+      "page": 1,
+      "source_text": "k = A exp(-Ea/(RT)) (2)",
+      "target_text": "k = A exp(-Ea/(RT))（2）",
+      "notes": "独立公式原样保留 k、A、Ea、R、T 与编号，编号改用中文括号（2）；不翻译符号。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0010",
+      "seq": 10,
+      "type": "table_caption",
+      "section": "3. Results",
+      "source_location": "p.1 / S0010",
       "page": 1,
       "source_text": "Table 1. BET surface area and coke content",
       "target_text": "表 1. BET 比表面积与积碳含量",
@@ -158,11 +172,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0010",
-      "seq": 10,
+      "seg_id": "S0011",
+      "seq": 11,
       "type": "table_header",
       "section": "3. Results",
-      "source_location": "p.1 / S0010",
+      "source_location": "p.1 / S0011",
       "page": 1,
       "source_text": "| Sample | BET area (m2 g-1) | Coke (wt%) |",
       "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
@@ -175,11 +189,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0011",
-      "seq": 11,
+      "seg_id": "S0012",
+      "seq": 12,
       "type": "table_row",
       "section": "3. Results",
-      "source_location": "p.1 / S0011",
+      "source_location": "p.1 / S0012",
       "page": 1,
       "source_text": "| Fresh | 312 | 0.0 |",
       "target_text": "| 新鲜 | 312 | 0.0 |",
@@ -189,11 +203,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0012",
-      "seq": 12,
+      "seg_id": "S0013",
+      "seq": 13,
       "type": "table_row",
       "section": "3. Results",
-      "source_location": "p.1 / S0012",
+      "source_location": "p.1 / S0013",
       "page": 1,
       "source_text": "| Spent | 187 | 4.8 |",
       "target_text": "| 失活后 | 187 | 4.8 |",
@@ -203,11 +217,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0013",
-      "seq": 13,
+      "seg_id": "S0014",
+      "seq": 14,
       "type": "figure_caption",
       "section": "3. Results",
-      "source_location": "p.1 / S0013",
+      "source_location": "p.1 / S0014",
       "page": 1,
       "source_text": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream.",
       "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
@@ -220,11 +234,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0014",
-      "seq": 14,
+      "seg_id": "S0015",
+      "seq": 15,
       "type": "heading",
       "section": "4. Discussion",
-      "source_location": "p.1 / S0014",
+      "source_location": "p.1 / S0015",
       "page": 1,
       "source_text": "4. Discussion",
       "target_text": "4. 讨论",
@@ -234,11 +248,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0015",
-      "seq": 15,
+      "seg_id": "S0016",
+      "seq": 16,
       "type": "body",
       "section": "4. Discussion",
-      "source_location": "p.1 / S0015",
+      "source_location": "p.1 / S0016",
       "page": 1,
       "source_text": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before and after regeneration.",
       "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
@@ -253,11 +267,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0016",
-      "seq": 16,
+      "seg_id": "S0017",
+      "seq": 17,
       "type": "heading",
       "section": "5. Conclusion",
-      "source_location": "p.1 / S0016",
+      "source_location": "p.1 / S0017",
       "page": 1,
       "source_text": "5. Conclusion",
       "target_text": "5. 结论",
@@ -267,11 +281,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0017",
-      "seq": 17,
+      "seg_id": "S0018",
+      "seq": 18,
       "type": "body",
       "section": "5. Conclusion",
-      "source_location": "p.1 / S0017",
+      "source_location": "p.1 / S0018",
       "page": 1,
       "source_text": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
       "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
@@ -285,29 +299,15 @@
       "flags": []
     },
     {
-      "seg_id": "S0018",
-      "seq": 18,
+      "seg_id": "S0019",
+      "seq": 19,
       "type": "heading",
       "section": "References",
-      "source_location": "p.1 / S0018",
+      "source_location": "p.1 / S0019",
       "page": 1,
       "source_text": "References",
       "target_text": "参考文献",
       "notes": "章节标题。",
-      "locked_terms": [],
-      "translation_status": "translated",
-      "flags": []
-    },
-    {
-      "seg_id": "S0019",
-      "seq": 19,
-      "type": "reference",
-      "section": "References",
-      "source_location": "p.1 / S0019",
-      "page": 1,
-      "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
-      "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
-      "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
       "locked_terms": [],
       "translation_status": "translated",
       "flags": []
@@ -319,6 +319,20 @@
       "section": "References",
       "source_location": "p.1 / S0020",
       "page": 1,
+      "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0021",
+      "seq": 21,
+      "type": "reference",
+      "section": "References",
+      "source_location": "p.1 / S0021",
+      "page": 1,
       "source_text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
       "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
       "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
@@ -327,11 +341,11 @@
       "flags": []
     },
     {
-      "seg_id": "S0021",
-      "seq": 21,
+      "seg_id": "S0022",
+      "seq": 22,
       "type": "body",
       "section": "References",
-      "source_location": "p.2 / S0021",
+      "source_location": "p.2 / S0022",
       "page": 2,
       "source_text": "",
       "target_text": "",
@@ -485,9 +499,23 @@
       {
         "seg_id": "S0009",
         "seq": 9,
-        "type": "table_caption",
+        "type": "equation",
         "section": "3. Results",
         "source_location": "p.1 / S0009",
+        "page": 1,
+        "source_text": "k = A exp(-Ea/(RT)) (2)",
+        "target_text": "k = A exp(-Ea/(RT))（2）",
+        "notes": "独立公式原样保留 k、A、Ea、R、T 与编号，编号改用中文括号（2）；不翻译符号。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0010",
+        "seq": 10,
+        "type": "table_caption",
+        "section": "3. Results",
+        "source_location": "p.1 / S0010",
         "page": 1,
         "source_text": "Table 1. BET surface area and coke content",
         "target_text": "表 1. BET 比表面积与积碳含量",
@@ -500,11 +528,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0010",
-        "seq": 10,
+        "seg_id": "S0011",
+        "seq": 11,
         "type": "table_header",
         "section": "3. Results",
-        "source_location": "p.1 / S0010",
+        "source_location": "p.1 / S0011",
         "page": 1,
         "source_text": "| Sample | BET area (m2 g-1) | Coke (wt%) |",
         "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
@@ -517,11 +545,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0011",
-        "seq": 11,
+        "seg_id": "S0012",
+        "seq": 12,
         "type": "table_row",
         "section": "3. Results",
-        "source_location": "p.1 / S0011",
+        "source_location": "p.1 / S0012",
         "page": 1,
         "source_text": "| Fresh | 312 | 0.0 |",
         "target_text": "| 新鲜 | 312 | 0.0 |",
@@ -531,11 +559,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0012",
-        "seq": 12,
+        "seg_id": "S0013",
+        "seq": 13,
         "type": "table_row",
         "section": "3. Results",
-        "source_location": "p.1 / S0012",
+        "source_location": "p.1 / S0013",
         "page": 1,
         "source_text": "| Spent | 187 | 4.8 |",
         "target_text": "| 失活后 | 187 | 4.8 |",
@@ -545,11 +573,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0013",
-        "seq": 13,
+        "seg_id": "S0014",
+        "seq": 14,
         "type": "figure_caption",
         "section": "3. Results",
-        "source_location": "p.1 / S0013",
+        "source_location": "p.1 / S0014",
         "page": 1,
         "source_text": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream.",
         "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
@@ -562,11 +590,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0014",
-        "seq": 14,
+        "seg_id": "S0015",
+        "seq": 15,
         "type": "heading",
         "section": "4. Discussion",
-        "source_location": "p.1 / S0014",
+        "source_location": "p.1 / S0015",
         "page": 1,
         "source_text": "4. Discussion",
         "target_text": "4. 讨论",
@@ -576,11 +604,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0015",
-        "seq": 15,
+        "seg_id": "S0016",
+        "seq": 16,
         "type": "body",
         "section": "4. Discussion",
-        "source_location": "p.1 / S0015",
+        "source_location": "p.1 / S0016",
         "page": 1,
         "source_text": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before and after regeneration.",
         "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
@@ -595,11 +623,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0016",
-        "seq": 16,
+        "seg_id": "S0017",
+        "seq": 17,
         "type": "heading",
         "section": "5. Conclusion",
-        "source_location": "p.1 / S0016",
+        "source_location": "p.1 / S0017",
         "page": 1,
         "source_text": "5. Conclusion",
         "target_text": "5. 结论",
@@ -609,11 +637,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0017",
-        "seq": 17,
+        "seg_id": "S0018",
+        "seq": 18,
         "type": "body",
         "section": "5. Conclusion",
-        "source_location": "p.1 / S0017",
+        "source_location": "p.1 / S0018",
         "page": 1,
         "source_text": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
         "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
@@ -627,29 +655,15 @@
         "flags": []
       },
       {
-        "seg_id": "S0018",
-        "seq": 18,
+        "seg_id": "S0019",
+        "seq": 19,
         "type": "heading",
         "section": "References",
-        "source_location": "p.1 / S0018",
+        "source_location": "p.1 / S0019",
         "page": 1,
         "source_text": "References",
         "target_text": "参考文献",
         "notes": "章节标题。",
-        "locked_terms": [],
-        "translation_status": "translated",
-        "flags": []
-      },
-      {
-        "seg_id": "S0019",
-        "seq": 19,
-        "type": "reference",
-        "section": "References",
-        "source_location": "p.1 / S0019",
-        "page": 1,
-        "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
-        "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
-        "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
         "locked_terms": [],
         "translation_status": "translated",
         "flags": []
@@ -661,6 +675,20 @@
         "section": "References",
         "source_location": "p.1 / S0020",
         "page": 1,
+        "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+        "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+        "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0021",
+        "seq": 21,
+        "type": "reference",
+        "section": "References",
+        "source_location": "p.1 / S0021",
+        "page": 1,
         "source_text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
         "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
         "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
@@ -669,11 +697,11 @@
         "flags": []
       },
       {
-        "seg_id": "S0021",
-        "seq": 21,
+        "seg_id": "S0022",
+        "seq": 22,
         "type": "body",
         "section": "References",
-        "source_location": "p.2 / S0021",
+        "source_location": "p.2 / S0022",
         "page": 2,
         "source_text": "",
         "target_text": "",
@@ -860,7 +888,7 @@
         "source_term": "surface area",
         "target_term": "比表面积",
         "category": "term",
-        "first_occurrence": "S0009",
+        "first_occurrence": "S0010",
         "abbr": "",
         "basis": "built-in common academic term",
         "occurrences": 2,
@@ -870,7 +898,7 @@
         "source_term": "BET",
         "target_term": "BET",
         "category": "abbreviation",
-        "first_occurrence": "S0009",
+        "first_occurrence": "S0010",
         "abbr": "BET",
         "basis": "locked during translation",
         "occurrences": 2,
@@ -880,7 +908,7 @@
         "source_term": "BET surface area",
         "target_term": "BET 比表面积",
         "category": "term",
-        "first_occurrence": "S0009",
+        "first_occurrence": "S0010",
         "abbr": "",
         "basis": "locked during translation",
         "occurrences": 1,
@@ -890,7 +918,7 @@
         "source_term": "Blistering",
         "target_term": "起泡",
         "category": "term",
-        "first_occurrence": "S0015",
+        "first_occurrence": "S0016",
         "abbr": "",
         "basis": "built-in common academic term",
         "occurrences": 0,
@@ -911,8 +939,8 @@
         "translated": 4
       },
       "equations": {
-        "expected": 0,
-        "translated": 0
+        "expected": 1,
+        "translated": 1
       },
       "references": {
         "expected": 2,
@@ -921,8 +949,8 @@
     },
     "conservation": {
       "numbers": {
-        "expected": 33,
-        "preserved": 33,
+        "expected": 34,
+        "preserved": 34,
         "missing": [],
         "pass": true
       },
@@ -933,8 +961,8 @@
         "pass": true
       },
       "equation_numbers": {
-        "expected": 1,
-        "preserved": 1,
+        "expected": 2,
+        "preserved": 2,
         "missing": [],
         "pass": true
       },
@@ -959,7 +987,7 @@
     },
     "untranslated": [
       {
-        "seg_id": "S0021",
+        "seg_id": "S0022",
         "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
       }
     ]
@@ -1139,7 +1167,7 @@
       "source_term": "surface area",
       "target_term": "比表面积",
       "category": "term",
-      "first_occurrence": "S0009",
+      "first_occurrence": "S0010",
       "abbr": "",
       "basis": "built-in common academic term",
       "occurrences": 2,
@@ -1149,7 +1177,7 @@
       "source_term": "BET",
       "target_term": "BET",
       "category": "abbreviation",
-      "first_occurrence": "S0009",
+      "first_occurrence": "S0010",
       "abbr": "BET",
       "basis": "locked during translation",
       "occurrences": 2,
@@ -1159,7 +1187,7 @@
       "source_term": "BET surface area",
       "target_term": "BET 比表面积",
       "category": "term",
-      "first_occurrence": "S0009",
+      "first_occurrence": "S0010",
       "abbr": "",
       "basis": "locked during translation",
       "occurrences": 1,
@@ -1169,7 +1197,7 @@
       "source_term": "Blistering",
       "target_term": "起泡",
       "category": "term",
-      "first_occurrence": "S0015",
+      "first_occurrence": "S0016",
       "abbr": "",
       "basis": "built-in common academic term",
       "occurrences": 0,
@@ -1201,8 +1229,8 @@
       "translated": 4
     },
     "equations": {
-      "expected": 0,
-      "translated": 0
+      "expected": 1,
+      "translated": 1
     },
     "references": {
       "expected": 2,
@@ -1211,8 +1239,8 @@
   },
   "conservation": {
     "numbers": {
-      "expected": 33,
-      "preserved": 33,
+      "expected": 34,
+      "preserved": 34,
       "missing": [],
       "pass": true
     },
@@ -1223,8 +1251,8 @@
       "pass": true
     },
     "equation_numbers": {
-      "expected": 1,
-      "preserved": 1,
+      "expected": 2,
+      "preserved": 2,
       "missing": [],
       "pass": true
     },
@@ -1249,7 +1277,7 @@
   },
   "untranslated": [
     {
-      "seg_id": "S0021",
+      "seg_id": "S0022",
       "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
     }
   ],
@@ -1382,6 +1410,11 @@
       },
       {
         "seg_id": "S0021",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0022",
         "failed": [
           "untranslated"
         ],
@@ -1392,14 +1425,14 @@
     "term_segment_pairs_checked": 44,
     "term_segment_violations": [],
     "term_segment_pass": true,
-    "protected_tokens_checked": 20,
+    "protected_tokens_checked": 21,
     "protected_token_failures": [],
     "protected_tokens_pass": true,
     "problems": []
   },
   "provenance": {
     "inputs": [
-      "C:\\Users\\王亮\\AppData\\Local\\Temp\\trun06\\segments.json",
+      "examples/example-case/segments.json",
       "examples/example-case/glossary.json",
       "examples/example-case/fill.json"
     ],
@@ -1410,7 +1443,7 @@
       "scripts/consistency.py",
       "scripts/selfcheck.py"
     ],
-    "generated_at": "2026-12-04T20:46:28"
+    "generated_at": "2026-12-04T20:53:57"
   },
   "evidence": [
     {
@@ -1456,61 +1489,66 @@
     {
       "seg_id": "S0009",
       "source_location": "p.1 / S0009",
-      "quote": "Table 1. BET surface area and coke content"
+      "quote": "k = A exp(-Ea/(RT)) (2)"
     },
     {
       "seg_id": "S0010",
       "source_location": "p.1 / S0010",
-      "quote": "| Sample | BET area (m2 g-1) | Coke (wt%) |"
+      "quote": "Table 1. BET surface area and coke content"
     },
     {
       "seg_id": "S0011",
       "source_location": "p.1 / S0011",
-      "quote": "| Fresh | 312 | 0.0 |"
+      "quote": "| Sample | BET area (m2 g-1) | Coke (wt%) |"
     },
     {
       "seg_id": "S0012",
       "source_location": "p.1 / S0012",
-      "quote": "| Spent | 187 | 4.8 |"
+      "quote": "| Fresh | 312 | 0.0 |"
     },
     {
       "seg_id": "S0013",
       "source_location": "p.1 / S0013",
-      "quote": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream."
+      "quote": "| Spent | 187 | 4.8 |"
     },
     {
       "seg_id": "S0014",
       "source_location": "p.1 / S0014",
-      "quote": "4. Discussion"
+      "quote": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream."
     },
     {
       "seg_id": "S0015",
       "source_location": "p.1 / S0015",
-      "quote": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before an"
+      "quote": "4. Discussion"
     },
     {
       "seg_id": "S0016",
       "source_location": "p.1 / S0016",
-      "quote": "5. Conclusion"
+      "quote": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before an"
     },
     {
       "seg_id": "S0017",
       "source_location": "p.1 / S0017",
-      "quote": "The catalyst loses activity through coke accumulation. Regeneration is only partial."
+      "quote": "5. Conclusion"
     },
     {
       "seg_id": "S0018",
       "source_location": "p.1 / S0018",
-      "quote": "References"
+      "quote": "The catalyst loses activity through coke accumulation. Regeneration is only partial."
     },
     {
       "seg_id": "S0019",
       "source_location": "p.1 / S0019",
-      "quote": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]"
+      "quote": "References"
     },
     {
       "seg_id": "S0020",
       "source_location": "p.1 / S0020",
+      "quote": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]"
+    },
+    {
+      "seg_id": "S0021",
+      "source_location": "p.1 / S0021",
       "quote": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]"
     }
   ],

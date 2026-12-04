@@ -346,7 +346,7 @@ def main():
         res["status_reason"] = "EXAMPLE：" + str(res.get("status_reason") or "")
         dst = os.path.join(os.path.dirname(os.path.abspath(out.rstrip("\\/"))), "example_result.json")
         with open(dst, "w", encoding="utf-8") as f:
-            json.dump(res, f, ensure_ascii=False, indent=1)
+            json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
         print(f"示例结果已写入 {dst}：status={res['status']}，"
               f"recall={res['coverage']['recall_estimate']['value']}，"
               f"gaps={len(res['coverage']['gaps'])}")
