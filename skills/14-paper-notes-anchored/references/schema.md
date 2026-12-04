@@ -27,6 +27,7 @@
   "checks": {},
   "field_status": {},
   "contract_extra": {},
+  "contract_status": {},
   "provenance": {}
 }
 ```
@@ -47,6 +48,7 @@
 | `checks` | 是 | 七项布尔检查 |
 | `field_status` | 是 | output_contract 每个字段的 filled/empty/unmapped |
 | `contract_extra` | 否 | 未映射的契约字段 |
+| `contract_status` | 是 | declared/filled/missing/extra 的契约完成度摘要 |
 | `provenance` | 是 | 输入 basename、脚本、索引统计、生成时间；不得含本机绝对路径 |
 | 原 `output_contract` 字段 | 是 | `pack` 把映射到的别名复制到顶层；未映射字段写 `null` 并在 `field_status` 标 `unmapped` |
 

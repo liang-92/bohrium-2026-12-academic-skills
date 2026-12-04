@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble result.json, note.md and note.csv from a validated draft."""
+"""Assemble result.json, result.md and result.csv from a validated draft."""
 from __future__ import annotations
 
 import os
@@ -137,10 +137,22 @@ def build_result(draft, index, case, out_path, status="auto", summary="",
     field_status, contract_extra = audit.contract_status(case or {}, result)
     result["field_status"] = field_status
     result["contract_extra"] = contract_extra
+    result["contract_status"] = {
+        "declared": len(field_status),
+        "filled": sorted(k for k, v in field_status.items() if v.get("status") == "filled"),
+        "missing": sorted(k for k, v in field_status.items() if v.get("status") != "filled"),
+        "extra": sorted(contract_extra.keys()),
+    }
     for field, state in field_status.items():
         if field not in result:
             target = state.get("path")
             result[field] = C.get_path(result, target) if target else None
+    missing_contract = [k for k, v in field_status.items() if v.get("status") != "filled"]
+    if missing_contract:
+        message = "契约字段未填充：%s" % ", ".join(sorted(missing_contract))
+        report["warnings"].append(audit._warn("W-CONTRACT-MISSING", "output_contract", message))
+        result["checks"]["schema_complete"] = False
+        result["validation"]["warnings"].append("W-CONTRACT-MISSING: " + message)
     if is_example_path(out_path):
         result["EXAMPLE"] = True
 

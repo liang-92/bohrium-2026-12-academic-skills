@@ -11,7 +11,7 @@
 | 重点精读 | 8–15 | 5–8 min | 方法、结果、局限的引句 |
 | 填草稿 | 2–4 | 3–5 min | `notes-draft.json` |
 | 校验修复 | 3–6 轮 | 3–5 min | 0 errors |
-| 打包 + 自检 | 0 | <5s | `result.json`、`note.md/csv` |
+| 打包 + 自检 | 0 | <5s | `result.json`、`result.md/csv` |
 
 总计 16–30 次模型调用，留一半余量给长论文与返工。`python scripts/notes.py prepare` 一次完成第 1、2 步和模板生成。
 
@@ -137,7 +137,7 @@ python scripts/selfcheck.py --result /app/output/result.json
 - 生成 `summary`（若草稿为空）；
 - 生成 `evidence`（去重）；
 - 写 `coverage/field_status/checks`；
-- 生成 `note.md`/`note.csv`。
+- 生成 `result.md`/`result.csv`。
 
 `selfcheck` 必须 exit 0。若失败：
 
@@ -192,3 +192,4 @@ python scripts/selfcheck.py --result /app/output/result.json
 - [ ] `uncertainty` 覆盖冲突、缺失图表、缺失字段。
 - [ ] `check` 0 errors；`selfcheck` exit 0。
 - [ ] `result.json` 不含本机绝对路径；示例带 `EXAMPLE=true`，正式结果不带。
+

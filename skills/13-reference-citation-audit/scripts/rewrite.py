@@ -126,6 +126,7 @@ def to_numeric(cites_by_para, paras, entries):
     order = []
     key_to_entry = {}
     base_to_entries = {}
+    acronym_to_entry = {}
     for e in entries:
         if e.get("origin", {}).get("ref_no") in ("index", "implicit"):
             e["ref_no"] = None
@@ -134,11 +135,15 @@ def to_numeric(cites_by_para, paras, entries):
         if surname and year:
             key_to_entry[(surname.lower(), year)] = e
             base_to_entries.setdefault((surname.lower(), year[:4]), []).append(e)
+        for ac in common.author_acronyms(e["fields"].get("authors")):
+            acronym_to_entry.setdefault((ac.lower(), year), e)
 
     def lookup(c):
         surname = (c.get("surname") or "").lower()
         year = c.get("year") or ""
         e = key_to_entry.get((surname, year))
+        if not e:
+            e = acronym_to_entry.get((surname, year))
         if e:
             return e
         candidates = base_to_entries.get((surname, year[:4]), [])
@@ -165,6 +170,13 @@ def to_numeric(cites_by_para, paras, entries):
                     break
         if not e:
             continue
+        if e.get("ref_no") is None:
+            e["ref_no"] = len(order) + 1
+            order.append(e["ref_no"])
+
+    # References not cited still need a stable number in a numeric list; put
+    # them after the cited entries so citation numbers stay in reading order.
+    for e in entries:
         if e.get("ref_no") is None:
             e["ref_no"] = len(order) + 1
             order.append(e["ref_no"])

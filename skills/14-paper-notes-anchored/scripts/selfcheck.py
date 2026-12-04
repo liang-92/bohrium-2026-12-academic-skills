@@ -13,6 +13,7 @@ import argparse
 import copy
 import json
 import os
+import re
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -248,7 +249,7 @@ def check_package(checker):
     count = 0
     total = 0
     for base, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".git")]
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".git", "work", "output")]
         for name in files:
             path = os.path.join(base, name)
             rel = os.path.relpath(path, ROOT).replace("\\", "/")
@@ -278,8 +279,11 @@ def check_package(checker):
     github = os.path.join(ROOT, "GITHUB_URL.txt")
     if os.path.isfile(github):
         lines = [line.strip() for line in open(github, encoding="utf-8").read().splitlines() if line.strip()]
-        checker.check(lines == ["REPO_URL_PENDING", "SKILL.md"],
-                      "GITHUB_URL.txt 必须是 REPO_URL_PENDING + SKILL.md 两行")
+        pending = lines == ["REPO_URL_PENDING", "SKILL.md"]
+        public = (len(lines) == 2 and lines[1] == "SKILL.md"
+                  and re.match(r"^https://github\.com/[^\s]+$", lines[0]) is not None)
+        checker.check(pending or public,
+                      "GITHUB_URL.txt 必须是 REPO_URL_PENDING 或公开 GitHub URL + SKILL.md 两行")
 
     skill = os.path.join(ROOT, "SKILL.md")
     if os.path.isfile(skill):
@@ -352,6 +356,16 @@ def check_selftest(checker):
         codes = {e["code"] for e in result["errors"]}
         checker.check(expected in codes, "selftest「%s」未触发 %s（得到 %s）" % (
             label, expected, ", ".join(sorted(codes)) or "无错误"))
+
+    warning_cases = []
+    bad = copy.deepcopy(draft)
+    bad["notes"]["answers"][1]["answer"] = "本研究采用随机对照设计。"
+    warning_cases.append(("答案答非所问", bad, "W-ANSWER-OFFTOPIC"))
+    for label, payload, expected in warning_cases:
+        result = audit.validate_draft(payload, index, case)
+        codes = {w["code"] for w in result["warnings"]}
+        checker.check(expected in codes, "selftest「%s」未触发 %s（得到 %s）" % (
+            label, expected, ", ".join(sorted(codes)) or "无警告"))
 
 
 def main(argv=None):

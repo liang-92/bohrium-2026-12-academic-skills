@@ -76,7 +76,47 @@
 
 > corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002)
 
-## 6 局限（作者自述 / 复核者识别）
+## 6 问题回答
+
+### Q1 这篇论文的研究问题是什么？作者试图检验的假设是什么？
+
+- 状态：`answered`
+- 回答：研究问题是高度可调站立桌干预能否减少办公室职员的久坐时间；作者试图检验的假设是，站立桌干预可降低办公室职员的久坐时间。
+- 锚点：`S03 · P0011 · p.not_reported`
+
+> Height-adjustable desks are widely promoted, but randomized evidence on sitting time is limited. We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers.
+
+### Q2 主要结局是什么，如何测量？
+
+- 状态：`answered`
+- 回答：主要结局是工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。
+- 锚点：`S08 · P0020 · p.not_reported`
+
+> The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks.
+
+### Q3 12 周时久坐时间的组间差异是多少？请给出点估计、95% CI 与 p 值。
+
+- 状态：`answered`
+- 回答：12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。
+- 锚点：`S11 · P0025 · p.not_reported`
+
+> At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of -28.4 min/day (95% CI -41.2 to -15.6; p=0.002) (Table 2).
+
+### Q4 作者自述的主要局限有哪些？
+
+- 状态：`answered`
+- 回答：作者列出的主要局限有五项：单中心大学校园、随访仅 12 周、14 名参与者监测佩戴不完整、未对分组设盲且等待名单对照可能带来失望效应、未单独测量轻强度活动。
+- 锚点：`S15 · P0039 · p.not_reported`
+
+> This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings. Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown. Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants. Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects. Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities.
+
+### Q5 本研究报告了样本量计算或检验效能分析吗？
+
+- 状态：`not_reported`
+- 回答：正文未报告样本量计算或检验效能分析。
+- 缺失检查：5 个检索词在 `full_text` 中 0 命中
+
+## 7 局限（作者自述 / 复核者识别）
 
 ### 作者自述
 
@@ -110,7 +150,7 @@
   - 依据：全文检索不到 sample size / power 相关描述；在 132 人、主要结局 CI 宽达 25.6 min/day 的情况下，阳性结果的精确度与效能仍不透明。
   - 影响：无法判断研究是否对主要结局有足够把握度。
 
-## 7 可复用要点
+## 8 可复用要点
 
 - [method] 身高可调办公桌 + 30 分钟人体工学咨询 + 每 30 分钟坐站交替 + 每日至少 2 小时站立的干预组合。（`S07 · P0018 · p.not_reported`）
   - 复用说明：可复用于职业人群久坐干预设计；需保留 waitlist 对照以分离设备与咨询效应。
@@ -121,7 +161,7 @@
 - [material] 单中心大学校园、2023 年、两臂平行组设计。（`S05 · P0014 · p.not_reported`）
   - 复用说明：作为外部有效性边界条件复用，不宜直接外推到工厂、医院等其他职业场景。
 
-## 8 章节对齐
+## 9 章节对齐
 
 | 章节 | 标题 | 目的 | 要点 | 锚点 |
 |---|---|---|---|---|
@@ -143,7 +183,7 @@
 - S09：纯容器标题（3 Results），无独立正文，内容由 3.1–3.3 覆盖
 - S13：纯容器标题（4 Discussion），无独立正文，内容由 4.1–4.2 覆盖
 
-## 9 冲突（摘要 vs 正文）
+## 10 冲突（摘要 vs 正文）
 
 ### 12 周久坐时间组间变化（摘要 vs 正文/Table 2）
 
@@ -152,13 +192,13 @@
 - 状态：`unresolved`
 - 处理依据：正文数值与 Table 2 表行一致，并可由两组变化复算；摘要数值无法由正文复现。笔记暂以正文为准，但仍保留冲突，不擅自判定摘要错误。
 
-## 10 图表可读性
+## 11 图表可读性
 
 - Table 2：`readable`（impact=none）
 - Fig. 1：`unable_to_read`（impact=minor）；材料只提供图题，没有图像内容，无法读取受试者流程与各阶段人数。
 - Table 1：`unable_to_read`（impact=minor）；正文引用 Table 1 说明基线可比，但材料没有表体或题注，无法逐项核对基线特征。
 
-## 11 不确定性
+## 12 不确定性
 
 - **摘要与正文主要结局数值冲突**：摘要报告 31.0 min/day（95% CI −43.8 to −18.2; p=0.001），正文与 Table 2 报告 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；无法从材料判断哪一版是最终分析。
   - 下一步：以正文与 Table 2 为准做笔记，同时保留冲突条目；如用于二次分析，向作者核对最终数据集。
@@ -166,11 +206,12 @@
   - 下一步：向作者索取 Table 1；在获得前不引用具体基线数值。
 - **受试者流程无法核对**：Fig. 1 仅有图题，没有图像内容，筛选、排除与失访人数无法逐项核对。
   - 下一步：获取原始 Fig. 1 或流程图数据后再补。
-- **统计效能不透明**：材料未报告样本量计算或检验效能，主要结局置信区间较宽。
+- **Q5：统计效能不透明**：材料未报告样本量计算或检验效能，主要结局置信区间较宽。
   - 下一步：按主要结局 SD 与 132 人做事后效能估算，或向作者索取原始方案。
 
-## 12 覆盖统计
+## 13 覆盖统计
 
 - 章节：12/12（100%）
 - 结果：5 条（数值 5，单位 5，方向 5）
-- 证据：43/43 条锚点通过逐字校验，数字缺失 0
+- 证据：42/42 条锚点通过逐字校验，数字缺失 0
+- 问题：answered 4 + not_reported 1 = 已处理 5/5

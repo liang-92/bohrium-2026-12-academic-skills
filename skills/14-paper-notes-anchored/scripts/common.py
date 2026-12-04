@@ -89,6 +89,17 @@ def norm_key(value) -> str:
     return norm(value).lower()
 
 
+def clean(value) -> str:
+    """Whitespace/control cleanup that keeps Chinese punctuation and case."""
+    if value is None:
+        return ""
+    if not isinstance(value, str):
+        value = str(value)
+    value = unicodedata.normalize("NFC", value)
+    value = _CTRL.sub(" ", value)
+    return _WS.sub(" ", value).strip()
+
+
 def squash(value) -> str:
     return re.sub(r"\s+", "", norm(value))
 
@@ -328,14 +339,14 @@ def contract_fields(case: dict):
 
 def _question_from_item(item):
     if isinstance(item, str):
-        text = norm(item)
+        text = clean(item)
         return {"qid": "", "text": text, "source": "case"} if text else None
     if not isinstance(item, dict):
         return None
     text = ""
     for key in ("text", "question", "q", "content", "prompt", "query", "ask"):
         if isinstance(item.get(key), str) and item[key].strip():
-            text = norm(item[key])
+            text = clean(item[key])
             break
     if not text:
         return None
@@ -382,9 +393,17 @@ def extract_questions(case: dict, task_text: str = ""):
                 continue
             if not capture:
                 continue
-            m = re.match(r"^(?:[-*]|\d+[.)]|Q\d*[:.])\s*(.+)$", stripped, re.I)
+            m = re.match(r"^(?:[-*]|\d+[.)]|Q\d*[:：.])\s*(.+)$", stripped, re.I)
             if m and len(m.group(1)) >= 6:
-                out.append({"qid": "", "text": norm(m.group(1)), "source": "task.md"})
+                out.append({"qid": "", "text": clean(m.group(1)), "source": "task.md"})
+        if not out:
+            # Fallback: a Q1/Q2-style line is a question even without a heading.
+            for line in lines:
+                m = re.match(r"^(?:\*\*)?(Q\d+)(?:\*\*)?\s*[:：.)、-]\s*(.+?)\s*(?:\*\*)?$",
+                             line.strip(), re.I)
+                if m and len(m.group(2)) >= 6:
+                    out.append({"qid": m.group(1).upper(), "text": clean(m.group(2)),
+                                "source": "task.md"})
     seen, deduped = set(), []
     for item in out:
         key = norm_key(item["text"])
@@ -459,14 +478,19 @@ def discover_materials(case: dict, case_path: str, input_dir: str = ""):
         resolved = []
     if (not resolved) and input_dir and os.path.isdir(input_dir):
         fallback = []
-        for name in sorted(os.listdir(input_dir)):
-            full = os.path.join(input_dir, name)
-            if not os.path.isfile(full):
-                continue
-            if name.startswith(".") or name.lower() in _SKIP_NAMES:
-                continue
-            if name.lower().endswith(_MATERIAL_EXTS) and not _json_is_case(full):
-                fallback.append((full, name))
+        for root, dirs, files in os.walk(input_dir):
+            dirs[:] = [d for d in dirs if not d.startswith(".") and d.lower() not in
+                       ("__macosx", "work", "output", "node_modules")]
+            for name in sorted(files):
+                full = os.path.join(root, name)
+                if not os.path.isfile(full):
+                    continue
+                if name.startswith(".") or name.lower() in _SKIP_NAMES:
+                    continue
+                if name.lower().endswith(_MATERIAL_EXTS) and not _json_is_case(full):
+                    fallback.append((full, name))
+            if len(fallback) >= 80:
+                break
         preferred = [(f, n) for f, n in fallback
                      if os.path.splitext(n)[1].lower() in (".pdf", ".docx", ".html", ".htm", ".xml", ".jats")]
         for full, name in (preferred or fallback):

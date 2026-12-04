@@ -73,7 +73,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 ### 3.7 输出契约映射
 
-`case.json` 的 `output_contract` 可能是任意字段名。`audit.contract_status` 用别名表映射到固定 schema：
+`case.json` 的 `output_contract` 可能是任意字段名。`audit.contract_status` 用别名表映射到固定 schema，`pack` 再写一份 `contract_status` 汇总（declared/filled/missing/extra）：
 
 - `notes/structured_notes/paper_card` → `notes`
 - `sections/section_notes` → `notes.structure`
@@ -113,15 +113,15 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 ### 4.4 打包
 
-`pack.py` 归一化草稿、补页码/章节、运行校验、判定状态、生成摘要、去重证据、写 coverage/field_status/change_log，并输出 `note.md`/`note.csv`。`EXAMPLE` 只按输出路径是否在 `examples/` 下决定，避免正式结果误带。
+`pack.py` 归一化草稿、补页码/章节、运行校验、判定状态、生成摘要、去重证据、写 coverage/field_status/contract_status/change_log，并输出 `result.md`/`result.csv`。`EXAMPLE` 只按输出路径是否在 `examples/` 下决定，避免正式结果误带。
 
 ### 4.5 自检
 
 `selfcheck.py` 做两层：
 
 - **结果级**：结构、四态、核心字段、结果三件套、局限分离、冲突双边、图表、问题覆盖、evidence 完整性与数字对账、`EXAMPLE` 规则、本机路径。
-- **包体级**：≤50 个文本文件、单文件 ≤500KB、整包 ≤2MB、UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 两行、SKILL.md frontmatter。
-- **`--selftest`**：构造十三个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码。
+- **包体级**：≤50 个文本文件、单文件 ≤500KB、整包 ≤2MB、UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为公开 URL + `SKILL.md` 两行（未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
+- **`--selftest`**：构造十四个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码。
 
 ## 5 示例与测试记录
 
@@ -132,7 +132,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 - `index`：16 sections / 41 paragraphs / 12 substantive / 5 questions。
 - `scan`：59 个数字候选、6 条局限线索、10 条强度线索、1 条真实冲突。
 - `check`：0 errors / 0 warnings。
-- `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题、12/12 章节、43/43 锚点、38 条去重证据、85 个数字检查、0 缺失。
+- `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题（4 答 + 1 未报告）、12/12 章节、42/42 锚点、39 条去重证据、77 个数字检查、0 缺失。
 - `selfcheck --result`：exit 0。
 - `selfcheck --selftest`：5 个坏样本全部命中预期错误码。
 - 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762），38,278 字符、594 段、28 个识别章节；页码 1–15 与段落对应，识别到 6 个表/图对象（4 个表格可读）；复杂双栏论文的子节识别仍有限，正文段落与页码锚定可用。
@@ -143,7 +143,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 2. 示例正文最初写“干预 −28.4、对照 +2.1、组间差 −28.4”，算术上不自洽；已改为“干预 −30.5、对照 −2.1、组间差 −28.4”，让冲突只剩摘要 vs 正文一条。
 3. 表格行引用时，`unit` 不在表行（在表头/题注）会触发 `W-UNIT-NOT-IN-QUOTE`；示例把单位写进表行（`Waist circumference, cm`），并允许该告警作为提示而非错误。
 4. `referenced_only` 的 Table 1 曾因不在 `index.objects` 触发 `W-ANCHOR-OBJECT`；`_object_ids` 已并入 `scan_objects` 的仅引用对象。
-5. `evidence` 最初按 `(pid, quote)` 去重后把 43 个锚点压成 38 条，coverage 显示 38/43 像失败；已改为 `verified=anchors_ok`、`unique_quotes=38`，语义分开。
+5. `evidence` 最初按 `(pid, quote)` 去重后把 42 个锚点压成 39 条，coverage 显示 39/42 像失败；已改为 `verified=anchors_ok`、`unique_quotes=39`，语义分开。
 
 ## 6 评分维度对应
 
@@ -173,5 +173,6 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 - 增加“引句支持度”弱判断（关键词重叠、否定词、比较方向），作为 warning 而非 error。
 - 增加多篇论文的 `compare` 命令，按统一字段生成对照表。
 - 增加 PDF 表格结构化（目前表行按文本行处理）。
+
 
 

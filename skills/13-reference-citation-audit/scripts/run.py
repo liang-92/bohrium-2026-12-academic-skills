@@ -131,9 +131,13 @@ def _uncertainty(case, meta, style, entries, checks_skipped):
 
 def _materialize_required_files(result, out_dir, contract):
     """Copy editable artifacts to contract-required names when semantics match."""
-    required = contract.get("required_files") or []
+    required = contract.get("required_files") if isinstance(contract, dict) else []
+    if not required and isinstance(contract, dict) and isinstance(contract.get("result_json"), dict):
+        required = contract["result_json"].get("required_files")
     if not isinstance(required, list):
-        return
+        required = []
+    required = [x.get("path") if isinstance(x, dict) else x for x in required]
+    required = [str(x) for x in required if x]
     have = {a.get("path") for a in result.get("artifacts", [])}
     sources = {
         "manuscript": "manuscript_fixed.md",
@@ -211,7 +215,11 @@ def _contract_adapter(result, contract, out_dir=None):
             rows.append({"field": key, "mapped_to": None, "source": "not_provided"})
     result["output_contract"] = {"required_fields": required, "echo": contract}
     result["field_status"] = rows
-    required_files = contract.get("required_files") or []
+    required_files = contract.get("required_files") or rj.get("required_files") or []
+    if not isinstance(required_files, list):
+        required_files = []
+    required_files = [x.get("path") if isinstance(x, dict) else x for x in required_files]
+    required_files = [str(x).strip().replace("\\", "/").lstrip("/") for x in required_files if x]
     if required_files and out_dir:
         _materialize_required_files(result, out_dir, contract)
     if required_files:

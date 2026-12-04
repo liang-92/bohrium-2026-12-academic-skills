@@ -37,7 +37,7 @@ STYLE_WORDS = {
     ],
     "author_year": [
         "著者-出版年", "著者—出版年", "著者－出版年", "作者-出版年", "作者—出版年",
-        "author-year", "author year", "author-date", "authordate", "harvard",
+        "author-year", "author_year", "author year", "author-date", "authordate", "harvard",
         "apa", "著者出版年",
     ],
     "footnote": ["脚注", "footnote", "endnote"],
@@ -251,6 +251,26 @@ def _target_from_text(text):
     return best
 
 
+def _guess_bib_format(text, default="plain"):
+    t = text or ""
+    if re.search(r"^\s*@\w+\s*\{", t, re.M):
+        return "bibtex"
+    if re.search(r"^TY\s{2}-", t, re.M):
+        return "ris"
+    if re.search(r"^%[0A-Z]\s", t, re.M):
+        return "endnote"
+    if t.lstrip().startswith("{"):
+        return "json"
+    if t.lstrip().startswith("["):
+        try:
+            import json as _json
+            _json.loads(t)
+            return "json"
+        except Exception:
+            return default
+    return default
+
+
 def _candidate_score(path, text):
     ext = os.path.splitext(path)[1].lower()
     score = 0
@@ -288,6 +308,9 @@ def _bib_score(path, text):
             score -= 20
     if ext == ".csv":
         score += 8
+        first = (text or "").splitlines()[0] if (text or "").splitlines() else ""
+        if re.search(r"(?i)\b(authors?|title|year|doi|container|journal)\b", first):
+            score += 15
     if re.search(r"(ref|bib|reference|文献|参考文献|citation)", name):
         score += 20
     if re.search(r"^\s*@\w+\s*\{", text or "", re.M):
@@ -296,14 +319,19 @@ def _bib_score(path, text):
         score += 40
     if re.search(r"^%[0A-Z]\s", text or "", re.M):
         score += 25
-    if re.search(r"^\s*\[\d{1,4}\]", text or "", re.M):
+    if re.search(r"(?m)^\s*(?:[-*+]\s+)?\[\d{1,4}\]", text or ""):
         score += 15
     if re.search(r"\[(J|M|D|C|EB/OL)\]", text or ""):
         score += 18
     # APA plain lists have no marker; count year-parentheses entries.
-    apa_years = len(re.findall(r"[（(](?:18|19|20)\d{2}[a-z]?[）)]", text or ""))
-    if apa_years >= 2:
-        score += min(25, apa_years * 5)
+    apa_starts = len(re.findall(
+        r"(?m)^\s*[^\n]{2,100}?[（(](?:(?:18|19|20)\d{2}[a-z]?|n\.d\.)[）)]", text or ""))
+    if apa_starts >= 1:
+        score += 20
+        if ext in (".txt", ".md", ".markdown"):
+            score += 10
+    if apa_starts >= 2:
+        score += min(30, apa_starts * 10)
     if len(re.findall(r"https?://doi\.org/10\.", text or "")) >= 2:
         score += 8
     if REF_HEADING_RE.search((text or "")[:2000]):
@@ -456,14 +484,29 @@ def load_case(input_dir):
     case.contract = cj.get("output_contract") or {}
     if isinstance(case.contract, list):
         case.contract = {"required_fields": case.contract}
+    if isinstance(case.contract, str):
+        try:
+            parsed = json.loads(case.contract)
+            case.contract = parsed if isinstance(parsed, dict) else {"raw": case.contract}
+        except Exception:
+            case.contract = {"raw": case.contract}
     if not isinstance(case.contract, dict):
         case.contract = {"raw": case.contract}
     if not case.contract and case.task_text:
         parsed_contract = _json_after_key(case.task_text, "output_contract")
         if isinstance(parsed_contract, dict):
             case.contract = parsed_contract
+        elif isinstance(parsed_contract, list):
+            case.contract = {"required_fields": parsed_contract}
+    elif case.task_text and not (isinstance(case.contract, dict) and
+                                 (case.contract.get("required_fields") or
+                                  case.contract.get("required_files") or
+                                  case.contract.get("result_json"))):
+        parsed_contract = _json_after_key(case.task_text, "output_contract")
+        if isinstance(parsed_contract, dict):
+            case.contract.update(parsed_contract)
     if case.case_id in ("unknown", "") and case.task_text:
-        cm = re.search(r'["\']?case_id["\']?\s*[:：]\s*["\']?([A-Za-z0-9._-]+)',
+        cm = re.search(r'(?:case[\s_-]?id|案例(?:编号|ID))\s*[:：]\s*["\']?([A-Za-z0-9._-]+)',
                        case.task_text, re.I)
         if cm:
             case.case_id = cm.group(1).strip()
@@ -501,15 +544,21 @@ def load_case(input_dir):
             bib_values.append(cj[key])
 
     declared = []
-    for item in common.as_list(cj.get("input_files") or cj.get("files") or cj.get("inputs")):
-        if isinstance(item, str):
-            declared.append({"path": item, "role": ""})
-        elif isinstance(item, dict):
-            declared.append({
-                "path": item.get("path") or item.get("file") or item.get("name") or "",
-                "role": str(item.get("role") or item.get("kind") or item.get("type") or "").lower(),
-                "type": str(item.get("type") or "").lower(),
-            })
+    raw_inputs = cj.get("input_files") or cj.get("files") or cj.get("inputs")
+    if isinstance(raw_inputs, dict):
+        for key, value in raw_inputs.items():
+            if isinstance(value, str):
+                declared.append({"path": value, "role": str(key).lower(), "type": ""})
+    else:
+        for item in common.as_list(raw_inputs):
+            if isinstance(item, str):
+                declared.append({"path": item, "role": ""})
+            elif isinstance(item, dict):
+                declared.append({
+                    "path": item.get("path") or item.get("file") or item.get("name") or "",
+                    "role": str(item.get("role") or item.get("kind") or item.get("type") or "").lower(),
+                    "type": str(item.get("type") or "").lower(),
+                })
 
     for item in declared:
         path = _resolve_input_path(case.input_dir, item["path"])
@@ -546,13 +595,17 @@ def load_case(input_dir):
         elif isinstance(value, dict) and value.get("text"):
             case.manuscript_text = str(value["text"])
             case.manuscript_path = "(case.json:manuscript)"
+        elif isinstance(value, list) and value and all(isinstance(x, str) for x in value):
+            joined = "\n\n".join(x.strip() for x in value if x.strip())
+            if joined:
+                case.manuscript_text, case.manuscript_path = joined, "(case.json:manuscript)"
 
     for value in bib_values:
         if isinstance(value, list):
             if value and all(isinstance(x, str) for x in value):
                 case.bib_text = "\n\n".join(x.strip() for x in value if x.strip())
                 case.bib_path = case.bib_path or "(case.json:references)"
-                case.bib_format = "plain"
+                case.bib_format = _guess_bib_format(case.bib_text)
             else:
                 case.bib_records = value
                 case.bib_format = "json-records"
@@ -564,11 +617,16 @@ def load_case(input_dir):
                     case.bib_format = "json-records"
                     case.bib_path = case.bib_path or "(case.json:references)"
                     break
+            else:
+                if value.get("title") or value.get("author") or value.get("authors"):
+                    case.bib_records = [value]
+                    case.bib_format = "json-records"
+                    case.bib_path = case.bib_path or "(case.json:references)"
         elif isinstance(value, str):
             inline = _inline_text(value)
             if inline:
                 case.bib_text, case.bib_path = inline, "(case.json:references)"
-                case.bib_format = "plain"
+                case.bib_format = _guess_bib_format(inline)
             else:
                 path = _resolve_input_path(case.input_dir, value)
                 if path:
@@ -600,14 +658,15 @@ def load_case(input_dir):
         scored.append((_candidate_score(path, text), _bib_score(path, text), path, text))
 
     if not case.manuscript_text:
-        best = max(scored, key=lambda x: x[0]) if scored else None
+        manuscript_pool = [x for x in scored if not (x[1] >= 30 and x[0] < 20)]
+        best = max(manuscript_pool, key=lambda x: x[0]) if manuscript_pool else None
         if best and best[0] >= 10:
             case.manuscript_text, case.manuscript_path = best[3], best[2]
             case.files.append({"path": common.relpath(best[2], case.input_dir), "role": "manuscript(auto)", "chars": len(best[3])})
 
     if not case.bib_text and not case.bib_records:
         best = max(scored, key=lambda x: x[1]) if scored else None
-        if best and best[1] >= 35 and best[2] != case.manuscript_path:
+        if best and best[1] >= 30 and best[2] != case.manuscript_path:
             case.bib_text, case.bib_path = best[3], best[2]
             case.bib_format = os.path.splitext(best[2])[1].lstrip(".").lower()
             case.files.append({"path": common.relpath(best[2], case.input_dir), "role": "bibliography(auto)", "chars": len(best[3])})

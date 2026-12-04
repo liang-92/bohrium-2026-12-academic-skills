@@ -30,8 +30,8 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 ## 产物
 
 - `/app/output/result.json`：唯一最终结果，含 `status/case_id/summary/notes/evidence/coverage/uncertainty/change_log`。
-- `/app/output/result.md`：人读预览（`pack` 自动生成）。
-- `/app/output/result.csv`：结果/局限/复用/章节的扁平表，便于 Excel 或二次分析。
+- `/app/output/result.md`：人读预览（`pack` 自动生成），含问题回答、章节对齐、结果/局限/冲突/不确定性与覆盖统计。
+- `/app/output/result.csv`：结果/局限/复用/章节/答案的扁平表，便于 Excel 或二次分析。
 - `/app/work/paragraph-index.json`：段落索引，可复用于多轮阅读（Windows 本地为 `work/`）。
 - `/app/work/candidates.json`：数字、局限、冲突、图表候选（Windows 本地为 `work/`）。
 
@@ -79,7 +79,7 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 - 5 条作者自述局限 + 2 条复核者识别局限；
 - 一个表格行作为一等段落（R4 直接引 Table 2 行）。
 
-`examples/example_result.json` 是完整结果：`status=success`、43 个锚点逐字通过、5 条结果、7 条局限、1 条冲突、5 个问题全答。可直接当填写范本。
+`examples/example_result.json` 是完整结果：`status=success`、42 个锚点逐字通过、5 条结果、7 条局限、1 条冲突、5 个问题全部处理（4 答 + 1 未报告）。可直接当填写范本。
 
 ```bash
 python scripts/selfcheck.py --result examples/example_result.json
@@ -111,3 +111,4 @@ references/    schema / evidence-rules / workflow / evaluation
 不做统计重分析、meta 分析、risk-of-bias 评级；不替代 OCR；不联网补材料。示例论文为合成文本，仅用于接口演示，不是真实文献。
 
 内部使用可自由修改；对外发布时保留本说明与 `NOTES.md` 的设计记录。
+

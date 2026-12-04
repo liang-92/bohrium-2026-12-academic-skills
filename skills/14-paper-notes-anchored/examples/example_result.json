@@ -338,7 +338,7 @@
         "next": "获取原始 Fig. 1 或流程图数据后再补。"
       },
       {
-        "item": "统计效能不透明",
+        "item": "Q5：统计效能不透明",
         "why": "材料未报告样本量计算或检验效能，主要结局置信区间较宽。",
         "next": "按主要结局 SD 与 132 人做事后效能估算，或向作者索取原始方案。"
       }
@@ -574,33 +574,19 @@
     "answers": [
       {
         "qid": "Q1",
-        "question": "这项研究的设计类型是什么？",
-        "answer": "单中心、两臂平行组随机对照试验；2023 年春季至秋季在某大学校园开展，采用 1:1 计算机生成序列随机、区组随机与分配隐藏。",
         "status": "answered",
+        "answer": "研究问题是高度可调站立桌干预能否减少办公室职员的久坐时间；作者试图检验的假设是，站立桌干预可降低办公室职员的久坐时间。",
         "location": {
-          "paragraph": "P0014",
+          "paragraph": "P0011",
           "page": "not_reported",
-          "section": "S05",
-          "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
+          "section": "S03",
+          "quote": "Height-adjustable desks are widely promoted, but randomized evidence on sitting time is limited. We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers."
         }
       },
       {
         "qid": "Q2",
-        "question": "研究对象是谁，样本量多大？",
-        "answer": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者。共 132 人入组并随机（干预 66、对照 66）。",
         "status": "answered",
-        "location": {
-          "paragraph": "P0016",
-          "page": "not_reported",
-          "section": "S06",
-          "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
-        }
-      },
-      {
-        "qid": "Q3",
-        "question": "主要结局是什么，如何测量？",
-        "answer": "工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
-        "status": "answered",
+        "answer": "主要结局是工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
         "location": {
           "paragraph": "P0020",
           "page": "not_reported",
@@ -609,27 +595,41 @@
         }
       },
       {
-        "qid": "Q4",
-        "question": "主要结局的结果是什么？",
-        "answer": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
+        "qid": "Q3",
         "status": "answered",
+        "answer": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
         "location": {
           "paragraph": "P0025",
           "page": "not_reported",
           "section": "S11",
-          "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002) (Table 2)."
+          "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of -28.4 min/day (95% CI -41.2 to -15.6; p=0.002) (Table 2)."
+        }
+      },
+      {
+        "qid": "Q4",
+        "status": "answered",
+        "answer": "作者列出的主要局限有五项：单中心大学校园、随访仅 12 周、14 名参与者监测佩戴不完整、未对分组设盲且等待名单对照可能带来失望效应、未单独测量轻强度活动。",
+        "location": {
+          "paragraph": "P0039",
+          "page": "not_reported",
+          "section": "S15",
+          "quote": "This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings. Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown. Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants. Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects. Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities."
         }
       },
       {
         "qid": "Q5",
-        "question": "作者结论与主要局限是什么？",
-        "answer": "12 周站立桌干预降低了办公室职员的久坐时间；但因试验周期短、单中心，心血管代谢风险方面的效果仍不确定，需要更大规模、更长随访的试验。",
-        "status": "answered",
-        "location": {
-          "paragraph": "P0041",
-          "page": "not_reported",
-          "section": "S16",
-          "quote": "A 12-week standing desk intervention reduced sitting time among office workers. Because the trial was short and conducted at a single site, the effects on cardiometabolic risk remain uncertain. Larger trials with longer follow-up are needed."
+        "status": "not_reported",
+        "answer": "正文未报告样本量计算或检验效能分析。",
+        "absence_check": {
+          "terms": [
+            "sample size",
+            "power",
+            "powered",
+            "样本量",
+            "检验效能"
+          ],
+          "scope": "full_text",
+          "hits": 0
         }
       }
     ]
@@ -637,33 +637,19 @@
   "answers": [
     {
       "qid": "Q1",
-      "question": "这项研究的设计类型是什么？",
-      "answer": "单中心、两臂平行组随机对照试验；2023 年春季至秋季在某大学校园开展，采用 1:1 计算机生成序列随机、区组随机与分配隐藏。",
       "status": "answered",
+      "answer": "研究问题是高度可调站立桌干预能否减少办公室职员的久坐时间；作者试图检验的假设是，站立桌干预可降低办公室职员的久坐时间。",
       "location": {
-        "paragraph": "P0014",
+        "paragraph": "P0011",
         "page": "not_reported",
-        "section": "S05",
-        "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
+        "section": "S03",
+        "quote": "Height-adjustable desks are widely promoted, but randomized evidence on sitting time is limited. We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers."
       }
     },
     {
       "qid": "Q2",
-      "question": "研究对象是谁，样本量多大？",
-      "answer": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者。共 132 人入组并随机（干预 66、对照 66）。",
       "status": "answered",
-      "location": {
-        "paragraph": "P0016",
-        "page": "not_reported",
-        "section": "S06",
-        "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
-      }
-    },
-    {
-      "qid": "Q3",
-      "question": "主要结局是什么，如何测量？",
-      "answer": "工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
-      "status": "answered",
+      "answer": "主要结局是工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
       "location": {
         "paragraph": "P0020",
         "page": "not_reported",
@@ -672,27 +658,41 @@
       }
     },
     {
-      "qid": "Q4",
-      "question": "主要结局的结果是什么？",
-      "answer": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
+      "qid": "Q3",
       "status": "answered",
+      "answer": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
       "location": {
         "paragraph": "P0025",
         "page": "not_reported",
         "section": "S11",
-        "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of −28.4 min/day (95% CI −41.2 to −15.6; p=0.002) (Table 2)."
+        "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of -28.4 min/day (95% CI -41.2 to -15.6; p=0.002) (Table 2)."
+      }
+    },
+    {
+      "qid": "Q4",
+      "status": "answered",
+      "answer": "作者列出的主要局限有五项：单中心大学校园、随访仅 12 周、14 名参与者监测佩戴不完整、未对分组设盲且等待名单对照可能带来失望效应、未单独测量轻强度活动。",
+      "location": {
+        "paragraph": "P0039",
+        "page": "not_reported",
+        "section": "S15",
+        "quote": "This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings. Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown. Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants. Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects. Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities."
       }
     },
     {
       "qid": "Q5",
-      "question": "作者结论与主要局限是什么？",
-      "answer": "12 周站立桌干预降低了办公室职员的久坐时间；但因试验周期短、单中心，心血管代谢风险方面的效果仍不确定，需要更大规模、更长随访的试验。",
-      "status": "answered",
-      "location": {
-        "paragraph": "P0041",
-        "page": "not_reported",
-        "section": "S16",
-        "quote": "A 12-week standing desk intervention reduced sitting time among office workers. Because the trial was short and conducted at a single site, the effects on cardiometabolic risk remain uncertain. Larger trials with longer follow-up are needed."
+      "status": "not_reported",
+      "answer": "正文未报告样本量计算或检验效能分析。",
+      "absence_check": {
+        "terms": [
+          "sample size",
+          "power",
+          "powered",
+          "样本量",
+          "检验效能"
+        ],
+        "scope": "full_text",
+        "hits": 0
       }
     }
   ],
@@ -725,8 +725,7 @@
       "claim": "随机对照试验（RCT，两臂平行组）",
       "field": "design",
       "fields": [
-        "design",
-        "answers[0]"
+        "design"
       ],
       "kind": "design",
       "location": {
@@ -757,8 +756,7 @@
       "claim": "132",
       "field": "sample",
       "fields": [
-        "sample",
-        "answers[1]"
+        "sample"
       ],
       "kind": "sample",
       "location": {
@@ -896,7 +894,7 @@
       "fields": [
         "methods.measurements[0]",
         "reuse[1]",
-        "answers[2]"
+        "answers[1]"
       ],
       "kind": "measurements",
       "location": {
@@ -1724,7 +1722,7 @@
       "field": "conflicts[0].body",
       "fields": [
         "conflicts[0].body",
-        "answers[3]"
+        "answers[2]"
       ],
       "kind": "conflict",
       "location": {
@@ -1763,26 +1761,51 @@
     },
     {
       "id": "E038",
-      "claim": "12 周站立桌干预降低了办公室职员的久坐时间；但因试验周期短、单中心，心血管代谢风险方面的效果仍不确定，需要更大规模、更长随访的试验。",
-      "field": "answers[4]",
+      "claim": "研究问题是高度可调站立桌干预能否减少办公室职员的久坐时间；作者试图检验的假设是，站立桌干预可降低办公室职员的久坐时间。",
+      "field": "answers[0]",
       "fields": [
-        "answers[4]"
+        "answers[0]"
       ],
       "kind": "answer",
       "location": {
         "page": "not_reported",
-        "section": "S16",
-        "paragraph": "P0041",
+        "section": "S03",
+        "paragraph": "P0011",
         "object": null
       },
-      "quote": "A 12-week standing desk intervention reduced sitting time among office workers. Because the trial was short and conducted at a single site, the effects on cardiometabolic risk remain uncertain. Larger trials with longer follow-up are needed.",
+      "quote": "Height-adjustable desks are widely promoted, but randomized evidence on sitting time is limited. We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers.",
+      "match": "exact",
+      "numbers": {
+        "claimed": [],
+        "in_quote": [],
+        "missing": [],
+        "extra": []
+      }
+    },
+    {
+      "id": "E039",
+      "claim": "作者列出的主要局限有五项：单中心大学校园、随访仅 12 周、14 名参与者监测佩戴不完整、未对分组设盲且等待名单对照可能带来失望效应、未单独测量轻强度活动。",
+      "field": "answers[3]",
+      "fields": [
+        "answers[3]"
+      ],
+      "kind": "answer",
+      "location": {
+        "page": "not_reported",
+        "section": "S15",
+        "paragraph": "P0039",
+        "object": null
+      },
+      "quote": "This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings. Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown. Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants. Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects. Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities.",
       "match": "exact",
       "numbers": {
         "claimed": [
-          "12"
+          "12",
+          "14"
         ],
         "in_quote": [
-          "12"
+          "12",
+          "14"
         ],
         "missing": [],
         "extra": []
@@ -1848,13 +1871,15 @@
     "answers": {
       "total": 5,
       "questions": 5,
-      "answered": 5
+      "answered": 4,
+      "not_reported": 1,
+      "resolved": 5
     },
     "evidence": {
-      "claims": 43,
-      "verified": 43,
-      "unique_quotes": 38,
-      "numbers_checked": 85,
+      "claims": 42,
+      "verified": 42,
+      "unique_quotes": 39,
+      "numbers_checked": 77,
       "numbers_missing": 0
     }
   },
@@ -1875,7 +1900,7 @@
       "next": "获取原始 Fig. 1 或流程图数据后再补。"
     },
     {
-      "item": "统计效能不透明",
+      "item": "Q5：统计效能不透明",
       "why": "材料未报告样本量计算或检验效能，主要结局置信区间较宽。",
       "next": "按主要结局 SD 与 132 人做事后效能估算，或向作者索取原始方案。"
     }
@@ -1915,19 +1940,19 @@
       "step": "index",
       "action": "build_index",
       "detail": "1 sources, 41 paragraphs, 16 sections, page_mode=none",
-      "at": "2026-12-04T12:03:20+00:00"
+      "at": "2026-12-04T12:32:17+00:00"
     },
     {
       "step": "validate",
       "action": "validate_notes",
       "detail": "0 error(s), 0 warning(s)",
-      "at": "2026-12-04T12:03:20+00:00"
+      "at": "2026-12-04T12:32:17+00:00"
     },
     {
       "step": "pack",
       "action": "assemble_result",
-      "detail": "status=success; evidence=38",
-      "at": "2026-12-04T12:03:20+00:00"
+      "detail": "status=success; evidence=39",
+      "at": "2026-12-04T12:32:17+00:00"
     }
   ],
   "checks": {
@@ -1956,7 +1981,7 @@
       "sections": 16,
       "page_mode": "none"
     },
-    "generated_at": "2026-12-04T12:03:20+00:00"
+    "generated_at": "2026-12-04T12:32:17+00:00"
   },
   "validation": {
     "errors": [],
@@ -1965,27 +1990,27 @@
   "questions": [
     {
       "qid": "Q1",
-      "text": "这篇论文的研究问题是什么?作者试图检验的假设是什么?",
+      "text": "这篇论文的研究问题是什么？作者试图检验的假设是什么？",
       "source": "case"
     },
     {
       "qid": "Q2",
-      "text": "主要结局是什么,如何测量?",
+      "text": "主要结局是什么，如何测量？",
       "source": "case"
     },
     {
       "qid": "Q3",
-      "text": "12 周时久坐时间的组间差异是多少?请给出点估计、95% CI 与 p 值。",
+      "text": "12 周时久坐时间的组间差异是多少？请给出点估计、95% CI 与 p 值。",
       "source": "case"
     },
     {
       "qid": "Q4",
-      "text": "作者自述的主要局限有哪些?",
+      "text": "作者自述的主要局限有哪些？",
       "source": "case"
     },
     {
       "qid": "Q5",
-      "text": "本研究报告了样本量计算或检验效能分析吗?",
+      "text": "本研究报告了样本量计算或检验效能分析吗？",
       "source": "case"
     }
   ],
@@ -2016,5 +2041,18 @@
     }
   },
   "contract_extra": {},
+  "contract_status": {
+    "declared": 6,
+    "filled": [
+      "case_id",
+      "change_log",
+      "evidence",
+      "notes",
+      "status",
+      "uncertainty"
+    ],
+    "missing": [],
+    "extra": []
+  },
   "EXAMPLE": true
 }

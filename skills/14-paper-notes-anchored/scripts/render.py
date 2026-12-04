@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Human-readable renderings: note.md and note.csv."""
+"""Human-readable renderings: result.md and result.csv."""
 from __future__ import annotations
 
 import csv
@@ -131,7 +131,34 @@ def render_markdown(result):
         out.append(_quote_block(conclusion["location"]).rstrip())
         out.append("")
 
-    out.append("## 6 局限（作者自述 / 复核者识别）")
+    out.append("## 6 问题回答")
+    out.append("")
+    questions = {q.get("qid"): q.get("text", "") for q in result.get("questions") or []
+                 if isinstance(q, dict)}
+    answers = [a for a in notes.get("answers") or [] if isinstance(a, dict)]
+    if not answers:
+        out.append("未提供问题回答。")
+        out.append("")
+    for item in answers:
+        qid = item.get("qid", "")
+        out.append("### %s %s" % (qid, questions.get(qid, "")))
+        out.append("")
+        out.append("- 状态：`%s`" % item.get("status", "answered"))
+        out.append("- 回答：%s" % (item.get("answer") or item.get("text") or ""))
+        loc = item.get("location") or {}
+        anchor = _anchor(loc)
+        if anchor:
+            out.append("- 锚点：`%s`" % anchor)
+        absence = item.get("absence_check")
+        if isinstance(absence, dict):
+            out.append("- 缺失检查：%s 个检索词在 `%s` 中 0 命中" % (
+                len(absence.get("terms") or []), absence.get("scope", "full_text")))
+        if loc.get("quote"):
+            out.append("")
+            out.append(_quote_block(loc).rstrip())
+        out.append("")
+
+    out.append("## 7 局限（作者自述 / 复核者识别）")
     out.append("")
     for origin, label in (("author_stated", "作者自述"), ("reviewer_identified", "复核者识别")):
         rows = [l for l in notes.get("limits") or []
@@ -158,7 +185,7 @@ def render_markdown(result):
                 out.append("  - 原文：%s" % quote)
         out.append("")
 
-    out.append("## 7 可复用要点")
+    out.append("## 8 可复用要点")
     out.append("")
     for item in notes.get("reuse") or []:
         if isinstance(item, str):
@@ -170,7 +197,7 @@ def render_markdown(result):
             out.append("  - 复用说明：%s" % item["note"])
     out.append("")
 
-    out.append("## 8 章节对齐")
+    out.append("## 9 章节对齐")
     out.append("")
     out.append("| 章节 | 标题 | 目的 | 要点 | 锚点 |")
     out.append("|---|---|---|---|---|")
@@ -188,7 +215,7 @@ def render_markdown(result):
             out.append("- %s：%s" % (item.get("section", ""), item.get("reason", "")))
         out.append("")
 
-    out.append("## 9 冲突（摘要 vs 正文）")
+    out.append("## 10 冲突（摘要 vs 正文）")
     out.append("")
     conflicts = notes.get("conflicts") or []
     if not conflicts:
@@ -206,7 +233,7 @@ def render_markdown(result):
             out.append("- 处理依据：%s" % item["resolution_basis"])
         out.append("")
 
-    out.append("## 10 图表可读性")
+    out.append("## 11 图表可读性")
     out.append("")
     tables = notes.get("tables_figures") or []
     if not tables:
@@ -218,7 +245,7 @@ def render_markdown(result):
             "；" + item["reason"] if item.get("reason") else ""))
     out.append("")
 
-    out.append("## 11 不确定性")
+    out.append("## 12 不确定性")
     out.append("")
     for item in notes.get("uncertainty") or []:
         if isinstance(item, str):
@@ -230,7 +257,7 @@ def render_markdown(result):
                 out.append("  - 下一步：%s" % item["next"])
     out.append("")
 
-    out.append("## 12 覆盖统计")
+    out.append("## 13 覆盖统计")
     out.append("")
     out.append("- 章节：%s/%s（%.0f%%）" % (
         coverage.get("sections", {}).get("covered", 0),
@@ -245,6 +272,10 @@ def render_markdown(result):
         coverage.get("evidence", {}).get("verified", 0),
         coverage.get("evidence", {}).get("claims", 0),
         coverage.get("evidence", {}).get("numbers_missing", 0)))
+    ans = coverage.get("answers") or {}
+    out.append("- 问题：answered %s + not_reported %s = 已处理 %s/%s" % (
+        ans.get("answered", 0), ans.get("not_reported", 0),
+        ans.get("resolved", 0), ans.get("questions", 0)))
     out.append("")
     return "\n".join(out).replace("\n\n\n", "\n\n")
 
@@ -282,6 +313,15 @@ def render_csv(result):
             continue
         loc = item.get("location") or {}
         writer.writerow(["section", item.get("section", ""), item.get("gist", ""), "", "", "",
+                         loc.get("section", ""), loc.get("page", ""), loc.get("paragraph", ""),
+                         "", loc.get("quote", "")])
+    for item in notes.get("answers") or []:
+        if not isinstance(item, dict):
+            continue
+        loc = item.get("location") or {}
+        status = str(item.get("status") or "answered")
+        writer.writerow(["answer:" + status, item.get("qid", ""),
+                         item.get("answer") or item.get("text") or "", "", "", "",
                          loc.get("section", ""), loc.get("page", ""), loc.get("paragraph", ""),
                          "", loc.get("quote", "")])
     return buffer.getvalue()

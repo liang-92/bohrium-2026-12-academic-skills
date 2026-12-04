@@ -17,9 +17,9 @@
     "answers": 5,
     "answers_total": 5,
     "questions": 5,
-    "anchors": 43,
-    "anchors_ok": 43,
-    "numbers_checked": 85,
+    "anchors": 42,
+    "anchors_ok": 42,
+    "numbers_checked": 77,
     "numbers_missing": 0
   },
   "coverage": {
@@ -81,12 +81,14 @@
     "answers": {
       "total": 5,
       "questions": 5,
-      "answered": 5
+      "answered": 4,
+      "not_reported": 1,
+      "resolved": 5
     },
     "evidence": {
-      "claims": 43,
-      "verified": 43,
-      "numbers_checked": 85,
+      "claims": 42,
+      "verified": 42,
+      "numbers_checked": 77,
       "numbers_missing": 0
     }
   },
@@ -944,23 +946,15 @@
     {
       "path": "notes.answers[0]",
       "kind": "answer",
-      "claim": "单中心、两臂平行组随机对照试验；2023 年春季至秋季在某大学校园开展，采用 1:1 计算机生成序列随机、区组随机与分配隐藏。",
-      "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment.",
-      "paragraph": "P0014",
+      "claim": "研究问题是高度可调站立桌干预能否减少办公室职员的久坐时间；作者试图检验的假设是，站立桌干预可降低办公室职员的久坐时间。",
+      "quote": "Height-adjustable desks are widely promoted, but randomized evidence on sitting time is limited. We therefore conducted a randomized controlled trial to test whether a standing desk intervention reduces sitting time among office workers.",
+      "paragraph": "P0011",
       "page": null,
-      "section": "S05",
+      "section": "S03",
       "object": null,
       "numbers": {
-        "claimed": [
-          "2023",
-          "1",
-          "1"
-        ],
-        "in_quote": [
-          "2023",
-          "1",
-          "1"
-        ],
+        "claimed": [],
+        "in_quote": [],
         "missing": [],
         "extra": []
       },
@@ -970,39 +964,7 @@
     {
       "path": "notes.answers[1]",
       "kind": "answer",
-      "claim": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者。共 132 人入组并随机（干预 66、对照 66）。",
-      "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66).",
-      "paragraph": "P0016",
-      "page": null,
-      "section": "S06",
-      "object": null,
-      "numbers": {
-        "claimed": [
-          "18",
-          "65",
-          "6",
-          "132",
-          "66",
-          "66"
-        ],
-        "in_quote": [
-          "18",
-          "65",
-          "6",
-          "132",
-          "66",
-          "66"
-        ],
-        "missing": [],
-        "extra": []
-      },
-      "ok": true,
-      "match": "exact"
-    },
-    {
-      "path": "notes.answers[2]",
-      "kind": "answer",
-      "claim": "工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
+      "claim": "主要结局是工作时段久坐时间（min/day），用大腿佩戴的 activPAL 监测器连续 7 天测量，在基线与 12 周各测一次。",
       "quote": "The primary outcome was sitting time (min/day) during work hours, measured with a thigh-worn activPAL monitor over 7 consecutive days at baseline and 12 weeks.",
       "paragraph": "P0020",
       "page": null,
@@ -1024,7 +986,7 @@
       "match": "exact"
     },
     {
-      "path": "notes.answers[3]",
+      "path": "notes.answers[2]",
       "kind": "answer",
       "claim": "12 周时组间差为 −28.4 min/day（95% CI −41.2 to −15.6; p=0.002）；干预组下降 30.5、对照组下降 2.1 min/day。",
       "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of -28.4 min/day (95% CI -41.2 to -15.6; p=0.002) (Table 2).",
@@ -1060,20 +1022,22 @@
       "match": "exact"
     },
     {
-      "path": "notes.answers[4]",
+      "path": "notes.answers[3]",
       "kind": "answer",
-      "claim": "12 周站立桌干预降低了办公室职员的久坐时间；但因试验周期短、单中心，心血管代谢风险方面的效果仍不确定，需要更大规模、更长随访的试验。",
-      "quote": "A 12-week standing desk intervention reduced sitting time among office workers. Because the trial was short and conducted at a single site, the effects on cardiometabolic risk remain uncertain. Larger trials with longer follow-up are needed.",
-      "paragraph": "P0041",
+      "claim": "作者列出的主要局限有五项：单中心大学校园、随访仅 12 周、14 名参与者监测佩戴不完整、未对分组设盲且等待名单对照可能带来失望效应、未单独测量轻强度活动。",
+      "quote": "This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings. Second, follow-up was limited to 12 weeks, so durability beyond three months is unknown. Third, sitting time was measured with a thigh-worn monitor, but monitor wear time was incomplete in 14 participants. Fourth, participants were not blinded to allocation, and the waitlist control may have introduced disappointment effects. Finally, we did not measure light-intensity activity separately, so we cannot determine whether standing replaced sitting or displaced other activities.",
+      "paragraph": "P0039",
       "page": null,
-      "section": "S16",
+      "section": "S15",
       "object": null,
       "numbers": {
         "claimed": [
-          "12"
+          "12",
+          "14"
         ],
         "in_quote": [
-          "12"
+          "12",
+          "14"
         ],
         "missing": [],
         "extra": []

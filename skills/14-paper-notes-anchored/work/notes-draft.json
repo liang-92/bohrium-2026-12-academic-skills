@@ -245,35 +245,35 @@
     "answers": [
       {
         "qid": "Q1",
-        "question": "这篇论文的研究问题是什么?作者试图检验的假设是什么?",
+        "question": "这篇论文的研究问题是什么？作者试图检验的假设是什么？",
         "answer": "",
         "status": "answered",
         "location": {}
       },
       {
         "qid": "Q2",
-        "question": "主要结局是什么,如何测量?",
+        "question": "主要结局是什么，如何测量？",
         "answer": "",
         "status": "answered",
         "location": {}
       },
       {
         "qid": "Q3",
-        "question": "12 周时久坐时间的组间差异是多少?请给出点估计、95% CI 与 p 值。",
+        "question": "12 周时久坐时间的组间差异是多少？请给出点估计、95% CI 与 p 值。",
         "answer": "",
         "status": "answered",
         "location": {}
       },
       {
         "qid": "Q4",
-        "question": "作者自述的主要局限有哪些?",
+        "question": "作者自述的主要局限有哪些？",
         "answer": "",
         "status": "answered",
         "location": {}
       },
       {
         "qid": "Q5",
-        "question": "本研究报告了样本量计算或检验效能分析吗?",
+        "question": "本研究报告了样本量计算或检验效能分析吗？",
         "answer": "",
         "status": "answered",
         "location": {}

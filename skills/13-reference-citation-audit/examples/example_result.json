@@ -109,6 +109,7 @@
       "confidence": "high",
       "entry_type": "thesis",
       "field": "institution",
+      "fixed_entry": "[10] 郑华. 生物反应器流场仿真[D]. 2021.",
       "id": "I006"
     },
     {
@@ -183,6 +184,7 @@
       "confidence": "high",
       "entry_type": "conference",
       "field": "doi",
+      "fixed_entry": "[4] 孙倩, 胡军. 在线传感器漂移校正方法[C]//示例自动化会议论文集. 上海: 示例出版社, 2023: 88-96.",
       "id": "I009"
     },
     {
@@ -202,6 +204,7 @@
       "confidence": "high",
       "entry_type": "journal",
       "field": "doi",
+      "fixed_entry": "[5] 李强, 王芳. 高通量筛选中的批次效应[J]. 示例生物技术, 2019, 30(2): 210-219.",
       "id": "I010"
     },
     {
@@ -221,6 +224,7 @@
       "confidence": "high",
       "entry_type": "journal",
       "field": "doi",
+      "fixed_entry": "[8] 周敏. 未引用文献示例[J]. 示例期刊, 2018, 5(1): 1-9.",
       "id": "I011"
     },
     {
@@ -240,6 +244,7 @@
       "confidence": "high",
       "entry_type": "conference",
       "field": "doi",
+      "fixed_entry": "[11] 冯丽. 在线拉曼光谱在生物过程中的应用[C]//示例光谱学会议论文集. 北京: 示例学术出版社, 2022: 101-110.",
       "id": "I012"
     },
     {
@@ -259,6 +264,7 @@
       "confidence": "high",
       "entry_type": "web",
       "field": "accessed",
+      "fixed_entry": "[13] 国家示例数据中心. 生物过程公开数据集[EB/OL]. (2023). https://example.org/dataset.",
       "id": "I013"
     }
   ],

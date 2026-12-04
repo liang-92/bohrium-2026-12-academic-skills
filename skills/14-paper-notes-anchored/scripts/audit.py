@@ -68,6 +68,8 @@ def normalize_notes(draft):
                 "conflicts", "tables_figures", "answers", "unread_sections"):
         if not isinstance(notes.get(key), list):
             notes[key] = []
+    notes["answers"] = [{"answer": item} if isinstance(item, str) else item
+                        for item in notes["answers"]]
     for key in ("question", "design", "sample", "methods", "conclusion"):
         notes[key].setdefault("location", {})
     return draft
@@ -303,6 +305,29 @@ def _covers(notes, *needles):
     return any(C.norm_key(n) and C.norm_key(n) in haystack for n in needles)
 
 
+def _answer_topic(question):
+    """Return (label, needles) for a question's likely topic, or None."""
+    q = C.norm_key(question)
+    rules = (
+        (r"研究问题|假设|research question|hypothesis",
+         "研究问题/假设", r"研究问题|假设|research question|hypothesis|检验|test"),
+        (r"主要结局|primary outcome|outcome|结局",
+         "主要结局", r"结局|outcome|测量|measure|指标"),
+        (r"组间|差异|difference|effect|效应|置信区间|ci\b|p 值|p值",
+         "组间差异/效应", r"组间|差异|difference|ci\b|p=|p 值|p值|效应|effect|点估计"),
+        (r"局限|limitation",
+         "局限", r"局限|limitation"),
+        (r"样本量|检验效能|sample size|power|效能",
+         "样本量/效能", r"样本量|检验效能|sample size|power|效能"),
+        (r"设计|design|方法|method",
+         "设计/方法", r"设计|design|方法|method|随机|random"),
+    )
+    for pattern, label, needles in rules:
+        if re_search(pattern, q):
+            return label, needles
+    return None
+
+
 def _design_is_observational(design):
     text = C.norm_key("%s %s" % (design.get("type", ""), design.get("text", "")))
     return bool(re_search(r"cohort|cross[- ]sectional|case[- ]control|observational|survey|ecological|"
@@ -474,8 +499,12 @@ def validate_draft(draft, index, case=None):
                 errors.append(_err("E-LIMIT-BASIS", path + ".basis",
                                    "复核者识别的局限必须写 basis（为什么构成局限）"))
             absence = item.get("absence_check")
-            if isinstance(absence, dict) and absence.get("terms"):
-                _check_absence(absence, path + ".absence_check", index, errors)
+            if isinstance(absence, dict):
+                if not absence.get("terms"):
+                    errors.append(_err("E-ABSENCE-TERMS", path + ".absence_check.terms",
+                                       "absence_check 至少需要一个检索词"))
+                else:
+                    _check_absence(absence, path + ".absence_check", index, errors)
             elif item.get("location", {}).get("quote"):
                 add(_check_location(index, path, text, item.get("location") or {}, kind="limit"))
             else:
@@ -546,6 +575,7 @@ def validate_draft(draft, index, case=None):
 
     # ---- answers ---------------------------------------------------------
     questions = index.get("questions") or []
+    question_ids = {str(q.get("qid") or "") for q in questions}
     answers = {}
     for i, item in enumerate(notes.get("answers") or []):
         path = "notes.answers[%d]" % i
@@ -556,6 +586,9 @@ def validate_draft(draft, index, case=None):
             errors.append(_err("E-FIELD-EMPTY", path + ".qid", "answer 缺少 qid"))
         elif qid in answers:
             errors.append(_err("E-DUPLICATE-ID", path + ".qid", "answer qid 重复：%s" % qid))
+        elif question_ids and qid not in question_ids:
+            warnings.append(_warn("W-ANSWER-EXTRA", path + ".qid",
+                                  "答案 qid %s 不在 case 问题列表中" % qid))
         answers[qid] = item
         text = item.get("answer") or item.get("text") or ""
         state = C.norm_key(item.get("status") or "answered")
@@ -568,7 +601,13 @@ def validate_draft(draft, index, case=None):
             add(_check_location(index, path, text, item.get("location") or {}, kind="answer"))
         elif state == "not_reported":
             absence = item.get("absence_check")
-            if isinstance(absence, dict) and absence.get("terms"):
+            if not isinstance(absence, dict):
+                errors.append(_err("E-ABSENCE-TERMS", path + ".absence_check",
+                                   "not_reported 答案必须提供 absence_check（terms/scope/hits）"))
+            elif not absence.get("terms"):
+                errors.append(_err("E-ABSENCE-TERMS", path + ".absence_check.terms",
+                                   "absence_check 至少需要一个检索词"))
+            else:
                 _check_absence(absence, path + ".absence_check", index, errors)
             if not _covers(notes, qid, "问题", text):
                 errors.append(_err("E-NOT-REPORTED-UNEXPLAINED", path,
@@ -576,6 +615,16 @@ def validate_draft(draft, index, case=None):
     for question in questions:
         qid = str(question.get("qid") or "")
         item = answers.get(qid)
+        if item and not _blank(item.get("answer") or item.get("text")):
+            topic = _answer_topic(question.get("text", ""))
+            if topic:
+                label, needles = topic
+                answer_text = C.norm_key(item.get("answer") or item.get("text"))
+                if not any(C.norm_key(n) in answer_text for n in needles):
+                    warnings.append(_warn(
+                        "W-ANSWER-OFFTOPIC", "notes.answers[%s]" % qid,
+                        "答案可能没有回应「%s」类问题（期望出现：%s）" % (
+                            label, " / ".join(needles.split("|")[:4]))))
         if item is None:
             errors.append(_err("E-ANSWER-MISSING", "notes.answers",
                                "问题 %s 没有答案条目" % qid,
@@ -664,6 +713,8 @@ def validate_draft(draft, index, case=None):
                      and C.norm_key(a.get("status") or "answered") in ANSWER_STATES]
     answered_entries = [a for a in valid_answers
                         if C.norm_key(a.get("status") or "answered") == "answered"]
+    not_reported_entries = [a for a in valid_answers
+                            if C.norm_key(a.get("status") or "answered") == "not_reported"]
     section_total = len(substantive)
     section_covered = len([s for s in substantive if s["sid"] in covered])
     stats = {
@@ -708,7 +759,9 @@ def validate_draft(draft, index, case=None):
         "limits": {"author_stated": stats["limits_author"],
                    "reviewer_identified": stats["limits_reviewer"]},
         "answers": {"total": stats["answers_total"], "questions": stats["questions"],
-                    "answered": len(answered_entries)},
+                    "answered": len(answered_entries),
+                    "not_reported": len(not_reported_entries),
+                    "resolved": len(valid_answers)},
         "evidence": {"claims": stats["anchors"], "verified": stats["anchors_ok"],
                      "numbers_checked": stats["numbers_checked"],
                      "numbers_missing": stats["numbers_missing"]},

@@ -530,7 +530,9 @@ def check_numeric(cites, entries, style, max_items=500):
                 continue
             entry = group[0]
             surname = common.first_author_surname(entry["fields"].get("authors"))
+            acronyms = common.author_acronyms(entry["fields"].get("authors"))
             if (named.get("name") and surname and
+                    named["name"].lower() not in [x.lower() for x in acronyms] and
                     _name_mismatch(named["name"], surname) and
                     not _name_prefix_match(named["name"], surname)):
                 issues.append(_issue(
@@ -599,16 +601,26 @@ def _ranges(nums):
 def check_author_year(cites, entries):
     issues = []
     by_surname = {}
+    by_acronym = {}
     for e in entries:
         surname = common.first_author_surname(e["fields"].get("authors"))
         key = _name_key(surname)
         if key:
             by_surname.setdefault(key, []).append(e)
+        for ac in common.author_acronyms(e["fields"].get("authors")):
+            by_acronym.setdefault(_name_key(ac), []).append(e)
     cited_ids = set()
 
     for c in cites:
         key = _name_key(c.get("surname"))
         group = by_surname.get(key, [])
+        if not group:
+            group = by_acronym.get(key, [])
+        if not group:
+            for ac in common.author_acronyms([c.get("surname")]):
+                group = by_acronym.get(_name_key(ac), [])
+                if group:
+                    break
         if not group:
             cname = (c.get("surname") or "").strip().lower()
             for e in entries:
@@ -639,6 +651,8 @@ def check_author_year(cites, entries):
                 "文献表 %s 的条目年份为 %s。" % (c.get("surname"), years),
                 refs=[e["ref_no"] for e in group if e.get("ref_no") is not None],
             ))
+            for e in group:
+                cited_ids.add(id(e))
             continue
         if len(same_year) > 1:
             issues.append(_issue(

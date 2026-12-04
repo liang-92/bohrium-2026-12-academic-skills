@@ -13,13 +13,13 @@
 - `result.json` 顶层字段齐全（`status/case_id/summary/notes/evidence/uncertainty/change_log`）。
 - `notes` 固定 14 个字段齐全；`structure` 覆盖全部实质章节。
 - `answers` 与 case 问题一一对应。
-- `note.md`/`note.csv` 可直接阅读/进表格。
+- `result.md`/`result.csv` 可直接阅读/进表格。
 
 复现：
 
 ```bash
 python scripts/notes.py pack --draft examples/example_draft.json \
-  --index work/example-index.json --case examples/example-case/case.json \
+  --index work/paragraph-index.json --case examples/example-case/case.json \
   --out examples/example_result.json
 python -c "import json;r=json.load(open('examples/example_result.json'));print(r['status'],len(r['notes']['results']),len(r['notes']['limits']),len(r['notes']['answers']))"
 ```
@@ -30,7 +30,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 
 证据：
 
-- 43/43 锚点逐字命中（`coverage.evidence.verified == claims`）。
+- 42/42 锚点逐字命中（`coverage.evidence.verified == claims`）。
 - 5 条结果全部有 `value/unit/direction`，`numbers_missing=0`。
 - 作者自述 5 条、复核者 2 条分离；复核者条目有 `basis` 与 `absence_check`。
 - 摘要 31.0 与正文 −28.4 冲突双边记录，未强行裁决。
@@ -51,7 +51,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 每个锚点四元组：`paragraph + page + section + quote`。
-- `evidence[]` 去重后 38 条，每条有 `fields` 记录被哪些字段复用。
+- `evidence[]` 去重后 39 条，每条有 `fields` 记录被哪些字段复用。
 - `coverage` 给出 claims/verified/unique_quotes/numbers_checked/numbers_missing。
 - `change_log` 记录索引、阅读、冲突、降级、校验、打包。
 
@@ -65,7 +65,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 2. **失败可定位**：错误码 + path + hint，不用猜。
 3. **模板减负**：`template` 预填章节骨架与问题，模型只填内容。
 4. **中间态可复用**：索引与候选落盘，多轮阅读不用重复解析。
-5. **人读产物**：`note.md` 可直接贴文档，`note.csv` 可进 Excel。
+5. **人读产物**：`result.md` 可直接贴文档，`result.csv` 可进 Excel。
 6. **契约适配**：`output_contract` 任意字段名可映射，未映射进 `contract_extra`。
 
 可演示的场景：
@@ -94,7 +94,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 示例 `check` 0 errors / 0 warnings；`pack` 一次成功；`selfcheck` exit 0。
-- `selfcheck --selftest` 用 13 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复，全部命中预期错误码。
+- `selfcheck --selftest` 用 14 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问，全部命中预期错误码/警告码。
 - 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762）解析出 28 个章节、594 段、6 个表/图对象，页码 1–15 与段落对应；4 个表格通过坐标合并恢复为可读表行。
 - 无外网依赖；不调用模型；纯 Python 标准库 + 可选 PDF 库。
 - 错误码稳定、可搜索；`hint` 给修法。
@@ -124,7 +124,7 @@ REPO_URL_PENDING
 SKILL.md
 ```
 
-说明仓库尚未发布。发布后把第一行替换为公开仓库 URL，第二行保持 `SKILL.md`。不要填私有链接或占位以外的内容。
+说明仓库尚未发布（本包按任务要求不推 GitHub）。若发布，把第一行替换为公开仓库 URL，第二行保持 `SKILL.md`；不要填私有链接。
 
 ## 7 建议的评审演示（5 分钟）
 
@@ -141,4 +141,6 @@ SKILL.md
 - 没有做多人标注一致性（inter-rater reliability）；`results/limits` 的选择仍有主观性。
 - 没有做统计重分析；不能评价论文内部效度以外的偏倚。
 - 分数是评审判断，本文件只提供证据与复现路径，不声称必然得分。
+
+
 

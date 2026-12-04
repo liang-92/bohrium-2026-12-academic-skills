@@ -289,7 +289,8 @@ def format_entry(entry, target_style="gb7714", number=None):
                 tail += " https://doi.org/%s" % doi
             return (head + tail).strip()
         if etype == "book":
-            return ("%s %s." % (head, f.get("publisher", ""))).strip()
+            pub = f.get("publisher", "").strip(" .")
+            return ("%s %s." % (head, pub)).strip() if pub else head
         if etype == "thesis":
             degree = f.get("degree") or "Dissertation"
             inst = f.get("institution", "")

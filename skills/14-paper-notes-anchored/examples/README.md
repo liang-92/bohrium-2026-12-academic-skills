@@ -15,7 +15,7 @@
 |---|---|
 | `example-case/paper.md` | 合成论文全文（Markdown） |
 | `example-case/case.json` | 模拟输入：case_id、5 个问题、output_contract |
-| `example_draft.json` | 已填好的笔记草稿（43 个锚点） |
+| `example_draft.json` | 已填好的笔记草稿（42 个锚点） |
 | `example_result.json` | `pack` 产物，`status=success`，带 `EXAMPLE=true` |
 | `example_result.md` | 人读预览 |
 | `example_result.csv` | 结果/局限/复用/章节的扁平表 |
@@ -24,9 +24,9 @@
 
 ```bash
 cd ..
-python scripts/notes.py index --case examples/example-case/case.json --out work/example-index.json
-python scripts/notes.py check --draft examples/example_draft.json --index work/example-index.json --case examples/example-case/case.json
-python scripts/notes.py pack --draft examples/example_draft.json --index work/example-index.json --case examples/example-case/case.json --out examples/example_result.json
+python scripts/notes.py index --case examples/example-case/case.json --out work/paragraph-index.json
+python scripts/notes.py check --draft examples/example_draft.json --index work/paragraph-index.json --case examples/example-case/case.json
+python scripts/notes.py pack --draft examples/example_draft.json --index work/paragraph-index.json --case examples/example-case/case.json --out examples/example_result.json
 python scripts/selfcheck.py --result examples/example_result.json
 python scripts/selfcheck.py --selftest
 ```
@@ -39,7 +39,7 @@ python scripts/selfcheck.py --selftest
 2. `notes.results[3]`：R4 直接引 Table 2 的表行，`location.object=Table 2`。
 3. `notes.limits`：L1–L5 是 `author_stated`，L6–L7 是 `reviewer_identified`；后者用 `absence_check` 证明“全文未报告”。
 4. `notes.tables_figures`：Fig. 1 与 Table 1 都 `unable_to_read`，各写 `reason` 与 `impact`。
-5. `evidence`：43 个锚点去重为 38 条，`fields` 记录同一引句被哪些字段复用。
+5. `evidence`：42 个锚点去重为 39 条，`fields` 记录同一引句被哪些字段复用。
 
 ## 不要照抄
 
@@ -48,4 +48,5 @@ python scripts/selfcheck.py --selftest
 - 不要复制示例的数字到别的论文；
 - 不要把 `not_reported` 改成估算页码；
 - 不要因为示例有 5 条结果就硬凑 5 条；按材料实际写。
+
 

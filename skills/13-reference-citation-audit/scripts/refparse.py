@@ -171,6 +171,10 @@ def _split_authors(text):
     if common.has_cjk(s):
         parts = [p.strip(" .。") for p in re.split(r"[,，、;；]", s) if p.strip(" .。")]
         return [p for p in parts if p and p not in ("等", "等人")]
+    # "Smith, J., Lee, K." is two authors; do not split Lee and its initial.
+    apa_like = re.findall(r"([A-Z][A-Za-z\-'’]+),\s*((?:[A-Z]\.\s*)+|[A-Z])(?=,|;|$)", s)
+    if len(apa_like) >= 2:
+        return ["%s, %s" % (fam, ini.strip()) for fam, ini in apa_like]
     if ";" in s:
         parts = [p.strip() for p in s.split(";") if p.strip()]
     elif re.search(r"\band\b", s, re.I):
@@ -198,7 +202,7 @@ def _strip_number(raw):
     s = raw.strip()
     m = re.match(r"^\s*(?:[-*+]\s+)?(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*", s)
     if not m:
-        return s, None
+        return re.sub(r"^\s*[-*+]\s+", "", s), None
     no = m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5)
     return s[m.end():].strip(), int(no)
 
@@ -425,6 +429,12 @@ def _tail_fields(tail, etype):
         m = re.search(r"[\[【]((?:18|19|20)\d{2}(?:[-/.]\d{1,2}){0,2})[\]】]", t)
         if m:
             out["accessed"] = m.group(1)
+        if not out.get("accessed"):
+            m = re.search(
+                r"(?:访问日期|引用日期|检索日期|accessed|retrieved)\s*[:：]?\s*"
+                r"((?:18|19|20)\d{2}(?:[-/年.]\d{1,2}){0,2}日?)", t, re.I)
+            if m:
+                out["accessed"] = m.group(1).replace("年", "-").replace("月", "-").replace("日", "")
         url = common.find_url(t)
         if url:
             out["url"] = url
@@ -469,6 +479,7 @@ def _parse_apa_tail(tail):
     out = {}
     t = tail.lstrip(".。 ").strip()
     t = re.sub(r"\s*https?://(?:dx\.)?doi\.org/\S+\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*(?:DOI\s*[:：]?\s*)?10\.\d{4,9}/\S+\s*$", "", t, flags=re.I).strip()
     t = re.sub(r"\s+https?://\S+\s*$", "", t, flags=re.I).strip()
     m = re.match(r"^(?P<title>.*?)[.。]\s+(?P<rest>.+)$", t)
     if m:
@@ -686,6 +697,7 @@ def parse_plain(text, style="numeric"):
     """
     text = re.sub(r"^\s*(?:#{1,6}\s*)?(?:参考文献|引用文献|references?|bibliography)"
                   r"\s*[:：]?\s*\n", "", text or "", flags=re.I)
+    text = re.sub(r"(?m)^\s*[-*+]\s+(?=\S)", "", text)
     marker_re = re.compile(r"(?m)^\s*(?:[-*+]\s+)?(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*")
     has_markers = bool(marker_re.search(text))
     if style != "numeric" or not has_markers:
@@ -714,6 +726,19 @@ def parse_plain(text, style="numeric"):
                         current.append(ln)
                 if current:
                     split_blocks.append("\n".join(current))
+            blocks = split_blocks
+        else:
+            # A numbered list without explicit [n] markers but with GB/T type
+            # markers on consecutive lines is still one entry per line.
+            split_blocks = []
+            for block in blocks:
+                lines = [ln for ln in block.splitlines() if ln.strip()]
+                typed = sum(bool(re.search(r"\[(?:EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", ln, re.I))
+                            for ln in lines)
+                if len(lines) >= 2 and typed >= 2:
+                    split_blocks.extend(lines)
+                else:
+                    split_blocks.append(block)
             blocks = split_blocks
         if len(blocks) > 1 or style != "numeric":
             out = []
@@ -1045,12 +1070,14 @@ def parse_json_records(data):
         f = {
             "authors": authors,
             "title": _clean(get("title", "title_zh", "name")),
-            "container": _clean(get("journal", "container-title", "journal_name", "booktitle", "proceedings", "publisher")),
+            "container": _clean(get("container", "container_title", "journal", "container-title",
+                                        "journal_name", "journal_title", "booktitle",
+                                        "proceedings", "publisher")),
             "year": year,
             "volume": _clean(get("volume", "vol")),
             "issue": _clean(get("issue", "number", "no")),
             "pages": _clean_pages(str(get("pages", "page", "page_range"))),
-            "doi": common.norm_doi(str(get("doi", "DOI"))),
+            "doi": common.norm_doi(str(get("doi", "DOI"))) or common.find_doi(str(get("doi", "DOI"))),
             "url": _clean(get("url", "link", "URI")),
             "publisher": _clean(get("publisher", "press")),
             "place": _clean(get("publisher-place", "place", "address")),
@@ -1070,7 +1097,14 @@ def parse_json_records(data):
 
 def parse_csv(text):
     fh = io.StringIO(text.lstrip("\ufeff"))
-    reader = csv.DictReader(fh)
+    sample = fh.read(2048)
+    fh.seek(0)
+    delimiter = ";"
+    if sample.count(",") >= sample.count(";"):
+        delimiter = ","
+    if sample.count("\t") > max(sample.count(","), sample.count(";")):
+        delimiter = "\t"
+    reader = csv.DictReader(fh, delimiter=delimiter)
     rows = list(reader)
     if not rows:
         return []
@@ -1116,7 +1150,7 @@ def parse_references(text="", records=None, fmt="", style="numeric"):
             e["origin"]["ref_no"] = "implicit"
     entries = [e for e in entries if (e.get("raw") or e["fields"].get("title"))]
     for i, e in enumerate(entries, 1):
-        if e.get("ref_no") is None and style == "numeric":
+        if e.get("ref_no") is None:
             e["ref_no"] = i
             e["origin"]["ref_no"] = "implicit"
         if e.get("type") == "unknown":

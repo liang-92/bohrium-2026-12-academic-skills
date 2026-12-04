@@ -179,7 +179,31 @@ def first_author_surname(authors):
         return ""
     if len(tokens) >= 2 and all(len(t) <= 2 or t.endswith(".") for t in tokens[:-1]):
         return tokens[-1].strip(".")
+    org_words = {"organization", "organisation", "association", "center", "centre",
+                 "institute", "university", "committee", "council", "society",
+                 "bureau", "agency", "department", "ministry", "who"}
+    if len(tokens) >= 2 and any(t.lower().strip(".,") in org_words for t in tokens):
+        return " ".join(t.strip(".,") for t in tokens)
     return tokens[0].strip(".,")
+
+
+def author_acronyms(authors):
+    """Acronyms for organization-like author strings (WHO, NC)."""
+    if not authors:
+        return []
+    if isinstance(authors, str):
+        authors = [authors]
+    out = []
+    for raw in authors:
+        words = re.findall(r"[A-Za-z]+", str(raw or ""))
+        if len(words) >= 2:
+            ac = "".join(w[0] for w in words).upper()
+            if ac and ac not in out:
+                out.append(ac)
+        elif len(words) == 1 and re.fullmatch(r"[A-Z]{2,}", words[0]):
+            if words[0] not in out:
+                out.append(words[0])
+    return out
 
 
 def sentence_span(text, start, end, limit=260):

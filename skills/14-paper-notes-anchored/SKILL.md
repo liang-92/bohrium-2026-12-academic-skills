@@ -134,10 +134,24 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 | `E-LIMIT-EVIDENCE` | 复核者局限没证据 | 补 `location.quote` 或 `absence_check` |
 | `E-SECTION-UNCOVERED` | 实质章节未覆盖 | 补 `structure` 或 `unread_sections` |
 | `E-ANSWER-MISSING` | 问题没回答 | 补 `answers[]` |
+| `E-ANSWER-STATE` | 答案状态不是 answered/not_reported/cannot_determine | 改成合法状态 |
+| `E-NOT-REPORTED-UNEXPLAINED` | 写“未报告”但 uncertainty 没说明 | 在 uncertainty 补该问题 |
 | `E-ABSENCE-MISMATCH` | 声称“未报告”但全文有命中 | 改 `hits` 或改结论 |
 | `E-ABSENCE-SCOPE` | `absence_check.scope` 不存在 | 改 `full_text` 或实际 `Sxx` |
-| `E-ABSENCE-TERMS` | `absence_check` 没有检索词 | 补 `terms` |
+| `E-ABSENCE-TERMS` | `absence_check` 缺失或没有检索词 | 补 `terms/scope/hits` |
 | `E-DUPLICATE-ID` | `qid` / `rid` / `lid` / `sid` / 图表 id 重复 | 改成唯一 id |
+
+非阻断警告（不改变 exit code，但交付前应清零）：
+
+| 警告码 | 含义 |
+|---|---|
+| `W-ANSWER-OFFTOPIC` | 答案没有出现该问题类型的核心词，可能答非所问 |
+| `W-CONTRACT-MISSING` | case 声明的 output_contract 字段未填充（`checks.schema_complete=false`） |
+| `W-ANSWER-EXTRA` | 答案 qid 不在 case 问题列表 |
+| `W-NUMBER-UNUSED` | 引句里有数字但结论没用到，检查是否漏报 |
+| `W-STRENGTH-SCOPE` | 结论强度超出研究设计能支持的范围 |
+| `W-UNCERTAINTY-EMPTY` | 状态为 partial/cannot_determine 但 uncertainty 为空 |
+| `W-SECTION-EXTRA` | structure 含索引外章节 |
 
 ### pack：组装最终结果
 
@@ -145,7 +159,7 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 python scripts/notes.py pack --draft /app/work/notes-draft.json --out /app/output/result.json
 ```
 
-会做：归一化字段、补齐段落页码/章节、运行校验、判定四态、生成 `summary`、去重生成 `evidence[]`、写 `coverage`、`field_status`、`change_log`，并额外生成 `note.md` 与 `note.csv` 便于人读。
+会做：归一化字段、补齐段落页码/章节、运行校验、判定四态、生成 `summary`、去重生成 `evidence[]`、写 `coverage`、`field_status`、`contract_status`、`change_log`，并额外生成 `result.md` 与 `result.csv` 便于人读。
 
 `--status` 可显式指定 `success/partial/cannot_determine/refused`；默认 `auto` 按规则判定。`--force` 只在明确要交付“带错误的 partial”时使用。
 
@@ -158,7 +172,7 @@ python scripts/selfcheck.py --selftest
 
 检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/UTF-8/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter。
 
-`--selftest` 会构造十三个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复），确认校验器真的能拦住。
+`--selftest` 会构造十四个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），确认校验器真的能拦住。
 
 ## 笔记 schema
 
@@ -288,13 +302,13 @@ python scripts/selfcheck.py --selftest
 SKILL.md                 本文件
 README.md                给人看的说明
 NOTES.md                 设计说明、取舍与评测记录
-GITHUB_URL.txt           仓库占位（两行）
+GITHUB_URL.txt           仓库链接（两行：URL + SKILL.md；未公开时第一行写 REPO_URL_PENDING）
 scripts/
   common.py              归一化、引句匹配、数字账本、路径与 JSON 工具
   ingest.py              材料解析、段落索引、章节/图表/问题抽取
   scan.py                数字/局限/强度/冲突候选
   audit.py               校验引擎、状态判定、证据构建、契约映射
-  pack.py                组装 result.json 与 note.md/note.csv
+  pack.py                组装 result.json 与 result.md/result.csv
   notes.py               CLI 入口
   selfcheck.py           结果级 + 包体自检，含 --selftest
 examples/
@@ -320,13 +334,13 @@ references/
 ## 示例
 
 ```bash
-python scripts/notes.py index --case examples/example-case/case.json --out work/example-index.json
-python scripts/notes.py check --draft examples/example_draft.json --index work/example-index.json --case examples/example-case/case.json
-python scripts/notes.py pack --draft examples/example_draft.json --index work/example-index.json --case examples/example-case/case.json --out examples/example_result.json
+python scripts/notes.py index --case examples/example-case/case.json --out work/paragraph-index.json
+python scripts/notes.py check --draft examples/example_draft.json --index work/paragraph-index.json --case examples/example-case/case.json
+python scripts/notes.py pack --draft examples/example_draft.json --index work/paragraph-index.json --case examples/example-case/case.json --out examples/example_result.json
 python scripts/selfcheck.py --result examples/example_result.json
 ```
 
-示例论文是合成的 12 周站立桌 RCT，故意包含：摘要 31.0 与正文 −28.4 的冲突、只有题注的 Fig. 1、只被正文引用的 Table 1、5 条作者局限与 2 条复核者局限。示例结果 43 个锚点全部逐字通过，可作为填写范本。
+示例论文是合成的 12 周站立桌 RCT，故意包含：摘要 31.0 与正文 −28.4 的冲突、只有题注的 Fig. 1、只被正文引用的 Table 1、5 条作者局限与 2 条复核者局限。示例结果 42 个锚点全部逐字通过，可作为填写范本。
 
 ## 边界
 
@@ -334,3 +348,5 @@ python scripts/selfcheck.py --result examples/example_result.json
 - 不替代 OCR；扫描 PDF 无文本层时只报告缺口。
 - 不联网检索补充材料；材料没有的，写 `not_reported`。
 - 不追求“写得像摘要”，追求“每条都能回原文”。
+
+

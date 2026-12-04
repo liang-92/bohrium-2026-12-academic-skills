@@ -7,7 +7,7 @@ Commands
   read      read one section with [pid page section] anchors
   template  write a notes draft pre-filled with sections and questions
   check     validate a draft against the index (exit 1 on blocking errors)
-  pack      validate + assemble /app/output/result.json (+ note.md / note.csv)
+  pack      validate + assemble /app/output/result.json (+ result.md / result.csv)
 """
 from __future__ import annotations
 

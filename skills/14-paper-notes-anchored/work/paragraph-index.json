@@ -2,7 +2,7 @@
   "case_id": "C01-example",
   "case_path": "examples\\example-case\\case.json",
   "paper_title": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
-  "built_at": "2026-12-04T12:15:45+00:00",
+  "built_at": "2026-12-04T12:27:09+00:00",
   "source_quality": "high",
   "page_mode": "none",
   "sources": [
@@ -770,27 +770,27 @@
   "questions": [
     {
       "qid": "Q1",
-      "text": "这篇论文的研究问题是什么?作者试图检验的假设是什么?",
+      "text": "这篇论文的研究问题是什么？作者试图检验的假设是什么？",
       "source": "case"
     },
     {
       "qid": "Q2",
-      "text": "主要结局是什么,如何测量?",
+      "text": "主要结局是什么，如何测量？",
       "source": "case"
     },
     {
       "qid": "Q3",
-      "text": "12 周时久坐时间的组间差异是多少?请给出点估计、95% CI 与 p 值。",
+      "text": "12 周时久坐时间的组间差异是多少？请给出点估计、95% CI 与 p 值。",
       "source": "case"
     },
     {
       "qid": "Q4",
-      "text": "作者自述的主要局限有哪些?",
+      "text": "作者自述的主要局限有哪些？",
       "source": "case"
     },
     {
       "qid": "Q5",
-      "text": "本研究报告了样本量计算或检验效能分析吗?",
+      "text": "本研究报告了样本量计算或检验效能分析吗？",
       "source": "case"
     }
   ],
