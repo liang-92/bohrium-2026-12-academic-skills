@@ -22,6 +22,11 @@ def read_text(path):
     """Read a text file, trying the encodings that Chinese manuscripts use."""
     with open(path, "rb") as fh:
         raw = fh.read()
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return raw.decode("utf-16").replace("\r\n", "\n").replace("\r", "\n")
+        except UnicodeDecodeError:
+            pass
     for enc in ("utf-8-sig", "utf-8", "gb18030", "utf-16", "utf-16-le", "latin-1"):
         try:
             text = raw.decode(enc)

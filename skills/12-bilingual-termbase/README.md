@@ -2,9 +2,19 @@
 
 一个离线可跑的中英术语库建设与维护工具：读案例材料，抽候选术语，核对中英对应与原文用法，产出**每条都能回到原文**的术语表、待补证表、证据表与修改记录。
 
-参考领域：**多孔材料的气体吸附与孔结构表征**。换领域时替换 `resources/lexicon.csv` 与 `resources/misconceptions.csv`，流程不变。
+运行环境：Python 3.8+（实测 3.12 / 3.13），仅标准库。参考领域：**多孔材料的气体吸附与孔结构表征**。换领域时替换 `resources/lexicon.csv` 与 `resources/misconceptions.csv`，流程不变。
 
 ## 1. 快速开始
+
+Windows（PowerShell）：
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+py -3 scripts\run.py --input examples\c02 --out out\c02 --example
+py -3 scripts\selfcheck.py --result examples\example_result.json
+```
+
+Linux / macOS：
 
 ```bash
 # 建表（C02 示例，输出带 EXAMPLE=true）
@@ -16,7 +26,7 @@ python scripts/run.py --input examples/c01 --out out/c01 --example
 # 按变更请求维护（C03 示例）
 python scripts/run.py --input examples/c03 --out out/c03 --example
 
-# 平台默认路径：自动找 /input、cases/* 或 environment/cases/*，输出到 /app/output
+# 平台默认路径：自动找 /input、cases/* 或 environment/cases/*，输出到 /app/output（Windows 为 ./output）
 python scripts/run.py
 ```
 

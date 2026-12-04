@@ -135,6 +135,7 @@
 
 - `scope`：`full_text` 或 `Sxx`（单节）。
 - `hits` 必须等于脚本实际命中数；不一致报 `E-ABSENCE-MISMATCH`。
+- `scope` 必须是 `full_text` 或存在的章节号；不存在的范围报 `E-ABSENCE-SCOPE`。
 - 检索是 `norm_key` 子串匹配，大小写不敏感；`power` 可能命中 `powered`，选词要具体。
 - `absence_check` 只能证明“这些词没出现”，不能证明“这个概念不存在”；在 `basis` 写清检索策略与局限。
 

@@ -34,20 +34,25 @@ def _collect_candidates(explicit=None, cwd=None):
         value = os.environ.get(env_key)
         if value:
             seeds.append(value)
-    seeds.extend(["/input", "/app/input", os.path.join(cwd, "input")])
+    if os.name != "nt":
+        seeds.extend(["/input", "/app/input"])
+    seeds.append(os.path.join(cwd, "input"))
     for seed in seeds:
         path = _case_json_in(seed)
         if path:
             found.append(path)
     patterns = [
         os.path.join(cwd, "environment", "cases", "*", "input.json"),
-        "/app/environment/cases/*/input.json",
         os.path.join(cwd, "cases", "*", "input.json"),
-        "/app/cases/*/input.json",
-        "/cases/*/input.json",
-        "/workspace/cases/*/input.json",
-        os.path.join(cwd, "*", "input.json"),
     ]
+    if os.name != "nt":
+        patterns += [
+            "/app/environment/cases/*/input.json",
+            "/app/cases/*/input.json",
+            "/cases/*/input.json",
+            "/workspace/cases/*/input.json",
+        ]
+    patterns.append(os.path.join(cwd, "*", "input.json"))
     for pattern in patterns:
         found.extend(sorted(glob.glob(pattern)))
     if not found:
@@ -121,9 +126,6 @@ def _load_side_json(input_dir, names):
         path = os.path.join(input_dir, name)
         if os.path.isfile(path):
             return load_json(path, None), path
-    for path in iter_files(input_dir, exts=(".json",)):
-        if os.path.basename(path).lower() in names:
-            return load_json(path, None), path
     return None, None
 
 
@@ -152,6 +154,10 @@ def load_case(input_dir, data):
     if changes_req is None:
         changes_req = first(low, ["change_requests", "requests", "变更请求"], None)
     brief, brief_path = _load_side_json(input_dir, ["brief.json", "task-brief.json"])
+    if brief is None:
+        embedded_brief = first(low, ["brief", "task_brief", "任务说明"], None)
+        if isinstance(embedded_brief, dict):
+            brief = embedded_brief
     if isinstance(brief, dict):
         if quantity is None:
             fallback_quantity = first(lower_keys(brief), ["target_terms", "quantity_target", "target", "数量目标"], None)
@@ -203,7 +209,7 @@ def load_case(input_dir, data):
         "provenance_path": provenance_path,
         "change_requests": changes_req,
         "change_requests_path": changes_path,
-        "brief": brief or {},
+        "brief": brief if isinstance(brief, dict) else {},
         "brief_path": brief_path,
         "sources": sources or [],
         "sources_path": sources_path,

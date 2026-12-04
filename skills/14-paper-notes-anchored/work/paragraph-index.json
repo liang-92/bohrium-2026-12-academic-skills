@@ -1,7 +1,8 @@
 {
   "case_id": "C01-example",
   "case_path": "examples\\example-case\\case.json",
-  "built_at": "2026-12-04T12:03:16+00:00",
+  "paper_title": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
+  "built_at": "2026-12-04T12:15:45+00:00",
   "source_quality": "high",
   "page_mode": "none",
   "sources": [
@@ -24,7 +25,7 @@
       "number": "",
       "title": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
       "heading": "Standing Desks and Sedentary Time in Office Workers: A 12-Week Randomized Controlled Trial",
-      "level": 1,
+      "level": 0,
       "parent": null,
       "role": "front",
       "page_start": null,

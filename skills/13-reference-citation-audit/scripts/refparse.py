@@ -26,7 +26,7 @@ TYPE_MAP = {
     "conference proceedings": "conference", "paper-conference": "conference",
     "proceedings": "conference", "c": "conference",
     "web": "web", "webpage": "web", "web page": "web", "online": "web",
-    "eb/ol": "web", "post": "web", "elec": "web",
+    "eb/ol": "web", "post": "web", "elec": "web", "www": "web", "electronic": "web",
     "preprint": "preprint", "posted-content": "preprint",
     "report": "report", "techreport": "report", "r": "report", "rprt": "report",
     "chapter": "chapter", "incollection": "chapter", "book section": "chapter",
@@ -37,7 +37,7 @@ TYPE_MAP = {
 
 MARKER_MAP = {
     "J": "journal", "M": "book", "D": "thesis", "C": "conference",
-    "EB": "web", "N": "newspaper", "R": "report", "S": "standard",
+    "EB": "web", "DB": "web", "N": "newspaper", "R": "report", "S": "standard",
     "P": "patent", "A": "chapter", "Z": "unknown", "G": "unknown",
 }
 
@@ -196,7 +196,7 @@ def _split_authors(text):
 
 def _strip_number(raw):
     s = raw.strip()
-    m = re.match(r"^\s*(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*", s)
+    m = re.match(r"^\s*(?:[-*+]\s+)?(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*", s)
     if not m:
         return s, None
     no = m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5)
@@ -209,7 +209,7 @@ def infer_type(text, hint=""):
         if h:
             return h
     raw = text or ""
-    m = re.search(r"\[(EB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I)
+    m = re.search(r"\[(EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I)
     if m:
         return MARKER_MAP.get(m.group(1).upper(), "unknown")
     low = raw.lower()
@@ -306,7 +306,7 @@ def _match_authors_head(head):
 
 
 def _find_marker(raw):
-    m = re.search(r"\[(EB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I)
+    m = re.search(r"\[(EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I)
     if not m:
         return None
     return m.start(), m.end(), MARKER_MAP.get(m.group(1).upper(), "unknown")
@@ -481,14 +481,24 @@ def _parse_apa_tail(tail):
     if re.match(r"^In\s+", rest, re.I):
         cm = re.match(
             r"^In\s+(?P<eds>.+?)\s*[（(](?:Eds?|Ed)\.?[）)],\s*"
-            r"(?P<book>.+?)\s*[（(]\s*pp?\.?\s*(?P<pages>[^）)]+)[）)]\.\s*"
-            r"(?P<pub>.+?)\.?$", rest, re.I)
+            r"(?P<book>.+?)\s*[（(]\s*pp?\.?\s*(?P<pages>[^）)]+)[）)]"
+            r"(?:\.\s*(?P<pub>.+?))?\.?$", rest, re.I)
         if cm:
             out["editors"] = cm.group("eds").strip(" ,")
             out["container"] = cm.group("book").strip(" .,")
             out["pages"] = _clean_pages(cm.group("pages"))
             if cm.group("pub"):
                 out["publisher"] = cm.group("pub").strip(" .")
+            return out
+        # Same shape without a page range.
+        cm2 = re.match(
+            r"^In\s+(?P<eds>.+?)\s*[（(](?:Eds?|Ed)\.?[）)],\s*"
+            r"(?P<book>.+?)(?:\.\s*(?P<pub>[^.]*(?:\.[^.]*)*?)\.?)?$", rest, re.I)
+        if cm2:
+            out["editors"] = cm2.group("eds").strip(" ,")
+            out["container"] = cm2.group("book").strip(" .,")
+            if cm2.group("pub"):
+                out["publisher"] = cm2.group("pub").strip(" .")
             return out
     m = re.match(
         r"^(?P<container>[^.。]+?)(?:,\s*(?P<vol>[^,，()（）]+?))?"
@@ -542,6 +552,12 @@ def extract_plain_fields(raw, ref_no=None):
             for k in ("title", "container", "volume", "issue", "pages", "publisher", "editors"):
                 if fields.get(k):
                     origin[k] = "parsed"
+            # A bare "Publisher." tail is an APA book, not a journal with no
+            # volume/pages.  Only promote when no journal-like locator exists.
+            if (etype == "unknown" and fields.get("container") and
+                    not fields.get("volume") and not fields.get("issue") and
+                    not fields.get("pages")):
+                etype = "book"
         else:
             etype = infer_type(body)
             if etype == "unknown":
@@ -668,7 +684,9 @@ def parse_plain(text, style="numeric"):
     Numeric lists normally use [1]/1. markers; author-year lists use one
     paragraph per entry.  Blank-line blocks are the safest common divider.
     """
-    marker_re = re.compile(r"(?m)^\s*(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*")
+    text = re.sub(r"^\s*(?:#{1,6}\s*)?(?:参考文献|引用文献|references?|bibliography)"
+                  r"\s*[:：]?\s*\n", "", text or "", flags=re.I)
+    marker_re = re.compile(r"(?m)^\s*(?:[-*+]\s+)?(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*")
     has_markers = bool(marker_re.search(text))
     if style != "numeric" or not has_markers:
         blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
@@ -718,7 +736,7 @@ def parse_plain(text, style="numeric"):
         stripped = line.strip()
         if not stripped:
             continue
-        m = re.match(r"^\s*(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(.*)$", line)
+        m = re.match(r"^\s*(?:[-*+]\s+)?(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(.*)$", line)
         if m and (len(stripped) > 12 or current):
             if current:
                 entries.append((current_no, "\n".join(current)))
@@ -826,8 +844,23 @@ def parse_bibtex(text):
                 etype = "conference"
             elif fields.get("school") or (fields.get("institution") and "thesis" in kind):
                 etype = "thesis"
+            elif fields.get("url") or fields.get("howpublished"):
+                etype = "web"
             elif fields.get("publisher"):
                 etype = "book"
+        if etype == "unknown" and (fields.get("url") or fields.get("howpublished")):
+            etype = "web"
+        access = _clean(fields.get("urldate", ""))
+        note = fields.get("note", "")
+        if not access:
+            am = re.search(r"(?:accessed|access|访问日期|引用日期|检索日期)\s*[:：]?\s*"
+                           r"((?:18|19|20)\d{2}(?:[-/年.]\d{1,2}){0,2}日?)", note, re.I)
+            if am:
+                access = am.group(1).replace("年", "-").replace("月", "-").replace("日", "")
+                access = access.replace("/", "-").replace(".", "-").strip("-")
+        doi_raw = fields.get("doi", "")
+        how = fields.get("howpublished", "")
+        url_raw = fields.get("url", "") or (re.search(r"\\url\{([^{}]+)\}", how).group(1) if re.search(r"\\url\{([^{}]+)\}", how) else how)
         f = {
             "authors": authors,
             "title": _clean(fields.get("title", "")),
@@ -836,12 +869,12 @@ def parse_bibtex(text):
             "volume": _clean(fields.get("volume", "")),
             "issue": _clean(fields.get("number") or fields.get("issue", "")),
             "pages": pages,
-            "doi": common.norm_doi(fields.get("doi", "")) or common.find_doi(fields.get("doi", "")),
-            "url": _clean(fields.get("url", "")),
+            "doi": common.norm_doi(doi_raw) or common.find_doi(doi_raw),
+            "url": _clean(url_raw),
             "publisher": _clean(fields.get("publisher", "")),
             "place": _clean(fields.get("address") or fields.get("location", "")),
             "institution": _clean(fields.get("school") or fields.get("institution", "")),
-            "accessed": _clean(fields.get("urldate", "")),
+            "accessed": access,
             "note": _clean(fields.get("note", "")),
         }
         origin = {k: ("given" if f.get(k) else "missing") for k in EMPTY_FIELDS}
@@ -925,6 +958,9 @@ def parse_endnote(text):
             continue
         m = re.match(r"^%([0-9A-Z@])\s+(.*)$", line)
         if m:
+            if m.group(1) == "0" and current:
+                records.append(current)
+                current = {}
             current.setdefault(m.group(1), []).append(m.group(2).strip())
     if current:
         records.append(current)
@@ -964,13 +1000,13 @@ def parse_endnote(text):
             "isbn": _clean(one("@")),
         }
         origin = {k: ("given" if f.get(k) else "missing") for k in EMPTY_FIELDS}
-        out.append(_entry(raw="%0 %s\n%T %s" % (one("0"), one("T")), etype=etype, fields=f, origin=origin, confidence="high"))
+        out.append(_entry(raw="%%0 %s\n%%T %s" % (one("0"), one("T")), etype=etype, fields=f, origin=origin, confidence="high"))
     return out
 
 
 def parse_json_records(data):
     if isinstance(data, dict):
-        for key in ("references", "items", "records", "entries", "data"):
+        for key in ("references", "reference_list", "bibliography", "items", "records", "entries", "data"):
             if isinstance(data.get(key), list):
                 data = data[key]
                 break

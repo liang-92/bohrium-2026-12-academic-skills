@@ -8,7 +8,7 @@ import time
 
 import audit as audit_mod
 import maintain as maintain_mod
-from common import dump_json, norm_match, norm_space, now_iso, write_csv
+from common import dump_json, norm_match, norm_space, now_iso, sha256_file, write_csv
 from corpus import build_corpus, locator, source_label
 from extract import build_terms, discover_pairs, verify_term_quotes
 from lexicon import default_lexicon_path, load_lexicon
@@ -16,8 +16,9 @@ from locate import load_case
 from audit import load_misconceptions
 
 TERM_FIELDS = [
-    "term_id", "zh", "en", "abbr", "domain", "definition", "boundary",
-    "variants", "wrong", "evidence_ids", "source", "confidence", "status", "note",
+    "term_id", "zh", "en", "abbr", "domain", "definition", "definition_basis",
+    "boundary", "variants", "wrong", "wrong_reason", "evidence_ids", "source",
+    "confidence", "mapping_basis", "review_status", "status", "note",
 ]
 
 
@@ -49,7 +50,7 @@ def _evidence_records(terms, pending):
                         "page": block.get("page", "") if block else ev.get("page", ""),
                         "section": block.get("section", "") if block else ev.get("section", ""),
                         "para": block.get("para", "") if block else ev.get("para", ""),
-                        "locator": (locator(block) if block else ev.get("locator", "")),
+                        "locator": ev.get("locator") or (locator(block) if block else ""),
                         "quote": quote,
                         "kind": "usage",
                         "read_scope": "source-card 摘录" if "source-card" in str(block.get("file", "")) else "材料正文",
@@ -131,6 +132,35 @@ def _normalize_pending(items):
     return out
 
 
+def _apply_source_aliases(sources, changes):
+    """同一论文的多个入口只保留规范来源；别名记在规范来源的 aliases 字段。"""
+    alias_map = {}
+    for change in changes:
+        if change.get("op") == "source_alias" and change.get("before") and change.get("after"):
+            alias_map[str(change["before"])] = str(change["after"])
+    if not alias_map:
+        return sources
+    by_id = {item["source_id"]: item for item in sources}
+    kept = []
+    for item in sources:
+        sid = item["source_id"]
+        canonical = alias_map.get(sid)
+        if not canonical:
+            kept.append(item)
+            continue
+        target = by_id.get(canonical)
+        if target is None:
+            kept.append(item)
+            continue
+        aliases = target.setdefault("aliases", [])
+        if sid not in aliases:
+            aliases.append(sid)
+        note = target.get("note", "")
+        extra = f"同一论文的另一入口 {sid} 已归并到 {canonical}"
+        target["note"] = f"{note}；{extra}" if note else extra
+    return kept
+
+
 def _sources(case, corpus):
     declared = case.get("sources") or []
     out = []
@@ -161,6 +191,9 @@ def _sources(case, corpus):
                     "access": item.get("access", "read"),
                     "read_status": item.get("access", "read"),
                     "read_scope": "source-card 摘录" if "source-card" in str(item.get("file", "")) else "材料正文",
+                    "sha256": item.get("sha256") or item.get("hash") or "",
+                    "license": item.get("license") or item.get("rights") or "",
+                    "version": item.get("version") or "",
                     "note": item.get("note", ""),
                 }
             )
@@ -181,10 +214,24 @@ def _sources(case, corpus):
                     "access": "read",
                     "read_status": "read",
                     "read_scope": "source-card 摘录",
+                    "sha256": "",
+                    "license": "",
+                    "version": "",
                     "note": "由来源卡推断",
                 }
             )
             seen.add(sid.lower())
+    for item in out:
+        if item.get("sha256") or not item.get("file"):
+            continue
+        candidate = item["file"]
+        if not os.path.isabs(candidate):
+            candidate = os.path.join(case.get("input_dir", ""), candidate)
+        try:
+            if os.path.isfile(candidate):
+                item["sha256"] = sha256_file(candidate)
+        except OSError:
+            pass
     return out
 
 
@@ -253,16 +300,19 @@ def _summary_md(result):
         f"# {result['case_id']} 术语库运行摘要",
         "",
         f"- 状态：`{result['status']}`",
+        f"- 示例结果：{'是（非正式）' if result.get('EXAMPLE') else '否'}",
         f"- 领域：{result.get('domain') or '未声明'}",
         f"- 术语：{len(result['terms'])} 条；待补证：{len(result['candidates'])} 条；证据：{len(result['evidence'])} 条",
         f"- 数量目标：{result.get('quantity_target') or '未声明'}",
     ]
     if result.get("library_note"):
         lines.append(f"- 旧表说明：{result['library_note']}")
-    lines += [
-        f"- 说明：{result['summary']}",
-        "",
-    ]
+    if result.get("provenance_note"):
+        lines.append(f"- 来源链说明：{result['provenance_note']}")
+    lines.append(f"- 说明：{result['summary']}")
+    if result.get("core_terms"):
+        lines.append(f"- 核心词（每主题 1 条）：{', '.join(result['core_terms'])}")
+    lines.append("")
     if result.get("topics"):
         lines += ["## 主题覆盖", ""]
         for item in result["topics"]:
@@ -378,9 +428,18 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
 
     terms = _normalize_terms(terms)
     topics = annotate_topics(case, terms)
+    core_terms = []
+    for item in topics:
+        for term_id in item.get("term_ids", []):
+            if term_id not in core_terms:
+                core_terms.append(term_id)
+                break
+    if case.get("quantity_target"):
+        core_terms = core_terms[: int(case["quantity_target"])]
     pending = _normalize_pending(pending)
     evidence = _evidence_records(terms, pending)
     sources = _sources(case, corpus)
+    sources = _apply_source_aliases(sources, changes)
 
     # Status decision
     if not corpus and not terms:
@@ -392,6 +451,9 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     elif case["case_type"] == "c03_maintain" and not case.get("change_requests"):
         status = "cannot_determine"
         reason = "维护案例未提供变更请求（change-requests.json）"
+    elif case["case_type"] == "c03_maintain" and not case.get("library"):
+        status = "cannot_determine"
+        reason = "维护案例未提供旧表（existing-library.json）"
     elif case["case_type"] == "c02_build":
         target = case.get("quantity_target") or 0
         uncovered = [item["topic"] for item in topics if not item["covered"]]
@@ -413,6 +475,8 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     else:
         status = "partial" if uncertainty else "success"
         reason = f"处理 {len(extra.get('requests_handled', []))} 项变更请求，记录 {len(changes)} 处修改"
+        if uncertainty:
+            reason += "；未解决：" + "；".join(str(item.get("item", "")) for item in uncertainty if item.get("item"))
 
     if status == "cannot_determine" and not uncertainty:
         uncertainty.append({"item": "输入", "why": reason, "next": "补齐案例材料后重跑"})
@@ -426,6 +490,9 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     library_note = ""
     if isinstance(case.get("library"), dict):
         library_note = norm_space(str(case["library"].get("note", "")))
+    provenance_note = ""
+    if isinstance(case.get("provenance"), dict):
+        provenance_note = norm_space(str(case["provenance"].get("note", "")))
 
     result = {
         "status": status,
@@ -437,7 +504,9 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
         "summary": reason,
         "quantity_target": case.get("quantity_target"),
         "library_note": library_note,
+        "provenance_note": provenance_note,
         "topics": topics,
+        "core_terms": core_terms,
         "terms": terms,
         "candidates": pending,
         "issues": issues,
@@ -454,12 +523,15 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
             "seconds": None,
             "blocks": len(corpus),
             "lexicon_entries": len(lex.entries),
-            "tool": "termbase-builder",
+            "tool": "bilingual-termbase",
             "network": "offline",
         },
     }
     if extra:
         result.update(extra)
+
+    if example:
+        result["EXAMPLE"] = True
 
     os.makedirs(out_dir, exist_ok=True)
     dump_json(os.path.join(out_dir, "result.json"), result)
@@ -489,10 +561,6 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
     })
     # rewrite result.json so the timing is persisted
     dump_json(os.path.join(out_dir, "result.json"), result)
-    if example:
-        stored = result.copy()
-        stored["EXAMPLE"] = True
-        dump_json(os.path.join(out_dir, "result.json"), stored)
     return result
 
 

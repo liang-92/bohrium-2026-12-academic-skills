@@ -55,6 +55,10 @@ def build_result(draft, index, case, out_path, status="auto", summary="",
     notes = draft["notes"]
     _enrich_locations(notes, index)
     status_value, status_reason = audit.decide_status(notes, index, report, explicit=status)
+    if status_value in ("partial", "cannot_determine") and not notes.get("uncertainty"):
+        report["warnings"].append(audit._warn(
+            "W-UNCERTAINTY-EMPTY", "uncertainty",
+            "status=%s 但没有 uncertainty 说明缺口/边界" % status_value))
     coverage = report["coverage"]
     evidence = audit.build_evidence(notes, index)
     coverage["evidence"] = {
@@ -66,8 +70,10 @@ def build_result(draft, index, case, out_path, status="auto", summary="",
     }
     summary_text = summary or draft.get("summary") or audit.auto_summary(index, notes, coverage)
     paper = dict(draft.get("paper") or {})
-    paper.setdefault("title", (index["sections"][0].get("title") if index["sections"] else "") or "")
-    paper.setdefault("source_id", index["sources"][0]["source_id"] if index.get("sources") else "")
+    if not paper.get("title"):
+        paper["title"] = index.get("paper_title") or C.paper_title(index["sections"])
+    if not paper.get("source_id") and index.get("sources"):
+        paper["source_id"] = index["sources"][0]["source_id"]
     for key in ("doi", "year", "venue", "authors"):
         paper.setdefault(key, "not_reported")
     change_log = []

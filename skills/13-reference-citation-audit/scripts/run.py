@@ -364,11 +364,9 @@ def main(argv=None):
     elif style == "author_year":
         issues.extend(citecheck.check_author_year(cites, entries))
         checks_run.append("alignment.author_year")
-    else:
-        checks_skipped.append({
-            "check": "alignment.footnote",
-            "reason": "脚注体例的编号与版面需要专门解析，本版只做条目字段与重复检查",
-        })
+    elif style == "footnote":
+        issues.extend(citecheck.check_numeric(cites, entries, style))
+        checks_run.append("alignment.footnote")
     issues.extend(citecheck.check_malformed(malformed))
     if malformed:
         checks_run.append("alignment.malformed")
@@ -425,28 +423,8 @@ def main(argv=None):
             renumber=do_renumber, renumber_ok=renumber_ok, merge_removed=removed,
             merge_map=merge_map,
         )
-        # Human-readable report.
-        counts = _severity_counts(issues)
-        pre = {
-            "case_id": case.case_id,
-            "status": "success",
-            "summary_detail": {
-                "style": {"detected": style, "label": STYLE_LABEL.get(style, style),
-                          "target": target, "source": style_source,
-                          "conversion": (style == "numeric" and target in ("apa", "apa7")) or
-                                        (style == "author_year" and target == "gb7714")},
-                "counts": {
-                    "paragraphs": len(paras), "citation_instances": len(cites),
-                    "references": len(entries), "issues": counts,
-                },
-            },
-            "issues": issues,
-            "uncertainty": [],
-            "change_log": changes,
-        }
-        report = rewrite.build_report(pre, deduped, meta)
-        common.write_text(os.path.join(args.out, "report.md"), report)
-        artifacts.append({"path": "report.md", "kind": "report", "format": "md"})
+        # Human-readable report is generated after the final status and
+        # uncertainty are known; see below.
     else:
         changes.append({"action": "no_rewrite", "target": "", "detail": "按 --no-rewrite 只输出 result.json"})
 
@@ -506,6 +484,10 @@ def main(argv=None):
         "citations_by_kind": _count_by(cites, "kind"),
     }
     result["style"] = style_info
+    if not args.no_rewrite:
+        report = rewrite.build_report(result, deduped, meta)
+        common.write_text(os.path.join(args.out, "report.md"), report)
+        artifacts.append({"path": "report.md", "kind": "report", "format": "md"})
     result["artifacts"] = artifacts
     result["case_files"] = case.files
     result = _contract_adapter(result, case.contract, args.out)

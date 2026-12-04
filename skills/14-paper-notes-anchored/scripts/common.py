@@ -353,7 +353,20 @@ def extract_questions(case: dict, task_text: str = ""):
         value = case.get(key)
         if value is None:
             continue
-        items = value if isinstance(value, list) else [value]
+        if isinstance(value, dict):
+            if any(k in value for k in ("text", "question", "q", "content", "prompt", "query", "ask")):
+                items = [value]
+            else:
+                items = []
+                for qid, item in value.items():
+                    if isinstance(item, dict):
+                        item = dict(item)
+                        item.setdefault("id", qid)
+                        items.append(item)
+                    elif isinstance(item, str):
+                        items.append({"id": qid, "text": item})
+        else:
+            items = value if isinstance(value, list) else [value]
         for item in items:
             parsed = _question_from_item(item)
             if parsed:
@@ -431,6 +444,7 @@ def discover_materials(case: dict, case_path: str, input_dir: str = ""):
         roots.insert(0, os.path.abspath(input_dir))
     resolved, seen = [], set()
     for raw in found:
+        raw = str(raw).replace("\\", "/") if os.name != "nt" else str(raw)
         name = os.path.basename(raw)
         if name.lower() in _SKIP_NAMES:
             continue
@@ -484,6 +498,22 @@ def is_substantive(section: dict) -> bool:
     if section.get("role") in ("references", "front"):
         return False
     return int(section.get("chars", 0)) >= 80
+
+
+def paper_title(sections):
+    """Pick the paper title without mistaking a license/banner for it."""
+    fronts = [s for s in sections or []
+              if s.get("role") == "front" and int(s.get("level", 0) or 0) == 0]
+    for section in reversed(fronts):
+        title = norm(section.get("title") or "")
+        if title and not re.search(r"provided proper attribution|license|copyright|arxiv", norm_key(title)):
+            return title
+    if fronts:
+        return norm(fronts[-1].get("title") or "")
+    for section in sections or []:
+        if section.get("role") not in ("abstract", "references") and section.get("title"):
+            return norm(section["title"])
+    return norm((sections or [{}])[0].get("title") or "")
 
 
 def iter_anchor_fields(notes: dict):

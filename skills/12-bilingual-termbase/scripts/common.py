@@ -61,7 +61,13 @@ def write_csv(path: str, rows, fields) -> None:
         writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         for row in rows:
-            writer.writerow({k: row.get(k, "") for k in fields})
+            cleaned = {}
+            for key in fields:
+                value = row.get(key, "")
+                if isinstance(value, (list, tuple)):
+                    value = ";".join(str(item) for item in value)
+                cleaned[key] = value
+            writer.writerow(cleaned)
 
 
 def sha256_bytes(data: bytes) -> str:

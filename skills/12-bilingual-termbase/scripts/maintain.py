@@ -45,10 +45,10 @@ def _classify(request):
         return "merge"
     if re.search(r"同一(篇)?论文|不同入口|入口|same paper|duplicate entry|来源别名", text):
         return "source_entry"
-    if re.search(r"孔宽|pore width|2\s*nm", text):
-        return "pore_width"
     if re.search(r"回滞|滞后|hysteresis", text):
         return "hysteresis"
+    if re.search(r"孔宽|pore width|2\s*nm", text):
+        return "pore_width"
     if re.search(r"全文|full text|未取得|access|受限", text):
         return "full_text"
     if re.search(r"孔容|孔体积|pore volume", text):
@@ -113,11 +113,12 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                         "confidence": "low",
                         "status": "pending",
                         "review_status": "pending",
-                        "reason": "no_row_and_no_evidence",
+                        "reason": "no_evidence_in_materials",
                         "note": "请求要求核对孔容对应，但旧表与材料均无可用证据",
                     }
                 )
                 uncertainty.append({"item": "孔容对应", "why": "旧表无孔容行，材料中也未找到可核验定义", "next": "补充含孔容的原文后再收录"})
+                handled[-1]["note"] = "旧表无孔容行，已生成待补证条目"
                 continue
             for row in rows:
                 standard = lex.lookup_zh("孔容")
@@ -131,6 +132,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     row["boundary"] = "与孔径（长度尺度）区分，报告时注明测试方法。"
                     _add_change(changes, row, "fill", "boundary", "", row["boundary"], "补使用边界", "lexicon PM016")
                 row["status"] = "collected"
+            handled[-1]["note"] = f"核对 {len(rows)} 条孔容/孔体积条目"
 
         elif kind == "merge":
             groups = {}
@@ -161,7 +163,14 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                     merged += 1
             if merged == 0:
                 already = [c for c in changes if c.get("op") == "merge"]
-                handled[-1]["note"] = "重复词形已在审核阶段合并（R03→R02）" if already else "未发现重复词形"
+                if already:
+                    last = already[-1]
+                    target = str(last.get("after", "")).split(":", 1)[-1]
+                    handled[-1]["note"] = f"重复词形已在审核阶段合并（{last.get('term_id')}→{target}）"
+                else:
+                    handled[-1]["note"] = "未发现重复词形"
+            else:
+                handled[-1]["note"] = f"合并 {merged} 条重复词形，保留主 ID"
 
         elif kind == "source_entry":
             sources = case.get("sources") or []
@@ -192,11 +201,15 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                         seen[key] = src.get("source_id") or src.get("id")
             if not aliases:
                 uncertainty.append({"item": "同一论文不同入口", "why": "来源索引中未发现重复的 DOI 或标题", "next": "检查 sources.json 是否包含全部入口"})
+                handled[-1]["note"] = "未发现重复 DOI/标题"
+            else:
+                handled[-1]["note"] = f"记录 {len(aliases)} 个来源别名"
 
         elif kind == "pore_width":
             rows = _find_exact(terms, ("孔宽", "孔径"), ("pore width", "pore diameter"))
             if not rows:
                 uncertainty.append({"item": "孔宽边界", "why": "旧表没有孔宽或孔径条目", "next": "先建条目再核边界"})
+                handled[-1]["note"] = "旧表无孔宽/孔径条目"
             for row in rows:
                 if "孔宽" in row.get("zh", "") or "pore width" in row.get("en", "").lower():
                     before = row.get("en", "")
@@ -212,6 +225,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                         before_d = row.get("definition", "")
                         row["definition"] = "狭缝形孔两壁之间的距离。"
                         _add_change(changes, row, "fill", "definition", before_d, row["definition"], "补足一句话定义", "lexicon PM021")
+            handled[-1]["note"] = f"核对 {len(rows)} 条孔宽/孔径条目，边界按 IUPAC 口径写清"
 
         elif kind == "hysteresis":
             existing = _find_rows(terms, r"回滞|滞后|hysteresis")
@@ -233,6 +247,13 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
                             if item in pending:
                                 pending.remove(item)
                         _add_change(changes, term, "promote", "status", "pending", "collected", "按请求用原文补证后转入主表", "evidence in corpus")
+                        promoted_id = term["term_id"]
+                        for issue in issues:
+                            if issue.get("type") == "missing_evidence" and issue.get("location", {}).get("row_id") == promoted_id:
+                                issue["problem"] = issue["problem"].rstrip("；") + "；维护阶段已用来源卡原文补证"
+                                ev0 = (term.get("evidence") or [{}])[0]
+                                where = ev0.get("source_label") or ev0.get("locator") or "来源卡原文"
+                                issue["fix"] = f"保留 {promoted_id}，证据见 {where}"
                         handled[-1]["note"] = f"已据来源原文补证并转入主表（{term['term_id']}）"
                     else:
                         handled[-1]["note"] = "旧表或待补证表已有回滞环条目，未能构造新条目"
@@ -278,6 +299,7 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
             )
             for term in terms:
                 term["note"] = (term.get("note", "") + "；仅据来源卡摘录，未见全文").strip("；")
+            handled[-1]["note"] = "已写入 uncertainty，并为全部条目标注未见全文"
 
         else:
             uncertainty.append({"item": request["request_id"], "why": "未识别的变更请求类型，未自动改动", "next": "人工判断后补录 changes.json"})

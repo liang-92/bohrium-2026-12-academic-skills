@@ -114,13 +114,19 @@ def parse_markdown(text, source_id):
             flush_para(); flush_table()
             continue
         flush_table()
-        cap = CAPTION.match(line)
+        if not blocks and line.strip().startswith("**") and line.strip().endswith("**"):
+            title = line.strip().strip("*").strip()
+            if len(title) >= 8:
+                blocks.append(_block(title, "heading", level=1, source_id=source_id))
+                continue
+        cap_line = re.sub(r"^\s*\*\*(.+?)\*\*\s*", r"\1 ", line).strip()
+        cap = CAPTION.match(cap_line)
         if cap:
             flush_para()
             obj = _norm_object(cap.group(1), cap.group(2))
             last_object = obj
             kind = "table_caption" if obj.startswith("Table") else "figure_caption"
-            blocks.append(_block(line.strip(), kind, source_id=source_id, object_id=obj))
+            blocks.append(_block(cap_line, kind, source_id=source_id, object_id=obj))
             continue
         para.append(line.strip())
     flush_para(); flush_table()
@@ -144,6 +150,9 @@ def parse_plain(text, source_id):
             blocks.append(_block(_strip_heading_number(line)[1], "heading",
                                  level=_heading_level(line), source_id=source_id))
             continue
+        if not blocks and 8 <= len(line) <= 180 and not re.search(r"[.!?。！？]$", line):
+            blocks.append(_block(line, "heading", level=1, source_id=source_id))
+            continue
         cap = CAPTION.match(line)
         if cap:
             if para:
@@ -152,6 +161,12 @@ def parse_plain(text, source_id):
             obj = _norm_object(cap.group(1), cap.group(2))
             blocks.append(_block(line, "table_caption" if obj.startswith("Table") else "figure_caption",
                                  source_id=source_id, object_id=obj))
+            continue
+        if _table_like(line) and re.search(r"\d", line) and len(line) < 400:
+            if para:
+                blocks.append(_block(C.dehyphenate(" ".join(para)), "body", source_id=source_id))
+                para = []
+            blocks.append(_block(_table_row_to_text(line), "table_row", source_id=source_id))
             continue
         para.append(line)
     if para:
@@ -285,7 +300,7 @@ def _pdf_pages_fitz(path):
                     "block": block_index,
                     "x0": bbox[0], "y0": bbox[1], "x1": bbox[2], "y1": bbox[3],
                 })
-        pages.append({"page": pno + 1, "lines": lines,
+        pages.append({"page": pno + 1, "lines": _merge_pdf_table_lines(lines),
                       "width": width, "height": float(page.rect.height or 800)})
     doc.close()
     return pages
@@ -335,6 +350,55 @@ def _pdf_pages_pdftotext(path):
         if lines:
             pages.append({"page": pno + 1, "lines": lines, "width": 600, "height": 800})
     return pages
+
+
+def _merge_pdf_table_lines(lines):
+    """PDF table cells often arrive as separate lines sharing one y coordinate.
+
+    Merge short same-row cells into one ``cell | cell`` line so the downstream
+    table-row logic can see a row instead of isolated cells.
+    """
+    merged = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        group = [line]
+        j = i + 1
+        while j < len(lines):
+            other = lines[j]
+            if abs(float(other.get("y0", 0)) - float(line.get("y0", 0))) > 2.2:
+                break
+            group.append(other)
+            j += 1
+        texts = [C.norm(item.get("text") or "") for item in group]
+        xs = {round(float(item.get("x0", 0)), 1) for item in group}
+        plain_row = " ".join(texts)
+        if (2 <= len(group) <= 8 and len(xs) >= 2
+                and _looks_heading(plain_row, None, False, None)
+                and re.search(r"[A-Za-z\u4e00-\u9fff]{3,}", plain_row)
+                and all(len(text) <= 90 for text in texts)):
+            # A numbered heading split into two x-positions ("3.3" + title).
+            row = dict(line)
+            row["text"] = plain_row
+            row["table_candidate"] = False
+            merged.append(row)
+            i = j
+            continue
+        if (2 <= len(group) <= 8 and len(xs) >= 2
+                and all(len(text) <= 45 for text in texts)
+                and sum(1 for text in texts if re.search(r"\d", text)) >= 2
+                and 3 <= sum(len(text) for text in texts) <= 220):
+            ordered = sorted(group, key=lambda item: float(item.get("x0", 0)))
+            row = dict(line)
+            row["text"] = " | ".join(text for text in (C.norm(x.get("text") or "")
+                                                       for x in ordered) if text)
+            row["table_candidate"] = True
+            merged.append(row)
+            i = j
+        else:
+            merged.append(line)
+            i += 1
+    return merged
 
 
 def _drop_repeated_margins(pages):
@@ -392,6 +456,12 @@ def _blocks_from_pdf_pages(pages, source_id):
                 obj = _norm_object(cap.group(1), cap.group(2))
                 blocks.append(_block(text, "table_caption" if obj.startswith("Table") else "figure_caption",
                                      page=page["page"], source_id=source_id, object_id=obj))
+                continue
+            if line.get("table_candidate") and " | " in text:
+                flush()
+                blocks.append(_block(_table_row_to_text(text), "table_row",
+                                     page=page["page"], source_id=source_id))
+                para_block = None
                 continue
             if _looks_heading(text, line.get("size"), line.get("bold"), body_size):
                 flush()
@@ -705,7 +775,9 @@ def parse_docx(path, source_id):
                 continue
             style = child.find("./w:pPr/w:pStyle", ns)
             style_val = style.get("{%s}val" % ns["w"]) if style is not None else ""
-            if style_val.lower().startswith("heading") or style_val in ("1", "2", "3"):
+            style_key = style_val.lower()
+            if (style_key.startswith("heading") or style_key.startswith("标题")
+                    or style_key in ("title", "标题") or style_val in ("1", "2", "3")):
                 level = int(re.sub(r"\D", "", style_val) or 1)
                 blocks.append(_block(text, "heading", level=level, source_id=source_id))
             else:
@@ -736,7 +808,7 @@ def build_sections(blocks):
             "number": _strip_heading_number(title)[0],
             "title": _strip_heading_number(title)[1],
             "heading": C.norm(title),
-            "level": int(level or 1),
+            "level": int(level) if level is not None else 1,
             "parent": None,
             "role": role or C.section_role(title),
             "page_start": page,
@@ -787,7 +859,7 @@ def attach_objects(paragraphs):
     objects = []
     by_key = {}
     current = None
-    for paragraph in paragraphs:
+    for idx, paragraph in enumerate(paragraphs):
         obj = paragraph.get("object")
         if paragraph["kind"] in ("table_caption", "figure_caption") and obj:
             key = C.norm_key(obj)
@@ -804,10 +876,39 @@ def attach_objects(paragraphs):
                 }
                 by_key[key] = current
                 objects.append(current)
+                # Some journals put the caption below the table. Attach the
+                # immediately preceding unowned table rows to this caption.
+                if current["kind"] == "table":
+                    j = idx - 1
+                    prefix = []
+                    while j >= 0:
+                        prev = paragraphs[j]
+                        if prev["kind"] != "table_row" or prev.get("object"):
+                            break
+                        prefix.append(prev)
+                        j -= 1
+                    for row in reversed(prefix):
+                        row["object"] = obj
+                        current["body_pids"].append(row["pid"])
             else:
                 current = by_key[key]
-        elif paragraph["kind"] == "table_row" and current and current["kind"] == "table":
-            current["body_pids"].append(paragraph["pid"])
+        elif paragraph["kind"] == "table_row":
+            if not (current and current["kind"] == "table"):
+                # Caption continuation/header text often sits between a caption
+                # and its first row; use the nearest preceding caption in the
+                # same section, but never cross a heading.
+                for prev in reversed(paragraphs[max(0, idx - 8):idx]):
+                    if prev["kind"] == "heading":
+                        break
+                    if prev["kind"] == "table_caption" and prev.get("object"):
+                        current = by_key.get(C.norm_key(prev["object"]))
+                        break
+            if current and current["kind"] == "table":
+                if paragraph["pid"] not in current["body_pids"]:
+                    paragraph["object"] = current["id"]
+                    current["body_pids"].append(paragraph["pid"])
+        elif paragraph["kind"] in ("heading", "body"):
+            current = None
     for obj in objects:
         obj["readable"] = bool(obj["body_pids"]) if obj["kind"] == "table" else False
     return objects
@@ -934,9 +1035,16 @@ def build_index(case_path, input_dir="", task_path=""):
         "objects": len(objects),
         "questions": len(questions),
     }
+    paper_meta = case.get("paper") if isinstance(case, dict) else None
+    case_title = ""
+    if isinstance(paper_meta, dict):
+        case_title = C.norm(paper_meta.get("title") or "")
+    elif isinstance(case, dict):
+        case_title = C.norm(case.get("title") or "")
     index = {
         "case_id": case_id,
         "case_path": C.safe_path(case_path),
+        "paper_title": case_title or C.paper_title(sections),
         "built_at": C.now_iso(),
         "source_quality": quality,
         "page_mode": page_mode,

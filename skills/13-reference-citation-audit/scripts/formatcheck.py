@@ -174,7 +174,7 @@ def check_fields(entry, target_style="gb7714", source_format="plain", source_sty
             ))
 
     if target_style == "gb7714" and source_format == "plain" and source_style == "numeric":
-        if not re.search(r"\[(?:EB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I):
+        if not re.search(r"\[(?:EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I):
             issues.append(_issue(
                 "missing_type_marker", "major", ref_no, raw,
                 "%s 缺少 GB/T 7714 文献类型标识。" % label,
@@ -213,8 +213,8 @@ def _gb_author(a):
     if "," in a:
         family, given = a.split(",", 1)
         family = family.strip()
-        given = given.strip().strip(" .")
-        given = re.sub(r"\.", "", given)
+        tokens = re.findall(r"[A-Za-z]+", given)
+        given = " ".join(tok[0] if len(tok) > 1 else tok for tok in tokens)
         return ("%s %s" % (family, given)).strip()
     return a.strip(" .")
 
@@ -323,9 +323,9 @@ def format_entry(entry, target_style="gb7714", number=None):
     au = _fmt_authors_gb(authors, entry.get("raw", ""))
     prefix = ("[%d] " % number) if number is not None else ""
     marker = refparse.TYPE_MARKER.get(etype, "[Z]")
-    head = "%s%s. %s%s" % (prefix, au, title, marker)
+    head = "%s%s%s%s" % (prefix, (au + ". ") if au else "", title, marker)
     if etype == "journal":
-        s = "%s. %s, %s" % (head, f.get("container", ""), year)
+        s = "%s. %s%s" % (head, (f.get("container", "") + ", ") if f.get("container") else "", year)
         if f.get("volume"):
             s += ", %s" % f["volume"]
         if f.get("issue"):

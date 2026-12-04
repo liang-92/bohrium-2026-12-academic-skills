@@ -48,6 +48,7 @@
 | `field_status` | 是 | output_contract 每个字段的 filled/empty/unmapped |
 | `contract_extra` | 否 | 未映射的契约字段 |
 | `provenance` | 是 | 输入 basename、脚本、索引统计、生成时间；不得含本机绝对路径 |
+| 原 `output_contract` 字段 | 是 | `pack` 把映射到的别名复制到顶层；未映射字段写 `null` 并在 `field_status` 标 `unmapped` |
 
 `EXAMPLE` 只允许出现在 `examples/` 下的结果，值为 `true`；正式结果不得出现该键。
 
@@ -153,6 +154,7 @@
 - `author_stated` 必须有 `location.quote`。
 - `reviewer_identified` 必须有 `basis`，以及 `location.quote` 或 `absence_check` 二选一。
 - `absence_check.hits` 必须等于脚本全文命中数；不一致报 `E-ABSENCE-MISMATCH`。
+- `absence_check.scope` 只能是 `full_text` 或存在的 `Sxx`；否则报 `E-ABSENCE-SCOPE`。
 - 同一问题不要既写作者又写复核者两条；若要写“作者提到但未展开”，放 `author_stated` 并在 `basis` 说明。
 
 ### reuse

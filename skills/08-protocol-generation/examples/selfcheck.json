@@ -1,0 +1,981 @@
+{
+  "passed": 162,
+  "failed": 0,
+  "warned": 0,
+  "items": [
+    {
+      "name": "result_is_object",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_case_id",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_status",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_status_reason",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_plan",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_rationale",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_risks",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_optimizations",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_missing_info",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_confirmations",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_uncertainties",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "field_checks",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "status_enum",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "plan_hypothesis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "plan_hypothesis_directional",
+      "ok": true,
+      "detail": "",
+      "warn": true
+    },
+    {
+      "name": "variables_independent",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_independent_0_shape",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_independent_0_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_independent_0_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_independent_0_measurement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_independent_0_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent_0_shape",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent_0_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent_0_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent_0_measurement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_dependent_0_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_0_shape",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_0_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_0_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_0_measurement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_0_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_1_shape",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_1_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_1_definition",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_1_measurement",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "variables_controls_1_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "confounders",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "groups_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "groups_has_control",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "group_0_n",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "group_1_n",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "group_2_n",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "group_3_n",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "steps_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_0_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_0_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_1_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_1_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_1_param_initial_od680",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_1_param_culture_volume_ml",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_param_light_intensity",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_param_temperature",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_param_shaking_speed",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_2_param_duration_days",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_3_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_3_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_3_param_duration_days",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_4_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_4_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_5_action",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "step_5_duration",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameters_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_0_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_0_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_0_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_0_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_1_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_1_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_1_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_1_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_2_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_2_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_2_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_2_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_3_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_3_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_3_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_3_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_4_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_4_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_4_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_4_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_5_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_5_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_5_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_5_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_6_name",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_6_value",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_6_unit",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "parameter_6_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "readout_metric",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "readout_stat",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "readout_success",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "readout_success_quant",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "readout_failure",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_0_choice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_0_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_1_choice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_1_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_2_choice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_2_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_3_choice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_3_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_4_choice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "rationale_4_basis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risks_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_0_risk",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_0_likelihood",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_0_impact",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_0_mitigation",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_0_residual",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_1_risk",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_1_likelihood",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_1_impact",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_1_mitigation",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_1_residual",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_2_risk",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_2_likelihood",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_2_impact",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_2_mitigation",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_2_residual",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_3_risk",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_3_likelihood",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_3_impact",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_3_mitigation",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "risk_3_residual",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "optimizations_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_0_change",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_0_why",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_0_cost",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_0_gain_quant",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_1_change",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_1_why",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_1_cost",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_1_gain_quant",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_2_change",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_2_why",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_2_cost",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "opt_2_gain_quant",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "missing_info_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "confirmations_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "uncertainties_min",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "power_n",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "power_matches_groups",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "power_ok",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "status_honest",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "limits_present",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "sources_present",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_hypothesis",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_variables",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_groups",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_steps",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_parameters",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_resources",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "elements_actual_readout",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "example_notice",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "example_notice_text",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    }
+  ],
+  "failures": [],
+  "warnings": []
+}

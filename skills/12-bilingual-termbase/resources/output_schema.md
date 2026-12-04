@@ -1,6 +1,6 @@
 # 输出字段说明
 
-所有 JSON 为 UTF-8，字段名英文，正文中文。`terms.json` / `terms.csv` 同内容，CSV 列顺序如下。
+所有 JSON 为 UTF-8，字段名英文，正文中文。`terms.json` / `terms.csv` 同内容；CSV 中列表字段用 `;` 连接，列顺序如下。
 
 ## 1. result.json
 
@@ -15,7 +15,9 @@
 | `summary` | string | 与 `status_reason` 同义的人读摘要 |
 | `quantity_target` | int/null | 输入声明的数量目标 |
 | `topics` | array | `{topic, covered, term_ids}`，C02 的主题覆盖 |
+| `core_terms` | array | C02 每个主题选 1 条的代表词 ID，数量不超过目标 |
 | `library_note` | string | 旧表性质说明（如“情景模拟旧表，非真实选手成果”） |
+| `provenance_note` | string | 来源链说明（材料性质、证据条数、是否真实文献） |
 | `terms` | array | 术语主表，见第 2 节 |
 | `candidates` | array | 待补证表，见第 3 节 |
 | `issues` | array | 旧表问题清单，见第 4 节 |
@@ -69,7 +71,7 @@
 | 字段 | 说明 |
 | --- | --- |
 | `issue_id` | `I001` 起 |
-| `type` | `concept_mismatch` / `duplicate_term` / `missing_evidence` / `dangling_evidence` / `unverifiable_quote` / `definition_missing` / `definition_too_long` / `boundary_missing` / `variant_conflict` / `not_in_lexicon` |
+| `type` | `concept_mismatch` / `duplicate_term` / `missing_evidence` / `missing_evidence_quote` / `dangling_evidence` / `unverifiable_quote` / `definition_missing` / `definition_too_long` / `boundary_missing` / `variant_conflict` / `not_in_lexicon` |
 | `severity` | `critical` / `major` / `minor` / `info` |
 | `location` | `{row_id, field, quote, locator}` |
 | `problem` | 问题描述 |
@@ -83,14 +85,14 @@
 | `change_id` | `CH001` 起 |
 | `term_id` | 受影响条目；来源别名类可为空 |
 | `op` | `replace` / `fill` / `merge` / `add` / `promote` / `source_alias` |
-| `field` | `en` / `zh` / `definition` / `boundary` / `row` / `term` / `source_id` |
+| `field` | `en` / `zh` / `definition` / `boundary` / `row` / `term` / `source_id` / `status` |
 | `before` / `after` | 修改前后值；合并时 `after` 为 `merged_into:<ID>` |
 | `reason` | 修改原因 |
 | `basis` | 依据（请求 ID、词表 ID、原文位置） |
 
 ## 6. sources[]
 
-`source_id` / `title` / `authors` / `year` / `venue` / `doi` / `url` / `file` / `access` / `read_status` / `read_scope` / `note`。`access` 取值 `read` / `unread` / `missing` / `access_failed`；`read_scope` 说明读到的是来源卡摘录还是材料正文。
+`source_id` / `title` / `authors` / `year` / `venue` / `doi` / `url` / `file` / `access` / `read_status` / `read_scope` / `sha256` / `license` / `version` / `note` / `aliases`（可选，同一论文被归并的入口 ID）。`sha256` 优先取来源清单声明值，缺省时按 `file` 计算。`access` 取值 `read` / `unread` / `missing` / `access_failed`；`read_scope` 说明读到的是来源卡摘录还是材料正文。
 
 ## 7. evidence[]
 

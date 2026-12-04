@@ -167,6 +167,8 @@ def build_corpus(input_dir, case):
         "library.json", "existing-evidence.json", "existing_evidence.json", "evidence.json",
         "change-requests.json", "change_requests.json", "requests.json", "provenance.json",
         "brief.json", "task-brief.json", "run-log.json", "result.json", "terms.json", "pending.json",
+        "readme.md", "licenses.md", "license.md", "changelog.md", "manifest.md",
+        "task.json", "challenge.json", "arm.json",
     }
     for path in iter_files(input_dir):
         name = os.path.basename(path).lower()
@@ -174,12 +176,22 @@ def build_corpus(input_dir, case):
             continue
         ext = os.path.splitext(name)[1]
         source_id = os.path.splitext(name)[0]
+        prefixed = re.match(r"^([A-Za-z]{1,4}\d{1,4})(?:[-_ .]|$)", source_id)
+        if prefixed:
+            source_id = prefixed.group(1)
         title, year = _title_for(source_id, {}, path, source_map)
         if ext == ".json":
             data = load_json(path, None)
             if data is None:
                 continue
-            items = data.get("cards") if isinstance(data, dict) else data
+            items = None
+            if isinstance(data, dict):
+                for key in ("cards", "items", "quotes", "records", "excerpts"):
+                    if isinstance(data.get(key), list):
+                        items = data[key]
+                        break
+            if items is None:
+                items = data
             if isinstance(items, dict):
                 items = [items]
             if not isinstance(items, list):
@@ -232,11 +244,11 @@ def locator(block):
     return " ".join(parts)
 
 
-def source_label(block):
+def source_label(block, position=""):
     title = block.get("title") or block.get("file") or "unknown source"
     year = block.get("year") or ""
     head = f"{title}（{year}）" if year else title
-    return f"{head} · {locator(block)}"
+    return f"{head} · {position or locator(block)}"
 
 
 def quote_at(block, start, end, max_len=180):

@@ -13,7 +13,7 @@ PAGE_RE = re.compile(r"^\s*\[\[page:(\d+)\]\]\s*$")
 CITE_NUM_RE = re.compile(r"(?<![A-Za-z0-9_\]\)])(?:\[|【)([0-9][0-9\s,，、;；\-–—~]*?)(?:\]|】)(?!\s*\()")
 CITE_SUP_RE = re.compile(r"[⁰¹²³⁴⁵⁶⁷⁸⁹]+")
 CITE_FOOT_RE = re.compile(r"\[\^(\d{1,4})\]")
-CITE_LATEX_RE = re.compile(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\])?\{([^{}]+)\}")
+CITE_LATEX_RE = re.compile(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{([^{}]+)\}")
 PAREN_RE = re.compile(r"[（(]([^（）()]{2,180}?)[）)]")
 YEAR_TOKEN_RE = re.compile(r"(?:(?:18|19|20)\d{2}[a-z]?|n\.d\.)", re.I)
 NAMED_NUM_RE = re.compile(
@@ -403,6 +403,11 @@ def detect_style(case, paras, entries):
         return "numeric", "manuscript_pattern"
     if counts["author_year"]:
         return "author_year", "manuscript_pattern"
+    raw_bib = getattr(case, "bib_text", "") or ""
+    if re.search(r"(?m)^\s*(?:@\w+\s*\{|TY\s{2}-|%[0A-Z]\s|\[\d{1,4}\]|【\d{1,4}】|\d{1,4}[.、)])", raw_bib):
+        return "numeric", "reference_marker"
+    if re.search(r"(?m)^\s*[^.\n]{3,120}[（(](?:18|19|20)\d{2}", raw_bib):
+        return "author_year", "reference_year"
     if any(e.get("ref_no") for e in entries):
         return "numeric", "reference_list"
     return "author_year", "reference_list"

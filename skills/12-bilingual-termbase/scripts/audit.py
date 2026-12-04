@@ -128,6 +128,26 @@ def audit_library(case, corpus, lex, misconceptions=None):
     seen_en = {}
     seen_entry = {}
 
+    def best_locator(block, record):
+        block_locator = locator(block)
+        record_locator = record.get("locator", "")
+        if block_locator and record_locator.startswith("p.") and "p." not in block_locator:
+            return record_locator.split()[0] + " " + block_locator
+        return block_locator or record_locator
+
+    def row_locator(row):
+        for eid in row.get("evidence_ids", []):
+            record = evidence_index.get(eid)
+            if not record:
+                continue
+            if record["quote"]:
+                block = find_quote(corpus, record["quote"])
+                if block is not None:
+                    return best_locator(block, record)
+            if record["locator"]:
+                return record["locator"]
+        return ""
+
     def add_issue(itype, severity, row, field, problem, fix, basis, quote=""):
         issues.append(
             {
@@ -138,7 +158,7 @@ def audit_library(case, corpus, lex, misconceptions=None):
                     "row_id": row.get("row_id", ""),
                     "field": field,
                     "quote": quote,
-                    "locator": "",
+                    "locator": row_locator(row),
                 },
                 "problem": problem,
                 "fix": fix,
@@ -360,8 +380,8 @@ def audit_library(case, corpus, lex, misconceptions=None):
                         "evidence_id": eid,
                         "block": block,
                         "quote": record["quote"],
-                        "locator": record["locator"] or locator(block),
-                        "source_label": source_label(block),
+                        "locator": best_locator(block, record),
+                        "source_label": source_label(block, best_locator(block, record)),
                     }
                 )
             else:
@@ -420,10 +440,13 @@ def audit_library(case, corpus, lex, misconceptions=None):
                     "同表内一中对多英",
                 )
 
+    ordered_issues = sorted(issues, key=lambda i: ("critical", "major", "minor", "info").index(i["severity"]))
+    for index, issue in enumerate(ordered_issues, 1):
+        issue["issue_id"] = f"I{index:03d}"
     return {
         "terms": kept,
         "pending": pending,
-        "issues": sorted(issues, key=lambda i: ("critical", "major", "minor", "info").index(i["severity"])),
+        "issues": ordered_issues,
         "changes": changes,
         "rows_total": len(rows),
     }

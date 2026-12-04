@@ -19,7 +19,7 @@ from locate import load_case
 REQUIRED_TOP = ["status", "case_id", "summary", "terms", "candidates", "style_rules", "evidence", "uncertainty", "change_log"]
 TERM_REQUIRED = ["term_id", "zh", "en", "domain", "definition", "source", "evidence_ids", "confidence", "status"]
 ISSUE_REQUIRED = ["issue_id", "type", "severity", "location", "problem", "fix", "basis"]
-_WIN_ABS = "[A-Za-z]:" + chr(92)
+_WIN_ABS = "(?<![A-Za-z])[A-Za-z]:[\\\\/]"
 _USERS = "/" + "Users/"
 _HOME = "/" + "home/"
 ABS_PATH_RE = re.compile("|".join([_WIN_ABS, _USERS, _HOME]))

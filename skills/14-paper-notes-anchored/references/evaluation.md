@@ -11,7 +11,7 @@
 证据：
 
 - `result.json` 顶层字段齐全（`status/case_id/summary/notes/evidence/uncertainty/change_log`）。
-- `notes` 固定 13 个字段齐全；`structure` 覆盖全部实质章节。
+- `notes` 固定 14 个字段齐全；`structure` 覆盖全部实质章节。
 - `answers` 与 case 问题一一对应。
 - `note.md`/`note.csv` 可直接阅读/进表格。
 
@@ -51,7 +51,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 每个锚点四元组：`paragraph + page + section + quote`。
-- `evidence[]` 去重后 36 条，每条有 `fields` 记录被哪些字段复用。
+- `evidence[]` 去重后 38 条，每条有 `fields` 记录被哪些字段复用。
 - `coverage` 给出 claims/verified/unique_quotes/numbers_checked/numbers_missing。
 - `change_log` 记录索引、阅读、冲突、降级、校验、打包。
 
@@ -94,7 +94,8 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 示例 `check` 0 errors / 0 warnings；`pack` 一次成功；`selfcheck` exit 0。
-- `selfcheck --selftest` 用 5 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码，全部命中预期错误码。
+- `selfcheck --selftest` 用 13 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复，全部命中预期错误码。
+- 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762）解析出 28 个章节、594 段、6 个表/图对象，页码 1–15 与段落对应；4 个表格通过坐标合并恢复为可读表行。
 - 无外网依赖；不调用模型；纯 Python 标准库 + 可选 PDF 库。
 - 错误码稳定、可搜索；`hint` 给修法。
 - 失败不会静默：`pack` 拒绝、`status=partial`、`validation.errors`、`uncertainty` 三处留痕。
@@ -140,3 +141,4 @@ SKILL.md
 - 没有做多人标注一致性（inter-rater reliability）；`results/limits` 的选择仍有主观性。
 - 没有做统计重分析；不能评价论文内部效度以外的偏倚。
 - 分数是评审判断，本文件只提供证据与复现路径，不声称必然得分。
+

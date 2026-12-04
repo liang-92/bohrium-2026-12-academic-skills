@@ -68,7 +68,7 @@
 }
 ```
 
-`location.paragraph` 与 `location.ref_no` 至少一个非空；`quote` 尽量为原文连续片段。
+`location.paragraph` 与 `location.ref_no` 至少一个非空；`quote` 尽量为原文连续片段。格式类问题还会带 `fixed_entry`，给出按目标体例重排后的可编辑条目文本（缺失字段不补造，仍需人工确认）。
 
 ### evidence
 

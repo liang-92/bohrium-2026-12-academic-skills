@@ -211,7 +211,7 @@ def split_reference_section(text):
         return body.rstrip(), refs.strip(), lines[i].strip()
     numbered = []
     for i, line in enumerate(lines):
-        if re.match(r"^\s*(?:\[\d{1,4}\]|\d{1,4}[.、)]|（\d{1,4}）)\s*\S", line):
+        if re.match(r"^\s*(?:[-*+]\s+)?(?:\[\d{1,4}\]|【\d{1,4}】|\d{1,4}[.、)]|（\d{1,4}）)\s*\S", line):
             numbered.append(i)
     if len(numbered) >= 3:
         runs = []
@@ -337,6 +337,9 @@ def _inline_text(value):
         return ""
     if "\n" in value or len(value) > 120 or value.lstrip().startswith("#"):
         return value
+    base = s.rstrip("。！？.!? ")
+    if len(s) > 80 and not re.search(r"\.(?:md|markdown|txt|text|docx?|pdf|tex|html?|json|csv)$", base, re.I):
+        return value
     if re.search(r"(^@\w+\s*\{|^TY\s{2}-|^\[\^?\d+\]|^%[0A-Z]\s)", value, re.M):
         return value
     # A short single-line manuscript is still text, not a file name.  Accept
@@ -460,7 +463,7 @@ def load_case(input_dir):
         if isinstance(parsed_contract, dict):
             case.contract = parsed_contract
     if case.case_id in ("unknown", "") and case.task_text:
-        cm = re.search(r'["\']?case_id["\']?\s*[:：]\s*["\']([^"\']+)["\']',
+        cm = re.search(r'["\']?case_id["\']?\s*[:：]\s*["\']?([A-Za-z0-9._-]+)',
                        case.task_text, re.I)
         if cm:
             case.case_id = cm.group(1).strip()
@@ -521,7 +524,7 @@ def load_case(input_dir):
         ):
             if not case.manuscript_text or len(text) > len(case.manuscript_text):
                 case.manuscript_text, case.manuscript_path = text, path
-        elif role in ("references", "bibliography", "refs", "bib", "citation",
+        elif role in ("references", "reference", "bibliography", "refs", "bib", "citation",
                       "citations", "reference_list", "citation_data", "文献", "文献表") or (
             not role and _bib_score(path, text) > _candidate_score(path, text)
         ):

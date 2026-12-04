@@ -44,10 +44,9 @@ description: 把论文（PDF/Markdown/TXT/JATS/DOCX/HTML）读成可核验的结
 在 Skill 根目录执行（Linux 用 `python3`，Windows 用 `python`）：
 
 ```bash
-python scripts/notes.py index --case /input/case.json --task /input/task.md
-python scripts/notes.py scan
-python scripts/notes.py read --outline
-python scripts/notes.py template
+python scripts/notes.py prepare          # 一次完成 index + scan + template
+python scripts/notes.py read --outline   # 看章节，再按需 read --section
+# 或者分步：index / scan / template
 # 读取章节，填写 /app/work/notes-draft.json
 python scripts/notes.py check --draft /app/work/notes-draft.json
 python scripts/notes.py pack --draft /app/work/notes-draft.json --out /app/output/result.json
@@ -66,7 +65,7 @@ python scripts/notes.py index --case /input/case.json --task /input/task.md --ou
 
 输出 `/app/work/paragraph-index.json`（本地演示可用 `work/`），包含：
 
-- `sections[]`：`sid`、标题、层级、起止页、段落列表、字符数、角色（abstract/methods/results/discussion/conclusion）。
+- `sections[]`：`sid`、标题、层级、起止页、段落列表、字符数、角色（abstract/methods/results/discussion/conclusion）。`paper_title` 单独保存从标题/首段识别出的论文题目。
 - `paragraphs[]`：`pid`（如 `P0012`）、`page`（无页码为 `null`）、`sid`、`kind`（body/heading/table_row/table_caption/figure_caption）、`object`、`text`。
 - `objects[]`：Table/Fig 编号、题注段、表体行、是否可读。
 - `questions[]`：从 case.json 提取的问题。
@@ -84,7 +83,7 @@ python scripts/notes.py scan --index /app/work/paragraph-index.json --out /app/w
 输出四类候选，帮你决定读哪里：
 
 - `numbers[]`：数字 + 单位 + 所在段落，用于结果提取。
-- `limitations[]`：局限线索句（limitation/limitation/unknown/not measured…）。
+- `limitations[]`：局限线索句（limitation / limited by / small sample / 单中心 / 不能排除…）。
 - `strength[]`：因果/关联措辞线索。
 - `conflicts[]`：摘要与正文的候选冲突（同一指标、效应数字、单位交集，且排除时间单位等假阳性）。
 - `objects[]`：表格/图，含 `readable` 与 `referenced_only`。
@@ -136,6 +135,9 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 | `E-SECTION-UNCOVERED` | 实质章节未覆盖 | 补 `structure` 或 `unread_sections` |
 | `E-ANSWER-MISSING` | 问题没回答 | 补 `answers[]` |
 | `E-ABSENCE-MISMATCH` | 声称“未报告”但全文有命中 | 改 `hits` 或改结论 |
+| `E-ABSENCE-SCOPE` | `absence_check.scope` 不存在 | 改 `full_text` 或实际 `Sxx` |
+| `E-ABSENCE-TERMS` | `absence_check` 没有检索词 | 补 `terms` |
+| `E-DUPLICATE-ID` | `qid` / `rid` / `lid` / `sid` / 图表 id 重复 | 改成唯一 id |
 
 ### pack：组装最终结果
 
@@ -156,7 +158,7 @@ python scripts/selfcheck.py --selftest
 
 检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/UTF-8/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter。
 
-`--selftest` 会构造五个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码），确认校验器真的能拦住。
+`--selftest` 会构造十三个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复），确认校验器真的能拦住。
 
 ## 笔记 schema
 

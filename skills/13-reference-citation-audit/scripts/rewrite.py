@@ -196,7 +196,7 @@ def to_numeric(cites_by_para, paras, entries):
             changed += 1
             if c.get("narrative"):
                 prefix = (c.get("authors_text") or c.get("surname") or "").strip()
-                return "%s[%d]" % (prefix, n) if prefix else "[%d]" % n
+                return "%s [%d]" % (prefix, n) if prefix else "[%d]" % n
             return "[%d]" % n
 
         out[para["id"]] = _replace_paragraph(para["text"], items, resolver)
@@ -340,11 +340,17 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
                 "detail": "按首次出现顺序重排 %d 个编号" % len(mapping),
             })
 
+    needs_citation_norm = any(
+        c.get("kind") in ("numeric", "footnote", "numeric_superscript") and
+        c.get("raw", "").strip() != "[%s]" % _compress(c.get("numbers") or [])
+        for c in cites
+    )
     if style == "numeric" and target_style in ("apa", "apa7"):
         texts, changed = to_author_year(cites_by_para, paras, entries)
         changes.append({"action": "convert_style", "target": "manuscript_fixed.md",
                         "detail": "顺序编码制 → 著者-出版年，改写 %d 处" % changed})
-    elif style == "numeric" and (mapping or merge_map or any(c.get("was_latex") for c in cites)):
+    elif style == "numeric" and (mapping or merge_map or needs_citation_norm or
+                                 any(c.get("was_latex") for c in cites)):
         texts, changed = apply_numeric(mapping or {}, cites_by_para, paras, merge_map)
         detail = "改写 %d 处引用标记" % changed
         if merge_map:

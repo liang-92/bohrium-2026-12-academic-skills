@@ -75,12 +75,14 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
 ## 3. 执行流程
 
 ```bash
-python scripts/run.py --input environment/cases/C02 --out /app/output
+python scripts/run.py --input cases/C02 --out /app/output
 # 未给 --input 时自动定位；示例运行加 --example
 python scripts/run.py --input examples/c02 --out out/c02 --example
 ```
 
-内部顺序固定为：**定位输入 → 建语料索引 → 载入词表与错译表 → 抽取/审核/维护 → 写输出 → 自检**。
+Agent 调用契约：运行 `run.py` 后读输出目录的 `result.json`；**退出码 0 只表示脚本跑完，案例是否成功看 `status`**（`success` / `partial` / `cannot_determine` / `refused`）。`partial` 必须同时读 `uncertainty`，不要把降级结果当成完整成功。
+
+内部顺序固定为：**定位输入 → 建语料索引 → 载入词表与错译表 → 抽取/审核/维护 → 写输出**；自检由 `selfcheck.py` 单独执行，不混在生成流程里。
 
 1. `locate.py`：定位 `input.json`，归一化 `sources`、旧表、旧证据、变更请求。
 2. `corpus.py`：把 `.md/.txt/.json` 材料切成带 `file/page/section/para` 的块；frontmatter、页码标记、标题层级都保留。
@@ -132,7 +134,7 @@ python scripts/selfcheck.py --result /app/output/result.json --formal
 
 ## 8. 资源与限制
 
-- 仅 Python 标准库；不联网、不调在线模型、不 pip 安装。
+- Python 3.8+（实测 3.12 / 3.13），仅标准库；不联网、不调在线模型、不 pip 安装。
 - 术语表规模以“条条有据”为准：宁可 6 条条条有源，不要 30 条一半无源。
 - 文件总数 ≤ 50，单文件 ≤ 500KB，整包 ≤ 2MB；不含本机绝对路径。
 - 内置词表是领域先验，不等于原文证据；`definition_basis` 与 `mapping_basis` 会把两者分开记录。

@@ -25,15 +25,15 @@ python scripts/notes.py pack --draft /app/work/notes-draft.json --out /app/outpu
 python scripts/selfcheck.py --result /app/output/result.json
 ```
 
-Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。
+Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Linux 平台路径为 `/app/work`、`/app/output`；Windows 本地自动回退到当前目录的 `work/`、`output/`。
 
 ## 产物
 
 - `/app/output/result.json`：唯一最终结果，含 `status/case_id/summary/notes/evidence/coverage/uncertainty/change_log`。
 - `/app/output/result.md`：人读预览（`pack` 自动生成）。
 - `/app/output/result.csv`：结果/局限/复用/章节的扁平表，便于 Excel 或二次分析。
-- `work/paragraph-index.json`：段落索引，可复用于多轮阅读。
-- `work/candidates.json`：数字、局限、冲突、图表候选。
+- `/app/work/paragraph-index.json`：段落索引，可复用于多轮阅读（Windows 本地为 `work/`）。
+- `/app/work/candidates.json`：数字、局限、冲突、图表候选（Windows 本地为 `work/`）。
 
 `result.json` 里的 `evidence[]` 是去重后的证据表：每条含 `id/claim/field(s)/location/quote/match/numbers`。`coverage` 给出章节、结果、局限、答案、证据的覆盖统计。
 

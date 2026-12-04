@@ -305,7 +305,8 @@ def _covers(notes, *needles):
 
 def _design_is_observational(design):
     text = C.norm_key("%s %s" % (design.get("type", ""), design.get("text", "")))
-    return bool(re_search(r"cohort|cross[- ]sectional|case[- ]control|observational|survey|ecological", text))
+    return bool(re_search(r"cohort|cross[- ]sectional|case[- ]control|observational|survey|ecological|"
+                          r"队列|病例对照|横断面|观察性|调查", text))
 
 
 def re_search(pattern, text):
@@ -755,9 +756,7 @@ def decide_status(notes, index, report, explicit=None):
 
 
 def auto_summary(index, notes, coverage):
-    title = ""
-    if index.get("sections"):
-        title = index["sections"][0].get("title") or index["sections"][0].get("heading") or ""
+    title = index.get("paper_title") or C.paper_title(index.get("sections") or [])
     design = (notes.get("design") or {})
     sample = (notes.get("sample") or {})
     conclusion = (notes.get("conclusion") or {})

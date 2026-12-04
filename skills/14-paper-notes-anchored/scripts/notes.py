@@ -132,7 +132,7 @@ def cmd_read(args):
 
 
 def build_template(index, case_path=""):
-    title = index["sections"][0].get("title", "") if index["sections"] else ""
+    title = index.get("paper_title") or C.paper_title(index["sections"])
     structure = []
     for section in index["sections"]:
         if not C.is_substantive(section):

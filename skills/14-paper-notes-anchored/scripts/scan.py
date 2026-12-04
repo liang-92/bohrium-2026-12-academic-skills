@@ -22,6 +22,8 @@ UNITS = [
     "kHz", "MHz", "kDa", "bp", "kb", "rpm", "fold", "CFU", "IU", "ppm",
     "ppb", "m/s", "km", "cm2", "cm²", "mm2", "mm²", "ha", "participants",
     "persons", "events", "points", "score",
+    "分钟/天", "分钟/日", "分钟", "小时/天", "小时", "天", "周", "月", "年",
+    "厘米", "毫米", "千克", "公斤", "克", "毫升", "升", "次", "人", "名", "例",
 ]
 UNIT_RE = re.compile(
     r"^\s*(" + "|".join(re.escape(u) for u in sorted(UNITS, key=len, reverse=True)) + r")(?![A-Za-z])",
@@ -40,17 +42,23 @@ LIMIT_CUES = re.compile(
 )
 CAUSAL_CUES = re.compile(
     r"(cause[sd]?|causal|led to|lead to|resulted in|result in|reduced|reduces|"
-    r"increased|increases|improved|improves|lowered|lowers|prevented|prevents)",
+    r"increased|increases|improved|improves|lowered|lowers|prevented|prevents|"
+    r"下降|降低|减少|升高|增加)",
     re.I,
 )
-ASSOC_CUES = re.compile(r"(associat|correlat|linked to|related to|predict)", re.I)
-DESC_CUES = re.compile(r"(prevalence|proportion|described|reported that|we observed)", re.I)
+ASSOC_CUES = re.compile(r"(associat|correlat|linked to|related to|predict|相关|关联)", re.I)
+DESC_CUES = re.compile(r"(prevalence|proportion|described|reported that|we observed|患病率|比例|描述|观察到)", re.I)
 STOP = {
     "the", "and", "for", "with", "from", "that", "this", "were", "was", "are",
     "has", "have", "had", "not", "but", "than", "into", "among", "between",
     "group", "groups", "compared", "control", "intervention", "study", "trial",
     "results", "result", "however", "also", "which", "their", "there", "these",
     "those", "after", "before", "during", "over", "using", "used", "was",
+}
+CN_STOP = {
+    "研究", "结果", "方法", "本文", "我们", "显著", "差异", "之间", "进行",
+    "以及", "相关", "分析", "表明", "发现", "然而", "因此", "可以", "没有",
+    "报告", "数据", "分别", "比较", "两组", "干预", "对照", "患者", "对象",
 }
 
 
@@ -71,12 +79,15 @@ def _unit_after(text, token):
 
 def _kind_for(sentence, token, unit):
     window = sentence[max(0, token["start"] - 12):token["end"] + 12].lower()
+    if re.search(r"\bci\b", window) or "confidence interval" in sentence.lower():
+        return "ci"
     if re.search(r"p\s*[<=>]\s*$", window) or re.search(r"\bp\s*[<=>]", window):
         return "p_value"
-    if "ci" in window or "confidence interval" in sentence.lower():
-        return "ci"
-    if re.search(r"n\s*=", window):
+    if re.search(r"n\s*=", window) or unit.lower() in (
+            "participants", "persons", "events", "人", "名", "例"):
         return "count"
+    if unit.lower() in TIME_UNITS:
+        return "time"
     if unit:
         return "effect"
     value = token.get("value")
@@ -180,11 +191,18 @@ def scan_strength(index, limit=80):
 
 def _content_words(text):
     words = re.findall(r"[A-Za-z][A-Za-z\-]{3,}", C.norm(text))
-    return {w.lower() for w in words if w.lower() not in STOP}
+    out = {w.lower() for w in words if w.lower() not in STOP}
+    # Chinese has no word spaces: character bigrams give the overlap signal
+    # without adding a dictionary dependency.
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", C.norm(text)):
+        out.update(run[i:i + 2] for i in range(len(run) - 1)
+                   if run[i:i + 2] not in CN_STOP)
+    return out
 
 
 TIME_UNITS = {"weeks", "week", "days", "day", "months", "month", "years", "year",
-              "min", "minutes", "hours", "seconds"}
+              "min", "minutes", "hours", "seconds", "周", "月", "年", "天",
+              "小时", "分钟"}
 UNIT_ANY_RE = re.compile(
     r"(?<![A-Za-z])(" + "|".join(re.escape(u) for u in sorted(UNITS, key=len, reverse=True)) + r")(?![A-Za-z])",
     re.I,
@@ -200,12 +218,16 @@ GENERIC_METRIC = {
     "compared", "control", "intervention", "reduced", "reduced", "increased",
     "increase", "decrease", "change", "changed", "difference", "between",
     "relative", "baseline", "follow", "trial", "study", "participants",
+    "研究", "结果", "方法", "比较", "组间", "干预", "对照", "下降", "增加", "变化",
 }
 
 
 def _last_content_words(text, count=7):
     words = re.findall(r"[A-Za-z][A-Za-z\-]{3,}", C.norm(text))
-    return [w.lower() for w in words[-count:] if w.lower() not in STOP]
+    out = [w.lower() for w in words[-count:] if w.lower() not in STOP]
+    for run in re.findall(r"[\u4e00-\u9fff]{2,}", C.norm(text))[-4:]:
+        out.append(run)
+    return out
 
 
 def _effect_numbers(text):

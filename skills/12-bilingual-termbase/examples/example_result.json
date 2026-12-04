@@ -8,6 +8,7 @@
   "summary": "目标 6 条，已产出 19 条可回查术语（均带逐字引句）",
   "quantity_target": 6,
   "library_note": "",
+  "provenance_note": "",
   "topics": [
     {
       "topic": "吸附等温线与等温线类型",
@@ -56,6 +57,14 @@
         "PM038"
       ]
     }
+  ],
+  "core_terms": [
+    "PM006",
+    "PM013",
+    "PM018",
+    "PM022",
+    "PM028",
+    "PM021"
   ],
   "terms": [
     {
@@ -715,6 +724,9 @@
       "access": "read",
       "read_status": "read",
       "read_scope": "source-card 摘录",
+      "sha256": "2c5adc798c89f5c0d34626fda758f5b71d1680e935eefeee8226da608670c149",
+      "license": "",
+      "version": "",
       "note": "合成示例材料，用于演示建表流程（非真实文献）"
     },
     {
@@ -729,6 +741,9 @@
       "access": "read",
       "read_status": "read",
       "read_scope": "source-card 摘录",
+      "sha256": "ccbe852d1f1a58ee96385be3f80b71b6a77c4bb28f55116528d700f25a9e2a81",
+      "license": "",
+      "version": "",
       "note": "合成示例材料，用于演示建表流程（非真实文献）"
     },
     {
@@ -743,6 +758,9 @@
       "access": "read",
       "read_status": "read",
       "read_scope": "source-card 摘录",
+      "sha256": "7309a57f712b1d86efb661bc5ab6e28d07f332a98149e0f945b2f6ba874868dc",
+      "license": "",
+      "version": "",
       "note": "合成示例材料，用于演示建表流程（非真实文献）"
     },
     {
@@ -757,6 +775,9 @@
       "access": "read",
       "read_status": "read",
       "read_scope": "source-card 摘录",
+      "sha256": "e352841837464a1c1e8a0704b71dec910ae3da6a52ac2d8152007d10d25867c2",
+      "license": "",
+      "version": "",
       "note": "合成示例材料，用于演示建表流程（非真实文献）"
     }
   ],
@@ -966,27 +987,27 @@
   "uncertainty": [],
   "change_log": [
     {
-      "at": "2026-12-04T18:05:11+08:00",
+      "at": "2026-12-04T20:07:59+08:00",
       "action": "locate_case",
       "detail": "case_id=c02, type=c02_build"
     },
     {
-      "at": "2026-12-04T18:05:11+08:00",
+      "at": "2026-12-04T20:07:59+08:00",
       "action": "index_corpus",
       "detail": "6 blocks from 4 files"
     },
     {
-      "at": "2026-12-04T18:05:11+08:00",
+      "at": "2026-12-04T20:07:59+08:00",
       "action": "load_lexicon",
       "detail": "68 entries"
     },
     {
-      "at": "2026-12-04T18:05:11+08:00",
+      "at": "2026-12-04T20:07:59+08:00",
       "action": "build_terms",
       "detail": "terms=19, candidates=0"
     },
     {
-      "at": "2026-12-04T18:05:11+08:00",
+      "at": "2026-12-04T20:07:59+08:00",
       "action": "write_outputs",
       "detail": "result.json, terms.json, terms.csv, pending.json, sources.json, evidence.json, changes.json, run-log.json, summary.md, style_rules.md"
     }
@@ -994,11 +1015,11 @@
   "run": {
     "input_dir": "c02",
     "output_dir": ".",
-    "started_at": "2026-12-04T18:05:11+08:00",
-    "seconds": 0.07,
+    "started_at": "2026-12-04T20:07:59+08:00",
+    "seconds": 0.05,
     "blocks": 6,
     "lexicon_entries": 68,
-    "tool": "termbase-builder",
+    "tool": "bilingual-termbase",
     "network": "offline"
   },
   "EXAMPLE": true
