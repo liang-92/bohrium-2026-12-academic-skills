@@ -173,7 +173,7 @@ python scripts/selfcheck.py --result /app/output/result.json
 python scripts/selfcheck.py --selftest
 ```
 
-检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/文本 UTF-8/可选 PDF/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter；PDF 样例存在时还会核对页码、`anchors.json` 的 page/sid/quote 与 `conflicts` 候选数。
+检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/文本 UTF-8/可选 PDF/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 单行 URL（兼容两行 `SKILL.md`）、SKILL.md frontmatter；PDF 样例存在时还会核对页码、`anchors.json` 的 page/sid/quote 与 `conflicts` 候选数。
 
 `--selftest` 会构造十七个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与正/负 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），并断言 `conflicts` 键命中摘要 31.0 vs 正文 −28.4、`conflicts` 与 `abstract_conflicts` 一致、case 无 `questions` 时降级为 `partial`。
 
@@ -305,7 +305,7 @@ python scripts/selfcheck.py --selftest
 SKILL.md                 本文件
 README.md                给人看的说明
 NOTES.md                 设计说明、取舍与评测记录
-GITHUB_URL.txt           仓库链接（两行：URL + SKILL.md；未公开时第一行写 REPO_URL_PENDING）
+GITHUB_URL.txt           仓库链接（单行 URL；兼容旧两行 URL + SKILL.md；未公开时第一行写 REPO_URL_PENDING）
 scripts/
   common.py              归一化、引句匹配、数字账本、路径与 JSON 工具
   ingest.py              材料解析、段落索引、章节/图表/问题抽取

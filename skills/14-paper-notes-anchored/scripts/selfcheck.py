@@ -287,11 +287,11 @@ def check_package(checker):
     github = os.path.join(ROOT, "GITHUB_URL.txt")
     if os.path.isfile(github):
         lines = [line.strip() for line in open(github, encoding="utf-8").read().splitlines() if line.strip()]
-        pending = lines == ["REPO_URL_PENDING", "SKILL.md"]
-        public = (len(lines) == 2 and lines[1] == "SKILL.md"
-                  and re.match(r"^https://github\.com/[^\s]+$", lines[0]) is not None)
+        pending = lines in (["REPO_URL_PENDING"], ["REPO_URL_PENDING", "SKILL.md"])
+        public = (lines and re.match(r"^https://github\.com/[^\s]+$", lines[0]) is not None
+                  and (len(lines) == 1 or (len(lines) == 2 and lines[1] == "SKILL.md")))
         checker.check(pending or public,
-                      "GITHUB_URL.txt 必须是 REPO_URL_PENDING 或公开 GitHub URL + SKILL.md 两行")
+                      "GITHUB_URL.txt 必须是 REPO_URL_PENDING 或公开 GitHub URL（单行；兼容 URL + SKILL.md 两行）")
 
     skill = os.path.join(ROOT, "SKILL.md")
     if os.path.isfile(skill):

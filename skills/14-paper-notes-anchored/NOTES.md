@@ -125,7 +125,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 `selfcheck.py` 做两层：
 
 - **结果级**：结构、四态、核心字段、结果三件套、局限分离、冲突双边、图表、问题覆盖、evidence 完整性与数字对账、`EXAMPLE` 规则、本机路径。
-- **包体级**：≤50 个文件（文本 + 可选 PDF）、单文件 ≤500KB、整包 ≤2MB、文本 UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为公开 URL + `SKILL.md` 两行（未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
+- **包体级**：≤50 个文件（文本 + 可选 PDF）、单文件 ≤500KB、整包 ≤2MB、文本 UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为单行公开 URL（兼容旧的两行 URL + `SKILL.md`；未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
 - **`--selftest`**：构造十七个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码、value 与引句不一致、direction 与正/负 CI 矛盾；另检查冲突候选命中摘要 31.0 vs 正文 −28.4、`conflicts` 与 `abstract_conflicts` 一致，以及 case 无 `questions` 时降级为 `partial`、pack 写 uncertainty。
 
 ## 5 示例与测试记录
