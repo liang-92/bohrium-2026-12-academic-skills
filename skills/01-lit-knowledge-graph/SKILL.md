@@ -250,6 +250,23 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
 
 评审独立复核只需四步，不必读脚本实现：拿任意节点/边的 `paragraph_id` 回原文对应段；确认 `quote` 是该段连续子串（`pack` 已逐条校验，见 `checks.evidence_bound`）；用图内节点/边重算 `coverage` 的每个计数（`selfcheck` 会重算比对）；原样重跑 `queries[]` 里的查询与命中 id。
 
+三个机制都可直接跑：
+
+```bash
+# 一键重跑（index -> align -> pack -> export），预期最后一行 run_all: done
+python scripts/run_all.py --case examples/example-case/case.json \
+  --input-dir examples/example-case --draft examples/example-case/graph-draft.json \
+  --queries examples/query-records.json --out examples/example_result.json \
+  --export-prefix examples/graph
+
+# 合并账本：把任一条 merge 的 basis 改成空串，pack 预期 exit 2 并打印
+# problem: merges[0]: basis is empty
+
+# 证据与冲突组：预期 ok True、graph_linked orphan 0、selftest all 8 fixtures
+python scripts/selfcheck.py --result examples/example_result.json
+python scripts/selfcheck.py --selftest
+```
+
 ## 7. 评分点对照（评审可逐条核）
 
 | 题面要求 | 落点 | 怎么自查 |

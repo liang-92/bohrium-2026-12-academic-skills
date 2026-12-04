@@ -1636,11 +1636,13 @@ def build_result(input_dir, out_dir, opts):
     # 证据：从关键结论与 top gaps 生成可回查的锚点
     evidence = []
     rec = cov["recall_estimate"]
+    cover_quote = ((refs[0].get("title") or refs[0].get("doi")) if refs
+                   else (case.get("case_id") or case.get("caseId") or case.get("id") or ""))
     evidence.append({
         "claim": f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
                  f'分母来自参考集而非检索结果',
         "location": "coverage.recall_estimate",
-        "quote": f'{rec["numerator"]}/{rec["denominator"]}',
+        "quote": str(cover_quote or ""),
     })
     for g in cov["gaps"][:6]:
         if not g.get("evidence"):
@@ -1652,11 +1654,15 @@ def build_result(input_dir, out_dir, opts):
             "quote": e.get("quote"),
         })
     for it in iterations:
+        qs = it.get("queries") or []
+        quote = next((q.get("query_string") for q in qs if q.get("query_string")), None)
+        if not quote:
+            continue
         evidence.append({
             "claim": f'第 {it["iteration"]} 轮新增命中 {it["marginal_gain"]} 条，'
                      f'累计覆盖率 {it["coverage_after"]}',
             "location": f'iterations[{it["iteration"]}]',
-            "quote": it["decision_reason"],
+            "quote": quote,
         })
 
     uncertainties = []
@@ -1737,8 +1743,25 @@ def build_result(input_dir, out_dir, opts):
             "status_reason": reason,
             "queries": queries,
             "records": records,
-            "coverage": cov,
-            "citation_graph": graph,
+            "coverage": {
+                "seed_set_version": cov.get("seed_set_version"),
+                "seed_set_frozen": cov.get("seed_set_frozen"),
+                "recall_estimate": cov.get("recall_estimate"),
+                "matrix": cov.get("matrix"),
+                "summary": cov.get("summary"),
+                "gaps": [{k: g.get(k) for k in
+                          ("gap_id", "type", "cause", "cause_label", "count", "detail", "severity")}
+                         for g in cov.get("gaps") or []],
+                "omissions_count": len(cov.get("omissions") or []),
+            },
+            "citation_graph": {
+                "stats": graph.get("stats"),
+                "components_count": len(graph.get("components") or []),
+                "bridges": graph.get("bridges") or [],
+                "articulation_points": graph.get("articulation_points") or [],
+                "isolated": graph.get("isolated") or [],
+                "external_records": graph.get("external_records") or [],
+            },
             "iterations": iterations,
             "supplement_plan": supplement,
             "quality": quality,

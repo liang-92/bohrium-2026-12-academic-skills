@@ -268,9 +268,10 @@ def render_markdown(result):
         coverage.get("results", {}).get("numeric", 0),
         coverage.get("results", {}).get("with_unit", 0),
         coverage.get("results", {}).get("with_direction", 0)))
-    out.append("- 证据：%s/%s 条锚点通过逐字校验，数字缺失 %s" % (
+    out.append("- 证据：%s/%s 条锚点通过逐字校验，去重 %s 条，数字缺失 %s" % (
         coverage.get("evidence", {}).get("verified", 0),
         coverage.get("evidence", {}).get("claims", 0),
+        coverage.get("evidence", {}).get("unique_quotes", 0),
         coverage.get("evidence", {}).get("numbers_missing", 0)))
     ans = coverage.get("answers") or {}
     out.append("- 问题：answered %s + not_reported %s = 已处理 %s/%s" % (

@@ -34,13 +34,19 @@
     "sample": {
       "n": "132",
       "population": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者",
-      "setting": "单中心大学校园，2023 年 3–9 月",
+      "setting": "单中心大学校园，2023 年春季至秋季",
       "source": "作者在校园内招募并随机分组",
       "location": {
         "paragraph": "P0016",
         "page": "not_reported",
         "section": "S06",
         "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
+      },
+      "setting_location": {
+        "paragraph": "P0014",
+        "page": "not_reported",
+        "section": "S05",
+        "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
       }
     },
     "methods": {
@@ -725,7 +731,8 @@
       "claim": "随机对照试验（RCT，两臂平行组）",
       "field": "design",
       "fields": [
-        "design"
+        "design",
+        "sample.setting"
       ],
       "kind": "design",
       "location": {
@@ -1876,10 +1883,10 @@
       "resolved": 5
     },
     "evidence": {
-      "claims": 42,
-      "verified": 42,
+      "claims": 43,
+      "verified": 43,
       "unique_quotes": 39,
-      "numbers_checked": 77,
+      "numbers_checked": 78,
       "numbers_missing": 0
     }
   },
@@ -1940,19 +1947,19 @@
       "step": "index",
       "action": "build_index",
       "detail": "1 sources, 41 paragraphs, 16 sections, page_mode=none",
-      "at": "2026-12-04T12:32:17+00:00"
+      "at": "2026-12-04T12:44:33+00:00"
     },
     {
       "step": "validate",
       "action": "validate_notes",
       "detail": "0 error(s), 0 warning(s)",
-      "at": "2026-12-04T12:32:17+00:00"
+      "at": "2026-12-04T12:44:33+00:00"
     },
     {
       "step": "pack",
       "action": "assemble_result",
       "detail": "status=success; evidence=39",
-      "at": "2026-12-04T12:32:17+00:00"
+      "at": "2026-12-04T12:44:33+00:00"
     }
   ],
   "checks": {
@@ -1981,7 +1988,7 @@
       "sections": 16,
       "page_mode": "none"
     },
-    "generated_at": "2026-12-04T12:32:17+00:00"
+    "generated_at": "2026-12-04T12:44:33+00:00"
   },
   "validation": {
     "errors": [],

@@ -30,7 +30,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 
 证据：
 
-- 42/42 锚点逐字命中（`coverage.evidence.verified == claims`）。
+- 43/43 锚点逐字命中（`coverage.evidence.verified == claims`）。
 - 5 条结果全部有 `value/unit/direction`，`numbers_missing=0`。
 - 作者自述 5 条、复核者 2 条分离；复核者条目有 `basis` 与 `absence_check`。
 - 摘要 31.0 与正文 −28.4 冲突双边记录，未强行裁决。

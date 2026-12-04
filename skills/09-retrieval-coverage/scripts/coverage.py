@@ -87,8 +87,9 @@ def _query_year_window(q):
 
 
 def _excerpt(text, limit=160):
-    s = re.sub(r"\s+", " ", str(text or "")).strip()
-    return s if len(s) <= limit else s[:limit].rstrip() + "…"
+    """返回原文的一个连续片段；不做空白折叠、不加省略号，保证 quote 是输入的子串。"""
+    s = str(text or "").strip()
+    return s if len(s) <= limit else s[:limit].rstrip()
 
 
 # ------------------------------------------------------------------ 覆盖矩阵
@@ -312,7 +313,7 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
     ev = []
     title = ref.get("title") or ""
     ev.append({"anchor": f'{ref.get("ref_id")}/title',
-               "quote": _excerpt(title) or f'doi={ref.get("doi")}',
+               "quote": _excerpt(title) or str(ref.get("doi") or ""),
                "note": "参考集原文标题（未在检索结果中找到匹配记录）" if title
                        else "参考集只给出 DOI，没有标题"})
 
@@ -321,14 +322,14 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
         return ("metadata_missing", "retracted_or_unavailable",
                 f'参考记录状态为 {ref.get("status")}，按分母口径单独统计，不计入“应检未检”',
                 ev + [{"anchor": f'{ref.get("ref_id")}/status',
-                       "quote": str(ref.get("status")),
+                       "quote": str(ref.get("status") or ""),
                        "note": "输入明确标注的不可用状态"}], [])
 
     # 1) 标识/元数据缺失：没有 DOI，标题又太短，任何检索都无法可靠定位
     toks = _ref_tokens(ref)
     if len(toks) < 3 and not N.norm_doi(ref.get("doi")):
         ev.append({"anchor": f'{ref.get("ref_id")}/metadata',
-                   "quote": f'doi={ref.get("doi")!r}, title_tokens={len(toks)}',
+                   "quote": _excerpt(title),
                    "note": "没有可用标题，无法构造可复核的标题匹配键" if not title
                            else "既无可用 DOI，标题实词又少于 3 个，无法构造可复核的匹配键"})
         return ("metadata_missing", "metadata_missing",
@@ -342,14 +343,14 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
         pool = import_state.get("pool_dois") or set()
         if (imported or pending) and doi in pending:
             ev.append({"anchor": "import_state/pending",
-                       "quote": f"{doi} in pending list (last_sync={import_state.get('last_sync')})",
+                       "quote": str(ref.get("doi") or doi),
                        "note": "该 DOI 在待导入队列中，本地索引尚未可见；属索引时差，不等于数据库缺失"})
             return ("not_indexed", "local_import_lag",
                     f"记录在待导入队列中（last_sync={import_state.get('last_sync')}），检索时本地索引尚不可见",
                     ev, [])
         if imported and pool and doi in pool and doi not in imported:
             ev.append({"anchor": "import_state/imported",
-                       "quote": f"pool={len(pool)} imported={len(imported)} doi={doi} not imported",
+                       "quote": str(ref.get("doi") or doi),
                        "note": "响应池中存在该 DOI，但本地导入集合不包含它"})
             return ("not_indexed", "local_import_lag",
                     "记录存在于响应快照但未被本地增量导入，属于索引时差", ev, [])
@@ -361,7 +362,8 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
         ascii_only = all(all(ord(ch) < 128 for ch in (q.get("query_string") or ""))
                          for q in exec_qs)
         if exec_qs and ascii_only:
-            ev.append({"anchor": f'{ref.get("ref_id")}/language', "quote": lang,
+            ev.append({"anchor": f'{ref.get("ref_id")}/language',
+                       "quote": _excerpt(ref.get("language")) or _excerpt(title),
                        "note": "该记录语言不在检索式覆盖范围内（全部检索式为英文）"})
             return ("language", "language",
                     f"文献语言为 {lang}，检索式均为英文，未构造对应语言的关键词", ev, [])
@@ -388,8 +390,12 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
                     ev, [])
     if sources_available and len(sources_available) < 3:
         missing = sorted({"crossref", "europepmc", "publisher"} - sources_available)
-        ev.append({"anchor": "sources", "quote": ",".join(sorted(sources_available)),
-                   "note": f"本次实际有响应的来源：{sorted(sources_available)}；缺失：{missing}"})
+        # 用一条原始检索式作为引句；来源名与缺失项放进 note
+        q_for_src = next((q for q in queries if q.get("query_string")), None)
+        ev.append({"anchor": "sources",
+                   "quote": _excerpt(q_for_src.get("query_string")) if q_for_src else _excerpt(title),
+                   "note": f"本次实际有响应的来源：{sorted(sources_available)}；"
+                           f"缺失：{missing}"})
 
     # 6) 版本差异：有同题记录但 DOI 不同（预印本/正式版）
     for r in records:
@@ -433,7 +439,7 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
             return ("not_indexed", "source_not_queried",
                     "参考记录只有 DOI，且没有任何已执行检索式可用于比对", ev, [])
         ev.append({"anchor": f'{ref.get("ref_id")}/identifiers',
-                   "quote": f'doi={doi}',
+                   "quote": str(ref.get("doi") or doi),
                    "note": "参考记录只有 DOI；已执行检索式未返回该 DOI，无法用标题词做词覆盖归因"})
         return ("not_indexed", "unexplained",
                 "参考记录没有标题，无法判断是检索词缺口还是来源未收录；需按 DOI 定向补检",
@@ -471,8 +477,10 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
     if scope in ("title", "abstract"):
         ev.append(ev_q)
         other = "摘要" if scope == "title" else "标题"
-        ev.append({"anchor": f'query:{best["id"]}/field_scope', "quote": scope,
-                   "note": f"该式只检索{('标题' if scope == 'title' else '摘要')}字段，"
+        ev.append({"anchor": f'query:{best["id"]}/field_scope',
+                   "quote": _excerpt(best.get("query_string")),
+                   "note": f"该式限定字段为 {scope}，只检索"
+                           f"{('标题' if scope == 'title' else '摘要')}字段，"
                            f"而区分性术语位于{other}"})
         return ("not_indexed", "field_scope_narrow",
                 f'检索式 {best["id"]} 限定在 {scope} 字段，漏掉了只出现在另一字段的术语', ev, [best["id"]])
@@ -485,8 +493,10 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
     never = [t for t in sorted(toks) if t not in all_terms and len(t) >= 5]
     if never and cov < 0.85:
         ev.append(ev_q)
-        ev.append({"anchor": f'query:{best["id"]}/terms', "quote": ", ".join(never[:10]),
-                   "note": "这些区分性术语没有出现在任何已执行检索式中（同义词/术语缺口）"})
+        ev.append({"anchor": f'query:{best["id"]}/terms',
+                   "quote": _excerpt(best.get("query_string")),
+                   "note": "这些区分性术语没有出现在任何已执行检索式中："
+                           f'{", ".join(never[:10])}'})
         return ("not_indexed", "query_term_gap",
                 f'区分性术语 {", ".join(never[:6])} 从未出现在检索式中；'
                 f'最接近的 {best["id"]} 共同词覆盖率 {cov:.0%}', ev, [best["id"]])
@@ -640,7 +650,7 @@ def build_gaps(refs, misses, records, matrix, sources_available, publisher_venue
                     "implicated_queries": [c["query_id"] for c in matrix["cells"]
                                            if c["source"] == src],
                     "detail": f"{src} 本次没有任何检索响应，该来源的覆盖率为空而不是 0",
-                    "evidence": [{"anchor": f"source:{src}", "quote": "no response in snapshot",
+                    "evidence": [{"anchor": f"source:{src}", "quote": src,
                                   "note": "输入未提供该来源响应，不能宣称该来源覆盖为 0 或已覆盖"}],
                     "severity": "medium",
                     "actionable": f"补齐 {src} 的检索响应后重跑，或把该来源标注为未检索",
@@ -665,7 +675,8 @@ def build_gaps(refs, misses, records, matrix, sources_available, publisher_venue
                                           for q in (r.get("found_by_queries") or [])}),
             "detail": f"{len(pub_only)} 条记录只能从出版社来源命中，Crossref/EuropePMC 未返回",
             "evidence": [{"anchor": f"record:{rid}",
-                          "quote": next((r.get("title") for r in records if r["record_id"] == rid), ""),
+                          "quote": next(((r.get("title") or str(r.get("doi") or ""))
+                                         for r in records if r["record_id"] == rid), ""),
                           "note": "该记录的全部来源均为 publisher"} for rid in pub_only[:20]],
             "severity": "medium" if len(pub_only) >= 3 else "low",
             "actionable": "把出版社来源纳入常规检索，或在结论里声明 Crossref/EuropePMC 的覆盖边界",
@@ -679,8 +690,9 @@ def build_gaps(refs, misses, records, matrix, sources_available, publisher_venue
             mid = (r.get("match") or {}).get("record_id")
             rec = rid_map.get(mid) or {}
             ev.append({"anchor": f'{r["ref_id"]}/doi',
-                       "quote": f'ref_doi={r.get("doi")} matched_doi={rec.get("doi")}',
-                       "note": "同题记录以另一版本命中，DOI 不同，需在结论里注明版本口径"})
+                       "quote": _excerpt(rec.get("title") or r.get("title")),
+                       "note": f'同题记录以另一版本命中：参考 DOI={r.get("doi")}，'
+                               f'命中 DOI={rec.get("doi")}；需在结论里注明版本口径'})
         gaps.append({
             "gap_id": f"G{len(gaps) + 1}",
             "type": "version",

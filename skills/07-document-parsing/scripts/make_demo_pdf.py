@@ -46,13 +46,13 @@ def demo_page1(page):
     put(page, 50, 72, "A. Example, B. Sample, C. Demo", 9)
     put(page, 50, 84, "Example Institute of Document Engineering", 8)
     put(page, 50, 104, "Abstract", 11, "hebo")
-    column(page, LEFT, 120, [
+    y = column(page, LEFT, 120, [
         "This synthetic document exists only to exercise the parser: two columns, a ruled table "
         "with a merged header cell, one numbered equation, and a scanned second page without any "
         "text layer. It is not a real paper and must never be cited as evidence.",
     ], width=34)
-    put(page, 50, 190, "1 Introduction", 11, "hebo")
-    column(page, LEFT, 206, [
+    put(page, 50, y + 12, "1 Introduction", 11, "hebo")
+    column(page, LEFT, y + 30, [
         "Reading order in a two-column layout must follow the left column to its bottom before "
         "jumping to the right column. A naive top-to-bottom sort interleaves the two columns and "
         "destroys every sentence that spans a line break.",

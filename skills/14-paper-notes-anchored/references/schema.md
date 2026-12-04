@@ -75,10 +75,10 @@
 ### sample
 
 ```json
-{"n": "132", "population": "全职办公室职员，18–65 岁", "setting": "单中心大学校园", "source": "校园招募", "location": {}}
+{"n": "132", "population": "全职办公室职员，18–65 岁", "setting": "单中心大学校园", "source": "校园招募", "location": {}, "setting_location": {}}
 ```
 
-`n` 与 `population` 至少一个非空；都空报 `E-FIELD-EMPTY`。`n` 写数字或 `not_reported`，不要写“约一百人”。
+`n` 与 `population` 至少一个非空；都空报 `E-FIELD-EMPTY`。`n` 写数字或 `not_reported`，不要写“约一百人”。`setting` 单独给出 `setting_location` 时，该引句也会被逐字核对。
 
 ### methods
 

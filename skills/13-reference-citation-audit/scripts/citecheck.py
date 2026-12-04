@@ -23,10 +23,22 @@ NAMED_NUM_RE = re.compile(
     r"(?:\[|【)(\d+(?:\s*[-–,，]\s*\d+)*)(?:\]|】)"
 )
 NARRATIVE_RE = re.compile(
-    r"(?<![A-Za-z])((?:[A-Z][A-Za-z\-'’]{1,30}"
-    r"(?:\s*(?:,\s*and|,|&|and)\s*(?:[A-Z][A-Za-z\-'’]{1,30}|et\s+al\.?))*)"
-    r"|[\u3400-\u4dbf\u4e00-\u9fff]{2,4}(?:\s*等)?)"
+    r"(?<![A-Za-z])((?:[A-Z][A-Za-z\-'’]{1,30}(?:\s+et\s+al\.?)?"
+    r"(?:\s*(?:,\s*and|,\s*&|,|&|and)\s*(?:[A-Z][A-Za-z\-'’]{1,30}|et\s+al\.?))*)"
+    r"|[\u3400-\u4dbf\u4e00-\u9fff]{2,4}(?:\s*[和与及、]\s*[\u3400-\u4dbf\u4e00-\u9fff]{2,4})*(?:\s*等)?)"
     r"\s*[（(]((?:(?:18|19|20)\d{2}[a-z]?|n\.d\.))[）)]"
+)
+ORG_TAIL = (r"(?:Organization|Organisation|Association|Institute|Institution|Center|Centre|"
+            r"University|College|Department|Ministry|Agency|Committee|Council|Society|"
+            r"Federation|Commission|Office|Bureau|Foundation|Bank|Nations|Statistics|"
+            r"Information|Administration)")
+ORG_NARRATIVE_RE = re.compile(
+    r"(?<![A-Za-z])((?:[A-Z][A-Za-z\-'’]+\s+|(?:of|for|and|the|on|in)\s+){1,10}"
+    + ORG_TAIL + r")\s*[（(]((?:(?:18|19|20)\d{2}[a-z]?|n\.d\.))[）)]"
+)
+CN_ORG_TAIL = r"(?:研究所|研究院|科学院|大学|学院|委员会|协会|中心|公司|集团|医院|出版社|图书馆|统计局|卫生部|教育部)"
+CN_ORG_NARRATIVE_RE = re.compile(
+    r"([\u4e00-\u9fff]{2,30}" + CN_ORG_TAIL + r")\s*[（(]((?:(?:18|19|20)\d{2}))[）)]"
 )
 
 STOP_NAMES = {
@@ -149,7 +161,7 @@ def _surname_from_authors(authors_text):
     s = (authors_text or "").strip()
     s = re.sub(r"^(and|&)\s+", "", s, flags=re.I)
     s = re.sub(r"\s*(?:et\s+al\.?|等人?|等).*$", "", s, flags=re.I)
-    s = re.split(r"[&]|\band\b|;|；", s)[0]
+    s = re.split(r"[&]|\band\b|[和与及、]|;|；", s)[0]
     s = re.split(r"[,，]", s)[0].strip()
     return s.strip(" .。")
 
@@ -280,6 +292,50 @@ def extract_citations(paras, style):
                         "named": None,
                     })
                     seen_spans.add((m.start(), m.end()))
+            for m in CN_ORG_NARRATIVE_RE.finditer(text):
+                span = (m.start(), m.end())
+                if any(a <= m.start() < b for a, b in seen_spans):
+                    continue
+                name = m.group(1).strip()
+                cites.append({
+                    "kind": "author_year",
+                    "raw": m.group(0),
+                    "authors_text": name,
+                    "surname": _surname_from_authors(name),
+                    "year": m.group(2),
+                    "numbers": [],
+                    "start": m.start(),
+                    "end": m.end(),
+                    "paragraph": para["id"],
+                    "section": para["section"],
+                    "quote": common.sentence_span(text, m.start(), m.end()),
+                    "named": None,
+                    "narrative": True,
+                })
+                seen_spans.add(span)
+            for m in ORG_NARRATIVE_RE.finditer(text):
+                span = (m.start(), m.end())
+                if any(a <= m.start() < b for a, b in seen_spans):
+                    continue
+                name = re.sub(r"^The\s+", "", m.group(1).strip(), flags=re.I)
+                if name.lower() in STOP_NAMES:
+                    continue
+                cites.append({
+                    "kind": "author_year",
+                    "raw": m.group(0),
+                    "authors_text": name,
+                    "surname": _surname_from_authors(name),
+                    "year": m.group(2),
+                    "numbers": [],
+                    "start": m.start(),
+                    "end": m.end(),
+                    "paragraph": para["id"],
+                    "section": para["section"],
+                    "quote": common.sentence_span(text, m.start(), m.end()),
+                    "named": None,
+                    "narrative": True,
+                })
+                seen_spans.add(span)
             for m in NARRATIVE_RE.finditer(text):
                 span = (m.start(), m.end())
                 if any(a <= m.start() < b for a, b in seen_spans):
@@ -378,6 +434,9 @@ def check_latex_keys(cites, entries):
 def detect_style(case, paras, entries):
     if case.style_hint in ("numeric", "author_year", "footnote"):
         return case.style_hint, "case_declared"
+    if any(re.search(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{", para["text"])
+           for para in paras if para["kind"] != "heading"):
+        return "numeric", "latex_keys"
     counts = {"numeric": 0, "author_year": 0, "footnote": 0}
     for para in paras:
         if para["kind"] == "heading":

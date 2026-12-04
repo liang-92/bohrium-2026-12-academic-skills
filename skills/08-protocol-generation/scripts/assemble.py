@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -137,6 +138,39 @@ def plan_gaps(plan, fill):
     return gaps
 
 
+def power_audit(plan, power):
+    """n↔功效↔组数的机械互算；只报能确定的矛盾，不重算模型已给的模拟值。"""
+    if not power:
+        return {"available": False, "issues": []}
+    issues = []
+    npg = core.as_decimal(power.get("n_per_group"))
+    total = core.as_decimal(power.get("n_total"))
+    groups = [g for g in (plan.get("groups") or []) if isinstance(g, dict)]
+    k = core.as_decimal(power.get("k")) or (Decimal(len(groups)) if groups else None)
+    if npg is not None and total is not None and k and npg * k != total:
+        issues.append(f"n_total={total} ≠ n_per_group({npg}) × k({k})")
+    if npg is not None and groups:
+        gs = [core.as_decimal(g.get("n") or g.get("sample_size")) for g in groups]
+        gs = [x for x in gs if x is not None]
+        if gs and min(gs) < npg:
+            issues.append(f"最小分组 n={min(gs)} < 功效计算 n_per_group={npg}")
+        if k and len(groups) != int(k):
+            issues.append(f"方案分组数 {len(groups)} ≠ 功效设计 k={int(k)}")
+    target = core.as_decimal(power.get("power_target"))
+    achieved = core.as_decimal(power.get("achieved_power"))
+    if target is not None and achieved is not None and achieved < target - Decimal("0.01"):
+        issues.append(f"达到功效 {achieved} < 目标 {target}")
+    analytic = core.as_decimal(power.get("analytic_n_per_group"))
+    if analytic is not None and npg is not None and npg < analytic:
+        issues.append(f"n_per_group={npg} < 解析下限 {analytic}")
+    return {"available": True, "issues": issues,
+            "values": {"n_per_group": str(npg) if npg is not None else "",
+                       "n_total": str(total) if total is not None else "",
+                       "k": str(k) if k is not None else "",
+                       "achieved_power": str(achieved) if achieved is not None else "",
+                       "power_target": str(target) if target is not None else ""}}
+
+
 def resource_math(plan, power):
     """资源数量与样本量的机械核对：只检查能建立单位换算的项。"""
     rows, issues = [], []
@@ -238,6 +272,11 @@ def main():
     if not rissues:
         cons.setdefault("checks", {})["resource_math"] = True
 
+    pa = power_audit(plan, power)
+    cons.setdefault("checks", {})["power_consistency"] = not pa["issues"]
+    for issue in pa["issues"]:
+        cons.setdefault("failures", []).append("power_consistency: " + issue)
+
     # 假设型参数：必须进 uncertainties
     assumption_params = [p.get("name") for p in plan.get("parameters", []) if isinstance(p, dict)
                           and str(p.get("basis") or "").lower() in ("assumption", "假设")]
@@ -258,6 +297,7 @@ def main():
         "evidence_quotes_verified": int(ev_stats.get("missing") or 0) == 0,
         "evidence_rows": ev_rows,
         "resource_math": rmath,
+        "power_audit": pa,
         "power": {k: power.get(k) for k in ("design", "n_per_group", "n_total", "achieved_power", "power_target", "sufficient", "analytic_n_per_group")} if power else {},
     }
 

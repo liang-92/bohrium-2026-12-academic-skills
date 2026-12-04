@@ -788,6 +788,23 @@ def cmd_pack(args):
     fixed = 0
     carried = carry_over_ids(nodes, edges, getattr(args, "base", ""))
 
+    merges_in = draft.get("merges", [])
+    if not isinstance(merges_in, list):
+        problems.append("merges must be a list")
+        merges_in = []
+    for i, merge in enumerate(merges_in):
+        if not isinstance(merge, dict):
+            problems.append("merges[%d] must be an object" % i)
+            continue
+        decision = merge.get("decision")
+        if decision not in common.DECISIONS:
+            problems.append("merges[%d]: decision %r not in %s" %
+                            (i, decision, "/".join(common.DECISIONS)))
+        if not str(merge.get("basis", "")).strip():
+            problems.append("merges[%d]: basis is empty" % i)
+        if not str(merge.get("conflict", "")).strip():
+            problems.append("merges[%d]: conflict is not classified" % i)
+
     used_node_ids = {n.get("id") for n in nodes if isinstance(n, dict) and n.get("id")}
 
     def fresh_id(prefix, used, width=4):

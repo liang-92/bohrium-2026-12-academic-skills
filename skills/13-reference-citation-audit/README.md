@@ -18,9 +18,9 @@ python scripts/run.py --input /input --out /app/output
 ## 能力范围
 
 - 引用体例：顺序编码制（`[1]`、`[1,2]`、`[1-3]`、`【1】`）、著者-出版年（`(Smith, 2020)`、`Smith et al. (2021)`、`（张三，2020）`）、脚注（`[^1]`）、LaTeX `\cite{key}`。
-- 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV。
+- 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV；支持 `- [1]`、`- Smith, J. (2020)...` 等 Markdown 列表，以及无编号但逐行带 `[J]/[M]` 的 GB/T 列表。
 - 正文：Markdown、TXT、DOCX、带文字层 PDF、TeX、HTML；正文与文献表可同文件。
-- 输出：`result.json`、`manuscript_fixed.md`、`references_fixed.txt`、`report.md`、`renumber_map.json`。
+- 输出：`result.json`、`manuscript_fixed.md`、`references_fixed.txt`、`report.md`、`renumber_map.json`；格式类问题在 `result.json` 中附 `fixed_entry`（仅重排已有字段，不补造）。
 
 ## 检查项
 

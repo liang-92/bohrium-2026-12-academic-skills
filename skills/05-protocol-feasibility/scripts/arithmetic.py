@@ -91,6 +91,34 @@ def resolve(case, arg, results):
     return row
 
 
+def norm_unit(u):
+    s = str(u or "").strip().lower().replace(" ", "").replace("·", "*").replace("／", "/")
+    alias = {"元": "cny", "人民币": "cny", "rmb": "cny", "¥": "cny",
+             "天": "day", "days": "day", "d": "day", "小时": "h", "hr": "h", "hrs": "h",
+             "分钟": "min", "mins": "min", "秒": "s", "sec": "s",
+             "份": "sample", "个": "count", "次": "run", "板": "plate", "孔": "well",
+             "微升": "ul", "毫升": "ml", "升": "l", "微克": "ug", "毫克": "mg", "克": "g",
+             "摄氏度": "c", "°c": "c", "℃": "c", "转/分": "rpm", "r/min": "rpm"}
+    return alias.get(s, s)
+
+
+def unit_check(op, args, out_unit):
+    """只做保守的单位一致性检查：加减法单位必须一致；百分比输出必须是 %。"""
+    units = [norm_unit(a.get("unit")) for a in args if a.get("value") is not None]
+    nonempty = [u for u in units if u]
+    out = norm_unit(out_unit)
+    if op in ("add", "sub", "max", "min"):
+        if len(set(nonempty)) > 1:
+            return {"status": "conflict", "detail": f"加减法操作数单位不一致：{sorted(set(nonempty))}"}
+        if out and nonempty and set(nonempty) != {out}:
+            return {"status": "conflict", "detail": f"结果单位 {out} 与操作数单位 {sorted(set(nonempty))} 不一致"}
+    if op == "pct" and out and out not in ("%", "percent", "百分比"):
+        return {"status": "conflict", "detail": f"百分比结果单位应为 %，实际 {out_unit}"}
+    if not nonempty and not out:
+        return {"status": "not_applicable", "detail": "未声明单位"}
+    return {"status": "consistent" if nonempty and out else "partial", "detail": "单位未发现冲突"}
+
+
 def compute(op, vals):
     if op == "add":
         return sum(vals, Decimal(0))
@@ -134,6 +162,11 @@ def run_entries(case, entries):
             out.append(row)
             continue
         args = [resolve(case, a, results) for a in e.get("args", [])]
+        ucheck = unit_check(op, args, e.get("unit", ""))
+        row["unit_check"] = ucheck
+        if ucheck["status"] == "conflict":
+            row["ok"] = False
+            row["errors"].append("unit check failed: " + ucheck["detail"])
         row["operands"] = [
             {k: (fmt(v) if k == "value" else v) for k, v in a.items()} for a in args
         ]

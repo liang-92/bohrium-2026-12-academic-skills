@@ -565,6 +565,10 @@ def iter_anchor_fields(notes: dict):
             for item in emit(key, notes.get(key), key):
                 yield item
 
+    sample = notes.get("sample")
+    if isinstance(sample, dict) and sample.get("setting_location"):
+        yield "sample.setting", sample.get("setting") or "", sample["setting_location"], "sample", sample
+
     methods = notes.get("methods") or {}
     if isinstance(methods, dict):
         for key in ("conditions", "measurements"):

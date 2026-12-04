@@ -1399,7 +1399,7 @@
   },
   "provenance": {
     "inputs": [
-      "examples/example-case/segments.json",
+      "C:\\Users\\王亮\\AppData\\Local\\Temp\\trun06\\segments.json",
       "examples/example-case/glossary.json",
       "examples/example-case/fill.json"
     ],
@@ -1410,7 +1410,7 @@
       "scripts/consistency.py",
       "scripts/selfcheck.py"
     ],
-    "generated_at": "2026-12-04T17:12:25"
+    "generated_at": "2026-12-04T20:46:28"
   },
   "evidence": [
     {

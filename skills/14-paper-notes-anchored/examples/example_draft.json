@@ -33,13 +33,19 @@
     "sample": {
       "n": "132",
       "population": "全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者",
-      "setting": "单中心大学校园，2023 年 3–9 月",
+      "setting": "单中心大学校园，2023 年春季至秋季",
       "source": "作者在校园内招募并随机分组",
       "location": {
         "paragraph": "P0016",
         "page": "not_reported",
         "section": "S06",
         "quote": "Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66)."
+      },
+      "setting_location": {
+        "paragraph": "P0014",
+        "page": "not_reported",
+        "section": "S05",
+        "quote": "This was a two-arm, parallel-group randomized controlled trial conducted at a single university campus between March and September 2023. Participants were randomized 1:1 using a computer-generated sequence with permuted blocks of four. Allocation was concealed until baseline assessment."
       }
     },
     "methods": {

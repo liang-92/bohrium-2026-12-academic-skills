@@ -27,9 +27,9 @@ import scan as scanner  # noqa: E402
 
 
 def _default_work(name):
-    # Windows drive root may have an unrelated C:\app\work; only use the
-    # platform contract path on POSIX, otherwise fall back to the local work/.
-    base = "/app/work" if os.name != "nt" and os.path.isdir("/app/work") else "work"
+    # The platform contract uses /app/work on POSIX; local Windows runs use work/.
+    # Do not probe a drive-root work directory: it is not the platform contract.
+    base = "/app/work" if os.name != "nt" else "work"
     return os.path.join(base, name)
 
 

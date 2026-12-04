@@ -51,6 +51,8 @@ python scripts/run.py --input /input --out /app/output
 4. 不验证文献真实性；无网络，DOI 只做格式与重复性检查。
 5. 表格型 DOCX 的单元格用制表符连接，复杂合并单元格可能需人工复核。
 6. 加密 PDF/DOCX、损坏文件、超长单行可能降级。
+7. CSV 按表头与分隔符解析；作者名内部含逗号时应按 CSV 规则加引号，未加引号的畸形行可能整体错列。
+8. 无编号、无类型标识的纯文本 GB/T 列表，若每行没有足够强的作者/年份起始特征，仍可能合并为一条；优先使用编号、空行或 `[J]/[M]` 等标识。
 
 ## 回归样例
 
@@ -101,3 +103,12 @@ python scripts/selfcheck.py --result examples/example_result.json --json
 - 支持 Unicode 上标数字引用（`¹²`）的识别与改写，并排除 `10²` 这类指数。
 - 自检重解析改为读取 case 的体例提示，避免把 APA 列表按数字制解析导致计数误报。
 - 按 `output_contract.required_files` 生成同名可编辑文件别名（如 `manuscript.md`、`references.txt`）。
+- 支持 Markdown 项目符号文献表（`- [1]`、`- Smith, J. (2020)...`）及无编号逐行 GB/T 文献表。
+- 支持 LaTeX `thebibliography` 环境：保留 `\bibitem` 键，解析 `\cite` / `\citep` 并解析 `.bib` 外部库；HTML 输入纳入正文候选评分。
+- 修复 EndNote 无空行多记录只解析第一条的问题；`%0` 作为记录边界。
+- 修复 APA 尾部 `DOI: 10.xxxx/...` 未剥离导致卷期/页码错位、输出重复 `DOI:. DOI:` 的问题。
+- 增强 APA 专著识别：无卷期页码的“题名. 出版社.”不再误判为期刊；支持机构作者缩写（WHO / World Health Organization）匹配。
+- 支持 case.json 内嵌 `references` 字符串/字符串列表、CSV 表头 `container`、JSON 单条 CSL 记录；修正内嵌 `[1]...` 被误判为 JSON 的问题。
+- `output_contract` 支持嵌套 `result_json.required_fields/required_files`、文件对象写法；未知字段写入 `field_status`。
+- UTF-16 BOM、`[DB/OL]`、`n.d.`、多作者叙述引用、`fixed_entry`、报告状态与最终状态一致。
+- 按目标体例重排的 `fixed_entry` 只重排已有字段，不补造缺失字段；缺字段仍报 `missing_field`。

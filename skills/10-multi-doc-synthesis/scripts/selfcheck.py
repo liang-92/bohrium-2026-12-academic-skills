@@ -138,7 +138,8 @@ def main():
     c.check("matrix_no_duplicates", len(matrix) == len(cells), "矩阵有重复 doc×dim 行")
 
     ags = r.get("agreements") if isinstance(r.get("agreements"), list) else []
-    c.check("agreements_nonempty", len(ags) >= 1, "agreements 为空")
+    baseline = bool(r.get("baseline_auto") or (isinstance(r.get("checks"), dict) and r["checks"].get("baseline_auto")))
+    c.check("agreements_nonempty", len(ags) >= 1, "agreements 为空（基线模式：单篇抽句不做跨文档共识）", warn=baseline)
     for i, a in enumerate(ags):
         if not isinstance(a, dict):
             c.check(f"agreement_{i}_object", False, "不是对象")
@@ -175,7 +176,7 @@ def main():
     syn = r.get("synthesis") if isinstance(r.get("synthesis"), dict) else {}
     for layer in ("certainty", "conditional", "unresolved"):
         items = syn.get(layer) if isinstance(syn.get(layer), list) else []
-        c.check(f"synthesis_{layer}_nonempty", len(items) >= 1, f"{layer} 为空")
+        c.check(f"synthesis_{layer}_nonempty", len(items) >= 1, f"{layer} 为空（基线模式：关系层未生成）", warn=baseline)
     matrix_keys = {(k[0], k[1]) for k in cells}
     para_keys = {(k[0], q(m.get("location", {}).get("paragraph_id"))) for k, m in cells.items()
                  if q(m.get("location", {}).get("paragraph_id"))}

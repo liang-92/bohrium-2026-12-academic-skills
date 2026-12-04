@@ -310,15 +310,15 @@ def _answer_topic(question):
     q = C.norm_key(question)
     rules = (
         (r"研究问题|假设|research question|hypothesis",
-         "研究问题/假设", r"研究问题|假设|research question|hypothesis|检验|test"),
+         "研究问题/假设", r"研究问题|假设|research question|hypothesis|检验|test|能否|whether|aim|objective|目的"),
         (r"主要结局|primary outcome|outcome|结局",
-         "主要结局", r"结局|outcome|测量|measure|指标"),
+         "主要结局", r"结局|outcome|测量|measure|指标|久坐|sitting"),
         (r"组间|差异|difference|effect|效应|置信区间|ci\b|p 值|p值",
          "组间差异/效应", r"组间|差异|difference|ci\b|p=|p 值|p值|效应|effect|点估计"),
         (r"局限|limitation",
-         "局限", r"局限|limitation"),
+         "局限", r"局限|limitation|限制|偏倚|bias|单中心|短期|盲|不完整"),
         (r"样本量|检验效能|sample size|power|效能",
-         "样本量/效能", r"样本量|检验效能|sample size|power|效能"),
+         "样本量/效能", r"样本量|检验效能|sample size|power|效能|n=|例|人|名|participants|participant|sample"),
         (r"设计|design|方法|method",
          "设计/方法", r"设计|design|方法|method|随机|random"),
     )
@@ -381,6 +381,9 @@ def validate_draft(draft, index, case=None):
     if not _blank(sample.get("n")):
         add(_check_location(index, "notes.sample", "n=%s %s" % (sample.get("n"), sample.get("population", "")),
                             sample.get("location") or {}, kind="sample"))
+    if sample.get("setting_location"):
+        add(_check_location(index, "notes.sample.setting", sample.get("setting") or "",
+                            sample.get("setting_location") or {}, kind="sample"))
     if C.norm_key(str(sample.get("n"))) in ("not_reported", "未报告"):
         if not _covers(notes, "sample.n", "样本量"):
             errors.append(_err("E-NOT-REPORTED-UNEXPLAINED", "notes.sample.n",
@@ -581,6 +584,9 @@ def validate_draft(draft, index, case=None):
         path = "notes.answers[%d]" % i
         if isinstance(item, str):
             item = {"answer": item}
+        if not isinstance(item, dict):
+            errors.append(_err("E-FIELD-SHAPE", path, "answer 必须是对象或字符串"))
+            continue
         qid = str(item.get("qid") or "")
         if not qid:
             errors.append(_err("E-FIELD-EMPTY", path + ".qid", "answer 缺少 qid"))

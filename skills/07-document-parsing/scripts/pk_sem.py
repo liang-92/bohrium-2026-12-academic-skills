@@ -164,7 +164,11 @@ def build_blocks(page_no, ordered_lines, body_size, page_w, gutters,
         mergeable = kind in ("paragraph", "reference")
         if mergeable and para and para["type"] == kind:
             col_w = _column_width(ln, gutters, page_w)
+            prev_col = T.assign_column({"x0": para["bbox"][0], "x1": para["bbox"][2]}, gutters)
+            cur_col = T.assign_column({"x0": ln["x0"], "x1": ln["x1"]}, gutters)
             brk, reason = T.should_break_paragraph(_as_line(para, ln), ln, None, col_w)
+            if cur_col != prev_col:
+                brk, reason = True, "column-change"
             if kind == "reference" and _starts_new_reference(text):
                 brk, reason = True, "reference-entry-start"
             if not brk:

@@ -79,7 +79,7 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 - 5 条作者自述局限 + 2 条复核者识别局限；
 - 一个表格行作为一等段落（R4 直接引 Table 2 行）。
 
-`examples/example_result.json` 是完整结果：`status=success`、42 个锚点逐字通过、5 条结果、7 条局限、1 条冲突、5 个问题全部处理（4 答 + 1 未报告）。可直接当填写范本。
+`examples/example_result.json` 是完整结果：`status=success`、43 个锚点逐字通过、5 条结果、7 条局限、1 条冲突、5 个问题全部处理（4 答 + 1 未报告）。可直接当填写范本。
 
 ```bash
 python scripts/selfcheck.py --result examples/example_result.json

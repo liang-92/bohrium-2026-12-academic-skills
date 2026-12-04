@@ -200,6 +200,13 @@ def classify(text, in_references, prev_type):
         return "figure_caption", None
     if TAB_CAP_RE.match(stripped):
         return "table_caption", None
+    if stripped.startswith("|"):
+        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
+        if cells and all(cell == "" or re.fullmatch(r":?-{2,}:?", cell) for cell in cells):
+            return "table_separator", None
+        if prev_type in ("table_header", "table_row"):
+            return "table_row", None
+        return "table_header", None
     if in_references and REF_ITEM_RE.match(stripped):
         return "reference", None
     if len(stripped) <= 80 and not stripped.endswith(tuple(SENT_END)):
@@ -209,13 +216,6 @@ def classify(text, in_references, prev_type):
             return "heading", stripped
         if stripped.isupper() and len(stripped.split()) <= 10:
             return "heading", stripped.title()
-    if stripped.startswith("|"):
-        cells = [cell.strip() for cell in stripped.strip("|").split("|")]
-        if cells and all(cell == "" or re.fullmatch(r":?-{2,}:?", cell) for cell in cells):
-            return "table_separator", None
-        if prev_type in ("table_header", "table_row"):
-            return "table_row", None
-        return "table_header", None
     return "body", None
 
 

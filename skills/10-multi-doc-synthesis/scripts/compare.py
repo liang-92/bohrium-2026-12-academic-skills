@@ -495,7 +495,8 @@ def coverage_of(fill, index, grid):
             "needs_ocr": d.get("needs_ocr", False),
             "auto_filled": auto,
             "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）" if auto else
-                    "blocks_read 为模型自报；dimensions_* 已与矩阵 reported 计数逐项核对",
+                    ("基线模式：整篇按段落切块后全部纳入候选检索，未逐节精读" if fill.get("baseline_auto") else
+                     "blocks_read 为模型自报；dimensions_* 已与矩阵 reported 计数逐项核对"),
         })
         if not cells:
             fails.append(f"coverage_{did}: 没有任何矩阵行")

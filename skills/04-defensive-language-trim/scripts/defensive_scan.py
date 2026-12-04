@@ -61,6 +61,19 @@ PROTECT = [
         r"病例|数量)|limits?\s+of\s+this\s+study", re.I)),
 ]
 
+KEEP_REASON = {
+    "design": "设计信息是读者判断证据强度的前提，删掉等于抬高证据等级",
+    "sample": "样本量/例数是可核验事实，删掉会让结论失去规模参照",
+    "condition": "适用条件是结论成立的前提，删掉会变成无限定结论",
+    "dose_time": "剂量、时程、随访长度属于方法事实，删掉无法复现",
+    "negative_result": "阴性结果与“无差异”是研究结论的一部分，删掉会反转事实",
+    "stat_uncertainty": "统计量与不确定性是结论强度的直接依据，删掉等于夸大",
+    "citation": "引注是可追溯性来源，删掉会变成无出处主张",
+    "authorization": "伦理、知情同意、资助与利益声明属于合规信息，不可精简",
+    "translation_lock": "任务锁定范围要求逐字保留，任何改写都越界",
+    "author_stated_limit": "作者自陈的局限是科学边界，改写成套话同样越界",
+}
+
 # ------------------------------------------------------------ redundant patterns
 def _p(pattern, flags=re.I):
     return re.compile(pattern, flags)
@@ -273,6 +286,7 @@ def scan_text(text, record_text):
             protected.append({
                 "location": s["location"], "text": s["text"],
                 "criteria": crit, "hits": hits, "record_support": sup,
+                "keep_reason": KEEP_REASON.get(crit[0], "受保护信息，不可精简"),
             })
 
     seen = set()
@@ -339,7 +353,47 @@ def scan_text(text, record_text):
                     "note": "两句对同一结论重复示弱，合并为一次限定",
                     "recommend": "review"})
 
+    # a candidate inside a protected sentence may not be auto-trimmed: the
+    # hedge-shaped phrase can be load-bearing ("不能排除…" carries the claim)
+    protected_locs = {p["location"]: p for p in protected}
+    for c in candidates:
+        p = protected_locs.get(c["location"])
+        if not p:
+            continue
+        c["blocked_by_protected"] = True
+        c["recommend"] = "review"
+        c["note"] = c["note"] + "；该句含必留信息（%s），只能人工判断局部措辞" % "/".join(
+            p["criteria"][:2])
+
     return sents, protected, candidates
+
+
+def kept_counterexamples(protected, candidates):
+    """Protected sentences that also look like a redundant pattern.
+
+    These are the traps a naive "delete every hedge" pass would destroy: the
+    sentence carries both a hedge-shaped phrase and a design/sample/statistics
+    fact. Each entry records the pattern that fired and why it must be kept, so
+    reviewers can see the boundary rather than take it on trust.
+    """
+    out = []
+    for p in protected:
+        hits = []
+        for spec in REDUNDANT:
+            m = spec["rx"].search(p["text"])
+            if m:
+                hits.append({"type": spec["type"], "label": spec["label"],
+                             "matched": m.group(0)[:40]})
+        if not hits:
+            continue
+        out.append({
+            "location": p["location"], "text": p["text"],
+            "looks_like": hits,
+            "kept_because": p.get("keep_reason", "受保护信息，不可精简"),
+            "criteria": p["criteria"],
+            "verdict": "keep",
+        })
+    return out
 
 
 def main(argv=None):
@@ -437,6 +491,7 @@ def main(argv=None):
     scan = {
         "case_id": case_id, "draft_source": draft_src, "chars": len(draft),
         "sentences": sents, "protected": protected, "candidates": candidates,
+        "kept_counterexamples": kept_counterexamples(protected, candidates),
         "stats": {"n_sentences": len(sents), "n_protected": len(protected),
                   "n_candidates": len(candidates), "by_type": stats,
                   "n_trim": len([c for c in candidates

@@ -1,0 +1,16 @@
+[[page:1]]
+# Synthetic Formula and Table Fixture
+
+The rate constant follows Eq. (2). As reported previously [3], the apparent activation energy is 85 kJ mol-1.
+
+k = A exp(-Ea/(RT)) (2)
+
+Table 2. Rate parameters for the synthetic fixture
+
+| Sample | k (s-1) | Ea (kJ mol-1) |
+| A | 2.5×10-3 | 85 |
+| B | 1.8×10-3 | 92 |
+
+Figure 1. Synthetic rate comparison.
+
+[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]

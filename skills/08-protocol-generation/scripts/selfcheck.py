@@ -169,11 +169,16 @@ def main():
     if args.power and Path(args.power).exists():
         power = core.load_json(args.power)
     if power:
-        c.check("power_n", power.get("n_per_group") and int(power["n_per_group"]) >= 2, "power.n_per_group 非法")
+        try:
+            npg = int(power.get("n_per_group"))
+        except (TypeError, ValueError):
+            npg = None
+        c.check("power_n", npg is not None and npg >= 2, f"power.n_per_group 非法：{power.get('n_per_group')}")
         if groups:
             ns = [num(g.get("n") or g.get("sample_size")) for g in groups if isinstance(g, dict)]
             ns = [x for x in ns if x]
-            c.check("power_matches_groups", ns and min(ns) >= int(power["n_per_group"]), f"最小 n={min(ns) if ns else None} < power n={power.get('n_per_group')}")
+            c.check("power_matches_groups", bool(ns) and npg is not None and min(ns) >= npg,
+                    f"最小 n={min(ns) if ns else None} < power n={npg}")
         c.check("power_ok", power.get("achieved_power") is not None and power.get("power_target") is not None
                 and float(power["achieved_power"]) >= float(power["power_target"]) - 0.01, "达到功效低于目标")
 

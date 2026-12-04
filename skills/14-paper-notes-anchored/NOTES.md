@@ -130,9 +130,9 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 实测结果：
 
 - `index`：16 sections / 41 paragraphs / 12 substantive / 5 questions。
-- `scan`：59 个数字候选、6 条局限线索、10 条强度线索、1 条真实冲突。
+- `scan`：58 个数字候选、6 条局限线索、9 条强度线索、1 条真实冲突。
 - `check`：0 errors / 0 warnings。
-- `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题（4 答 + 1 未报告）、12/12 章节、42/42 锚点、39 条去重证据、77 个数字检查、0 缺失。
+- `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题（4 答 + 1 未报告）、12/12 章节、43/43 锚点、39 条去重证据、78 个数字检查、0 缺失。
 - `selfcheck --result`：exit 0。
 - `selfcheck --selftest`：5 个坏样本全部命中预期错误码。
 - 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762），38,278 字符、594 段、28 个识别章节；页码 1–15 与段落对应，识别到 6 个表/图对象（4 个表格可读）；复杂双栏论文的子节识别仍有限，正文段落与页码锚定可用。
@@ -143,13 +143,13 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 2. 示例正文最初写“干预 −28.4、对照 +2.1、组间差 −28.4”，算术上不自洽；已改为“干预 −30.5、对照 −2.1、组间差 −28.4”，让冲突只剩摘要 vs 正文一条。
 3. 表格行引用时，`unit` 不在表行（在表头/题注）会触发 `W-UNIT-NOT-IN-QUOTE`；示例把单位写进表行（`Waist circumference, cm`），并允许该告警作为提示而非错误。
 4. `referenced_only` 的 Table 1 曾因不在 `index.objects` 触发 `W-ANCHOR-OBJECT`；`_object_ids` 已并入 `scan_objects` 的仅引用对象。
-5. `evidence` 最初按 `(pid, quote)` 去重后把 42 个锚点压成 39 条，coverage 显示 39/42 像失败；已改为 `verified=anchors_ok`、`unique_quotes=39`，语义分开。
+5. `evidence` 最初按 `(pid, quote)` 去重后把 43 个锚点压成 39 条，coverage 显示 39/43 像失败；已改为 `verified=anchors_ok`、`unique_quotes=39`，语义分开。
 
 ## 6 评分维度对应
 
 | 评分维度 | 本包的对应 |
 |---|---|
-| 完成度 15 | 固定 schema 全字段、12 章节覆盖、5 问全答、md/csv 预览 |
+| 完成度 15 | 固定 schema 全字段、12 章节覆盖、5 问全处理（4 答 + 1 未报告）、md/csv 预览 |
 | 正确性 15 | 逐字引句、数字账本、单位/方向、作者/复核者分离、冲突双边 |
 | 完整性 5 | 问题/设计/样本/方法条件/发现/局限/复用/不确定性 |
 | 可核验性 5 | paragraph+page+section+quote、evidence 表、coverage、change_log |

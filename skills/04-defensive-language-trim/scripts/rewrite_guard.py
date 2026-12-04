@@ -102,15 +102,16 @@ def _apply_edits(original, edits):
         if not before or not after.strip():
             problems.append({"id": ed.get("id"), "code": "empty_before_or_after"})
             continue
-        pat = common.flexible_pattern(before)
-        m = pat.search(current)
-        if not m:
+        span = common.find_fragment(current, before)
+        if not span:
             problems.append({"id": ed.get("id"), "code": "before_not_found",
                              "before": before[:60]})
             continue
-        current = current[:m.start()] + after + current[m.end():]
-        applied.append({"id": ed.get("id"), "start": m.start(),
-                        "matched": m.group(0)})
+        start, end = span
+        matched = current[start:end]
+        current = current[:start] + after + current[end:]
+        applied.append({"id": ed.get("id"), "start": start,
+                        "matched": matched})
     return current, applied, problems
 
 
@@ -274,12 +275,11 @@ def check(original, revised, edits=None, min_ratio=0.75, max_ratio=1.05):
     spans = []
     for ed in edits:
         before = ed.get("before") or ""
-        pat = common.flexible_pattern(before)
-        m = pat.search(on)
-        if not m:
+        span = common.find_fragment(on, before)
+        if not span:
             bad.append({"id": ed.get("id"), "code": "before_not_in_original"})
             continue
-        spans.append((m.start(), m.end(), ed.get("id")))
+        spans.append((span[0], span[1], ed.get("id")))
         if ed.get("kind") not in ALLOWED_KINDS:
             bad.append({"id": ed.get("id"), "code": "bad_kind",
                         "kind": ed.get("kind")})
@@ -344,6 +344,50 @@ def check(original, revised, edits=None, min_ratio=0.75, max_ratio=1.05):
     }
 
 
+def selftest():
+    """Three regression cases for quote traceability, including PDF line wraps."""
+    cases = []
+
+    original = "值得注意的是，结果可能具有一定的抗炎作用，共纳入42例患者。"
+    edit = {"id": "e1", "kind": "redundant_defensive",
+            "before": "值得注意的是，结果", "after": "结果",
+            "reason": "引导语套话"}
+    cases.append(("plain_delete", original,
+                  "结果可能具有一定的抗炎作用，共纳入42例患者。", edit, True, 0.6))
+
+    # PDF 断词：原文 inflam-\nmatory，edit 引句写连续的 inflammatory
+    original2 = ("The results were inflam-\nmatory, and notably, "
+                 "the effect was small (n = 42).")
+    edit2 = {"id": "e2", "kind": "redundant_defensive",
+             "before": "inflammatory, and notably, the effect",
+             "after": "inflammatory; the effect",
+             "reason": "删去 notably 引导语，改写标点"}
+    revised2 = "The results were inflammatory; the effect was small (n = 42)."
+    cases.append(("wrapped_quote", original2, revised2, edit2, True, 0.75))
+
+    # 事实反转：删掉数字 → 必须失败
+    edit3 = {"id": "e3", "kind": "redundant_defensive",
+             "before": "共纳入42例患者", "after": "共纳入患者",
+             "reason": "假装精简"}
+    cases.append(("number_lost", original,
+                  "值得注意的是，结果可能具有一定的抗炎作用，共纳入患者。",
+                  edit3, False, 0.6))
+
+    failed = 0
+    for name, src, rev, ed, want, min_ratio in cases:
+        rep = check(src, rev, [ed], min_ratio=min_ratio)
+        got = bool(rep["all_pass"])
+        if got != want:
+            failed += 1
+            print("FAIL %-14s all_pass=%s want=%s issues=%s"
+                  % (name, got, want, [i["code"] for i in rep["issues"]]))
+        else:
+            print("PASS %-14s all_pass=%s ratio=%.3f"
+                  % (name, got, rep["length"]["ratio"]))
+    print("SELFTEST pass=%d fail=%d" % (len(cases) - failed, failed))
+    return 0 if not failed else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--draft", default="/app/work/draft.json")
@@ -353,7 +397,10 @@ def main(argv=None):
     ap.add_argument("--edits", default="/app/work/edits.json")
     ap.add_argument("--out", default="/app/work/guard.json")
     ap.add_argument("--min-ratio", type=float, default=0.75)
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
+    if args.selftest:
+        return selftest()
 
     if args.original:
         original = open(args.original, encoding="utf-8").read()

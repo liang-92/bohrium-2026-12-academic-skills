@@ -196,7 +196,7 @@ python scripts/selfcheck.py --selftest
 {
   "question": {"text": "", "location": {"paragraph": "P0011", "page": "not_reported", "section": "S03", "quote": ""}},
   "design": {"type": "", "text": "", "location": {}},
-  "sample": {"n": "", "population": "", "setting": "", "source": "", "location": {}},
+  "sample": {"n": "", "population": "", "setting": "", "source": "", "location": {}, "setting_location": {}},
   "methods": {
     "summary": "",
     "conditions": [{"text": "", "location": {}}],
@@ -340,7 +340,7 @@ python scripts/notes.py pack --draft examples/example_draft.json --index work/pa
 python scripts/selfcheck.py --result examples/example_result.json
 ```
 
-示例论文是合成的 12 周站立桌 RCT，故意包含：摘要 31.0 与正文 −28.4 的冲突、只有题注的 Fig. 1、只被正文引用的 Table 1、5 条作者局限与 2 条复核者局限。示例结果 42 个锚点全部逐字通过，可作为填写范本。
+示例论文是合成的 12 周站立桌 RCT，故意包含：摘要 31.0 与正文 −28.4 的冲突、只有题注的 Fig. 1、只被正文引用的 Table 1、5 条作者局限与 2 条复核者局限。示例结果 43 个锚点全部逐字通过，可作为填写范本。
 
 ## 边界
 

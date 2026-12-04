@@ -285,8 +285,13 @@ def assemble(args):
         "protected_tokens_pass": not protected_failed,
         "problems": report["problems"][:20],
     }
-    if "EXAMPLE" in fill:
-        result["EXAMPLE"] = fill["EXAMPLE"]
+    if common.is_under_examples(args.out):
+        if "EXAMPLE" in fill:
+            result["EXAMPLE"] = fill["EXAMPLE"]
+    else:
+        result.pop("EXAMPLE", None)
+        if fill.get("EXAMPLE"):
+            print("NOTE fill 带 EXAMPLE 标记，正式产物已剥离；要交示例请把 --out 放到 examples/ 下")
     apply_contract(result, args.case)
     common.dump_json(result, args.out)
     print("assemble: %d segments (%d translated) -> %s" % (

@@ -1,0 +1,144 @@
+{
+  "source_file": "source.txt",
+  "page_count": 1,
+  "has_page_numbers": true,
+  "segments": [
+    {
+      "seg_id": "S0001",
+      "type": "title",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "Synthetic Formula and Table Fixture",
+      "char_count": 35,
+      "merged_from": [],
+      "flags": [],
+      "seq": 1
+    },
+    {
+      "seg_id": "S0002",
+      "type": "body",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "The rate constant follows Eq. (2). As reported previously [3], the apparent activation energy is 85 kJ mol-1.",
+      "char_count": 109,
+      "merged_from": [],
+      "flags": [],
+      "seq": 2
+    },
+    {
+      "seg_id": "S0003",
+      "type": "equation",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "k = A exp(-Ea/(RT)) (2)",
+      "char_count": 23,
+      "merged_from": [],
+      "flags": [],
+      "seq": 3
+    },
+    {
+      "seg_id": "S0004",
+      "type": "table_caption",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "Table 2. Rate parameters for the synthetic fixture",
+      "char_count": 50,
+      "merged_from": [],
+      "flags": [],
+      "seq": 4
+    },
+    {
+      "seg_id": "S0005",
+      "type": "table_header",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "| Sample | k (s-1) | Ea (kJ mol-1) |",
+      "char_count": 36,
+      "merged_from": [],
+      "flags": [],
+      "seq": 5
+    },
+    {
+      "seg_id": "S0006",
+      "type": "table_row",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "| A | 2.5×10-3 | 85 |",
+      "char_count": 21,
+      "merged_from": [],
+      "flags": [],
+      "seq": 6
+    },
+    {
+      "seg_id": "S0007",
+      "type": "table_row",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "| B | 1.8×10-3 | 92 |",
+      "char_count": 21,
+      "merged_from": [],
+      "flags": [],
+      "seq": 7
+    },
+    {
+      "seg_id": "S0008",
+      "type": "figure_caption",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "Figure 1. Synthetic rate comparison.",
+      "char_count": 36,
+      "merged_from": [],
+      "flags": [],
+      "seq": 8
+    },
+    {
+      "seg_id": "S0009",
+      "type": "body",
+      "section": "# Synthetic Formula and Table Fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "char_count": 100,
+      "merged_from": [],
+      "flags": [],
+      "seq": 9
+    }
+  ],
+  "counts": {
+    "title": 1,
+    "body": 2,
+    "equation": 1,
+    "table_caption": 1,
+    "table_header": 1,
+    "table_row": 2,
+    "figure_caption": 1
+  },
+  "dropped_headers": [],
+  "warnings": []
+}

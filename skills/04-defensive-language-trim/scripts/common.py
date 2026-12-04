@@ -131,6 +131,47 @@ def flexible_pattern(fragment):
     return re.compile(r"\s+".join(parts))
 
 
+def squash(text):
+    """(flat, offsets): text with whitespace and soft line-break hyphens removed."""
+    flat, offsets, i, n = [], [], 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch == "-" and i + 1 < n and text[i + 1] in "\n\r":
+            i += 2                      # PDF 断词连字符：inflam-\nmatory
+            continue
+        if ch.isspace() or ch in "\u200b\u00ad\ufeff":
+            i += 1
+            continue
+        flat.append(ch)
+        offsets.append(i)
+        i += 1
+    return "".join(flat), offsets
+
+
+def find_fragment(text, fragment):
+    """Locate `fragment` in `text`, tolerating whitespace and PDF line breaks.
+
+    Returns (start, end) in the original coordinates, or None. The first attempt
+    is a whitespace-tolerant regex; if that fails (a word was wrapped across a
+    line or a page, or a soft hyphen was inserted), the search is repeated on a
+    whitespace-free copy and mapped back to original offsets.
+    """
+    fragment = (fragment or "").strip()
+    if not fragment:
+        return None
+    m = flexible_pattern(fragment).search(text)
+    if m:
+        return m.start(), m.end()
+    flat, offsets = squash(text)
+    needle = squash(fragment)[0]
+    if not needle:
+        return None
+    pos = flat.find(needle)
+    if pos < 0:
+        return None
+    return offsets[pos], offsets[pos + len(needle) - 1] + 1
+
+
 def split_paragraphs(text):
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     blocks = re.split(r"\n\s*\n", text)

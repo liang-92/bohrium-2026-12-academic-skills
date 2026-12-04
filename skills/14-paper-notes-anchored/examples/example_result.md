@@ -24,7 +24,7 @@
 
 ### 样本
 
-- n：132；人群：全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者；场景：单中心大学校园，2023 年 3–9 月；来源：作者在校园内招募并随机分组
+- n：132；人群：全职办公室职员，18–65 岁，每日自报久坐至少 6 小时；排除孕妇、行动障碍者及研究期间计划换工作者；场景：单中心大学校园，2023 年春季至秋季；来源：作者在校园内招募并随机分组
 - 锚点：`S06 · P0016 · p.not_reported`
 
 > Eligible participants were full-time office workers aged 18 to 65 years who reported sitting for at least 6 hours per day. We excluded workers who were pregnant, had a mobility impairment, or planned to change jobs during the study. A total of 132 participants were enrolled and randomized (intervention n=66; control n=66).
@@ -213,5 +213,5 @@
 
 - 章节：12/12（100%）
 - 结果：5 条（数值 5，单位 5，方向 5）
-- 证据：42/42 条锚点通过逐字校验，数字缺失 0
+- 证据：43/43 条锚点通过逐字校验，去重 39 条，数字缺失 0
 - 问题：answered 4 + not_reported 1 = 已处理 5/5

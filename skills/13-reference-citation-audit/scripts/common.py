@@ -170,6 +170,7 @@ def first_author_surname(authors):
     if has_cjk(first):
         first = re.sub(r"[（(].*?[）)]", "", first).strip()
         first = re.split(r"[,，]", first)[0].strip()
+        first = re.sub(r"(?:等|等人)$", "", first).strip()
         return first
     if "," in first:
         return first.split(",")[0].strip()

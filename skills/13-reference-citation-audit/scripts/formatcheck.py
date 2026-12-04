@@ -18,7 +18,7 @@ LABEL = {
 # field -> severity when genuinely absent
 REQUIRED = {
     "journal": [("authors", "critical"), ("title", "critical"), ("container", "major"),
-                ("year", "critical"), ("volume", "minor"), ("pages", "minor")],
+                ("year", "critical"), ("pages", "minor")],
     "book": [("authors", "critical"), ("title", "critical"), ("publisher", "major"),
              ("year", "critical"), ("place", "minor")],
     "thesis": [("authors", "critical"), ("title", "critical"), ("institution", "major"),
@@ -174,7 +174,8 @@ def check_fields(entry, target_style="gb7714", source_format="plain", source_sty
             ))
 
     if target_style == "gb7714" and source_format == "plain" and source_style == "numeric":
-        if not re.search(r"\[(?:EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I):
+        looks_apa = bool(re.search(r"\(\s*(?:18|19|20)\d{2}[a-z]?\s*\)", raw))
+        if not looks_apa and not re.search(r"\[(?:EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I):
             issues.append(_issue(
                 "missing_type_marker", "major", ref_no, raw,
                 "%s 缺少 GB/T 7714 文献类型标识。" % label,
@@ -242,7 +243,9 @@ def _fmt_authors_apa(authors):
             cleaned.append((surname.strip() + (", " + initials if initials else "")).strip())
         else:
             tokens = s.split()
-            if len(tokens) >= 2:
+            if (len(tokens) == 2 and re.fullmatch(r"[A-Z]{1,3}", tokens[1])):
+                cleaned.append("%s, %s." % (tokens[0], tokens[1][0]))
+            elif len(tokens) >= 2:
                 # No comma: keep organizations ("National Center") and
                 # already-inverted names intact instead of guessing a surname.
                 cleaned.append(s)
@@ -275,16 +278,19 @@ def format_entry(entry, target_style="gb7714", number=None):
         if au and not au.endswith("."):
             au += "."
         year_display = year or "n.d."
-        head = ("%s (%s). %s." % (au, year_display, title)).strip()
+        title_display = title if title.endswith((".", "?", "!")) else title + "."
+        head = ("%s (%s). %s" % (au, year_display, title_display)).strip()
         if etype == "journal":
-            tail = " %s" % f.get("container", "")
+            tail = (" %s" % f.get("container", "")) if f.get("container") else ""
             if f.get("volume"):
-                tail += ", %s" % f["volume"]
+                tail += (", %s" % f["volume"]) if tail else (" %s" % f["volume"])
             if f.get("issue"):
-                tail += "(%s)" % f["issue"]
+                tail += ("(%s)" % f["issue"]) if f.get("volume") else (", (%s)" % f["issue"] if tail else "(%s)" % f["issue"])
             if pages:
                 tail += ", %s" % pages
-            tail = tail.rstrip() + "."
+            tail = tail.rstrip()
+            if tail:
+                tail += "."
             if doi:
                 tail += " https://doi.org/%s" % doi
             return (head + tail).strip()

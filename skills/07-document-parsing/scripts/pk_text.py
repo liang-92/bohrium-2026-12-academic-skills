@@ -386,20 +386,84 @@ def xy_cut(lines, depth=0, cuts=None):
     return sorted(lines, key=lambda l: (round(l["y0"], 1), l["x0"]))
 
 
+def _find_gutter(lines, page_w):
+    """找栏缝：左右各 >=3 行、跨越缝的行 <=12%、两栏各占页宽 >=22%。
+
+    xy_cut 要求"完整二分"（整页没有任何行跨越缝隙），遇到通栏标题、通栏摘要、
+    跨栏图表时永远切不开，退回 y 序就会把左右栏按行号交替拼起来。这里单独识别栏缝，
+    再由 _order_two_columns 按"通栏行分带 + 带内先左后右"排序。
+    """
+    if len(lines) < 6:
+        return None
+    edges = sorted({round(v, 1) for l in lines for v in (l["x0"], l["x1"])})
+    best = None
+    for a, b in zip(edges, edges[1:]):
+        if b - a < 8.0:
+            continue
+        left = [l for l in lines if l["x1"] <= a + 1.0]
+        right = [l for l in lines if l["x0"] >= b - 1.0]
+        if len(left) < 3 or len(right) < 3:
+            continue
+        cross = len(lines) - len(left) - len(right)
+        if cross > 0.12 * len(lines):
+            continue
+        lw = max(l["x1"] for l in left) - min(l["x0"] for l in left)
+        rw = max(l["x1"] for l in right) - min(l["x0"] for l in right)
+        if lw < 0.22 * page_w or rw < 0.22 * page_w:
+            continue
+        score = (len(left) + len(right), -cross, b - a)
+        if best is None or score > best[0]:
+            best = (score, a, b)
+    return (best[1], best[2]) if best else None
+
+
+def _order_two_columns(lines, g0, g1):
+    """通栏行作分隔带，带内左栏全部在上、右栏全部在下。"""
+    lid = {id(l) for l in lines if l["x1"] <= g0 + 1.0}
+    rid = {id(l) for l in lines if l["x0"] >= g1 - 1.0}
+    left = [l for l in lines if id(l) in lid]
+    right = [l for l in lines if id(l) in rid]
+    span = [l for l in lines if id(l) not in lid and id(l) not in rid]
+    span.sort(key=lambda l: (round(l["y0"], 1), l["x0"]))
+
+    def mid(l):
+        return (l["y0"] + l["y1"]) / 2.0
+
+    edges = [float("-inf")] + [l["y1"] for l in span] + [float("inf")]
+    out = []
+    for i in range(len(edges) - 1):
+        y0, y1 = edges[i], edges[i + 1]
+        out.extend(sorted([l for l in left if y0 <= mid(l) < y1],
+                          key=lambda l: (round(l["y0"], 1), l["x0"])))
+        out.extend(sorted([l for l in right if y0 <= mid(l) < y1],
+                          key=lambda l: (round(l["y0"], 1), l["x0"])))
+        if i < len(span):
+            out.append(span[i])
+    return out
+
+
 def page_order(lines, page_w, page_h):
     """返回 (有序行, 阅读顺序证据)。"""
     body = [l for l in lines if not l.get("margin")]
     if not body:
         return ([l for l in lines], {"rule": "empty", "gutters": [], "n_columns": 0})
     cuts = []
-    ordered = xy_cut(body, cuts=cuts)
+    gut = _find_gutter(body, page_w)
+    if gut:
+        ordered = _order_two_columns(body, gut[0], gut[1])
+        cuts = [{"x0": round(gut[0], 1), "x1": round(gut[1], 1), "depth": 0, "rule": "gutter"}]
+        rule = "gutter-columns"
+    else:
+        ordered = xy_cut(body, cuts=cuts)
+        rule = "xy-cut"
     margins = [l for l in lines if l.get("margin")]
     head = [l for l in margins if l["margin"] == "top"]
     foot = [l for l in margins if l["margin"] == "bottom"]
     final = head + ordered + foot
     gutters = sorted({(c["x0"], c["x1"]) for c in cuts})
     n_cols = len(gutters) + 1 if gutters else 1
-    rule = "xy-cut" if gutters else "y-order"
+    if not gutters:
+        rule = "y-order"
     return final, {"rule": rule, "gutters": [{"x0": a, "x1": b} for a, b in gutters],
                    "n_columns": n_cols, "cuts": cuts}
 

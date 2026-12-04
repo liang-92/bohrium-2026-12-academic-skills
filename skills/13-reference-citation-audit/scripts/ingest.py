@@ -24,9 +24,9 @@ DOC_EXT = {".docx", ".doc", ".pdf", ".tex", ".html", ".htm"}
 BIB_EXT = {".bib", ".ris", ".enw", ".nbib", ".ciw", ".csv", ".json"}
 
 REF_HEADING_RE = re.compile(
-    r"^\s*(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.、]?\s*)?"
+    r"^\s*(?:#{1,6}\s*)?(?:\*\*|__)?\s*(?:\d+(?:\.\d+)*[.、]?\s*|[一二三四五六七八九十]+[、.]?\s*)?"
     r"(参考文献|引用文献|文献列表|参考资料|references?|bibliography|works\s+cited|literature\s+cited)"
-    r"\s*[:：]?\s*$",
+    r"\s*(?:\*\*|__)?\s*[:：]?\s*$",
     re.I,
 )
 
@@ -155,19 +155,29 @@ def tex_text(path, base_dir):
     raw = re.sub(r"(?<!\\)%.*", "", raw)
     m = re.search(r"\\begin\{document\}(.*?)\\end\{document\}", raw, re.S)
     body = m.group(1) if m else raw
+    # The bibliography is parsed separately from the raw .tex file so
+    # \bibitem keys stay available for \cite resolution.
+    body = re.sub(r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}",
+                  "\n\n", body, flags=re.S)
     body = re.sub(r"\\(section|subsection|subsubsection)\*?\{([^{}]*)\}",
                   lambda x: "\n\n## %s\n\n" % x.group(2), body)
     for cmd in ("textbf", "textit", "emph", "underline", "textsuperscript", "textrm", "text"):
         body = re.sub(r"\\%s\{([^{}]*)\}" % cmd, r"\1", body)
-    body = re.sub(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\])?\{([^{}]+)\}",
+    body = re.sub(r"\\(?:up)?cite[a-zA-Z]*\*?(?:\[[^\]]*\]){0,2}\{([^{}]+)\}",
                   r"@@CITE@@\1@@END@@", body)
     body = re.sub(r"\\(label|ref|eqref|footnote)\{[^{}]*\}", "", body)
     body = re.sub(r"\\(begin|end)\{[^{}]*\}", "\n\n", body)
     body = re.sub(r"\\[a-zA-Z]+\*?(\[[^\]]*\])?", "", body)
-    body = body.replace("{", "").replace("}", "").replace("~", " ")
+    body = body.replace("{", "").replace("}", "").replace("~", " ").replace("\\&", "&")
     body = re.sub(r"@@CITE@@(.*?)@@END@@", r"\\cite{\1}", body)
     body = re.sub(r"\n{3,}", "\n\n", body)
     return body.strip()
+
+
+def tex_bibliography(path):
+    raw = common.read_text(path)
+    m = re.search(r"\\begin\{thebibliography\}.*?\\end\{thebibliography\}", raw, re.S)
+    return m.group(0).strip() if m else ""
 
 
 def html_text(path):
@@ -274,7 +284,8 @@ def _guess_bib_format(text, default="plain"):
 def _candidate_score(path, text):
     ext = os.path.splitext(path)[1].lower()
     score = 0
-    if ext in (".docx", ".md", ".markdown", ".tex", ".pdf", ".txt"):
+    if ext in (".docx", ".md", ".markdown", ".tex", ".pdf", ".txt", ".text", ".rst",
+               ".html", ".htm"):
         score += 10
     if re.search(r"(manuscript|draft|paper|article|论文|稿件|正文|原稿)", os.path.basename(path), re.I):
         score += 15
@@ -480,7 +491,7 @@ def load_case(input_dir):
                 break
 
     cj = case.case_json if isinstance(case.case_json, dict) else {}
-    case.case_id = str(cj.get("case_id") or cj.get("id") or "unknown")
+    case.case_id = str(cj.get("case_id") or cj.get("caseId") or cj.get("id") or "unknown")
     case.contract = cj.get("output_contract") or {}
     if isinstance(case.contract, list):
         case.contract = {"required_fields": case.contract}
@@ -518,7 +529,7 @@ def load_case(input_dir):
         value = cj.get(key)
         if isinstance(value, str):
             style_sources.append(value)
-    for key in ("target_style", "format", "standard"):
+    for key in ("target_style", "target_format", "target", "format", "standard"):
         value = cj.get(key)
         if isinstance(value, str):
             target_sources.append(value)
@@ -688,6 +699,16 @@ def load_case(input_dir):
                 case.bib_format = "plain"
         elif not case.manuscript_text.strip():
             case.warnings.append({"item": "manuscript", "why": "稿件正文为空", "next": "检查是否扫描件或加密文件"})
+
+    if (case.manuscript_path and case.manuscript_path.lower().endswith(".tex")
+            and not case.bib_text and not case.bib_records):
+        tb = tex_bibliography(case.manuscript_path)
+        if tb:
+            case.bib_text = tb
+            case.bib_path = case.manuscript_path + "#thebibliography"
+            case.bib_format = "tex"
+            case.files.append({"path": common.relpath(case.manuscript_path, case.input_dir) + "#thebibliography",
+                               "role": "bibliography", "chars": len(tb)})
 
     if case.bib_text and (not case.bib_format or case.bib_format in ("txt", "text", "plain")):
         head = case.bib_text[:4000]

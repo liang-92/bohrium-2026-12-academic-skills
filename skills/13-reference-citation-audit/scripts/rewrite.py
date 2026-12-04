@@ -110,7 +110,15 @@ def to_author_year(cites_by_para, paras, entries):
                 year = e["fields"].get("year")
                 if not surname or not year:
                     return None
-                parts.append("%s, %s" % (surname, year))
+                authors = e["fields"].get("authors") or []
+                if len(authors) >= 3:
+                    label = surname + ("等" if common.has_cjk(surname) else " et al.")
+                elif len(authors) == 2:
+                    second = common.first_author_surname([authors[1]])
+                    label = (surname + " & " + second) if second else surname
+                else:
+                    label = surname
+                parts.append("%s, %s" % (label, year))
             changed += 1
             named = c.get("named")
             if named and named.get("name") and len(parts) == 1:

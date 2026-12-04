@@ -185,7 +185,7 @@ def _split_authors(text):
         for t in tokens:
             if re.fullmatch(r"(?:[A-Z]\.\s*)+", t) and parts:
                 parts[-1] = parts[-1] + ", " + t
-            elif re.fullmatch(r"[A-Z]{1,3}", t) and parts and re.fullmatch(r"[A-Z]{2,}", parts[-1].split()[0]):
+            elif re.fullmatch(r"[A-Z]{1,3}", t) and parts and re.fullmatch(r"[A-Z][A-Za-z\-'’]+", parts[-1].split()[0]):
                 parts[-1] = parts[-1] + " " + t
             else:
                 parts.append(t)
@@ -195,12 +195,15 @@ def _split_authors(text):
             all(re.fullmatch(r"[A-Za-z][A-Za-z\-'’]+", p or "") for p in parts)):
         parts = ["%s, %s" % (parts[i], parts[i + 1])
                  for i in range(0, len(parts), 2)]
+    if (len(parts) == 2 and
+            all(re.fullmatch(r"[A-Z][A-Za-z\-'’]+", p or "") for p in parts)):
+        parts = ["%s, %s" % (parts[0], parts[1])]
     return [p.strip(" .") for p in parts if p and p.strip(" .") not in ("et al", "等")]
 
 
 def _strip_number(raw):
     s = raw.strip()
-    m = re.match(r"^\s*(?:[-*+]\s+)?(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*", s)
+    m = re.match(r"^\s*(?:[-*+]\s+)?(?:\*\*|__)?\s*(?:\[\^(\d{1,4})\]|\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(?:\*\*|__)?\s*", s)
     if not m:
         return re.sub(r"^\s*[-*+]\s+", "", s), None
     no = m.group(1) or m.group(2) or m.group(3) or m.group(4) or m.group(5)
@@ -344,12 +347,18 @@ def _tail_fields(tail, etype):
                     if m.group(3):
                         out["pages"] = _clean_pages(m.group(3))
                 else:
-                    m = re.match(r"^(\d{1,4})\s*[:：]\s*(.+)$", rest)
+                    m = re.match(r"^[（(]([^）)]+)[）)]\s*(?::\s*(.+))?$", rest)
                     if m:
-                        out["volume"] = m.group(1)
-                        out["pages"] = _clean_pages(m.group(2))
+                        out["issue"] = m.group(1).strip()
+                        if m.group(2):
+                            out["pages"] = _clean_pages(m.group(2))
                     else:
-                        out["pages"] = _clean_pages(rest)
+                        m = re.match(r"^(\d{1,4})\s*[:：]\s*(.+)$", rest)
+                        if m:
+                            out["volume"] = m.group(1)
+                            out["pages"] = _clean_pages(m.group(2))
+                        else:
+                            out["pages"] = _clean_pages(rest)
         else:
             m = re.match(
                 r"^(?P<container>.*?)[,，]\s*(?P<year>(?:18|19|20)\d{2})"
@@ -481,6 +490,8 @@ def _parse_apa_tail(tail):
     t = re.sub(r"\s*https?://(?:dx\.)?doi\.org/\S+\s*$", "", t, flags=re.I).strip()
     t = re.sub(r"\s*(?:DOI\s*[:：]?\s*)?10\.\d{4,9}/\S+\s*$", "", t, flags=re.I).strip()
     t = re.sub(r"\s+https?://\S+\s*$", "", t, flags=re.I).strip()
+    t = re.sub(r"\s*(?:Retrieved from|Available at|Available from|访问于)\s*$", "",
+               t, flags=re.I).strip()
     m = re.match(r"^(?P<title>.*?)[.。]\s+(?P<rest>.+)$", t)
     if m:
         out["title"] = m.group("title").strip()
@@ -600,9 +611,15 @@ def extract_plain_fields(raw, ref_no=None):
         title = fields.get("title", "")
         m = re.search(r"[（(]([^）)]*(?:dissertation|thesis|学位论文)[^）)]*)[）)]", title, re.I)
         if m:
-            fields["degree"] = m.group(1).strip()
+            detail = m.group(1).strip()
+            parts = [p.strip() for p in re.split(r"[,，]", detail) if p.strip()]
+            fields["degree"] = parts[0] if parts else detail
+            if len(parts) > 1 and not fields.get("institution"):
+                fields["institution"] = parts[1]
             fields["title"] = (title[:m.start()] + title[m.end():]).strip(" .")
             origin["degree"] = "parsed"
+            if fields.get("institution"):
+                origin["institution"] = "parsed"
         if fields.get("container") and not fields.get("institution"):
             fields["institution"] = fields.pop("container")
             origin["institution"] = origin.pop("container", "parsed")
@@ -698,7 +715,7 @@ def parse_plain(text, style="numeric"):
     text = re.sub(r"^\s*(?:#{1,6}\s*)?(?:参考文献|引用文献|references?|bibliography)"
                   r"\s*[:：]?\s*\n", "", text or "", flags=re.I)
     text = re.sub(r"(?m)^\s*[-*+]\s+(?=\S)", "", text)
-    marker_re = re.compile(r"(?m)^\s*(?:[-*+]\s+)?(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*")
+    marker_re = re.compile(r"(?m)^\s*(?:[-*+]\s+)?(?:\*\*|__)?\s*(?:\[(\d{1,4})\]|【(\d{1,4})】|(\d{1,4})[.、)]|（(\d{1,4})）)\s*(?:\*\*|__)?\s*")
     has_markers = bool(marker_re.search(text))
     if style != "numeric" or not has_markers:
         blocks = [b for b in re.split(r"\n\s*\n", text.strip()) if b.strip()]
@@ -1115,6 +1132,31 @@ def parse_csv(text):
     return parse_json_records(norm)
 
 
+def parse_tex(text):
+    """Parse a LaTeX ``thebibliography`` block, preserving bibitem keys."""
+    items = re.split(r"\\bibitem(?:\[[^\]]*\])?\{([^{}]+)\}", text or "")
+    out = []
+    for i, (key, body) in enumerate(zip(items[1::2], items[2::2]), 1):
+        body = re.split(r"\\end\{thebibliography\}", body, flags=re.S)[0]
+        body = re.sub(r"\\newblock", " ", body)
+        body = re.sub(r"\\(?:emph|textit|textbf|textrm|text|url)\{([^{}]*)\}", r"\1", body)
+        body = re.sub(r"\\[a-zA-Z]+\*?(?:\[[^\]]*\])?", " ", body)
+        body = body.replace("{", "").replace("}", "").replace("~", " ").replace("\\&", "&")
+        body = re.sub(r"\s+", " ", body).strip(" .")
+        if not body:
+            continue
+        one = parse_plain(body, style="numeric")
+        if not one:
+            continue
+        e = one[0]
+        e["key"] = key.strip()
+        e["ref_no"] = i
+        e["origin"]["ref_no"] = "explicit"
+        e["raw"] = body
+        out.append(e)
+    return out
+
+
 def parse_references(text="", records=None, fmt="", style="numeric"):
     meta = {"format": fmt or "plain", "warnings": []}
     entries = []
@@ -1122,6 +1164,9 @@ def parse_references(text="", records=None, fmt="", style="numeric"):
         if records:
             entries = parse_json_records(records)
             meta["format"] = "json-records"
+        elif fmt == "tex" or re.search(r"\\bibitem(?:\[[^\]]*\])?\{", text or ""):
+            entries = parse_tex(text or "")
+            meta["format"] = "tex"
         elif fmt == "bibtex" or re.search(r"^\s*@\w+\s*\{", text or "", re.M):
             entries = parse_bibtex(text or "")
             meta["format"] = "bibtex"
