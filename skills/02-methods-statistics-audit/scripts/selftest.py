@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""selftest.py - offline invariant checks for the stats auditor (no network, no files).
+"""selftest.py - offline invariant checks for the stats auditor (no network; temp files only).
 
 Run: python3 scripts/selftest.py
 Exit 0 only when every check passes; prints "PASS n/n".
 """
 import os
 import sys
+import json
+import tempfile
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_core  # noqa: E402
@@ -36,6 +39,36 @@ def main():
           audit_core.is_heading("1. Smith J. A study of things. 2020.") is None)
     check("cjk sentence split", len(audit_core.sentences("甲。乙！丙？")) == 3)
 
+    short_cn = audit_core.segment([{"source": "t", "text": "摘要\n\n疼痛下降57%。\n"}])
+    check("short cjk paragraph is kept", len(short_cn) == 1)
+
+    tmp = tempfile.mkdtemp(prefix="docx-case-")
+    docx_path = os.path.join(tmp, "manuscript.docx")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+           '<w:body><w:p><w:r><w:t>Methods</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>We enrolled 120 patients and analysed 98.</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>Results</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>The effect was significant (p=0.03).</w:t></w:r></w:p>'
+           '</w:body></w:document>')
+    with zipfile.ZipFile(docx_path, "w") as zf:
+        zf.writestr("word/document.xml", xml)
+    case_path = os.path.join(tmp, "case.json")
+    with open(case_path, "w", encoding="utf-8") as fh:
+        json.dump({"manuscript": "manuscript.docx"}, fh)
+    docs = audit_core.discover_documents(case_path, tmp)[1]
+    check("docx manuscript is discovered and parsed",
+          any("120 patients" in d["text"] and "p=0.03" in d["text"] for d in docs))
+
+    declared = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                            "examples", "example_case_declared.json")
+    if os.path.exists(declared):
+        case, docs = audit_core.discover_documents(declared, tempfile.mkdtemp(prefix="declared-"))
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        check("declared sample-size limitation is not re-reported",
+              check_stats.rule_sample_size(idx) == [])
+
     text = "All participants completed a self-reported treat-\nment adherence questionnaire."
     blocks = audit_core.segment([{"source": "selftest", "text": text}])
     check("quote tolerates line-break hyphen",
@@ -57,6 +90,37 @@ def main():
 
     ci_ratio = rules_of("Results\n\nThe odds ratio was 0.82 (95% CI 0.70 to 1.05, p=0.04).\n")
     check("ratio CI crossing 1 is flagged", any("跨 1" in r["finding"] for r in ci_ratio))
+
+    or_word = rules_of("Results\n\nPain or disability improved (p=0.03).\n")
+    check("the word 'or' is not mistaken for an odds ratio",
+          any("未给出任何效应量" in r["finding"] for r in or_word))
+
+    pct_only = rules_of("Results\n\nPain was reported by 45% (n=54).\n")
+    check("percentage with only a numerator count is not re-computed",
+          not any("百分比与分母不匹配" in r["finding"] for r in pct_only))
+
+    methods_ci = rules_of("Methods\n\nWe calculated the 95% CI for each estimate.\n\n"
+                          "Results\n\nPain improved (p=0.03).\n")
+    check("a methods-only CI mention does not hide missing effect size",
+          any("未给出任何效应量" in r["finding"] for r in methods_ci))
+
+    refs_guard = rules_of("Methods\n\nWe compared three groups with pairwise t-tests.\n\n"
+                          "Results\n\nA improved (p=0.01). B improved (p=0.02). C improved (p=0.03).\n\n"
+                          "References\n\n1. Smith J. Bonferroni correction in trials. 2020.\n")
+    check("a reference title does not silence a multiplicity finding",
+          any("多重比较" in r["finding"] for r in refs_guard))
+
+    cited_causal = rules_of("Abstract\n\nSmith et al. (2020) report that sedentary time causes pain.\n\n"
+                            "Methods\n\nThis was a cohort study.\n")
+    check("a cited causal sentence is not the authors' overreach",
+          not any("因果措辞" in r["finding"] for r in cited_causal))
+
+    multi_ci = rules_of("Methods\n\nWe used a linear mixed model.\n\nResults\n\n"
+                        "FEV1 changed 0.21 L (95% CI 0.12 to 0.30) and 0.05 L "
+                        "(95% CI -0.02 to 0.12); the difference was 0.16 L "
+                        "(95% CI 0.05 to 0.27, p=0.004).\n")
+    check("a p value after a later CI is not attached to an earlier CI",
+          not any("区间与显著性结论矛盾" in r["finding"] for r in multi_ci))
 
     clean = ("Abstract\n\nWe assessed sedentary time and pain in 120 office workers.\n\n"
              "Methods\n\nWe enrolled 120 participants. Sample size was based on a power analysis "

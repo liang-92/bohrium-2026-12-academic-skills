@@ -1430,8 +1430,8 @@
       "scripts/query_graph.py",
       "scripts/selfcheck.py"
     ],
-    "parser": "build_graph.py index/seed/pack (stdlib only)",
-    "generated_at": "2026-12-04T21:05:48"
+    "parser": "build_graph.py index/seed/pack (JSON/Markdown stdlib; PDF via PyMuPDF/pdfplumber/pdftotext when available)",
+    "generated_at": "2026-12-04T22:13:18"
   },
   "evidence": [
     {

@@ -1,0 +1,17 @@
+A shared protocol for batch adsorption interlaboratory comparison
+
+1. Objective
+
+This protocol defines a common batch protocol for comparing methylene blue adsorption across laboratories.
+
+2. Protocol
+
+Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7.
+
+3. Reporting
+
+Laboratories report the initial and final MB concentrations, the calculated qmax, and the raw absorbance values.
+
+4. Limitations
+
+The protocol does not specify a regeneration test, and it does not provide a certified reference material for absorbance calibration.

@@ -1,6 +1,6 @@
 ---
 name: reference-citation-audit
-description: Audit a manuscript's in-text citations against its reference list, repair alignment and entry format, and emit a contract-ready result.json plus editable manuscript and reference files. Use for numeric/顺序编码制, author-year/著者-出版年, footnote, GB/T 7714, APA 7, BibTeX, RIS, EndNote, CSL-JSON, DOCX, PDF, TeX and HTML cases.
+description: Audit a manuscript's in-text citations against its reference list, repair alignment and entry format, and emit a contract-ready result.json plus editable manuscript and reference files. Also generates contract-shaped deliverables for citation insertion, renumbering, BibTeX dedupe, GB/T conversion and source audits. Use for numeric/顺序编码制, author-year/著者-出版年, footnote, GB/T 7714, APA 7, BibTeX, RIS, EndNote, CSL-JSON, DOCX, PDF, TeX and HTML cases.
 ---
 
 # 参考文献与引用管理
@@ -53,6 +53,14 @@ python scripts/run.py --input examples/example_case --out examples --example
 - `report.md`：人可读的问题清单、条目概览与修复建议。
 - `renumber_map.json`：编号建议/实际映射（存在编号问题时）。
 
+当 `case.json.output_contract.required_files` 声明了写作类交付物时，脚本会先走专用管线，直接生成契约点名的文件：
+
+- 引用插入：`manuscript_cited.md`、`citation_placement.csv`（claim、句、插入编号、理由、排除的干扰项）。
+- 编号重排：`manuscript_renumbered.md`、`references_renumbered.md`、`id_map.csv`。
+- BibTeX 去重：`refs_dedup.bib`、`merge_log.csv`（保留条目、被合并条目、理由、字段处置）。
+- GB/T 转换：`references_gbt.md`、`field_report.csv`（`key,volume,number,pages,doi,status`）。
+- 来源核验：`audit.csv`（`key,verdict,basis,detail`）、`claim_support.csv`（`claim,key,judgement,reason`）。
+
 `status` 四态：
 
 - `success`：已完成检查与可编辑产物；问题清单可以包含 critical，表示“查出问题”，不是“运行失败”。
@@ -87,6 +95,7 @@ python scripts/selfcheck.py --result examples/example_result.json
 - `scripts/formatcheck.py`：GB/T 7714 与 APA 7 字段检查与条目重排。
 - `scripts/dedupe.py`：可解释去重，只自动合并强证据。
 - `scripts/rewrite.py`：正文改写、文献表输出、编号映射、报告。
+- `scripts/special.py`：按 `output_contract.required_files` 识别并生成引用插入、编号重排、去重、GB/T 转换、来源核验五类专用交付物。
 - `scripts/run.py`：编排与契约适配。
 - `scripts/selfcheck.py`：结果自检。
 - `examples/example_case/`：合成示例输入。

@@ -302,7 +302,12 @@ def segment(docs):
         nonlocal idx
         text = norm(text)
         if len(text) < 12 and not re.match(r"(Table|Figure|Fig\.?|表|图)\s*\d+", text, re.I):
-            return
+            # CJK carries a full word per character; a 6-character result sentence is real content.
+            # Short numeric fragments (page numbers, lone p values) still stay out.
+            cjk = len(re.findall(r"[\u4e00-\u9fff]", text))
+            if cjk < 6 and not (cjk >= 4 and re.search(r"\d", text)) and not (
+                    len(text) >= 8 and re.search(r"\d", text)):
+                return
         for piece in _chunks(text):
             idx += 1
             blocks.append({"pid": "P%04d" % idx, "section": section, "page": page_no,

@@ -153,11 +153,11 @@ def auto_risks(plan_evals):
                 "source": "auto:" + c["id"],
             })
         for a in p["domain_audit"]:
-            if a.get("status") == "malformed_domain":
+            if a.get("status") in ("malformed_domain", "invalid_domain"):
                 rows.append({
-                    "risk": f"{p['plan_id']} 参数域自身矛盾：{a['parameter']}",
+                    "risk": f"{p['plan_id']} 参数域定义无效：{a['parameter']}",
                     "trigger": a.get("detail", ""),
-                    "mitigation": "向案例方确认有效上下限/步长，确认前不得把该参数判为满足",
+                    "mitigation": "向案例方确认有效上下限/步长；确认前不得把该参数判为满足",
                     "residual": "参数域未修正前，相关参数约束只能按未写明处理",
                     "likelihood": "high", "impact": "validity",
                     "source": "auto:domain_audit",
@@ -469,6 +469,10 @@ def main():
     # 5) 风险 / 确认项 / 缺口 / 版本差异
     risks = [norm_risk(r, i) for i, r in enumerate(fill.get("risks", []) if isinstance(fill, dict) else [])]
     auto_r = auto_risks(plan_evals)
+    for r in auto_r:
+        if r.get("source") == "auto:domain_audit" and "参数域定义无效" in r.get("risk", ""):
+            if not any(x.get("risk") == r["risk"] for x in risks):
+                risks.append(r)
     if len(risks) < 3:
         risks.extend(auto_r[: 3 - len(risks)])
     if len(risks) < 3:
@@ -537,7 +541,7 @@ def main():
     checks["judgement_present"] = bool(plan_evals) and not baseline_mode
     checks["resources_classified"] = all(r["classification"] != "未说明" for r in resource_rows if r["declared_status"].strip())
     checks["domain_definitions_valid"] = all(
-        a.get("status") != "malformed_domain" for p in plan_evals for a in p["domain_audit"])
+        a.get("status") not in ("malformed_domain", "invalid_domain") for p in plan_evals for a in p["domain_audit"])
 
     # 7) 输出契约覆盖
     contract = index.get("output_contract", [])

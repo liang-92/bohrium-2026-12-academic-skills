@@ -54,6 +54,11 @@ def _issue(itype, severity, primary, secondary, problem, fix, basis, confidence=
     return issue
 
 
+def _year_number(value):
+    m = re.search(r"(?:18|19|20)\d{2}", str(value or ""))
+    return int(m.group(0)) if m else None
+
+
 def _same_author(a, b):
     sa = common.first_author_surname(a.get("fields", {}).get("authors"))
     sb = common.first_author_surname(b.get("fields", {}).get("authors"))
@@ -62,10 +67,15 @@ def _same_author(a, b):
     return re.sub(r"[^a-z\u4e00-\u9fff]", "", sa.lower()) == re.sub(r"[^a-z\u4e00-\u9fff]", "", sb.lower())
 
 
-def _doi_kind(doi):
+def _doi_kind(doi, entry=None):
     d = (doi or "").lower()
     if "10.48550" in d or "arxiv" in d:
         return "preprint"
+    if entry:
+        f = entry.get("fields", {})
+        blob = " ".join(str(f.get(k, "")) for k in ("container", "note", "url", "publisher")).lower()
+        if "arxiv" in blob or "biorxiv" in blob or "preprint" in blob:
+            return "preprint"
     return "published"
 
 
@@ -164,37 +174,13 @@ def find_duplicates(entries):
             if not ta or not tb:
                 continue
             sim = common.similarity(ta, tb)
-            if sim < 0.90:
-                continue
             same_author = _same_author(a, b)
             ya, yb = a["fields"].get("year"), b["fields"].get("year")
             da = common.norm_doi(a["fields"].get("doi"))
             db = common.norm_doi(b["fields"].get("doi"))
             if da and db and da == db:
                 continue
-            kind_a, kind_b = _doi_kind(da), _doi_kind(db)
-            if same_author and {kind_a, kind_b} == {"preprint", "published"}:
-                issues.append(_issue(
-                    "preprint_version", "info", a, b,
-                    "条目 %s 与 %s 题名相似度 %.2f，一条像预印本、一条像正式版。" % (
-                        _no(a), _no(b), sim),
-                    "确认是否同一工作的两个版本；若正文只引正式版，可删除预印本，反之标注版本。",
-                    "题名相似度 %.2f；DOI 类型分别为 %s / %s。" % (sim, kind_a, kind_b),
-                    confidence="medium",
-                    extra={"similarity": round(sim, 3), "merge_basis": "preprint_version"},
-                ))
-                continue
-            if same_author and ya and yb and abs(int(ya) - int(yb)) <= 1 and sim >= 0.95:
-                issues.append(_issue(
-                    "possible_duplicate", "info", a, b,
-                    "条目 %s 与 %s 题名相似度 %.2f、首作者相同、年份接近，疑为重复。" % (
-                        _no(a), _no(b), sim),
-                    "人工比对卷期页/DOI；确认同一文献后合并，确认不同文献则保留两条。",
-                    "题名相似度 %.2f；年份 %s/%s；首作者一致。" % (sim, ya, yb),
-                    confidence="medium",
-                    extra={"similarity": round(sim, 3), "merge_basis": "title_fuzzy_author_year"},
-                ))
-            elif common.has_cjk(ta) != common.has_cjk(tb) and ya == yb:
+            if common.has_cjk(ta) != common.has_cjk(tb) and ya == yb:
                 ca = (a["fields"].get("container") or "").lower()
                 cb = (b["fields"].get("container") or "").lower()
                 if ca and ca == cb:
@@ -207,6 +193,32 @@ def find_duplicates(entries):
                         confidence="low",
                         extra={"merge_basis": "bilingual_title"},
                     ))
+                    continue
+            if sim < 0.90:
+                continue
+            kind_a, kind_b = _doi_kind(da, a), _doi_kind(db, b)
+            if same_author and {kind_a, kind_b} == {"preprint", "published"}:
+                issues.append(_issue(
+                    "preprint_version", "info", a, b,
+                    "条目 %s 与 %s 题名相似度 %.2f，一条像预印本、一条像正式版。" % (
+                        _no(a), _no(b), sim),
+                    "确认是否同一工作的两个版本；若正文只引正式版，可删除预印本，反之标注版本。",
+                    "题名相似度 %.2f；DOI 类型分别为 %s / %s。" % (sim, kind_a, kind_b),
+                    confidence="medium",
+                    extra={"similarity": round(sim, 3), "merge_basis": "preprint_version"},
+                ))
+                continue
+            ya_num, yb_num = _year_number(ya), _year_number(yb)
+            if same_author and ya_num is not None and yb_num is not None and abs(ya_num - yb_num) <= 1 and sim >= 0.95:
+                issues.append(_issue(
+                    "possible_duplicate", "info", a, b,
+                    "条目 %s 与 %s 题名相似度 %.2f、首作者相同、年份接近，疑为重复。" % (
+                        _no(a), _no(b), sim),
+                    "人工比对卷期页/DOI；确认同一文献后合并，确认不同文献则保留两条。",
+                    "题名相似度 %.2f；年份 %s/%s；首作者一致。" % (sim, ya, yb),
+                    confidence="medium",
+                    extra={"similarity": round(sim, 3), "merge_basis": "title_fuzzy_author_year"},
+                ))
     return issues, merge_groups
 
 

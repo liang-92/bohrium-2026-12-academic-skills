@@ -89,6 +89,8 @@ python3 scripts/selfcheck.py --result /app/output/result.json --power /app/work/
     ├── example_negative_case.json
     ├── example_negative_fill.json
     ├── example_negative_result.json
+├── example_negative_expected.json
+├── example_baseline_expected.json
     └── README.md
 ```
 
@@ -110,7 +112,9 @@ python3 scripts/selfcheck.py --result examples/example_negative_result.json \
   --power examples/example_power.json --example
 ```
 
-期望：`{"passed":128,"failed":7}`、exit 1；7 项为负例故意削项（缺对照、缺对照分组、判据不可量化、依据/风险/缺口不足、变量不完整），另在 result 层包含 `parameters_in_domain`、`resource_math`、`ethics_confirmation` 失败。负向示例用于证明检查器真的会抓，不是装饰。
+期望：`{"passed":128,"failed":7}`、exit 1；7 项为负例故意削项（缺对照、缺对照分组、判据不可量化、依据/风险/缺口不足、变量不完整），另在 result 层包含 `parameters_in_domain`、`resource_math`、`ethics_confirmation` 失败。负向示例用于证明检查器真的会抓，不是装饰；完整断言基线见 `examples/example_negative_expected.json`。
+
+无 fill 基线：`status=partial`、`baseline_auto=true`、`missing_info` 4 项，只保留 2 项真实硬失败（控制映射、参数越界），内容项进 `checks.consistency_warnings`；selfcheck 94/0/6，摘要见 `examples/example_baseline_expected.json`。
 
 ## 边界
 

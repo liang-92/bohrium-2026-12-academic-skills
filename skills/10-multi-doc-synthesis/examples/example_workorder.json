@@ -1,6 +1,6 @@
 {
   "case_id": "EX-10-MB-001",
-  "task": "比较五篇论文/综述对亚甲基蓝（MB）吸附或降解的研究：统一字段、判断可比性、解释 pH 结论冲突，并给出分层整合结论。",
+  "task": "比较八篇论文/综述/协议对亚甲基蓝（MB）吸附或降解的研究：统一字段、判断可比性、解释 pH 结论冲突，并给出分层整合结论。",
   "documents": [
     {
       "doc_id": "D1",
@@ -46,6 +46,33 @@
       "path": "corpus/D5.txt",
       "doi": "10.0000/ex.d5",
       "authors": "Example E"
+    },
+    {
+      "doc_id": "D6",
+      "title": "Pilot adsorption of methylene blue by almond-shell biochar",
+      "year": 2023,
+      "venue": "Example Pilot Notes",
+      "path": "corpus/D6.txt",
+      "doi": "10.0000/ex.d6",
+      "authors": "Example F"
+    },
+    {
+      "doc_id": "D7",
+      "title": "A scoping review of adsorbent regeneration for methylene blue removal",
+      "year": 2024,
+      "venue": "Example Review Letters",
+      "path": "corpus/D7.txt",
+      "doi": "10.0000/ex.d7",
+      "authors": "Example G"
+    },
+    {
+      "doc_id": "D8",
+      "title": "A shared protocol for batch adsorption interlaboratory comparison",
+      "year": 2022,
+      "venue": "Example Protocol Exchange",
+      "path": "corpus/D8.txt",
+      "doi": "10.0000/ex.d8",
+      "authors": "Example H"
     }
   ],
   "dimensions": [
@@ -137,5 +164,5 @@
     "checks"
   ],
   "EXAMPLE": true,
-  "example_notice": "EXAMPLE：5 篇合成语料，仅用于演示矩阵/冲突/整合格式，不是真实论文结论；D4/D5 故意只报告部分维度。"
+  "example_notice": "EXAMPLE：8 篇合成语料，仅用于演示矩阵/冲突/整合格式与扩展性，不是真实论文结论；D4–D8 故意只报告部分维度。"
 }

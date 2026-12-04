@@ -151,7 +151,7 @@ python3 "$SKILL_DIR/scripts/suggest.py" --work /app/work   # 写 work/edits.json
 python3 "$SKILL_DIR/scripts/selfcheck.py" --result /app/output/result.json
 python3 "$SKILL_DIR/scripts/rewrite_guard.py" --selftest  # 3 例：普通删除 / PDF 断词引句 / 数字丢失
 python3 "$SKILL_DIR/scripts/suggest.py" --selftest       # 2 例：中英文句首删除不吞段、不切词
-python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 10 种输入形状回归
+python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 11 种输入形状回归
 ```
 
 必须 `exit 0`。失败项逐条修，不删断言、不改示例。
@@ -194,14 +194,22 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 10 种输入形状回
 `selfcheck.py` 断言：`case_id/status/status_reason` 合法；`result.text` 非空；
 每条 `before` 是原稿子串、`after` 非空、`kind` 合法；`kept` 有 criterion/basis；
 `conservation` 八项全 ok；长度比例在区间内；`checks` 全 true；契约字段无缺失。
-`examples/example_result.json` 是**示例**（`"EXAMPLE": true`），不是正式案例结果。
+`examples/example_result.json` 与 `examples_long/example_result.json` 都是**示例**
+（`"EXAMPLE": true`），不是正式案例结果。短示例 27/27；长稿 16 edits / 7 kept /
+ratio 0.725，同样 27/27。
 
 ## 7. 资源与文件
 
-`scripts/` 六个脚本（纯标准库、离线）：`run.py`（一键入口）、`defensive_scan.py`、
+`scripts/` 六个脚本（Python 3.8+ 标准库、离线、无需 pip install）：`run.py`（一键入口）、`defensive_scan.py`、
 `rewrite_guard.py`、`suggest.py`、`assemble.py`、`selfcheck.py`；`references/` 分类判据、改写规则、守恒规范、契约与清单；
-`examples/` 一份混合示例（输入 + 扫描 + 结果）。总文件数与体积符合
+`examples/` 一份混合示例（输入 + 扫描 + 结果），`examples_long/` 一份 21 句长稿
+（16 edits、7 kept、含双重否定与先扩界再否认各 2 例）。总文件数与体积符合
 ≤50 个文本文件 / 单文件 ≤500KB / 合计 ≤2MB / 无符号链接。
+
+DOCX 分支用 `python3 scripts/common.py --selftest` 实测：临时构造真实 zip 容器，
+读取 `word/document.xml`，验证段落换行与 `&amp;`/`&lt;` 转义；不需要随包携带二进制
+样例。`defensive_scan.py` 不把 `edits.json`、`scan.json`、`result.json` 等
+工作产物计入材料索引，避免自证式“事实”。
 
 ## 8. 相对基础 Agent 的增益（可核验）
 

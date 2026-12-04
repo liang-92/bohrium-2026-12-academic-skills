@@ -32,8 +32,10 @@ ABSOLUTE = re.compile(
     r"\b(prove|proves|proved|establish|establishes|established|confirm|confirms|confirmed|"
     r"eliminat\w*|eradicat\w*|cures?|guarantee\w*|in all patients|no doubt|definitely|"
     r"demonstrat\w+)\b|证实|证明|确定|一定|必然", re.I)
-CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?|"
-                    r"due to|because of|prevents?)\b|导致|引起|造成|归因于", re.I)
+CAUSAL = re.compile(r"\b(caus(?:e|es|ed|ing)|caused by|lead(?:s|ing)? to|led to|result(?:s|ed|ing)? in|"
+                    r"driv(?:e|es|ing)|drove|driven|determin(?:e|es|ed|ing)|"
+                    r"due to|because of|reduc(?:e|es|ed|ing)|lower(?:s|ed|ing)?|prevent(?:s|ed|ing)?)\b|"
+                    r"导致|引起|造成|归因于|降低|提高|预防", re.I)
 ASSOC = re.compile(r"\b(associated with|correlat|related to|predicts?)\b|相关|关联|预测", re.I)
 CITE = re.compile(r"\[([0-9]+)(?:[,\-–]\s*[0-9]+)*\]")
 TABREF = re.compile(r"\b(Table|Fig\.?|Figure)\s*(\d+)\b", re.I)

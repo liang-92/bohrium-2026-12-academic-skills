@@ -8,8 +8,9 @@
     "checks.domain_definitions_valid": false,
     "malformed_domain": "参数域自身矛盾：min=999 max=0 step=1",
     "parameter_range_state": "not_stated",
+    "auto_risk_contains": "参数域定义无效",
     "selfcheck": {
-      "passed": 215,
+      "passed": 218,
       "failed": 0,
       "warned": 2
     },

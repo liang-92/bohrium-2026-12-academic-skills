@@ -1,7 +1,7 @@
 {
   "case_id": "EX-10-MB-001",
   "status": "success",
-  "status_reason": "5 篇文档、8 维、40 格；reported 29 / not_reported 11；证据 exact 29；共识 2 条、冲突 3 条",
+  "status_reason": "8 篇文档、8 维、64 格；reported 41 / not_reported 23；证据 exact 41；共识 2 条、冲突 3 条",
   "documents": [
     {
       "doc_id": "D1",
@@ -47,6 +47,33 @@
       "venue": "Example Review Journal",
       "format": "txt",
       "source_path": "corpus/D5.txt"
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "title": "Pilot adsorption of methylene blue by almond-shell biochar",
+      "year": 2023,
+      "venue": "Example Pilot Notes",
+      "format": "txt",
+      "source_path": "corpus/D6.txt"
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "title": "A scoping review of adsorbent regeneration for methylene blue removal",
+      "year": 2024,
+      "venue": "Example Review Letters",
+      "format": "txt",
+      "source_path": "corpus/D7.txt"
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "title": "A shared protocol for batch adsorption interlaboratory comparison",
+      "year": 2022,
+      "venue": "Example Protocol Exchange",
+      "format": "txt",
+      "source_path": "corpus/D8.txt"
     }
   ],
   "dimensions": [
@@ -1267,6 +1294,702 @@
       "auto_filled": false,
       "evidence_status": "not_applicable",
       "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "research_question",
+      "value": "methylene blue removal by almond-shell biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0003",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "We tested whether almond-shell biochar removes methylene blue (MB) from water in batch mode.",
+      "context": {
+        "task": "adsorption",
+        "metric": "task",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "material",
+      "value": "almond-shell biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0003",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "almond-shell biochar",
+      "context": {
+        "task": "adsorption",
+        "metric": "material",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "method_setting",
+      "value": "batch adsorption; 0.05 g, 40 mL, 140 rpm, 90 min",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0005",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C.",
+      "context": {
+        "task": "adsorption",
+        "metric": "method",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "conditions",
+      "value": "25 °C, pH not adjusted, 90 min, 0.05 g/40 mL",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0005",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C.",
+      "context": {
+        "task": "adsorption",
+        "metric": "conditions",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "adsorption",
+        "metric": "评价指标",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "adsorption",
+        "metric": "主要结论",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "limitations",
+      "value": "capacity not measured; regeneration not tested; cost not recorded",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0009",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "The pilot did not measure adsorption capacity, did not test regeneration, and did not record material cost.",
+      "context": {
+        "task": "adsorption",
+        "metric": "limitations",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "adsorption",
+        "metric": "成本/预算",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "research_question",
+      "value": "how often regeneration is quantified for methylene blue adsorbents",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "p0003",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "This scoping review asks how often regeneration is quantified for methylene blue adsorbents and which methods are reported.",
+      "context": {
+        "task": "review",
+        "metric": "task",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "材料/对象",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "method_setting",
+      "value": "scoping review; three databases; 2015-2023",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "p0005",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "We searched three databases for studies published between 2015 and 2023 and extracted adsorbent type, regeneration method, and the number of cycles.",
+      "context": {
+        "task": "review",
+        "metric": "method",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "关键条件",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "评价指标",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "主要结论",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "局限",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "review",
+        "metric": "成本/预算",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "research_question",
+      "value": "common batch protocol for methylene blue adsorption",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0003",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "This protocol defines a common batch protocol for comparing methylene blue adsorption across laboratories.",
+      "context": {
+        "task": "protocol",
+        "metric": "task",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "protocol",
+        "metric": "材料/对象",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "method_setting",
+      "value": "0.1 g/100 mL, pH 7, 25 °C, 120 rpm, 24 h",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0005",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7.",
+      "context": {
+        "task": "protocol",
+        "metric": "method",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "conditions",
+      "value": "pH 7, 25 °C, 120 rpm, 24 h",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0005",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7.",
+      "context": {
+        "task": "protocol",
+        "metric": "conditions",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "evaluation_metric",
+      "value": "qmax and raw absorbance",
+      "unit": "mg/g",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0007",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "Laboratories report the initial and final MB concentrations, the calculated qmax, and the raw absorbance values.",
+      "context": {
+        "task": "protocol",
+        "metric": "qmax",
+        "unit": "mg/g",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "protocol",
+        "metric": "主要结论",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "limitations",
+      "value": "no regeneration test; no certified absorbance reference",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0009",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "The protocol does not specify a regeneration test, and it does not provide a certified reference material for absorbance calibration.",
+      "context": {
+        "task": "protocol",
+        "metric": "limitations",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "",
+      "auto_filled": false,
+      "evidence_status": "exact",
+      "evidence_ratio": 1.0
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1,
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "task": "protocol",
+        "metric": "成本/预算",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      },
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "auto_filled": false,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
     }
   ],
   "agreements": [
@@ -1580,6 +2303,39 @@
       "needs_ocr": false,
       "auto_filled": true,
       "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D6",
+      "blocks_total": 9,
+      "blocks_read": 9,
+      "sections_read": [],
+      "dimensions_reported": 5,
+      "dimensions_not_reported": 3,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D7",
+      "blocks_total": 7,
+      "blocks_read": 7,
+      "sections_read": [],
+      "dimensions_reported": 2,
+      "dimensions_not_reported": 6,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D8",
+      "blocks_total": 9,
+      "blocks_read": 9,
+      "sections_read": [],
+      "dimensions_reported": 5,
+      "dimensions_not_reported": 3,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
     }
   ],
   "uncertainties": [
@@ -1608,11 +2364,11 @@
   ],
   "checks": {
     "matrix_counts": {
-      "cells": 40,
-      "reported": 29,
-      "not_reported": 11,
+      "cells": 64,
+      "reported": 41,
+      "not_reported": 23,
       "unclear": 0,
-      "exact": 29,
+      "exact": 41,
       "near": 0,
       "missing": 0,
       "auto_filled": 0
@@ -1629,6 +2385,7 @@
             "values": [
               "adsorption",
               "photocatalytic degradation",
+              "protocol",
               "review"
             ]
           },
@@ -1636,13 +2393,16 @@
             "key": "material",
             "values": [
               "TiO2 P25",
+              "adsorbent",
+              "adsorbents",
+              "almond-shell biochar",
               "low-cost adsorbents",
               "rice-husk biochar",
               "spent coffee grounds"
             ]
           }
         ],
-        "reported_cells": 5
+        "reported_cells": 8
       },
       {
         "dimension_id": "material",
@@ -1661,12 +2421,13 @@
             "key": "material",
             "values": [
               "TiO2 P25",
+              "almond-shell biochar",
               "rice-husk biochar",
               "spent coffee grounds"
             ]
           }
         ],
-        "reported_cells": 4
+        "reported_cells": 5
       },
       {
         "dimension_id": "method_setting",
@@ -1679,6 +2440,7 @@
             "values": [
               "adsorption",
               "photocatalytic degradation",
+              "protocol",
               "review"
             ]
           },
@@ -1686,13 +2448,16 @@
             "key": "material",
             "values": [
               "TiO2 P25",
+              "adsorbent",
+              "adsorbents",
+              "almond-shell biochar",
               "low-cost adsorbents",
               "rice-husk biochar",
               "spent coffee grounds"
             ]
           }
         ],
-        "reported_cells": 5
+        "reported_cells": 8
       },
       {
         "dimension_id": "conditions",
@@ -1704,7 +2469,8 @@
             "key": "task",
             "values": [
               "adsorption",
-              "photocatalytic degradation"
+              "photocatalytic degradation",
+              "protocol"
             ]
           },
           {
@@ -1719,12 +2485,14 @@
             "key": "material",
             "values": [
               "TiO2 P25",
+              "adsorbent",
+              "almond-shell biochar",
               "rice-husk biochar",
               "spent coffee grounds"
             ]
           }
         ],
-        "reported_cells": 4
+        "reported_cells": 6
       },
       {
         "dimension_id": "evaluation_metric",
@@ -1736,7 +2504,8 @@
             "key": "task",
             "values": [
               "adsorption",
-              "photocatalytic degradation"
+              "photocatalytic degradation",
+              "protocol"
             ]
           },
           {
@@ -1757,11 +2526,12 @@
             "key": "material",
             "values": [
               "TiO2 P25",
+              "adsorbent",
               "rice-husk biochar"
             ]
           }
         ],
-        "reported_cells": 3
+        "reported_cells": 4
       },
       {
         "dimension_id": "main_conclusion",
@@ -1807,6 +2577,13 @@
         "audited": "partially_comparable",
         "differences": [
           {
+            "key": "task",
+            "values": [
+              "adsorption",
+              "protocol"
+            ]
+          },
+          {
             "key": "metric",
             "values": [
               "limitation",
@@ -1816,12 +2593,14 @@
           {
             "key": "material",
             "values": [
+              "adsorbent",
+              "almond-shell biochar",
               "rice-husk biochar",
               "spent coffee grounds"
             ]
           }
         ],
-        "reported_cells": 3
+        "reported_cells": 5
       },
       {
         "dimension_id": "budget",
@@ -1925,18 +2704,54 @@
         "needs_ocr": false,
         "auto_filled": true,
         "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D6",
+        "blocks_total": 9,
+        "blocks_read": 9,
+        "sections_read": [],
+        "dimensions_reported": 5,
+        "dimensions_not_reported": 3,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D7",
+        "blocks_total": 7,
+        "blocks_read": 7,
+        "sections_read": [],
+        "dimensions_reported": 2,
+        "dimensions_not_reported": 6,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D8",
+        "blocks_total": 9,
+        "blocks_read": 9,
+        "sections_read": [],
+        "dimensions_reported": 5,
+        "dimensions_not_reported": 3,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
       }
     ],
     "failures": [],
     "notes": [
       "coverage_D4: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
-      "coverage_D5: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto"
+      "coverage_D5: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D6: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D7: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D8: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto"
     ],
-    "documents_with_blocks": 5
+    "documents_with_blocks": 8
   },
   "limits": [
     "fill 自带 2 条不确定性，已原样保留在 uncertainties",
-    "coverage 未由 fill 提供，已按管线处理段落数回填 blocks_read 并标 auto：D4、D5"
+    "coverage 未由 fill 提供，已按管线处理段落数回填 blocks_read 并标 auto：D4、D5、D6、D7、D8"
   ],
   "sources": {
     "workorder": "examples/example_workorder.json",
@@ -1965,10 +2780,25 @@
         "doc_id": "D5",
         "path": "corpus/D5.txt",
         "sha256": "e7f5ad5311926968684188fa66b1200a3dfff0a8fa7b431dbe73562c0b9a30c0"
+      },
+      {
+        "doc_id": "D6",
+        "path": "corpus/D6.txt",
+        "sha256": "5c91df3624bb076737a9a40a87d93aa8e1f9cc8996601bfd064a74a2b8bc5ed2"
+      },
+      {
+        "doc_id": "D7",
+        "path": "corpus/D7.txt",
+        "sha256": "ad66a010434ec77f88d21c02362c2f295fb8283335c77ad798637d3593bc6358"
+      },
+      {
+        "doc_id": "D8",
+        "path": "corpus/D8.txt",
+        "sha256": "94f040672038f06d920933a1df8811ac0a3d62d09343a317b70f220a8b39e7ab"
       }
     ],
-    "blocks_total": 47,
-    "quoted_cells": 29
+    "blocks_total": 72,
+    "quoted_cells": 41
   },
   "evidence": [
     {
@@ -2202,6 +3032,102 @@
       "paragraph_id": "p0005",
       "page": 1,
       "quote": "We screened 12 studies published between 2010 and 2020 and extracted material, dose, pH, and equilibrium capacity."
+    },
+    {
+      "cell": "D6/research_question",
+      "doc_id": "D6",
+      "dimension_id": "research_question",
+      "paragraph_id": "p0003",
+      "page": 1,
+      "quote": "We tested whether almond-shell biochar removes methylene blue (MB) from water in batch mode."
+    },
+    {
+      "cell": "D6/material",
+      "doc_id": "D6",
+      "dimension_id": "material",
+      "paragraph_id": "p0003",
+      "page": 1,
+      "quote": "almond-shell biochar"
+    },
+    {
+      "cell": "D6/method_setting",
+      "doc_id": "D6",
+      "dimension_id": "method_setting",
+      "paragraph_id": "p0005",
+      "page": 1,
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C."
+    },
+    {
+      "cell": "D6/conditions",
+      "doc_id": "D6",
+      "dimension_id": "conditions",
+      "paragraph_id": "p0005",
+      "page": 1,
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C."
+    },
+    {
+      "cell": "D6/limitations",
+      "doc_id": "D6",
+      "dimension_id": "limitations",
+      "paragraph_id": "p0009",
+      "page": 1,
+      "quote": "The pilot did not measure adsorption capacity, did not test regeneration, and did not record material cost."
+    },
+    {
+      "cell": "D7/research_question",
+      "doc_id": "D7",
+      "dimension_id": "research_question",
+      "paragraph_id": "p0003",
+      "page": 1,
+      "quote": "This scoping review asks how often regeneration is quantified for methylene blue adsorbents and which methods are reported."
+    },
+    {
+      "cell": "D7/method_setting",
+      "doc_id": "D7",
+      "dimension_id": "method_setting",
+      "paragraph_id": "p0005",
+      "page": 1,
+      "quote": "We searched three databases for studies published between 2015 and 2023 and extracted adsorbent type, regeneration method, and the number of cycles."
+    },
+    {
+      "cell": "D8/research_question",
+      "doc_id": "D8",
+      "dimension_id": "research_question",
+      "paragraph_id": "p0003",
+      "page": 1,
+      "quote": "This protocol defines a common batch protocol for comparing methylene blue adsorption across laboratories."
+    },
+    {
+      "cell": "D8/method_setting",
+      "doc_id": "D8",
+      "dimension_id": "method_setting",
+      "paragraph_id": "p0005",
+      "page": 1,
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7."
+    },
+    {
+      "cell": "D8/conditions",
+      "doc_id": "D8",
+      "dimension_id": "conditions",
+      "paragraph_id": "p0005",
+      "page": 1,
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7."
+    },
+    {
+      "cell": "D8/evaluation_metric",
+      "doc_id": "D8",
+      "dimension_id": "evaluation_metric",
+      "paragraph_id": "p0007",
+      "page": 1,
+      "quote": "Laboratories report the initial and final MB concentrations, the calculated qmax, and the raw absorbance values."
+    },
+    {
+      "cell": "D8/limitations",
+      "doc_id": "D8",
+      "dimension_id": "limitations",
+      "paragraph_id": "p0009",
+      "page": 1,
+      "quote": "The protocol does not specify a regeneration test, and it does not provide a certified reference material for absorbance calibration."
     }
   ],
   "provenance": {

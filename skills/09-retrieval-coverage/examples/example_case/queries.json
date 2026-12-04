@@ -89,5 +89,14 @@
   "hits": 1,
   "iteration": 2,
   "purpose": "补检：出版社站点按精确标题找仅出版社收录文献"
+ },
+ {
+  "id": "Q10",
+  "query_string": "\"perovskite nanocrystal stability\" AND \"long-term\"",
+  "source": "crossref",
+  "executed": true,
+  "hits": 0,
+  "iteration": 3,
+  "purpose": "第三轮：边际收益为 0，验证停止规则（不伪装成新命中）"
  }
 ]

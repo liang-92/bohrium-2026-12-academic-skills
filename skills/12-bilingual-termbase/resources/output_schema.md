@@ -85,9 +85,9 @@
 | --- | --- |
 | `change_id` | `CH001` 起 |
 | `term_id` | 受影响条目；来源别名类可为空 |
-| `op` | `replace` / `fill` / `merge` / `add` / `promote` / `source_alias` |
+| `op` | `replace` / `fill` / `merge` / `add` / `promote` / `source_alias` / `delete` |
 | `field` | `en` / `zh` / `definition` / `boundary` / `row` / `term` / `source_id` / `status` |
-| `before` / `after` | 修改前后值；合并时 `after` 为 `merged_into:<ID>` |
+| `before` / `after` | 修改前后值；合并时 `after` 为 `merged_into:<ID>`；删除时 `before` 为整行快照、`after` 为 `null` |
 | `reason` | 修改原因 |
 | `basis` | 依据（请求 ID、词表 ID、原文位置） |
 

@@ -160,11 +160,46 @@ def section_budget(sections, cons):
     return budget
 
 
+def write_skeleton(outline, work):
+    """Write a clearly-marked prose skeleton, never pretending it is a draft.
+
+    The goal is to remove the blank-page step: headings, section duties and the
+    six argument nodes are laid out in Markdown so the model can fill paragraphs
+    instead of hand-building JSON.  Existing work/manuscript.md is never
+    overwritten.
+    """
+    path = os.path.join(work, "manuscript.md")
+    if os.path.isfile(path) and os.path.getsize(path) > 0:
+        return ""
+    sections = [s for s in (outline.get("required_sections") or [])
+                if s != "references"]
+    lines = ["# [待定标题：按材料主题命名]", "",
+             "> 本文件是 outline 生成的写作骨架，方括号内容必须替换；不得把占位句当结果提交。", ""]
+    for sec in sections:
+        heading = CN_NAME.get(sec, sec.title())
+        lines += ["## %s" % heading, ""]
+        if sec == "abstract":
+            lines.append("【待写】目的、方法、主要结果（含关键数值）、结论；数值必须与正文一致。")
+        else:
+            duties = [n.get("claim") for n in (outline.get("nodes") or [])
+                      if n.get("section") == sec and n.get("claim")]
+            duty = "；".join(duties) if duties else "按本节职责补写"
+            lines.append("【待写】%s。只使用 /input 材料中的数值、文献与图表；材料没有的写进 uncertainties，不补造。" % duty)
+        lines.append("")
+    if "references" in (outline.get("required_sections") or []):
+        lines += ["## 参考文献", "", "【待补】只列材料中实际出现的条目；没有条目就保留本行并在 uncertainties 说明。", ""]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    return path
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", default="/input")
     ap.add_argument("--work", default="/app/work")
     ap.add_argument("--min-results", type=int, default=1)
+    ap.add_argument("--draft-from-outline", action="store_true",
+                    help="also write a clearly-marked work/manuscript.md skeleton")
     args = ap.parse_args(argv)
     os.makedirs(args.work, exist_ok=True)
     mats = common.read_json(os.path.join(args.work, "materials.json"), {}) or {}
@@ -216,6 +251,10 @@ def main(argv=None):
     }
     common.write_json(os.path.join(args.work, "outline.json"), outline)
     common.write_json(os.path.join(args.work, "writing_template.json"), template)
+    if args.draft_from_outline:
+        skel = write_skeleton(outline, args.work)
+        if skel:
+            print("SKELETON_WRITTEN work/manuscript.md")
 
     plan = ["# 写作计划（自动生成）", "",
             "- case_id: `%s`" % outline["case_id"],

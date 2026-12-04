@@ -1,0 +1,255 @@
+{
+ "edits": [
+  {
+   "id": "e01",
+   "location": "P1.S1",
+   "before": "值得注意的是，本研究可能在一定程度上或许能够提示，",
+   "after": "本研究可能提示，",
+   "kind": "redundant_defensive",
+   "reason": "句首模板引导语叠加“可能/在一定程度上/或许”，保留一次“可能”即可维持提示强度",
+   "risk": "none"
+  },
+  {
+   "id": "e02",
+   "location": "P1.S2",
+   "before": "由于各种条件限制，结果可能存在一定偏差，有待进一步研究。",
+   "after": "结果可能仍需进一步验证。",
+   "kind": "redundant_defensive",
+   "reason": "“各种条件限制”未指名任何具体条件；保留“可能/待验证”，不改变关联结论",
+   "risk": "none"
+  },
+  {
+   "id": "e03",
+   "location": "P1.S3",
+   "before": "尽管如此，本研究并非不可能为临床实践提供一定的参考价值。",
+   "after": "本研究可能为临床实践提供参考。",
+   "kind": "redundant_defensive",
+   "reason": "“并非不可能”是双重否定，压成一次“可能”；删去无信息量的“一定的”",
+   "risk": "none"
+  },
+  {
+   "id": "e04",
+   "location": "P1.S4",
+   "before": "虽然可能有人会质疑上述结论，但不能完全排除其他解释的可能性，仍需谨慎解读。",
+   "after": "其他解释尚未排除。",
+   "kind": "redundant_defensive",
+   "reason": "先预设质疑再自我削弱，且“不能完全排除”未指出具体替代解释；压成一次最小限度的未排除表述",
+   "risk": "fact_strength"
+  },
+  {
+   "id": "e05",
+   "location": "P3.S1",
+   "before": "可能在一定程度上支持",
+   "after": "可能支持",
+   "kind": "redundant_defensive",
+   "reason": "“在一定程度上”是空泛程度状语，删去后保留原句的情态强度",
+   "risk": "none"
+  },
+  {
+   "id": "e06",
+   "location": "P3.S1",
+   "before": "但或许可能不适用于",
+   "after": "但可能不适用于",
+   "kind": "redundant_defensive",
+   "reason": "“或许可能”同义情态堆叠，保留一个“可能”",
+   "risk": "none"
+  },
+  {
+   "id": "e07",
+   "location": "P3.S3",
+   "before": "尽管如此，本研究的发现或许可能为后续研究提供参考，",
+   "after": "本研究的发现可能为后续研究提供参考，",
+   "kind": "redundant_defensive",
+   "reason": "删去句首“尽管如此”与“或许可能”堆叠，保留“可能/参考”的弱建议强度",
+   "risk": "none"
+  },
+  {
+   "id": "e08",
+   "location": "P3.S3-P3.S4",
+   "before": "尚需进一步验证。值得注意的是，本研究仍存在一定的局限性。",
+   "after": "尚需进一步验证。",
+   "kind": "redundant_defensive",
+   "reason": "“存在一定的局限性”未给具体失效场景，属模板化局限；保留前句已验证的后续方向",
+   "risk": "fact_strength"
+  },
+  {
+   "id": "e09",
+   "location": "P4.S1",
+   "before": "关于饮食、合并用药等未纳入因素，本研究未能调整，可能对结果产生影响，读者应谨慎解读相关结论。",
+   "after": "饮食、合并用药等因素尚未调整。",
+   "kind": "redundant_defensive",
+   "reason": "保留“未调整”这一事实，删去无对象的读者告诫与泛化影响句",
+   "risk": "none"
+  },
+  {
+   "id": "e10",
+   "location": "P4.S2-P5",
+   "before": "本研究水平有限，难免存在不足之处。\n\n在探索性分析中，",
+   "after": "在探索性分析中，",
+   "kind": "redundant_defensive",
+   "reason": "自我贬抑句不含具体科学信息，删去后不影响探索性分析的事实陈述",
+   "risk": "none"
+  },
+  {
+   "id": "e11",
+   "location": "P7.S1",
+   "before": "综上所述，虽然结果可能在一定程度上提示潜在获益，",
+   "after": "结果可能提示潜在获益，",
+   "kind": "redundant_defensive",
+   "reason": "删去“综上所述/虽然/在一定程度上”三层弱化，保留“可能提示”的强度",
+   "risk": "none"
+  },
+  {
+   "id": "e12",
+   "location": "P7.S1",
+   "before": "但尚不能排除偶然发现的可能性，仍需更大样本验证。",
+   "after": "但尚不能排除偶然发现的可能，仍需更大样本验证。",
+   "kind": "redundant_defensive",
+   "reason": "“偶然发现的可能性”压成“偶然发现的可能”，否定词“尚不能”保留",
+   "risk": "none"
+  },
+  {
+   "id": "e13",
+   "location": "P7.S2",
+   "before": "可以认为，本研究或许可能为临床用药提供一定的参考，",
+   "after": "本研究可能为临床用药提供参考，",
+   "kind": "redundant_defensive",
+   "reason": "“可以认为/或许可能/一定的”均为空泛弱化，压成一次“可能/参考”",
+   "risk": "none"
+  },
+  {
+   "id": "e14",
+   "location": "P7.S3",
+   "before": "由于随访时间较短等各种条件限制，长期疗效尚不能完全确定，有待进一步观察。",
+   "after": "长期疗效尚不能完全确定，尚需进一步观察。",
+   "kind": "redundant_defensive",
+   "reason": "“各种条件限制”未指名具体条件；保留“尚不能完全确定/尚需观察”的未定结论",
+   "risk": "none"
+  },
+  {
+   "id": "e15",
+   "location": "P8.S1",
+   "before": "不能否认，本研究并非没有一定的临床意义，",
+   "after": "本研究具有一定的临床意义，",
+   "kind": "redundant_defensive",
+   "reason": "“不能否认……并非没有”是双重否定叠加，压成一次“可能”；保留“一定的”弱化",
+   "risk": "none"
+  },
+  {
+   "id": "e16",
+   "location": "P8.S2",
+   "before": "虽然结果可能适用于部分患者，但不能据此推广到所有人群，仍需谨慎。",
+   "after": "结果可能仅适用于部分患者，不能推广到所有人群。",
+   "kind": "redundant_defensive",
+   "reason": "先扩界再否认：保留“可能/部分患者”与“不能推广”的边界，删去重复的谨慎提示",
+   "risk": "none"
+  }
+ ],
+ "kept": [
+  {
+   "location": "P2.S1",
+   "text": "本研究为单中心、非随机对照设计，共纳入42例受试者，随访12周。",
+   "criterion": "design_limit",
+   "criteria": [
+    "design_limit",
+    "sample_limit",
+    "dose_time_limit"
+   ],
+   "basis": "材料支持：单中心、非随机、42例受试者、随访12周"
+  },
+  {
+   "location": "P2.S2",
+   "text": "与对照组相比，主要终点差异无统计学意义（p = 0.16），未观察到炎症因子显著下降。",
+   "criterion": "negative_result",
+   "criteria": [
+    "negative_result",
+    "stat_uncertainty"
+   ],
+   "basis": "材料支持：未观察、p = 0.16"
+  },
+  {
+   "location": "P2.S3",
+   "text": "研究方案经医院伦理委员会批准（批号2023-018），所有受试者均签署知情同意书。",
+   "criterion": "ethics_or_authorization",
+   "criteria": [
+    "ethics_or_authorization"
+   ],
+   "basis": "材料支持：伦理委员会、知情同意"
+  },
+  {
+   "location": "P2.S4",
+   "text": "上述设计限制使结论仅适用于本队列人群。",
+   "criterion": "design_limit",
+   "criteria": [
+    "design_limit"
+   ],
+   "basis": "材料未提供该限定，保留但不主张证据"
+  },
+  {
+   "location": "P3.S2",
+   "text": "由于样本量仅42例且随访时间较短，结果外推应受到限制。",
+   "criterion": "sample_limit",
+   "criteria": [
+    "sample_limit"
+   ],
+   "basis": "材料支持：42例"
+  },
+  {
+   "location": "P5.S1",
+   "text": "在探索性分析中，干预组的NF-κB通路指标在12周时下降了18%（基线为1.00，12周为0.82），但该分析仅纳入12例受试者，结果应视为假设生成。",
+   "criterion": "sample_limit",
+   "criteria": [
+    "sample_limit"
+   ],
+   "basis": "材料支持：12例受试者"
+  },
+  {
+   "location": "P6.S1",
+   "text": "本研究的主要局限在于样本量仅42例、随访12周，结果外推需谨慎；此外，不能排除选择偏倚的可能。",
+   "criterion": "sample_limit",
+   "criteria": [
+    "sample_limit",
+    "dose_time_limit",
+    "author_stated_limit",
+    "negated_alternative"
+   ],
+   "basis": "材料支持：42例、随访12周、主要局限在于样本量仅42例、随访、不能排除选择偏倚"
+  },
+  {
+   "location": "P7.S1",
+   "text": "综上所述，虽然结果可能在一定程度上提示潜在获益，但尚不能排除偶然发现的可能性，仍需更大样本验证。",
+   "criterion": "negated_alternative",
+   "criteria": [
+    "negated_alternative"
+   ],
+   "basis": "材料未提供该限定，保留但不主张证据"
+  }
+ ],
+ "source": "auto-suggest",
+ "note": "规则自动生成的保守改稿建议；模型可覆盖 work/edits.json",
+ "uncertainties": [
+  {
+   "item": "P6 作者自陈局限",
+   "why": "“不能排除选择偏倚”是否定式替代解释，删除会把未排除变成已排除，故保留",
+   "next": "如作者希望改写，需提供偏倚评估结果"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "样本量与设计限定来自研究记录",
+   "location": "research_record.md:2-3",
+   "quote": "单中心、非随机对照；干预组 21 例，对照组 21 例，共 42 例受试者"
+  },
+  {
+   "claim": "阴性结果与 p 值来自研究记录",
+   "location": "research_record.md:4",
+   "quote": "组间差异无统计学意义（p = 0.16）"
+  },
+  {
+   "claim": "探索性指标来自研究记录",
+   "location": "research_record.md:5",
+   "quote": "NF-κB 通路指标 12 周下降 18%（基线 1.00，12 周 0.82），仅 12 例"
+  }
+ ],
+ "length_justification": "长稿集中清理 16 处模板化/堆叠防御表达（含 2 处双重否定、2 处先扩界再否认）；删后保留具体设计、阴性结果、样本量、伦理与作者自陈局限，0.70 比例属正常压缩，非实质删减。"
+}

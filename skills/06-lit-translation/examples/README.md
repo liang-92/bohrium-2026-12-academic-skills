@@ -64,6 +64,20 @@ python scripts/consistency.py export --result examples/example_result.json \
 - `selfcheck: ok True`，`selftest: all 9 fixtures behaved as expected`；
 - `check` exit 0，`term_consistency_rate 1.0`，六类守恒全过。
 
+如果按批写译文，改用 `--fill-dir`，输出应与单文件 `--fill` 的 `translation/coverage/conservation/glossary` 完全一致：
+
+```bash
+python scripts/run_all.py --input examples/example-case/paper.md \
+  --case examples/example-case/case.json \
+  --fill-dir examples/example-case/fill-batches \
+  --glossary examples/example-case/glossary.json \
+  --work /tmp/batch06-work --out /tmp/batch06-result.json
+python scripts/selfcheck.py --result /tmp/batch06-result.json \
+  --segments /tmp/batch06-work/segments.json
+```
+
+预期 `fill-dir: merged 3 batch file(s)`、`run_all exit 0`、`selfcheck ok True`；重复 `seg_id` 若译文不一致，或同段一批有非空译文、另一批列为不可译，会在合并阶段报错。
+
 ## 文件
 
 | 文件 | 说明 |
@@ -73,6 +87,7 @@ python scripts/consistency.py export --result examples/example_result.json \
 | `segments.json` | 22 段及类型、页码、flags |
 | `glossary.json` | 21 条术语，15 条预锁、6 条待锁 |
 | `fill.json` | 逐段译文、术语锁定、冲突与未译说明 |
+| `fill-batches/` | 同一份 `fill.json` 按 8/7/7 段拆成的 3 个批次，用于验证 `--fill-dir` 合并 |
 | `batches.json` | 批次规划（4 批，含上下文与已锁/待锁术语） |
 | `case.json` | 示例 case_id 与输入清单 |
 | `example_result.json` | 最终契约产物，`EXAMPLE: true` |
@@ -80,3 +95,18 @@ python scripts/consistency.py export --result examples/example_result.json \
 | `selfcheck-report.json` | `selfcheck` 的检查明细 |
 
 示例中的数值、作者、刊名、DOI 均为虚构；不要把它们当作真实文献引用。
+
+## PDF 整链（`pdf-case/`）
+
+`pdf-case/paper.pdf` 是 2 页合成 PDF：第 1 页有文本层，含独立公式 `k = A exp(-Ea/(RT)) (2)`、竖线表格和 2 条参考文献；第 2 页是空白扫描页。这里的页码是**合成 PDF 的文件页序**，不是期刊页码。复现：
+
+```bash
+python scripts/run_all.py --input examples/pdf-case/paper.pdf \
+  --case examples/pdf-case/case.json --fill examples/pdf-case/fill.json \
+  --glossary examples/pdf-case/glossary.json --work /tmp/pdf06-work \
+  --out examples/pdf-case/example_result.json
+python scripts/pdf_check.py --segments examples/pdf-case/segments.json \
+  --result examples/pdf-case/example_result.json
+```
+
+预期：`prepare` 2 页、`segment` 22 段、`coverage.equations 1/1`、`selfcheck ok True`、`pdf_check: OK 22 segments / page 1-2 boundary / equation 1 / table rows 2 / no-text page`。`pdf-case/README.md` 有逐文件说明。

@@ -83,7 +83,7 @@ python scripts/notes.py read --pids P0025,P0027,P0033
 
 ## 5 冲突对账
 
-`scan` 的冲突候选只作线索。回原文核对三件事：
+`scan` 的冲突候选只作线索。候选会给出 `shared_metric` 与 `shared_units`；没有共同指标/单位的配对已经在扫描阶段排除。候选优先选 Results 正文段，其次才是 Table 表行/讨论复述；回原文仍要核对三件事：
 
 1. 是否同一指标（都是 sitting time，不是 standing time）。
 2. 是否同一时点（都是 12 周，不是基线）。
@@ -105,6 +105,8 @@ python scripts/notes.py read --pids P0025,P0027,P0033
 8. `answers`：逐题回答，qid 对齐。
 9. `uncertainty`：材料缺口、冲突、降级、下一步。
 10. `change_log`：读、扫描、冲突、降级、校验。
+
+> `case.json` 是输入契约。`check`/`pack` 即使读到旧索引，也会用当前 case 的 `questions` 覆盖索引中的问题列表；case 没有 `questions` 时结果降级为 `partial`，不会因为旧索引仍有问题而误报 `success`。
 
 ## 7 校验与修复
 

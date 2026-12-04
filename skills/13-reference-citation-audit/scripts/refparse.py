@@ -618,6 +618,34 @@ def extract_plain_fields(raw, ref_no=None):
             if tm:
                 title = tm.group(1).strip(" .。")
                 tail = tm.group(2).strip(" .。")
+    # A truncating author split can leave one given-name initial or "et al."
+    # at the start of the title: "Chang M" + "W, Lee K, et al. ...".
+    if authors and title:
+        # Recover author fragments that the first split mistook for a title.
+        m = re.match(r"^([A-Z][A-Za-z\-']+\s+[A-Z]\.?)\s*,\s*et\s+al\.?\s+(.+)$",
+                     title.strip(), re.I)
+        if m:
+            authors.append(m.group(1).strip())
+            title = m.group(2).strip()
+        m = re.match(r"^([A-Z][A-Za-z\-']+\s+[A-Z]\.?)\s*,\s*"
+                     r"([A-Z][A-Za-z\-']+\s+[A-Z]\.?)\s*\.?\s+(.+)$", title.strip())
+        if m:
+            authors.extend([m.group(1).strip(), m.group(2).strip()])
+            title = m.group(3).strip()
+        m = re.match(r"^([A-Z])\.\s+(.+)$", title.strip())
+        if m:
+            authors[-1] = (authors[-1] + " " + m.group(1)).strip()
+            title = m.group(2).strip()
+        m = re.match(r"^([A-Z])\s*[,，]\s*(.+)$", title.strip())
+        if m:
+            authors[-1] = (authors[-1] + " " + m.group(1)).strip()
+            title = m.group(2).strip()
+        m = re.match(r"^([A-Z][A-Za-z\-']+\s+[A-Z]\.?)\s*,\s*et\s+al\.?\s+(.+)$",
+                     title.strip(), re.I)
+        if m:
+            authors.append(m.group(1).strip())
+            title = m.group(2).strip()
+        title = re.sub(r"^[,，]?\s*et\s+al\.?\s*", "", title, flags=re.I).strip()
     fields["authors"] = authors
     fields["title"] = title.strip(" .。")
 
@@ -837,6 +865,9 @@ def _split_bib_body(body):
             buf.append(ch)
             continue
         if ch == '"':
+            if buf and buf[-1] == "\\":
+                buf.append(ch)
+                continue
             quote = ch
             buf.append(ch)
             continue

@@ -1,0 +1,17 @@
+Pilot adsorption of methylene blue by almond-shell biochar
+
+1. Objective
+
+We tested whether almond-shell biochar removes methylene blue (MB) from water in batch mode.
+
+2. Methods
+
+Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C.
+
+3. Preliminary observation
+
+The blue color faded visibly within 30 min, but the equilibrium concentration was not quantified.
+
+4. Limitations
+
+The pilot did not measure adsorption capacity, did not test regeneration, and did not record material cost.

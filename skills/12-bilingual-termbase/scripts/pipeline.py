@@ -497,12 +497,34 @@ def run_case(input_dir, out_dir, case_data=None, case_hint=None, example=False, 
 
     terms = _normalize_terms(terms)
     topics = annotate_topics(case, terms)
-    core_terms = []
-    for item in topics:
-        for term_id in item.get("term_ids", []):
-            if term_id not in core_terms:
-                core_terms.append(term_id)
-                break
+
+    def _core_from_brief():
+        brief = case.get("brief")
+        if not isinstance(brief, dict):
+            return []
+        declared = brief.get("core_terms") or brief.get("core_term_ids") or []
+        if isinstance(declared, str):
+            declared = [declared]
+        if not isinstance(declared, list):
+            return []
+        by_id = {str(t.get("term_id", "")): t for t in terms}
+        by_zh = {norm_match(t.get("zh", "")): t for t in terms}
+        by_en = {norm_match(t.get("en", "")): t for t in terms}
+        picked = []
+        for raw in declared:
+            key = norm_match(str(raw))
+            term = by_id.get(str(raw)) or by_zh.get(key) or by_en.get(key)
+            if term and term["term_id"] not in picked:
+                picked.append(term["term_id"])
+        return picked
+
+    core_terms = _core_from_brief()
+    if not core_terms:
+        for item in topics:
+            for term_id in item.get("term_ids", []):
+                if term_id not in core_terms:
+                    core_terms.append(term_id)
+                    break
     if case.get("quantity_target"):
         core_terms = core_terms[: int(case["quantity_target"])]
     pending = _normalize_pending(pending)

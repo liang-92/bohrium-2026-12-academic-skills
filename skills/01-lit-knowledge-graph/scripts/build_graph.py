@@ -18,6 +18,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,6 +43,144 @@ def load_any(path):
         return common.load_json(path)
     with open(path, "r", encoding="utf-8", errors="replace") as handle:
         return handle.read()
+
+
+def order_blocks(raw, page_width):
+    """Order PDF text blocks, reading two-column pages column by column.
+
+    A naive ``(y, x)`` sort interleaves the left and right columns line by
+    line.  Full-width blocks (title, wide table, section banner) split the
+    page into horizontal bands; inside a band the left column is read before
+    the right column.  Pages that do not look like two columns keep plain
+    top-to-bottom order.
+    """
+    entries = []
+    for item in raw or []:
+        if len(item) < 5:
+            continue
+        text = common.clean_text(item[4] if len(item) > 4 else "")
+        if not text:
+            continue
+        try:
+            x0, y0, x1, y1 = (float(v) for v in item[:4])
+        except (TypeError, ValueError):
+            continue
+        entries.append({"text": text, "x0": x0, "y0": y0, "x1": x1, "y1": y1,
+                        "cy": (y0 + y1) / 2.0})
+    key = lambda e: (e["y0"], e["x0"])
+    if len(entries) < 4 or page_width <= 0:
+        return [e["text"] for e in sorted(entries, key=key)]
+
+    mid = page_width / 2.0
+    left, right, full = [], [], []
+    for entry in entries:
+        width = entry["x1"] - entry["x0"]
+        if width >= page_width * 0.55 or (entry["x0"] < mid - 10 and entry["x1"] > mid + 10):
+            full.append(entry)
+        elif entry["x1"] <= mid + 10:
+            left.append(entry)
+        elif entry["x0"] >= mid - 10:
+            right.append(entry)
+        else:
+            full.append(entry)
+    if len(left) < 2 or len(right) < 2:
+        return [e["text"] for e in sorted(entries, key=key)]
+    left_y = (min(e["y0"] for e in left), max(e["y1"] for e in left))
+    right_y = (min(e["y0"] for e in right), max(e["y1"] for e in right))
+    if max(left_y[0], right_y[0]) >= min(left_y[1], right_y[1]):
+        return [e["text"] for e in sorted(entries, key=key)]
+
+    left.sort(key=key)
+    right.sort(key=key)
+    full.sort(key=key)
+    col_top = min(e["y0"] for e in left + right)
+    col_bottom = max(e["y1"] for e in left + right)
+    top, middle, bottom = [], [], []
+    for entry in full:
+        if entry["y1"] <= col_top + 2:
+            top.append(entry)
+        elif entry["y0"] >= col_bottom - 2:
+            bottom.append(entry)
+        else:
+            middle.append(entry)
+
+    ordered = list(top)
+    remaining_left, remaining_right = list(left), list(right)
+    for separator in middle:
+        band_left = [e for e in remaining_left if e["cy"] < separator["y0"]]
+        band_right = [e for e in remaining_right if e["cy"] < separator["y0"]]
+        remaining_left = [e for e in remaining_left if e["cy"] >= separator["y0"]]
+        remaining_right = [e for e in remaining_right if e["cy"] >= separator["y0"]]
+        ordered.extend(band_left)
+        ordered.extend(band_right)
+        ordered.append(separator)
+    ordered.extend(remaining_left)
+    ordered.extend(remaining_right)
+    ordered.extend(bottom)
+    return [e["text"] for e in ordered]
+
+
+def read_pdf(path):
+    """Return ([page_blocks], engine), where page_blocks is a list of block lists.
+
+    Blocks are used instead of the whole page string so multi-paragraph PDFs do
+    not collapse into one giant paragraph.  PyMuPDF first, then pdfplumber,
+    then poppler's `pdftotext -layout`; no silent empty fallback.
+    """
+    try:
+        import pymupdf as fitz
+    except Exception:
+        try:
+            import fitz
+        except Exception:
+            fitz = None
+    if fitz is not None:
+        try:
+            doc = fitz.open(path)
+            pages = []
+            for page in doc:
+                raw = page.get_text("blocks") or []
+                pages.append(order_blocks(raw, page.rect.width))
+            if pages:
+                return pages, "pymupdf"
+        except Exception:
+            pass
+    try:
+        import pdfplumber
+
+        with pdfplumber.open(path) as doc:
+            pages = []
+            for page in doc.pages:
+                text = page.extract_text() or ""
+                pages.append([common.clean_text(b) for b in re.split(r"\n\s*\n", text)
+                              if common.clean_text(b)])
+        if pages:
+            return pages, "pdfplumber"
+    except Exception:
+        pass
+    if shutil.which("pdftotext"):
+        proc = subprocess.run(["pdftotext", "-layout", path, "-"],
+                              capture_output=True, text=True)
+        if proc.returncode == 0:
+            pages = []
+            for page in proc.stdout.split("\f"):
+                blocks = [common.clean_text(b) for b in re.split(r"\n\s*\n", page)
+                          if common.clean_text(b)]
+                if blocks:
+                    pages.append(blocks)
+            if pages:
+                return pages, "pdftotext"
+    raise RuntimeError("no PDF text extractor available (tried pymupdf, pdfplumber, pdftotext)")
+
+
+def pdf_units(path):
+    pages, engine = read_pdf(path)
+    units = []
+    for page_no, blocks in enumerate(pages, 1):
+        for block in blocks:
+            if block:
+                units.append({"text": block, "page": page_no})
+    return units, engine, len(pages)
 
 
 def strip_markup(text):
@@ -193,7 +333,7 @@ def case_files(case_path, input_dir):
                 stack.extend(item)
             elif isinstance(item, str):
                 low = item.lower()
-                if low.endswith((".json", ".md", ".txt")):
+                if low.endswith((".json", ".md", ".txt", ".pdf")):
                     candidate = item if os.path.isabs(item) else os.path.join(
                         os.path.dirname(os.path.abspath(case_path)), item)
                     if os.path.exists(candidate):
@@ -209,7 +349,7 @@ def case_files(case_path, input_dir):
             continue
         for name in sorted(os.listdir(folder)):
             low = name.lower()
-            if not low.endswith((".json", ".md", ".txt")):
+            if not low.endswith((".json", ".md", ".txt", ".pdf")):
                 continue
             if low in ("case.json", "task.md", "rubric.md"):
                 continue
@@ -276,6 +416,29 @@ def cmd_index(args):
 
     for path in files:
         base = infer_source(path)
+        if path.lower().endswith(".pdf"):
+            units, engine, page_count = pdf_units(path)
+            count = 0
+            for unit in units:
+                counter[0] += 1
+                count += 1
+                records.append({
+                    "source_id": base,
+                    "paragraph_id": "%s-p%03d" % (base, count),
+                    "order": counter[0],
+                    "section": None,
+                    "text": unit["text"],
+                    "page": unit["page"],
+                    "pages": [unit["page"]],
+                    "json_path": path,
+                    "synthetic_id": True,
+                })
+            if count == 0:
+                warnings.append("no text block found in PDF %s (text layer may be missing)" % os.path.basename(path))
+            sources.append({"source_id": base, "file": os.path.basename(path),
+                            "paragraph_count": count,
+                            "meta": {"pdf_engine": engine, "pages": page_count}})
+            continue
         payload = load_any(path)
         if isinstance(payload, str):
             counter[0] += 1
@@ -924,7 +1087,7 @@ def cmd_pack(args):
         "provenance": {
             "inputs": [args.index] if args.index else [],
             "scripts": ["scripts/build_graph.py", "scripts/query_graph.py", "scripts/selfcheck.py"],
-            "parser": "build_graph.py index/seed/pack (stdlib only)",
+            "parser": "build_graph.py index/seed/pack (JSON/Markdown stdlib; PDF via PyMuPDF/pdfplumber/pdftotext when available)",
             "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),
         },
         "evidence": [{"node_id": n["id"], "source_id": n["source_id"],

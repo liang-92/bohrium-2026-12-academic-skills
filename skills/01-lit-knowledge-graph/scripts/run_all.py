@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command pipeline: index -> align -> pack -> export.
+"""One-command pipeline: index -> align -> pack -> export -> coverage audit.
 
 Examples
 --------
@@ -11,8 +11,9 @@ python scripts/run_all.py \
   --out examples/example_result.json \
   --export-prefix examples/graph
 
-The script only orchestrates the four existing steps; each step still prints
-its own output so a failure is traceable to the exact command.
+The script only orchestrates the existing steps; each step still prints its
+own output so a failure is traceable to the exact command.  The final audit
+reports counts only and never fails because a material lacks an entity type.
 """
 from __future__ import annotations
 
@@ -66,6 +67,8 @@ def main():
     if args.export_prefix:
         run("build_graph.py", ["export", "--result", args.out,
                                "--out", args.export_prefix, "--format", "both"])
+
+    run("coverage_audit.py", ["--result", args.out, "--index", index])
 
     print("run_all: done -> %s" % args.out)
     return 0

@@ -60,7 +60,7 @@ python scripts/run.py --input /input --out /app/output
 
 | 样例 | 输入 | 预期 |
 |---|---|---|
-| `examples/example_case` | MD + GB/T 纯文本 | success，13 issues，14 citations，12 refs |
+| `examples/example_case` | MD + GB/T 纯文本 | success，11 issues，14 citations，12 refs |
 | APA | MD + APA 纯文本 | success，悬空 Miller |
 | APA 逐行 | MD + 每行一条 APA 文献表 | success，3 条正确切分 |
 | APA 多类型 | MD + 期刊/专著/学位/会议/网页 | success，机构作者与四类条目可解析 |
@@ -133,9 +133,22 @@ python scripts/selfcheck.py --result examples/example_result.json --json
 - 无 `task.md` 时可用 `case.json` 的 `task`/`instruction`/`prompt` 作为任务文本，继续提取契约与体例。
 - GB/T 图书、学位论文、会议、网页、报告的缺字段输出改为条件拼接，避免前导逗号、双句点或空 `//`。
 - APA 期刊无 DOI 但有 URL 时保留 URL；GB/T 网页的年份、访问日期与链接之间标点修正。
-- `examples/` 最后按最新代码重新生成，示例结果仍为 success、13 issues、14 citations、12 refs。
+- `examples/` 最后按最新代码重新生成，示例结果为 success、11 issues、14 citations、12 refs；会议论文不再强制 DOI，避免干净对照的 1 条误报，同时保留事件/数字级 claim 检查。
 - `task.md` 未给 `output_contract` 时，从“输出/生成/写入/导出”语句中提取 `.md/.txt/.json/.bib` 等文件名，生成契约别名副本。
 - 契约文本里 `result.json`、`manuscript.md`、`references.txt` 同时出现时，缺失文件检查会排除 `result.json`，不误报。
 - 修复稿件内参考文献段与独立文献库同时存在时未从正文剥掉内嵌段的问题；以独立库为准并写入 uncertainty。
 - `output_contract` 的 `required_fields/required_files` 支持字符串拆分；`required_files` 支持 `path/name/filename`；常见报告/正文/文献/映射字段有别名映射。
 - 新增 `pa_tex_opt`、`pa_plain_book`、`pa_plain_thesis`、`pa_ay_gb_multi`、`pa_adjacent2`、`pa_dual` 等回归。
+- 新增 `scripts/special.py`：按 `output_contract.required_files` 识别引用插入、编号重排、BibTeX 去重、GB/T 转换、来源核验五类平台形写作任务，直接生成契约点名的 CSV/BibTeX/正文文件。
+- 引用插入支持句级 claim 匹配、合并同句多引用、排除 Kohn–Sham 干扰项，并输出 `citation_placement.csv`。
+- 编号重排支持 edit_note 的插入/删除解析，先生成旧→新映射再改正文，输出 `id_map.csv`、`manuscript_renumbered.md`、`references_renumbered.md`。
+- BibTeX 去重增加中英双版合并、arXiv/bioRxiv 预印本提示，输出 `refs_dedup.bib` 与 `merge_log.csv`；合并时保留中文题名和预印本来源到 `note`。
+- GB/T 转换输出 `references_gbt.md` 和 `field_report.csv`；逐条标注 volume/number/pages/doi 缺项，不补造；会议论文保留 `[C]`。
+- 来源核验输出 `audit.csv`、`claim_support.csv`；区分 fabricated / mismatch / verified / unverified，claim 与条目分开判断，无法证伪不写 verified。
+- 修复 `dedupe.py` 年份后缀 `2020a/2020b` 触发 `int()` 崩溃；年份比较改为提取四位年份。
+- 修复 BibTeX 字段值内含 `\"o` 转义引号导致作者字段吞掉 journal/volume 的解析 bug。
+- 修复纯文本作者串尾部 `et al.` 被当成题名前缀、作者缩写被截断的问题；GB/T 作者缩写在 `et al./others` 时保留“前 3 人 + et al.”。
+- `citecheck.py` 首现编号跳号检查改为比较相邻首现号（4→6 会报），并要求首现序列递增；叙述引用排除 DOI/URL/GB/T 等缩写。
+- 通用审计接入 claim 级检查：随机对照试验引综述/ meta-analysis、横断面引机制研究、百分比与条目数字不一致会报 `claim_design_mismatch`/`claim_number_mismatch`；会议论文不再强制 DOI，消除干净对照的 1 条误报。
+- 新增 `environment/resources.yaml`，补齐平台运行资源声明。
+- 本地 W04-C01..C05 回归：五案例均生成契约文件，`required_files.missing` 为空，`selfcheck` 全部 `ok=True errors=0 warnings=0`；通用示例为 success、11 issues、14 citations、12 refs。

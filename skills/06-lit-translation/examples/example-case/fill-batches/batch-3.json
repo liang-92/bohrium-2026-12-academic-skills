@@ -1,0 +1,59 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "EXAMPLE": true,
+  "status": "partial",
+  "status_reason": "21 of 22 segments translated; page 2 is a scanned page without a text layer and is reported as untranslated.",
+  "translations": {
+    "S0016": {
+      "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
+      "notes": "保留 480 h 与表号 1；blistering 统一译作起泡。",
+      "locked_terms": [
+        "Blistering",
+        "catalyst",
+        "BET surface area",
+        "Regeneration"
+      ]
+    },
+    "S0017": {
+      "target_text": "5. 结论",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0018": {
+      "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
+      "notes": "only partial 译作仅为部分恢复，保留限定语气。",
+      "locked_terms": [
+        "catalyst",
+        "coke",
+        "Regeneration"
+      ]
+    },
+    "S0019": {
+      "target_text": "参考文献",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0020": {
+      "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+      "locked_terms": []
+    },
+    "S0021": {
+      "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+      "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
+      "locked_terms": []
+    },
+    "S0022": {
+      "target_text": "",
+      "notes": "扫描页无文字层，未生成译文，避免编造内容。",
+      "locked_terms": []
+    }
+  },
+  "glossary_targets": {},
+  "untranslated": [
+    {
+      "seg_id": "S0022",
+      "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
  "case_id": "EXAMPLE-C11-EN",
  "status": "success",
- "status_reason": "完成 5 节稿件、2 条参考文献、9 条论断映射；事实核验全通过",
+ "status_reason": "完成 5 节稿件、8 条参考文献、13 条论断映射；事实核验全通过",
  "result": {
   "manuscript": {
    "case_id": "",
@@ -11,8 +11,8 @@
     {
      "heading": "Introduction",
      "paragraphs": [
-      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
-      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples. IL-6 signalling has also been implicated in hepatic insulin resistance (Chen & Li, 2019), and adipose tissue inflammation is associated with poorer glycaemic control (Kumar & Patel, 2023).",
+      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A systematic review of compound herbal granules in diabetes called for better-controlled studies (Zhao & Sun, 2018), and a meta-analysis of anti-inflammatory interventions reported heterogeneous effects (Liu & Chen, 2021). TNF-α blockade has shown metabolic effects in selected populations (Wang et al., 2022). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
      ]
     },
     {
@@ -27,14 +27,15 @@
      "heading": "Results",
      "paragraphs": [
       "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
-      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.",
+      "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 rose from 8.2 pg/mL to 10.5 pg/mL and from 8.0 pg/mL to 8.6 pg/mL, respectively (p = 0.04). HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/L and from 8.5 mmol/L to 7.9 mmol/L (p = 0.09)."
      ]
     },
     {
      "heading": "Discussion",
      "paragraphs": [
-      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
-      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy. The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory signals in small non-randomised studies (Garcia et al., 2024).",
+      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017). Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
      ]
     },
     {
@@ -64,6 +65,60 @@
      "journal": "Clinical Endocrinology, 95(2), 88-97",
      "doi": "",
      "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+    },
+    {
+     "id": "3",
+     "authors": "Chen, Y., & Li, J",
+     "year": "2019",
+     "title": "IL-6 signalling and insulin resistance",
+     "journal": "Journal of Inflammation Research, 12, 33-41",
+     "doi": "",
+     "raw": "Chen, Y., & Li, J. (2019). IL-6 signalling and insulin resistance. Journal of Inflammation Research, 12, 33-41."
+    },
+    {
+     "id": "4",
+     "authors": "Wang, Q., et al",
+     "year": "2022",
+     "title": "TNF-alpha blockade in metabolic disease",
+     "journal": "Clinical Immunology, 234, 108-117",
+     "doi": "",
+     "raw": "Wang, Q., et al. (2022). TNF-alpha blockade in metabolic disease. Clinical Immunology, 234, 108-117."
+    },
+    {
+     "id": "5",
+     "authors": "Zhao, R., & Sun, P",
+     "year": "2018",
+     "title": "Compound herbal granules in diabetes: A systematic review",
+     "journal": "Journal of Ethnopharmacology, 210, 45-56",
+     "doi": "",
+     "raw": "Zhao, R., & Sun, P. (2018). Compound herbal granules in diabetes: A systematic review. Journal of Ethnopharmacology, 210, 45-56."
+    },
+    {
+     "id": "6",
+     "authors": "Kumar, A., & Patel, S",
+     "year": "2023",
+     "title": "Adipose tissue inflammation and glycaemic control",
+     "journal": "Diabetes & Metabolism, 49(2), 101-112",
+     "doi": "",
+     "raw": "Kumar, A., & Patel, S. (2023). Adipose tissue inflammation and glycaemic control. Diabetes & Metabolism, 49(2), 101-112."
+    },
+    {
+     "id": "7",
+     "authors": "Smith, J., & Brown, K",
+     "year": "2017",
+     "title": "Non-randomised designs in clinical nutrition",
+     "journal": "Nutrition Reviews, 75(4), 233-245",
+     "doi": "",
+     "raw": "Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+    },
+    {
+     "id": "8",
+     "authors": "Garcia, M., et al",
+     "year": "2024",
+     "title": "Placebo effects in anti-inflammatory trials",
+     "journal": "Trials, 25, 78-90",
+     "doi": "",
+     "raw": "Garcia, M., et al. (2024). Placebo effects in anti-inflammatory trials. Trials, 25, 78-90."
     }
    ],
    "limitations": [
@@ -144,6 +199,53 @@
    },
    {
     "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:4",
+     "materials/protocol.md:7",
+     "materials/results.csv:5"
+    ],
+    "evidence_ids": [
+     "E13",
+     "E14",
+     "E15",
+     "E16",
+     "E17",
+     "E18",
+     "E19",
+     "E20",
+     "E21",
+     "E22",
+     "E23"
+    ]
+   },
+   {
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:6",
+     "materials/results.csv:5",
+     "materials/results.csv:7"
+    ],
+    "evidence_ids": [
+     "E24",
+     "E25",
+     "E21",
+     "E26",
+     "E27",
+     "E22",
+     "E28",
+     "E29",
+     "E30",
+     "E31"
+    ]
+   },
+   {
+    "claim_id": "C8",
     "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
     "section": "discussion",
     "status": "supported",
@@ -151,11 +253,25 @@
      "materials/references.md:4"
     ],
     "evidence_ids": [
-     "E13"
+     "E32"
     ]
    },
    {
-    "claim_id": "C7",
+    "claim_id": "C9",
+    "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7",
+     "materials/protocol.md:10"
+    ],
+    "evidence_ids": [
+     "E18",
+     "E33"
+    ]
+   },
+   {
+    "claim_id": "C10",
     "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
     "section": "discussion",
     "status": "supported",
@@ -164,12 +280,24 @@
      "materials/protocol.md:7"
     ],
     "evidence_ids": [
-     "E14",
+     "E34",
      "E4"
     ]
    },
    {
-    "claim_id": "C8",
+    "claim_id": "C11",
+    "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:10"
+    ],
+    "evidence_ids": [
+     "E35"
+    ]
+   },
+   {
+    "claim_id": "C12",
     "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
     "section": "discussion",
     "status": "supported",
@@ -177,11 +305,11 @@
      "materials/protocol.md:6"
     ],
     "evidence_ids": [
-     "E15"
+     "E36"
     ]
    },
    {
-    "claim_id": "C9",
+    "claim_id": "C13",
     "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
     "section": "conclusion",
     "status": "supported",
@@ -189,7 +317,7 @@
      "materials/protocol.md:6"
     ],
     "evidence_ids": [
-     "E15"
+     "E36"
     ]
    }
   ],
@@ -305,6 +433,177 @@
    {
     "evidence_id": "E13",
     "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.8",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E14",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "3.6",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E15",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.9",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E16",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.4",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E17",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "0.08",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E18",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "10",
+    "unit": "",
+    "location": "materials/protocol.md:7",
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   },
+   {
+    "evidence_id": "E19",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.2",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E20",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "10.5",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E21",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.0",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E22",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.6",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E23",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "0.04",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E24",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "8.1",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E25",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.4",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E26",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.7",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E27",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "0.12",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E28",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.5",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E29",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "8.5",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E30",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.9",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E31",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "0.09",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E32",
+    "claim_id": "C8",
     "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
     "value": "2020",
     "unit": "",
@@ -312,8 +611,17 @@
     "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
    },
    {
-    "evidence_id": "E14",
-    "claim_id": "C7",
+    "evidence_id": "E33",
+    "claim_id": "C9",
+    "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+    "value": "2024",
+    "unit": "",
+    "location": "materials/protocol.md:10",
+    "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+   },
+   {
+    "evidence_id": "E34",
+    "claim_id": "C10",
     "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
     "value": "2021",
     "unit": "",
@@ -321,8 +629,17 @@
     "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
    },
    {
-    "evidence_id": "E15",
-    "claim_id": "C8",
+    "evidence_id": "E35",
+    "claim_id": "C11",
+    "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+    "value": "2017",
+    "unit": "",
+    "location": "materials/references.md:10",
+    "quote": "[7] Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+   },
+   {
+    "evidence_id": "E36",
+    "claim_id": "C12",
     "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
     "value": "42",
     "unit": "",
@@ -359,14 +676,14 @@
    "issues": [],
    "counts": {
     "sections": 5,
-    "references": 2,
-    "cited_keys": 2,
+    "references": 8,
+    "cited_keys": 8,
     "figures": 0,
     "tables": 0,
-    "numbers": 54,
-    "evidence": 15,
-    "claims": 9,
-    "words": 722
+    "numbers": 80,
+    "evidence": 36,
+    "claims": 13,
+    "words": 893
    },
    "all_pass": true
   },
@@ -376,7 +693,13 @@
   ],
   "references_formatted": [
    "Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152.",
-   "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97.",
+   "Chen, Y., & Li, J. (2019). IL-6 signalling and insulin resistance. Journal of Inflammation Research, 12, 33-41.",
+   "Wang, Q, & et, al. (2022). TNF-alpha blockade in metabolic disease. Clinical Immunology, 234, 108-117.",
+   "Zhao, R., & Sun, P. (2018). Compound herbal granules in diabetes: A systematic review. Journal of Ethnopharmacology, 210, 45-56.",
+   "Kumar, A., & Patel, S. (2023). Adipose tissue inflammation and glycaemic control. Diabetes & Metabolism, 49(2), 101-112.",
+   "Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245.",
+   "Garcia, M, & et, al. (2024). Placebo effects in anti-inflammatory trials. Trials, 25, 78-90."
   ],
   "references_style": "apa"
  },
@@ -388,8 +711,8 @@
    {
     "heading": "Introduction",
     "paragraphs": [
-     "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
-     "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+     "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples. IL-6 signalling has also been implicated in hepatic insulin resistance (Chen & Li, 2019), and adipose tissue inflammation is associated with poorer glycaemic control (Kumar & Patel, 2023).",
+     "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A systematic review of compound herbal granules in diabetes called for better-controlled studies (Zhao & Sun, 2018), and a meta-analysis of anti-inflammatory interventions reported heterogeneous effects (Liu & Chen, 2021). TNF-α blockade has shown metabolic effects in selected populations (Wang et al., 2022). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
     ]
    },
    {
@@ -404,14 +727,15 @@
     "heading": "Results",
     "paragraphs": [
      "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
-     "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+     "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.",
+     "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 rose from 8.2 pg/mL to 10.5 pg/mL and from 8.0 pg/mL to 8.6 pg/mL, respectively (p = 0.04). HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/L and from 8.5 mmol/L to 7.9 mmol/L (p = 0.09)."
     ]
    },
    {
     "heading": "Discussion",
     "paragraphs": [
-     "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
-     "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+     "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy. The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory signals in small non-randomised studies (Garcia et al., 2024).",
+     "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017). Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
     ]
    },
    {
@@ -441,6 +765,60 @@
     "journal": "Clinical Endocrinology, 95(2), 88-97",
     "doi": "",
     "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+   },
+   {
+    "id": "3",
+    "authors": "Chen, Y., & Li, J",
+    "year": "2019",
+    "title": "IL-6 signalling and insulin resistance",
+    "journal": "Journal of Inflammation Research, 12, 33-41",
+    "doi": "",
+    "raw": "Chen, Y., & Li, J. (2019). IL-6 signalling and insulin resistance. Journal of Inflammation Research, 12, 33-41."
+   },
+   {
+    "id": "4",
+    "authors": "Wang, Q., et al",
+    "year": "2022",
+    "title": "TNF-alpha blockade in metabolic disease",
+    "journal": "Clinical Immunology, 234, 108-117",
+    "doi": "",
+    "raw": "Wang, Q., et al. (2022). TNF-alpha blockade in metabolic disease. Clinical Immunology, 234, 108-117."
+   },
+   {
+    "id": "5",
+    "authors": "Zhao, R., & Sun, P",
+    "year": "2018",
+    "title": "Compound herbal granules in diabetes: A systematic review",
+    "journal": "Journal of Ethnopharmacology, 210, 45-56",
+    "doi": "",
+    "raw": "Zhao, R., & Sun, P. (2018). Compound herbal granules in diabetes: A systematic review. Journal of Ethnopharmacology, 210, 45-56."
+   },
+   {
+    "id": "6",
+    "authors": "Kumar, A., & Patel, S",
+    "year": "2023",
+    "title": "Adipose tissue inflammation and glycaemic control",
+    "journal": "Diabetes & Metabolism, 49(2), 101-112",
+    "doi": "",
+    "raw": "Kumar, A., & Patel, S. (2023). Adipose tissue inflammation and glycaemic control. Diabetes & Metabolism, 49(2), 101-112."
+   },
+   {
+    "id": "7",
+    "authors": "Smith, J., & Brown, K",
+    "year": "2017",
+    "title": "Non-randomised designs in clinical nutrition",
+    "journal": "Nutrition Reviews, 75(4), 233-245",
+    "doi": "",
+    "raw": "Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+   },
+   {
+    "id": "8",
+    "authors": "Garcia, M., et al",
+    "year": "2024",
+    "title": "Placebo effects in anti-inflammatory trials",
+    "journal": "Trials, 25, 78-90",
+    "doi": "",
+    "raw": "Garcia, M., et al. (2024). Placebo effects in anti-inflammatory trials. Trials, 25, 78-90."
    }
   ],
   "limitations": [
@@ -448,7 +826,7 @@
    "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant."
   ]
  },
- "manuscript_text": "# Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study\n\n## Abstract\n\nBackground: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.\n\n## Introduction\n\nChronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.\n\nCompound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design.\n\n## Methods\n\nThis was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.\n\nThe intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.\n\nThe primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent.\n\n## Results\n\nAt baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).\n\nFor the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.\n\n## Discussion\n\nBoth markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.\n\nThe comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.\n\n## Conclusion\n\nIn this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up.\n\n## References\n\n1 Zhang, L., & Wang, H. 2020. Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152\n2 Liu, M., & Chen, X. 2021. Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97\n",
+ "manuscript_text": "# Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study\n\n## Abstract\n\nBackground: Chronic low-grade inflammation contributes to insulin resistance in type 2 diabetes, and compound granules are used as adjunctive therapy in some settings. Methods: In this single-centre, non-randomised controlled study, 42 adults with type 2 diabetes aged 40–70 years were assigned to a compound granule group (21 participants) or a usual-care control group (21 participants). The intervention group received compound granule 10 g twice daily for 12 weeks. The primary endpoint was the change in serum IL-6 from baseline to 12 weeks, and TNF-α was a secondary endpoint. Results: Serum IL-6 decreased from 32.4 pg/mL to 24.1 pg/mL in the intervention group and from 31.8 pg/mL to 29.6 pg/mL in the control group; the between-group difference was not statistically significant (p = 0.16). TNF-α changed from 18.7 pg/mL to 15.2 pg/mL and from 18.9 pg/mL to 17.4 pg/mL, respectively (p = 0.21). Conclusions: The observed direction is compatible with a modest anti-inflammatory effect, but the design does not support an efficacy claim and the findings require confirmation in a randomised trial.\n\n## Introduction\n\nChronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples. IL-6 signalling has also been implicated in hepatic insulin resistance (Chen & Li, 2019), and adipose tissue inflammation is associated with poorer glycaemic control (Kumar & Patel, 2023).\n\nCompound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A systematic review of compound herbal granules in diabetes called for better-controlled studies (Zhao & Sun, 2018), and a meta-analysis of anti-inflammatory interventions reported heterogeneous effects (Liu & Chen, 2021). TNF-α blockade has shown metabolic effects in selected populations (Wang et al., 2022). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design.\n\n## Methods\n\nThis was a single-centre, non-randomised controlled study conducted at the EXAMPLE Hospital. Adults with type 2 diabetes aged 40–70 years and HbA1c 7.0–9.0% were eligible. Individuals who had used immunosuppressants or glucocorticoids within the previous 3 months were excluded. A total of 42 participants were enrolled, with 21 in the intervention group and 21 in the control group.\n\nThe intervention group received compound granule 10 g twice daily for 12 weeks in addition to usual care. The control group received usual care alone. Participants were not randomised; group assignment followed the treating clinician's decision, and no allocation concealment was applied.\n\nThe primary endpoint was the change in serum IL-6 from baseline to 12 weeks. TNF-α was a secondary endpoint. Between-group comparisons used a t test with a significance level of 0.05. The study was approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01), and all participants gave written informed consent.\n\n## Results\n\nAt baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).\n\nFor the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.\n\nExploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 rose from 8.2 pg/mL to 10.5 pg/mL and from 8.0 pg/mL to 8.6 pg/mL, respectively (p = 0.04). HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/L and from 8.5 mmol/L to 7.9 mmol/L (p = 0.09).\n\n## Discussion\n\nBoth markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy. The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory signals in small non-randomised studies (Garcia et al., 2024).\n\nThe comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017). Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention.\n\n## Conclusion\n\nIn this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 and TNF-α than usual care, but the between-group differences were not statistically significant. The findings do not establish efficacy and should inform the design of a randomised trial with concealed allocation and longer follow-up.\n\n## References\n\n1 Zhang, L., & Wang, H. 2020. Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152\n2 Liu, M., & Chen, X. 2021. Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97\n3 Chen, Y., & Li, J. 2019. IL-6 signalling and insulin resistance. Journal of Inflammation Research, 12, 33-41\n4 Wang, Q., et al. 2022. TNF-alpha blockade in metabolic disease. Clinical Immunology, 234, 108-117\n5 Zhao, R., & Sun, P. 2018. Compound herbal granules in diabetes: A systematic review. Journal of Ethnopharmacology, 210, 45-56\n6 Kumar, A., & Patel, S. 2023. Adipose tissue inflammation and glycaemic control. Diabetes & Metabolism, 49(2), 101-112\n7 Smith, J., & Brown, K. 2017. Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245\n8 Garcia, M., et al. 2024. Placebo effects in anti-inflammatory trials. Trials, 25, 78-90\n",
  "argument_map": [
   {
    "claim_id": "C1",
@@ -522,6 +900,53 @@
   },
   {
    "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/results.csv:4",
+    "materials/protocol.md:7",
+    "materials/results.csv:5"
+   ],
+   "evidence_ids": [
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23"
+   ]
+  },
+  {
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "section": "results",
+   "status": "supported",
+   "support": [
+    "materials/results.csv:6",
+    "materials/results.csv:5",
+    "materials/results.csv:7"
+   ],
+   "evidence_ids": [
+    "E24",
+    "E25",
+    "E21",
+    "E26",
+    "E27",
+    "E22",
+    "E28",
+    "E29",
+    "E30",
+    "E31"
+   ]
+  },
+  {
+   "claim_id": "C8",
    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
    "section": "discussion",
    "status": "supported",
@@ -529,11 +954,25 @@
     "materials/references.md:4"
    ],
    "evidence_ids": [
-    "E13"
+    "E32"
    ]
   },
   {
-   "claim_id": "C7",
+   "claim_id": "C9",
+   "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+   "section": "discussion",
+   "status": "supported",
+   "support": [
+    "materials/protocol.md:7",
+    "materials/protocol.md:10"
+   ],
+   "evidence_ids": [
+    "E18",
+    "E33"
+   ]
+  },
+  {
+   "claim_id": "C10",
    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
    "section": "discussion",
    "status": "supported",
@@ -542,12 +981,24 @@
     "materials/protocol.md:7"
    ],
    "evidence_ids": [
-    "E14",
+    "E34",
     "E4"
    ]
   },
   {
-   "claim_id": "C8",
+   "claim_id": "C11",
+   "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+   "section": "discussion",
+   "status": "supported",
+   "support": [
+    "materials/references.md:10"
+   ],
+   "evidence_ids": [
+    "E35"
+   ]
+  },
+  {
+   "claim_id": "C12",
    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
    "section": "discussion",
    "status": "supported",
@@ -555,11 +1006,11 @@
     "materials/protocol.md:6"
    ],
    "evidence_ids": [
-    "E15"
+    "E36"
    ]
   },
   {
-   "claim_id": "C9",
+   "claim_id": "C13",
    "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
    "section": "conclusion",
    "status": "supported",
@@ -567,7 +1018,7 @@
     "materials/protocol.md:6"
    ],
    "evidence_ids": [
-    "E15"
+    "E36"
    ]
   }
  ],
@@ -683,6 +1134,177 @@
   {
    "evidence_id": "E13",
    "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "4.8",
+   "unit": "",
+   "location": "materials/results.csv:4",
+   "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+  },
+  {
+   "evidence_id": "E14",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "3.6",
+   "unit": "",
+   "location": "materials/results.csv:4",
+   "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+  },
+  {
+   "evidence_id": "E15",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "4.9",
+   "unit": "",
+   "location": "materials/results.csv:4",
+   "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+  },
+  {
+   "evidence_id": "E16",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "4.4",
+   "unit": "",
+   "location": "materials/results.csv:4",
+   "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+  },
+  {
+   "evidence_id": "E17",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "0.08",
+   "unit": "",
+   "location": "materials/results.csv:4",
+   "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+  },
+  {
+   "evidence_id": "E18",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "10",
+   "unit": "",
+   "location": "materials/protocol.md:7",
+   "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+  },
+  {
+   "evidence_id": "E19",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "8.2",
+   "unit": "",
+   "location": "materials/results.csv:5",
+   "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+  },
+  {
+   "evidence_id": "E20",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "10.5",
+   "unit": "",
+   "location": "materials/results.csv:5",
+   "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+  },
+  {
+   "evidence_id": "E21",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "8.0",
+   "unit": "",
+   "location": "materials/results.csv:5",
+   "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+  },
+  {
+   "evidence_id": "E22",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "8.6",
+   "unit": "",
+   "location": "materials/results.csv:5",
+   "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+  },
+  {
+   "evidence_id": "E23",
+   "claim_id": "C6",
+   "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+   "value": "0.04",
+   "unit": "",
+   "location": "materials/results.csv:5",
+   "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+  },
+  {
+   "evidence_id": "E24",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "8.1",
+   "unit": "",
+   "location": "materials/results.csv:6",
+   "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+  },
+  {
+   "evidence_id": "E25",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "7.4",
+   "unit": "",
+   "location": "materials/results.csv:6",
+   "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+  },
+  {
+   "evidence_id": "E26",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "7.7",
+   "unit": "",
+   "location": "materials/results.csv:6",
+   "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+  },
+  {
+   "evidence_id": "E27",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "0.12",
+   "unit": "",
+   "location": "materials/results.csv:6",
+   "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+  },
+  {
+   "evidence_id": "E28",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "7.5",
+   "unit": "",
+   "location": "materials/results.csv:7",
+   "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+  },
+  {
+   "evidence_id": "E29",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "8.5",
+   "unit": "",
+   "location": "materials/results.csv:7",
+   "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+  },
+  {
+   "evidence_id": "E30",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "7.9",
+   "unit": "",
+   "location": "materials/results.csv:7",
+   "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+  },
+  {
+   "evidence_id": "E31",
+   "claim_id": "C7",
+   "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+   "value": "0.09",
+   "unit": "",
+   "location": "materials/results.csv:7",
+   "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+  },
+  {
+   "evidence_id": "E32",
+   "claim_id": "C8",
    "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
    "value": "2020",
    "unit": "",
@@ -690,8 +1312,17 @@
    "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
   },
   {
-   "evidence_id": "E14",
-   "claim_id": "C7",
+   "evidence_id": "E33",
+   "claim_id": "C9",
+   "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+   "value": "2024",
+   "unit": "",
+   "location": "materials/protocol.md:10",
+   "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+  },
+  {
+   "evidence_id": "E34",
+   "claim_id": "C10",
    "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
    "value": "2021",
    "unit": "",
@@ -699,8 +1330,17 @@
    "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
   },
   {
-   "evidence_id": "E15",
-   "claim_id": "C8",
+   "evidence_id": "E35",
+   "claim_id": "C11",
+   "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+   "value": "2017",
+   "unit": "",
+   "location": "materials/references.md:10",
+   "quote": "[7] Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+  },
+  {
+   "evidence_id": "E36",
+   "claim_id": "C12",
    "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
    "value": "42",
    "unit": "",
@@ -737,14 +1377,14 @@
   "issues": [],
   "counts": {
    "sections": 5,
-   "references": 2,
-   "cited_keys": 2,
+   "references": 8,
+   "cited_keys": 8,
    "figures": 0,
    "tables": 0,
-   "numbers": 54,
-   "evidence": 15,
-   "claims": 9,
-   "words": 722
+   "numbers": 80,
+   "evidence": 36,
+   "claims": 13,
+   "words": 893
   },
   "all_pass": true
  },
@@ -757,11 +1397,6 @@
    "item": "材料未提供图",
    "why": "正文没有可引用的图，图注与编号无法核对",
    "next": "拿到图后补图注、编号并在结果段引用"
-  },
-  {
-   "item": "参考文献仅 2 条",
-   "why": "引言与讨论的文献支撑面窄于常见期刊要求",
-   "next": "补到期刊常规引用量，或把结论限定在现有文献范围内"
   }
  ],
  "checks": {
@@ -793,27 +1428,27 @@
   "fact_check_all_pass": true,
   "counts": {
    "sections": 5,
-   "references": 2,
-   "claims": 9,
-   "evidence": 15,
-   "cited_keys": 2,
+   "references": 8,
+   "claims": 13,
+   "evidence": 36,
+   "cited_keys": 8,
    "figures": 0,
    "tables": 0,
-   "numbers": 54,
-   "words": 722
+   "numbers": 80,
+   "words": 893
   },
   "contract_full": true
  },
  "counts": {
   "sections": 5,
-  "references": 2,
-  "claims": 9,
-  "evidence": 15,
-  "cited_keys": 2,
+  "references": 8,
+  "claims": 13,
+  "evidence": 36,
+  "cited_keys": 8,
   "figures": 0,
   "tables": 0,
-  "numbers": 54,
-  "words": 722
+  "numbers": 80,
+  "words": 893
  },
  "provenance": {
   "inputs": [],
@@ -841,12 +1476,14 @@
   "checker_version": "grounded-1.0"
  },
  "EXAMPLE": true,
- "review_md": "# 交稿复核\n\n- status: `success`\n- 字数: 722\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 730 |\n| Methods | 1000 |\n| Results | 541 |\n| Discussion | 981 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 9 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 15\n- 带 quote: 15\n- 带 location: 15\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |",
- "review": "# 交稿复核\n\n- status: `success`\n- 字数: 722\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 730 |\n| Methods | 1000 |\n| Results | 541 |\n| Discussion | 981 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 9 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 15\n- 带 quote: 15\n- 带 location: 15\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |",
+ "review_md": "# 交稿复核\n\n- status: `success`\n- 字数: 893\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 1068 |\n| Methods | 1000 |\n| Results | 1001 |\n| Discussion | 1357 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 13 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 36\n- 带 quote: 36\n- 带 location: 36\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n| 3 | 0 |\n| 4 | 0 |\n| 5 | 0 |\n| 6 | 0 |\n| 7 | 0 |\n| 8 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 2019 | materials/references.md:6 | sourced |\n| 2023 | materials/references.md:9 | sourced |\n| 2018 | materials/references.md:8 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 2022 | materials/references.md:7 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |\n| 4.8 | materials/results.csv:4 | sourced |\n| 3.6 | materials/results.csv:4 | sourced |\n| 4.9 | materials/results.csv:4 | sourced |\n| 4.4 | materials/results.csv:4 | sourced |\n| 0.08 | materials/results.csv:4 | sourced |\n| 8.2 | materials/results.csv:5 | sourced |\n| 10.5 | materials/results.csv:5 | sourced |\n| 8.0 | materials/references.md:11 | sourced |\n| 8.6 | materials/results.csv:5 | sourced |\n| 0.04 | materials/results.csv:5 | sourced |\n| 8.1 | materials/results.csv:6 | sourced |\n| 7.4 | materials/results.csv:6 | sourced |\n| 7.7 | materials/results.csv:6 | sourced |",
+ "task_type": "full",
+ "target_sections": [],
+ "review": "# 交稿复核\n\n- status: `success`\n- 字数: 893\n- issues: 0（critical 0 / major 0）\n\n## 章节字数\n\n| 章节 | 字符 |\n|---|---|\n| Introduction | 1068 |\n| Methods | 1000 |\n| Results | 1001 |\n| Discussion | 1357 |\n| Conclusion | 392 |\n\n## 论证覆盖\n\n| 状态 | 数量 |\n|---|---|\n| supported | 13 |\n| weak | 0 |\n| unsupported | 0 |\n\n## 证据\n\n- evidence 条数: 36\n- 带 quote: 36\n- 带 location: 36\n\n## 引用矩阵\n\n| id | 正文出现次数 |\n|---|---|\n| 1 | 0 |\n| 2 | 0 |\n| 3 | 0 |\n| 4 | 0 |\n| 5 | 0 |\n| 6 | 0 |\n| 7 | 0 |\n| 8 | 0 |\n\n## 数值出处（前 40 条）\n\n| 数值 | 材料位置 | 状态 |\n|---|---|---|\n| 2 | materials/protocol.md:4 | sourced |\n| 2020 | materials/references.md:4 | sourced |\n| 6 | materials/protocol.md:8 | sourced |\n| 2019 | materials/references.md:6 | sourced |\n| 2023 | materials/references.md:9 | sourced |\n| 2018 | materials/references.md:8 | sourced |\n| 2021 | materials/references.md:5 | sourced |\n| 2022 | materials/references.md:7 | sourced |\n| 12 | materials/protocol.md:7 | sourced |\n| 7.0 | materials/protocol.md:4 | sourced |\n| 9.0 | materials/protocol.md:4 | sourced |\n| 3 | materials/protocol.md:5 | sourced |\n| 42 | materials/protocol.md:6 | sourced |\n| 10 | materials/protocol.md:7 | sourced |\n| 0.05 | materials/protocol.md:9 | sourced |\n| 2024 | materials/protocol.md:10 | sourced |\n| 21 | materials/protocol.md:6 | sourced |\n| 32.4 | materials/results.csv:2 | sourced |\n| 31.8 | materials/results.csv:2 | sourced |\n| 24.1 | materials/results.csv:2 | sourced |\n| 29.6 | materials/results.csv:2 | sourced |\n| 0.16 | materials/results.csv:2 | sourced |\n| 18.7 | materials/results.csv:3 | sourced |\n| 15.2 | materials/results.csv:3 | sourced |\n| 18.9 | materials/results.csv:3 | sourced |\n| 17.4 | materials/results.csv:3 | sourced |\n| 0.21 | materials/results.csv:3 | sourced |\n| 4.8 | materials/results.csv:4 | sourced |\n| 3.6 | materials/results.csv:4 | sourced |\n| 4.9 | materials/results.csv:4 | sourced |\n| 4.4 | materials/results.csv:4 | sourced |\n| 0.08 | materials/results.csv:4 | sourced |\n| 8.2 | materials/results.csv:5 | sourced |\n| 10.5 | materials/results.csv:5 | sourced |\n| 8.0 | materials/references.md:11 | sourced |\n| 8.6 | materials/results.csv:5 | sourced |\n| 0.04 | materials/results.csv:5 | sourced |\n| 8.1 | materials/results.csv:6 | sourced |\n| 7.4 | materials/results.csv:6 | sourced |\n| 7.7 | materials/results.csv:6 | sourced |",
  "output_contract": {
   "case_id": "EXAMPLE-C11-EN",
   "status": "success",
-  "status_reason": "完成 5 节稿件、2 条参考文献、9 条论断映射；事实核验全通过",
+  "status_reason": "完成 5 节稿件、8 条参考文献、13 条论断映射；事实核验全通过",
   "result.manuscript": {
    "case_id": "",
    "title": "Compound Granule and Serum IL-6 in Type 2 Diabetes: A Single-Centre Non-Randomised Controlled Study",
@@ -855,8 +1492,8 @@
     {
      "heading": "Introduction",
      "paragraphs": [
-      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples.",
-      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A meta-analysis of anti-inflammatory interventions in type 2 diabetes reported heterogeneous effects and called for better-controlled studies (Liu & Chen, 2021). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
+      "Chronic low-grade inflammation is a recognised feature of type 2 diabetes and is linked to insulin resistance and vascular complications (Zhang & Wang, 2020). Circulating IL-6 and TNF-α are the markers most often used to describe this inflammatory state in clinical samples. IL-6 signalling has also been implicated in hepatic insulin resistance (Chen & Li, 2019), and adipose tissue inflammation is associated with poorer glycaemic control (Kumar & Patel, 2023).",
+      "Compound granules are widely used as adjunctive treatment in some regions, but the evidence base is limited. A systematic review of compound herbal granules in diabetes called for better-controlled studies (Zhao & Sun, 2018), and a meta-analysis of anti-inflammatory interventions reported heterogeneous effects (Liu & Chen, 2021). TNF-α blockade has shown metabolic effects in selected populations (Wang et al., 2022). The present study therefore examined whether a compound granule changes serum IL-6 and TNF-α over 12 weeks in adults with type 2 diabetes, using a single-centre, non-randomised design."
      ]
     },
     {
@@ -871,14 +1508,15 @@
      "heading": "Results",
      "paragraphs": [
       "At baseline, the 21 participants in the intervention group had a mean serum IL-6 of 32.4 pg/mL, compared with 31.8 pg/mL in the 21 controls. At 12 weeks, IL-6 was 24.1 pg/mL and 29.6 pg/mL, respectively. The between-group difference in change was not statistically significant (p = 0.16).",
-      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up."
+      "For the secondary endpoint, TNF-α decreased from 18.7 pg/mL to 15.2 pg/mL in the intervention group and from 18.9 pg/mL to 17.4 pg/mL in the control group (p = 0.21). No serious adverse events were reported in either group during the 12-week follow-up.",
+      "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 rose from 8.2 pg/mL to 10.5 pg/mL and from 8.0 pg/mL to 8.6 pg/mL, respectively (p = 0.04). HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/L and from 8.5 mmol/L to 7.9 mmol/L (p = 0.09)."
      ]
     },
     {
      "heading": "Discussion",
      "paragraphs": [
-      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy.",
-      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
+      "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type 2 diabetes (Zhang & Wang, 2020). The effect sizes were small and the confidence intervals were not estimated in this analysis, so the data should be read as hypothesis-generating rather than as evidence of efficacy. The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory signals in small non-randomised studies (Garcia et al., 2024).",
+      "The comparison with previous work is limited. The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks. Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017). Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be excluded; the sample of 42 participants provides limited power to detect small between-group differences; and diet and concomitant medication were not recorded, so their contribution to the observed changes cannot be separated from the intervention."
      ]
     },
     {
@@ -908,6 +1546,60 @@
      "journal": "Clinical Endocrinology, 95(2), 88-97",
      "doi": "",
      "raw": "Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
+    },
+    {
+     "id": "3",
+     "authors": "Chen, Y., & Li, J",
+     "year": "2019",
+     "title": "IL-6 signalling and insulin resistance",
+     "journal": "Journal of Inflammation Research, 12, 33-41",
+     "doi": "",
+     "raw": "Chen, Y., & Li, J. (2019). IL-6 signalling and insulin resistance. Journal of Inflammation Research, 12, 33-41."
+    },
+    {
+     "id": "4",
+     "authors": "Wang, Q., et al",
+     "year": "2022",
+     "title": "TNF-alpha blockade in metabolic disease",
+     "journal": "Clinical Immunology, 234, 108-117",
+     "doi": "",
+     "raw": "Wang, Q., et al. (2022). TNF-alpha blockade in metabolic disease. Clinical Immunology, 234, 108-117."
+    },
+    {
+     "id": "5",
+     "authors": "Zhao, R., & Sun, P",
+     "year": "2018",
+     "title": "Compound herbal granules in diabetes: A systematic review",
+     "journal": "Journal of Ethnopharmacology, 210, 45-56",
+     "doi": "",
+     "raw": "Zhao, R., & Sun, P. (2018). Compound herbal granules in diabetes: A systematic review. Journal of Ethnopharmacology, 210, 45-56."
+    },
+    {
+     "id": "6",
+     "authors": "Kumar, A., & Patel, S",
+     "year": "2023",
+     "title": "Adipose tissue inflammation and glycaemic control",
+     "journal": "Diabetes & Metabolism, 49(2), 101-112",
+     "doi": "",
+     "raw": "Kumar, A., & Patel, S. (2023). Adipose tissue inflammation and glycaemic control. Diabetes & Metabolism, 49(2), 101-112."
+    },
+    {
+     "id": "7",
+     "authors": "Smith, J., & Brown, K",
+     "year": "2017",
+     "title": "Non-randomised designs in clinical nutrition",
+     "journal": "Nutrition Reviews, 75(4), 233-245",
+     "doi": "",
+     "raw": "Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+    },
+    {
+     "id": "8",
+     "authors": "Garcia, M., et al",
+     "year": "2024",
+     "title": "Placebo effects in anti-inflammatory trials",
+     "journal": "Trials, 25, 78-90",
+     "doi": "",
+     "raw": "Garcia, M., et al. (2024). Placebo effects in anti-inflammatory trials. Trials, 25, 78-90."
     }
    ],
    "limitations": [
@@ -988,6 +1680,53 @@
    },
    {
     "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:4",
+     "materials/protocol.md:7",
+     "materials/results.csv:5"
+    ],
+    "evidence_ids": [
+     "E13",
+     "E14",
+     "E15",
+     "E16",
+     "E17",
+     "E18",
+     "E19",
+     "E20",
+     "E21",
+     "E22",
+     "E23"
+    ]
+   },
+   {
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "section": "results",
+    "status": "supported",
+    "support": [
+     "materials/results.csv:6",
+     "materials/results.csv:5",
+     "materials/results.csv:7"
+    ],
+    "evidence_ids": [
+     "E24",
+     "E25",
+     "E21",
+     "E26",
+     "E27",
+     "E22",
+     "E28",
+     "E29",
+     "E30",
+     "E31"
+    ]
+   },
+   {
+    "claim_id": "C8",
     "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
     "section": "discussion",
     "status": "supported",
@@ -995,11 +1734,25 @@
      "materials/references.md:4"
     ],
     "evidence_ids": [
-     "E13"
+     "E32"
     ]
    },
    {
-    "claim_id": "C7",
+    "claim_id": "C9",
+    "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/protocol.md:7",
+     "materials/protocol.md:10"
+    ],
+    "evidence_ids": [
+     "E18",
+     "E33"
+    ]
+   },
+   {
+    "claim_id": "C10",
     "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
     "section": "discussion",
     "status": "supported",
@@ -1008,12 +1761,24 @@
      "materials/protocol.md:7"
     ],
     "evidence_ids": [
-     "E14",
+     "E34",
      "E4"
     ]
    },
    {
-    "claim_id": "C8",
+    "claim_id": "C11",
+    "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+    "section": "discussion",
+    "status": "supported",
+    "support": [
+     "materials/references.md:10"
+    ],
+    "evidence_ids": [
+     "E35"
+    ]
+   },
+   {
+    "claim_id": "C12",
     "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
     "section": "discussion",
     "status": "supported",
@@ -1021,11 +1786,11 @@
      "materials/protocol.md:6"
     ],
     "evidence_ids": [
-     "E15"
+     "E36"
     ]
    },
    {
-    "claim_id": "C9",
+    "claim_id": "C13",
     "claim": "In this single-centre, non-randomised study of 42 adults with type 2 diabetes, a compound granule was associated with a numerically larger fall in serum IL-6 an",
     "section": "conclusion",
     "status": "supported",
@@ -1033,7 +1798,7 @@
      "materials/protocol.md:6"
     ],
     "evidence_ids": [
-     "E15"
+     "E36"
     ]
    }
   ],
@@ -1149,6 +1914,177 @@
    {
     "evidence_id": "E13",
     "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.8",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E14",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "3.6",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E15",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.9",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E16",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "4.4",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E17",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "0.08",
+    "unit": "",
+    "location": "materials/results.csv:4",
+    "quote": "CRP (mg/L),4.8,3.6,4.9,4.4,0.08"
+   },
+   {
+    "evidence_id": "E18",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "10",
+    "unit": "",
+    "location": "materials/protocol.md:7",
+    "quote": "Intervention: compound granule 10 g twice daily for 12 weeks; the control group received usual care."
+   },
+   {
+    "evidence_id": "E19",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.2",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E20",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "10.5",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E21",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.0",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E22",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "8.6",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E23",
+    "claim_id": "C6",
+    "claim": "Exploratory analyses showed that CRP fell from 4.8 mg/L to 3.6 mg/L in the intervention group and from 4.9 mg/L to 4.4 mg/L in controls (p = 0.08), while IL-10 ",
+    "value": "0.04",
+    "unit": "",
+    "location": "materials/results.csv:5",
+    "quote": "IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04"
+   },
+   {
+    "evidence_id": "E24",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "8.1",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E25",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.4",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E26",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.7",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E27",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "0.12",
+    "unit": "",
+    "location": "materials/results.csv:6",
+    "quote": "HbA1c (%),8.1,7.4,8.0,7.7,0.12"
+   },
+   {
+    "evidence_id": "E28",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.5",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E29",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "8.5",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E30",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "7.9",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E31",
+    "claim_id": "C7",
+    "claim": "HbA1c changed from 8.1% to 7.4% in the intervention group and from 8.0% to 7.7% in controls (p = 0.12), and fasting glucose changed from 8.6 mmol/L to 7.5 mmol/",
+    "value": "0.09",
+    "unit": "",
+    "location": "materials/results.csv:7",
+    "quote": "Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09"
+   },
+   {
+    "evidence_id": "E32",
+    "claim_id": "C8",
     "claim": "Both markers moved in the expected direction in the intervention group, and the direction is consistent with the cohort evidence on inflammatory markers in type",
     "value": "2020",
     "unit": "",
@@ -1156,8 +2092,17 @@
     "quote": "[1] Zhang, L., & Wang, H. (2020). Inflammatory markers in type 2 diabetes: A cohort study. Journal of Metabolic Research, 12(3), 145-152."
    },
    {
-    "evidence_id": "E14",
-    "claim_id": "C7",
+    "evidence_id": "E33",
+    "claim_id": "C9",
+    "claim": "The exploratory CRP and IL-10 changes should be interpreted cautiously because placebo and regression-to-the-mean effects can mimic modest anti-inflammatory sig",
+    "value": "2024",
+    "unit": "",
+    "location": "materials/protocol.md:10",
+    "quote": "Ethics: approved by the EXAMPLE Hospital Ethics Committee (approval EXAMPLE-2024-01); all participants gave written informed consent."
+   },
+   {
+    "evidence_id": "E34",
+    "claim_id": "C10",
     "claim": "The meta-analysis by Liu and Chen (2021) pooled randomised trials with longer follow-up, whereas the present study was non-randomised and lasted 12 weeks.",
     "value": "2021",
     "unit": "",
@@ -1165,8 +2110,17 @@
     "quote": "[2] Liu, M., & Chen, X. (2021). Anti-inflammatory interventions in type 2 diabetes: A meta-analysis. Clinical Endocrinology, 95(2), 88-97."
    },
    {
-    "evidence_id": "E15",
-    "claim_id": "C8",
+    "evidence_id": "E35",
+    "claim_id": "C11",
+    "claim": "Non-randomised designs are particularly vulnerable to confounding by indication when treatment allocation follows clinical judgement (Smith & Brown, 2017).",
+    "value": "2017",
+    "unit": "",
+    "location": "materials/references.md:10",
+    "quote": "[7] Smith, J., & Brown, K. (2017). Non-randomised designs in clinical nutrition. Nutrition Reviews, 75(4), 233-245."
+   },
+   {
+    "evidence_id": "E36",
+    "claim_id": "C12",
     "claim": "Three specific limitations follow from the design: assignment was not randomised and allocation was not concealed, so confounding by indication cannot be exclud",
     "value": "42",
     "unit": "",
@@ -1203,14 +2157,14 @@
    "issues": [],
    "counts": {
     "sections": 5,
-    "references": 2,
-    "cited_keys": 2,
+    "references": 8,
+    "cited_keys": 8,
     "figures": 0,
     "tables": 0,
-    "numbers": 54,
-    "evidence": 15,
-    "claims": 9,
-    "words": 722
+    "numbers": 80,
+    "evidence": 36,
+    "claims": 13,
+    "words": 893
    },
    "all_pass": true
   },
@@ -1223,11 +2177,6 @@
     "item": "材料未提供图",
     "why": "正文没有可引用的图，图注与编号无法核对",
     "next": "拿到图后补图注、编号并在结果段引用"
-   },
-   {
-    "item": "参考文献仅 2 条",
-    "why": "引言与讨论的文献支撑面窄于常见期刊要求",
-    "next": "补到期刊常规引用量，或把结论限定在现有文献范围内"
    }
   ],
   "checks": {
@@ -1259,14 +2208,14 @@
    "fact_check_all_pass": true,
    "counts": {
     "sections": 5,
-    "references": 2,
-    "claims": 9,
-    "evidence": 15,
-    "cited_keys": 2,
+    "references": 8,
+    "claims": 13,
+    "evidence": 36,
+    "cited_keys": 8,
     "figures": 0,
     "tables": 0,
-    "numbers": 54,
-    "words": 722
+    "numbers": 80,
+    "words": 893
    },
    "contract_full": true
   }

@@ -1,0 +1,83 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "EXAMPLE": true,
+  "status": "success",
+  "status_reason": "",
+  "translations": {
+    "S0001": {
+      "target_text": "沸石负载 Pd 催化剂用于乙炔半加氢",
+      "notes": "标题直译；保留 Pd 与半加氢的专业表述。",
+      "locked_terms": [
+        "catalyst",
+        "Acetylene",
+        "semi-hydrogenation"
+      ]
+    },
+    "S0002": {
+      "target_text": "合成示例——非真实出版物。所有数值均为接口测试而虚构。",
+      "notes": "否定语气按原文保留（NOT -> 非）。",
+      "locked_terms": []
+    },
+    "S0003": {
+      "target_text": "摘要",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0004": {
+      "target_text": "本合成演示考察了 Pd/沸石催化剂上的乙炔半加氢反应。运行 200 h 后，乙炔转化率保持在 98.2%，而乙烯选择性降至 86.5%。碳质沉积物在 Pd 表面积累。空气再生恢复了初始活性的 72%。",
+      "notes": "保留 200 h、98.2%、86.5%、72%；conversion 统一译作转化率，selectivity 统一译作选择性。",
+      "locked_terms": [
+        "Acetylene",
+        "semi-hydrogenation",
+        "catalyst",
+        "conversion",
+        "selectivity",
+        "ethylene",
+        "carbonaceous deposit",
+        "Regeneration"
+      ]
+    },
+    "S0005": {
+      "target_text": "2. 方法",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0006": {
+      "target_text": "程序升温氧化（TPO）定量了碳质沉积物；本研究未使用电化学阻抗谱（EIS）。催化剂含 2.1 wt% Pd，并在 H2 气氛下于 300 °C 还原 2 h。",
+      "notes": "保留 2.1 wt%、300 °C、2 h；否定句 was not used 译作未使用。",
+      "locked_terms": [
+        "Temperature-programmed oxidation",
+        "TPO",
+        "carbonaceous deposit",
+        "electrochemical impedance spectroscopy",
+        "EIS",
+        "catalyst"
+      ]
+    },
+    "S0007": {
+      "target_text": "3. 结果",
+      "notes": "章节标题。",
+      "locked_terms": []
+    },
+    "S0008": {
+      "target_text": "积碳烧除的速率常数 k = 2.5×10-3 s-1（1）。如先前报道 [12,14]，表观活化能为 85 kJ mol-1。运行 200 h 后，碳质沉积物含 4.8 wt% 碳。",
+      "notes": "公式与编号 (1) 原样保留（中文全角括号仅作排版），引用标记 [12,14] 原样保留；保留 2.5×10-3、85 kJ mol-1、4.8 wt%、200 h。",
+      "locked_terms": [
+        "rate constant",
+        "coke",
+        "activation energy",
+        "carbonaceous deposit"
+      ]
+    }
+  },
+  "glossary_targets": {
+    "acetylene conversion": "乙炔转化率",
+    "ethylene selectivity": "乙烯选择性",
+    "TPO": "TPO",
+    "EIS": "EIS",
+    "BET": "BET",
+    "BET surface area": "BET 比表面积",
+    "carbonaceous deposit": "积碳沉积物"
+  },
+  "untranslated": []
+}

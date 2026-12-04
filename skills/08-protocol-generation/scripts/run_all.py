@@ -89,11 +89,17 @@ def baseline_fill(skeleton, has_power=False):
         missing.append({"item": str(m), "why": "要素存在但细节不足", "how_to_resolve": "补齐参数、依据或判读标准"})
     if not plan.get("hypothesis"):
         missing.append({"item": "假设", "why": "基线搬运未生成假设", "how_to_resolve": "把研究目标改写成可检验假设"})
-    missing.append({
-        "item": "模型判断（rationale / 风险 / 优化点 / 确认项）",
-        "why": "基线模式只搬运候选方案，未生成设计依据、风险清单与优化点",
-        "how_to_resolve": "读 case_brief.md 后写 fill.json 补齐，再重跑 run_all.py",
-    })
+    for item, why in [
+        ("设计依据 rationale", "基线模式只搬运候选方案，未生成设计选择依据"),
+        ("风险清单 risks", "基线模式未做失效模式与缓解分析"),
+        ("优化点 optimizations", "基线模式未生成可量化优化点"),
+        ("确认项 confirmations / uncertainties", "基线模式未列伦理、设备、排期确认与假设"),
+    ]:
+        missing.append({
+            "item": item,
+            "why": why,
+            "how_to_resolve": "读 case_brief.md 后写 fill.json 补齐，再重跑 run_all.py",
+        })
     if not has_power:
         missing.append({
             "item": "样本量依据（功效计算或文献 n）",

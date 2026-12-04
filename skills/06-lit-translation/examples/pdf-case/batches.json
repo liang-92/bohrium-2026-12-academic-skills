@@ -1,0 +1,209 @@
+{
+  "case_id": null,
+  "batch_size": 6,
+  "char_budget": 3000,
+  "segments_total": 22,
+  "segments_planned": 21,
+  "batches": [
+    {
+      "batch_id": "B01",
+      "seg_ids": [
+        "S0001",
+        "S0002",
+        "S0003",
+        "S0004",
+        "S0005",
+        "S0006"
+      ],
+      "chars": 709,
+      "prev_context": "",
+      "locked_terms": [
+        {
+          "source_term": "carbonaceous deposit",
+          "target_term": "碳质沉积物"
+        },
+        {
+          "source_term": "catalyst",
+          "target_term": "催化剂"
+        },
+        {
+          "source_term": "Acetylene",
+          "target_term": "乙炔"
+        },
+        {
+          "source_term": "Regeneration",
+          "target_term": "再生"
+        },
+        {
+          "source_term": "selectivity",
+          "target_term": "选择性"
+        },
+        {
+          "source_term": "conversion",
+          "target_term": "转化率"
+        },
+        {
+          "source_term": "ethylene",
+          "target_term": "乙烯"
+        },
+        {
+          "source_term": "semi-hydrogenation",
+          "target_term": "半加氢"
+        },
+        {
+          "source_term": "electrochemical impedance spectroscopy",
+          "target_term": "电化学阻抗谱"
+        },
+        {
+          "source_term": "Temperature-programmed oxidation",
+          "target_term": "程序升温氧化"
+        }
+      ],
+      "pending_terms": [
+        {
+          "source_term": "acetylene conversion"
+        },
+        {
+          "source_term": "ethylene selectivity"
+        },
+        {
+          "source_term": "TPO"
+        },
+        {
+          "source_term": "EIS"
+        }
+      ],
+      "instruction": "Translate only these seg_ids, keep every number/unit/formula/citation marker, and use the locked terms verbatim. Write one entry per seg_id into fill.json."
+    },
+    {
+      "batch_id": "B02",
+      "seg_ids": [
+        "S0007",
+        "S0008",
+        "S0009",
+        "S0010",
+        "S0011",
+        "S0012"
+      ],
+      "chars": 341,
+      "prev_context": "dation (TPO) quantified the carbonaceous deposit; electrochemical impedance spectroscopy (EIS) was not used in this study. The catalyst contained 2.1 wt% Pd and was reduced at 300 °C for 2 h under H2.",
+      "locked_terms": [
+        {
+          "source_term": "carbonaceous deposit",
+          "target_term": "碳质沉积物"
+        },
+        {
+          "source_term": "coke",
+          "target_term": "积碳"
+        },
+        {
+          "source_term": "activation energy",
+          "target_term": "活化能"
+        },
+        {
+          "source_term": "rate constant",
+          "target_term": "速率常数"
+        },
+        {
+          "source_term": "surface area",
+          "target_term": "比表面积"
+        }
+      ],
+      "pending_terms": [
+        {
+          "source_term": "BET"
+        },
+        {
+          "source_term": "BET surface area"
+        }
+      ],
+      "instruction": "Translate only these seg_ids, keep every number/unit/formula/citation marker, and use the locked terms verbatim. Write one entry per seg_id into fill.json."
+    },
+    {
+      "batch_id": "B03",
+      "seg_ids": [
+        "S0013",
+        "S0014",
+        "S0015",
+        "S0016",
+        "S0017",
+        "S0018"
+      ],
+      "chars": 350,
+      "prev_context": "| Fresh | 312 | 0.0 |",
+      "locked_terms": [
+        {
+          "source_term": "catalyst",
+          "target_term": "催化剂"
+        },
+        {
+          "source_term": "Acetylene",
+          "target_term": "乙炔"
+        },
+        {
+          "source_term": "Regeneration",
+          "target_term": "再生"
+        },
+        {
+          "source_term": "selectivity",
+          "target_term": "选择性"
+        },
+        {
+          "source_term": "conversion",
+          "target_term": "转化率"
+        },
+        {
+          "source_term": "ethylene",
+          "target_term": "乙烯"
+        },
+        {
+          "source_term": "coke",
+          "target_term": "积碳"
+        },
+        {
+          "source_term": "surface area",
+          "target_term": "比表面积"
+        },
+        {
+          "source_term": "Blistering",
+          "target_term": "起泡"
+        }
+      ],
+      "pending_terms": [
+        {
+          "source_term": "acetylene conversion"
+        },
+        {
+          "source_term": "ethylene selectivity"
+        },
+        {
+          "source_term": "BET"
+        },
+        {
+          "source_term": "BET surface area"
+        }
+      ],
+      "instruction": "Translate only these seg_ids, keep every number/unit/formula/citation marker, and use the locked terms verbatim. Write one entry per seg_id into fill.json."
+    },
+    {
+      "batch_id": "B04",
+      "seg_ids": [
+        "S0019",
+        "S0020",
+        "S0021"
+      ],
+      "chars": 217,
+      "prev_context": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
+      "locked_terms": [],
+      "pending_terms": [],
+      "instruction": "Translate only these seg_ids, keep every number/unit/formula/citation marker, and use the locked terms verbatim. Write one entry per seg_id into fill.json."
+    }
+  ],
+  "untranslatable": [
+    {
+      "seg_id": "S0022",
+      "reason": "no_text_layer"
+    }
+  ],
+  "note": "One batch per model request. Never re-translate a seg_id across batches; reuse prev_context to keep cross-page sentences coherent."
+}

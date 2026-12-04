@@ -3,7 +3,7 @@ name: argument-logic-audit
 description: >-
   Audit a manuscript's argument structure and return evidence-anchored findings: claims and their evidence, reasoning gaps, overreach, citation support, section-to-section consistency, each with the exact sentence and a fix the author can apply. Use when a task asks for a logic/argument review, claim-evidence check, reviewer report on reasoning, or consistency audit between abstract, results and discussion.
   中文触发：论文逻辑与论证审查 / 主张与证据核对 / 推理链审查 / 章节一致性审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.3.0
+version: 1.4.4
 license: MIT
 ---
 
@@ -33,9 +33,19 @@ license: MIT
 |---|---|
 | `/input/task.md` | 任务说明，先读 |
 | `/input/case.json` | `output_contract.result_json.required_fields` 是输出字段唯一依据 |
-| `/input/*.pdf` `*.txt` `*.md` `*.json` | 稿件正文、表注、图注、补充材料 |
+| `/input/*.pdf` `*.docx` `*.txt` `*.md` `*.json` | 稿件正文、表注、图注、补充材料；docx 用 stdlib 解压 `word/document.xml`，不需要外部库 |
 | `/app/work` | 中间产物 |
 | `/app/output` | 最终 `result.json` |
+
+## 一键入口（推荐）
+
+```bash
+# 模型把 agent_findings.json 放到 /app/work 后，一条命令跑完索引→规则→主张兜底→合并
+python3 scripts/run_all.py --case /input/case.json --work /app/work --out /app/output/result.json
+python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/index.json
+```
+
+`run_all.py` 内部按序调用 `build_index.py → check_logic.py → claims_seed.py → compose.py`，参数只有 `--case / --work / --out`（可选 `--agent`）；任一步失败会打印该步输出并以非零退出。没有模型 findings 时仍会产出规则版结果（`status: partial`，列出未覆盖检查面），可先冒烟再补模型结论。
 
 ## 快速开始（照抄执行）
 
@@ -88,7 +98,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 | causal | causes / leads to / reduces / prevents | "the drug lowers mortality" |
 | absolute | prove / establish / eliminate / cure / in all patients / demonstrates | "proves X eliminates inflammation in all patients" |
 
-越级 = `strength` 高于设计所能支撑的档；设计支撑上限：横断面/病例对照 = associative，单臂前后 = descriptive 或 causal（仅限已控制混杂时），RCT = causal，绝对档基本无设计能支撑（除非是全因死亡这类硬终点且效应极大）。
+越级 = `strength` 高于设计所能支撑的档；设计支撑上限：横断面/病例对照 = associative，单臂前后 = descriptive（无对照不能判 causal），RCT = causal，绝对档基本无设计能支撑（除非是全因死亡这类硬终点且效应极大）。
 
 **4. 六类对齐检查（每类至少给结论，没有问题也要记 checked）。** 评分要求覆盖事实核验、引用支持、方法设计、统计报告、论证链、学术规范六个面；本 Skill 的强项是后四面，前两面做快速扫描并在 `checked_notes` 留痕。
 
@@ -148,6 +158,12 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 同根因合并一条，其它位置进 `related_locations`。
 
+**边界三例**（定级卡住时照这三条对齐）：
+
+1. critical：摘要主结论「X 降低死亡率」在结果中没有任何死亡数据，只是替代终点改善 → 主结论缺关键证据。
+2. major：同一句「X 降低死亡率」有死亡数据但来自单中心 8 人、无对照 → 结论方向有数据，强度被高估，不到 critical。
+3. minor：正文写「见表 2」而实际是表 3，数值与结论都不受影响 → 编号规范问题，不升级为 major。
+
 ## 误报防护
 
 不判为缺陷：作者显式假设、引用他人结论（`X et al. reported`）、明确写在 limitation 的局限、假设句（`if …`）、材料明确说明不可得的数据。
@@ -162,7 +178,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 **契约适配**：`compose.py` 按 `output_contract.result_json.required_fields` 逐字段填充；陌生字段名按语义映射到 `main_result` / `sources` / `summary`，映射记录进 `field_status`，不留 null；`evidence` / `uncertainty` / `change_log` 始终保留。
 
-`status`：`success` = 四个核心检查项全 checked 且无引句回查失败；`partial` = 有未覆盖或有候选被丢弃；`unable` = 无可用正文。`partial` 必须在 `uncertainty` 写明缺口。
+`status`：`success` = 六个核心检查面全 checked 且无引句回查失败；`partial` = 有未覆盖或有候选被丢弃；`unable` = 无可用正文。`partial` 必须在 `uncertainty` 写明缺口。
 
 ## 预算与降级（64 请求 / 900 秒 / 单条 16384 token）
 
@@ -190,14 +206,18 @@ references/false-positive-guard.md
 references/output-schema.md
 scripts/audit_core.py              # 解析/分块/引句回查（与统计审查同源）
 scripts/build_index.py
+scripts/run_all.py                   # 交付单入口：build_index→check_logic→claims_seed→compose
 scripts/check_logic.py             # 规则 L1–L10（含 L4b）
 scripts/selftest.py                 # 离线自测：python3 scripts/selftest.py 应输出 PASS n/n
 scripts/claims_seed.py             # 主张候选兜底（seeded=true）
 scripts/compose.py
 scripts/selfcheck.py
 examples/example_case.json
+examples/example_agent_findings.json
 examples/example_result.json
+examples/example_case_format_clean.json
 GITHUB_URL.txt
 NOTES.md
 ```
+
 

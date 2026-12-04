@@ -3,7 +3,7 @@ name: methods-statistics-audit
 description: >-
   Audit a manuscript's research design and statistics and return evidence-anchored findings: design, variables, statistical method, sample size and result reporting, each finding quoting the exact sentence and giving a fix the author can apply. Use when a task asks for a methods/statistics review, statistical consistency check, sample-size justification review, or reviewer report on quantitative claims.
   中文触发：研究方法与统计审查 / 统计报告核查 / 样本量与检验方法审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.3.1
+version: 1.3.6
 license: MIT
 ---
 
@@ -36,6 +36,16 @@ license: MIT
 | `/input/*.pdf` / `*.docx` / `*.txt` / `*.md` / `*.json` | 稿件正文、表注、图注、补充材料；docx 走 stdlib 解压读 document.xml，不需要装库 |
 | `/app/work` | 中间产物目录（可写） |
 | `/app/output` | 最终 `result.json`（必须写） |
+
+## 一键入口（推荐）
+
+```bash
+# 模型把 agent_findings.json 放到 /app/work 后，一条命令跑完索引→规则→对齐→合并
+python3 scripts/run_all.py --case /input/case.json --work /app/work --out /app/output/result.json
+python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/index.json
+```
+
+`run_all.py` 内部按序调用 `build_index.py → check_stats.py → claim_seed.py → compose.py`，参数只有 `--case / --work / --out`（可选 `--agent`）；任一步失败会打印该步输出并以非零退出，不会留下半成品。没有模型 findings 时仍会产出规则版结果（`status: partial`，列出未覆盖检查面），可先冒烟再补模型结论。
 
 ## 快速开始（照抄执行）
 
@@ -97,7 +107,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 查到就记入 findings；查不到也要在 `facet_checks` 里把该面标 `true`，并在 `checked_notes` 写"已扫描未见问题"，让评审看到覆盖面。
 
-**4. 写 agent_findings.json。** 严格按下面 schema；引句必须是原文逐字片段（可截断但不得改写），长度 20–200 字符。
+**4. 写 agent_findings.json。** 严格按下面 schema；引句必须是原文逐字片段（可截断但不得改写），长度 20–200 字符；中文关键短句不少于 4 字、英文不少于 8 字，低于此门槛会被引句回查丢弃。
 
 ```json
 {
@@ -206,14 +216,18 @@ references/false-positive-guard.md
 references/output-schema.md
 scripts/audit_core.py            # 解析/分块/索引/引句回查
 scripts/build_index.py           # 入口：建 index.json
+scripts/run_all.py                 # 交付单入口：build_index→check_stats→claim_seed→compose
 scripts/check_stats.py           # 规则 S1–S14
 scripts/selftest.py               # 离线自测：python3 scripts/selftest.py 应输出 PASS n/n
 scripts/claim_seed.py            # 主张↔统计量对齐兜底
 scripts/compose.py               # 合并成契约结果
 scripts/selfcheck.py             # 交付前自检
 examples/example_case.json       # 最小输入（示例，非正式案例）
+examples/example_agent_findings.json  # 模型 findings 形状示例
 examples/example_result.json     # 示意输出（示例，非正式案例）
+examples/example_case_declared.json   # 已声明样本量局限的反例
 GITHUB_URL.txt
 NOTES.md
 ```
+
 

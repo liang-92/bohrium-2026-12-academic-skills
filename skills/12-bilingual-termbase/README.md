@@ -2,7 +2,7 @@
 
 一个离线可跑的中英术语库建设与维护工具：读案例材料，抽候选术语，核对中英对应与原文用法，产出**每条都能回到原文**的术语表、待补证表、证据表与修改记录。
 
-运行环境：Python 3.8+（实测 3.12 / 3.13），仅标准库。参考领域：**多孔材料的气体吸附与孔结构表征**。换领域时替换 `resources/lexicon.csv` 与 `resources/misconceptions.csv`，流程不变。
+运行环境：Python 3.9+（实测 3.12 / 3.13），仅标准库。参考领域：**多孔材料的气体吸附与孔结构表征**。换领域时替换 `resources/lexicon.csv` 与 `resources/misconceptions.csv`，流程不变。
 
 ## 1. 快速开始
 
@@ -110,7 +110,9 @@ style_rules.md   译名取舍规则
 | --- | --- | --- | --- |
 | C01 旧表审核 | `existing-library.json` + `existing-evidence.json` | 查重复、错译、缺证据、悬空证据、引文不可回查、定义/边界缺失 | `issues` + 修订后的 `terms` + `pending` + `changes` |
 | C02 公开建表 | `brief.json` + `source-cards/` | 抽词、定译名、写定义与边界、挂证据 | `terms` + `pending` + `evidence` |
-| C03 维护 | 旧表 + `change-requests.json` | 孔容对应、重复词形、同一论文入口、孔宽边界、新增回滞环、未取得全文 | 新版本 `terms` + `changes` + `uncertainty` |
+| C03 维护 | 旧表 + `change-requests.json` | 孔容对应、重复词形、删除条目、同一论文入口、孔宽边界、新增回滞环、未取得全文 | 新版本 `terms` + `changes` + `uncertainty` |
+
+`examples/` 下三套输入与来源卡全部是合成材料（标题含“合成示例”，`note` 标明非真实文献），只用于流程演示和自检。C01 埋了孔容/孔宽误写 `pore diameter`、孔体积重复、回滞环无证据等坑；C03 埋了同一论文双入口、回滞环待补证和未取得全文；示例数字（852 m2/g、0.62 cm3/g）不得带进正式结果。
 
 ## 5. 判定规则（要点）
 
@@ -135,7 +137,7 @@ style_rules.md   译名取舍规则
 - 词表是领域先验，不覆盖所有子方向；词表外的术语只能靠括注对进入 `pending`，需要人工补证。
 - 只做可解码文本材料（`.md/.txt/.json/.csv`）；PDF 不默认解析，不 OCR、不猜文字层，需要先转成文本。
 - 引文匹配按空白与全半角归一化，不做语义改写匹配；同义改写不算“逐字”。
-- C03 的请求分类依赖关键词（孔容、合并、入口、孔宽、回滞、全文）；措辞差异过大时可能落到 `unknown`，会在 `uncertainty` 提示人工处理。
+- C03 的请求分类依赖关键词（孔容、合并、删除、入口、孔宽、回滞、全文）；措辞差异过大时可能落到 `unknown`，会在 `uncertainty` 提示人工处理。
 - 数量目标是验收基准，不是凑数配额；材料不足时输出 `partial`，不为了达标编造。
 
 ## 8. 目录
@@ -147,6 +149,7 @@ NOTES.md                 设计取舍、自测记录、风险
 SUBMISSION.md            提交说明（好任务 / 好作品 / 好效果）
 scripts/                 common / locate / corpus / lexicon / extract / audit / maintain / pipeline / run / selfcheck
 resources/               lexicon.csv / misconceptions.csv / style_rules.md / output_schema.md / evidence_policy.md
+environment/             resources.yaml 运行时与包体声明
 examples/                c01 / c02 / c03 三个合成示例与 example_result.json
 GITHUB_URL.txt           本作品在公开仓库中的位置
 ```

@@ -1,0 +1,11 @@
+{
+  "case_id": "EXAMPLE-TR-01-PDF",
+  "synthetic": true,
+  "note": "FICTIONAL PDF example. The paper and all values are synthetic; do not cite them.",
+  "input_file": "paper.pdf",
+  "output_contract": {
+    "result_json": {
+      "required_fields": ["translation", "glossary", "coverage", "conservation", "untranslated", "status"]
+    }
+  }
+}

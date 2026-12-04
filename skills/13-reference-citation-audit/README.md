@@ -21,6 +21,7 @@ python scripts/run.py --input /input --out /app/output
 - 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV；支持 `- [1]`、`- Smith, J. (2020)...` 等 Markdown 列表，以及无编号但逐行带 `[J]/[M]` 的 GB/T 列表；无类型标识的 TeX/纯文本条目会按题名、刊名、年份、卷期页码推断。
 - 正文：Markdown、TXT、DOCX、带文字层 PDF、TeX、HTML；正文与文献表可同文件。
 - 输出：`result.json`、`manuscript_fixed.md`、`references_fixed.txt`、`report.md`、`renumber_map.json`；格式类问题在 `result.json` 中附 `fixed_entry`（仅重排已有字段，不补造）。
+- 契约型写作交付：按 `output_contract.required_files` 识别五类作业并直接生成 `citation_placement.csv`、`id_map.csv`、`refs_dedup.bib`、`merge_log.csv`、`references_gbt.md`、`field_report.csv`、`audit.csv`、`claim_support.csv` 及对应正文文件。
 - 契约适配：`output_contract` 可为对象或字段/文件列表；`required_files` 支持字符串、列表、字典，自动生成 `manuscript.md`、`references.txt`、`audit.md` 等同名副本。
 
 ## 检查项
@@ -62,6 +63,8 @@ python scripts/run.py --input /input --out /app/output
 ├── README.md
 ├── NOTES.md
 ├── GITHUB_URL.txt
+├── environment/
+│   └── resources.yaml
 ├── scripts/
 │   ├── common.py
 │   ├── ingest.py
@@ -70,6 +73,7 @@ python scripts/run.py --input /input --out /app/output
 │   ├── formatcheck.py
 │   ├── dedupe.py
 │   ├── rewrite.py
+│   ├── special.py
 │   ├── run.py
 │   └── selfcheck.py
 ├── examples/

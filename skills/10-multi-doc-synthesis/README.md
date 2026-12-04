@@ -75,7 +75,9 @@ python3 scripts/selfcheck.py --result /app/output/result.json --out /app/output/
     ├── example_workorder.json
     ├── example_fill.json
     ├── example_negative_fill.json
+    ├── example_negative_result.json
     ├── example_result.json
+    ├── example_baseline_expected.json
     ├── example_report.md
     ├── README.md
     └── corpus/
@@ -83,28 +85,33 @@ python3 scripts/selfcheck.py --result /app/output/result.json --out /app/output/
         ├── D2.txt
         ├── D3.txt
         ├── D4.txt
-        └── D5.txt
+        ├── D5.txt
+        ├── D6.txt
+        ├── D7.txt
+        └── D8.txt
 ```
 
 ## 示例
 
-合成五篇文档：D1/D2 同材料同协议但 pH 结论相反（true contradiction），D1/D2 qmax 120 vs 95（measurement_diff），D3 光催化降解（task/metric 不可比），D4 只报告材料/方法/条件，D5 只报告综述范围与方法，故意留出缺维度。
+合成八篇文档：D1/D2 同材料同协议但 pH 结论相反（true contradiction），D1/D2 qmax 120 vs 95（measurement_diff），D3 光催化降解（task/metric 不可比），D4-D8 只报告部分维度，故意留出缺维度。
 
 ```bash
 python3 scripts/selfcheck.py --result examples/example_result.json --example
 ```
 
-期望：`{"passed":482,"failed":0,"warned":0}`，exit 0。
+期望：`{"passed":665,"failed":0,"warned":0}`，exit 0。
 
 可比性回归（合成数据，不依赖 corpus）：`python3 scripts/test_comparability.py`。它断言样本量 6 对 60、维度却声明 `comparable` 时必须给出 `partially_comparable` 并写 `sample_size` 失败项；6 对 8（差 <2 倍）不报。
 
+脚本层 A/B 对照（可复跑，不冒充模型能力分）：无 fill 基线为 `partial`、关系层 0 条、自检 601/0/4；给 fill 后为 `success`、2 条共识 + 3 条冲突、41 格 exact、自检 665/0/0。差异来自矩阵/关系层逻辑与人工判断，不能据此推断平台分数；冲突发现数按 `conflicts[]` 计，漏报可用 `matrix` 中 reported 格逐项复核。
+
 示例覆盖：
 
-- 五篇文档、8 维、40 格；
+- 八篇文档、8 维、64 格；
 - 1 个不可比维度（`evaluation_metric`：qmax mg/g vs degradation %）；
 - 1 个真实矛盾（pH 方向）；
-- 11 个 not_reported 格（D3 limitations/budget，D4 三项，D5 六项）；
-- 29 个 reported 格全部 exact。
+- 23 个 not_reported 格（D3-D8 的缺维度，均带 note）；
+- 41 个 reported 格全部 exact。
 
 ## 边界
 

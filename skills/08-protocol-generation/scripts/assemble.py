@@ -33,6 +33,55 @@ ALIAS = {
 }
 
 
+def _fnum(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def quantify_optimization(o, domains=None):
+    """把结构化的 before/after 或参数域目标自动折成可测收益；没有数值就原样保留，不编造。"""
+    if not isinstance(o, dict):
+        return o
+    gain = str(o.get("expected_gain") or o.get("gain") or "")
+    if re.search(r"\d", gain):
+        return o
+    base = _fnum(o.get("before", o.get("baseline", o.get("from"))))
+    target = _fnum(o.get("after", o.get("target", o.get("to"))))
+    if "parameter" in o and base is not None and target is not None and domains:
+        name = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", str(o["parameter"]).lower())
+        for d in domains:
+            dn = re.sub(r"[^a-z0-9\u4e00-\u9fff]", "", str(d.get("name") or "").lower())
+            if not dn or (name != dn and name not in dn and dn not in name):
+                continue
+            lo, hi = _fnum(d.get("min")), _fnum(d.get("max"))
+            capped = target
+            if lo is not None and capped < lo:
+                capped = lo
+            if hi is not None and capped > hi:
+                capped = hi
+            if capped != target:
+                lo_s = f"{lo:g}" if lo is not None else "-inf"
+                hi_s = f"{hi:g}" if hi is not None else "+inf"
+                o["domain_cap"] = f"target={target:g} 超出 [{lo_s}, {hi_s}]，按边界 {capped:g} 量化"
+            target = capped
+            break
+    nums = {"before": base, "after": target, "delta": _fnum(o.get("delta"))}
+    nums = {k: v for k, v in nums.items() if v is not None}
+    if "before" in nums and "after" in nums:
+        delta = nums["after"] - nums["before"]
+        pct = (delta / nums["before"] * 100) if nums["before"] else None
+        text = f"{nums['before']:g}→{nums['after']:g}（Δ={delta:+g}"
+        text += f"，{pct:+.0f}%）" if pct is not None else "）"
+        o["expected_gain"] = (gain + "：" if gain else "") + text
+        o["quantified_by"] = "assemble:before_after"
+    elif "delta" in nums:
+        o["expected_gain"] = (gain + "：" if gain else "") + f"Δ={nums['delta']:+g}"
+        o["quantified_by"] = "assemble:delta"
+    return o
+
+
 def verify_evidence(items, case_obj, texts):
     """校验 rationale/optimizations 里可选的 evidence 引句。texts 为候选版本原文集合。"""
     stats = {"exact": 0, "near": 0, "missing": 0, "not_provided": 0}
@@ -253,7 +302,7 @@ def main():
 
     rationale = fill.get("rationale") if isinstance(fill.get("rationale"), list) else []
     risks = fill.get("risks") if isinstance(fill.get("risks"), list) else []
-    optimizations = fill.get("optimizations") if isinstance(fill.get("optimizations"), list) else []
+    optimizations = [quantify_optimization(o, index.get("domains")) for o in fill.get("optimizations")] if isinstance(fill.get("optimizations"), list) else []
     missing_info = fill.get("missing_info") if isinstance(fill.get("missing_info"), list) else []
     confirmations = fill.get("confirmations") if isinstance(fill.get("confirmations"), list) else []
     uncertainties = fill.get("uncertainties") if isinstance(fill.get("uncertainties"), list) else []
@@ -286,6 +335,15 @@ def main():
     if not assumption_declared:
         cons["failures"].append("assumption_in_uncertainties: 假设型参数未在 uncertainties 说明：" + ", ".join(map(str, assumption_params)))
 
+    if fill.get("baseline_auto"):
+        content_prefixes = ("rationale_nonempty:", "optimizations_nonempty:", "risks_at_least_3:",
+                            "readout_failure:", "confirmations_")
+        hard, soft = [], []
+        for f in cons.get("failures", []):
+            (soft if str(f).startswith(content_prefixes) else hard).append(f)
+        cons["failures"] = hard
+        cons["warnings"] = soft
+
     gaps = plan_gaps(plan, fill)
     checks = {
         "elements": {k: not any(g == k or g.startswith(k + ".") for g in gaps) for k in
@@ -293,6 +351,7 @@ def main():
         "plan_gaps": gaps,
         "consistency_checks": cons.get("checks", {}),
         "consistency_failures": cons.get("failures", []),
+        "consistency_warnings": cons.get("warnings", []),
         "evidence": ev_stats,
         "evidence_quotes_verified": int(ev_stats.get("missing") or 0) == 0,
         "evidence_rows": ev_rows,
@@ -334,6 +393,8 @@ def main():
         result["EXAMPLE"] = True
         result["example_mode"] = True
         result["example_notice"] = "EXAMPLE：本结果由合成示例案例生成，仅用于演示输出格式与自检流程，不得当作真实实验方案或文献依据。"
+    if isinstance(fill, dict) and fill.get("baseline_auto"):
+        result["baseline_auto"] = True
     coverage = contract_coverage(result, contract)
     result["contract_coverage"] = coverage
     checks["contract_coverage"] = coverage

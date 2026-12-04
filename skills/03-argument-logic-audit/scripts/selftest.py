@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""selftest.py - offline invariant checks for the logic auditor (no network, no files).
+"""selftest.py - offline invariant checks for the logic auditor (no network; temp files only).
 
 Run: python3 scripts/selftest.py
 Exit 0 only when every check passes; prints "PASS n/n".
 """
 import os
 import sys
+import json
+import tempfile
+import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_core  # noqa: E402
@@ -32,6 +35,33 @@ def main():
     check("heading dotted number", audit_core.is_heading("2. Methods") == "2 Methods")
     check("reference line is not a heading",
           audit_core.is_heading("1. Smith J. A study of things. 2020.") is None)
+
+    tmp = tempfile.mkdtemp(prefix="docx-case-")
+    docx_path = os.path.join(tmp, "manuscript.docx")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
+           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+           '<w:body><w:p><w:r><w:t>Methods</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>We enrolled 40 patients and used a cohort design.</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>Results</w:t></w:r></w:p>'
+           '<w:p><w:r><w:t>The outcome was significant (p=0.03).</w:t></w:r></w:p>'
+           '</w:body></w:document>')
+    with zipfile.ZipFile(docx_path, "w") as zf:
+        zf.writestr("word/document.xml", xml)
+    case_path = os.path.join(tmp, "case.json")
+    with open(case_path, "w", encoding="utf-8") as fh:
+        json.dump({"manuscript": "manuscript.docx"}, fh)
+    docs = audit_core.discover_documents(case_path, tmp)[1]
+    check("docx manuscript is discovered and parsed",
+          any("40 patients" in d["text"] and "p=0.03" in d["text"] for d in docs))
+
+    clean = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "examples", "example_case_format_clean.json")
+    if os.path.exists(clean):
+        case, docs = audit_core.discover_documents(clean, tempfile.mkdtemp(prefix="clean-"))
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        check("format-perfect overclaim is still flagged",
+              any("超出设计" in f["finding"] or "causes" in f["finding"] for f in check_logic.run(idx)))
 
     table_missing = rules_of("Methods\n\nWe enrolled 40 patients.\n\nTable 2\n\nBaseline data.\n\n"
                              "Results\n\nTable 3 shows the outcome (p=0.04).\n")
@@ -68,15 +98,47 @@ def main():
     direction = rules_of("Abstract\n\nSymptom scores increased by 20% after treatment (p=0.03).\n\n"
                          "Results\n\nSymptom scores decreased by 20% after treatment (p=0.03).\n")
     check("abstract/result direction conflict is flagged", any("方向相反" in r["finding"] for r in direction))
+    diff_metric = rules_of("Abstract\n\nAnxiety scores increased after treatment.\n\n"
+                           "Results\n\nDepression scores decreased after treatment.\n")
+    check("different metrics are not called a direction conflict",
+          not any("方向相反" in r["finding"] for r in diff_metric))
 
     no_table = rules_of("Results\n\nAs shown in Table 2, the effect was large.\n")
     check("table cited with no table anywhere is flagged", any("Table 2" in r["finding"] for r in no_table))
 
+    or_word = rules_of("Results\n\nPain or disability improved (p=0.03).\n")
+    check("the word 'or' is not mistaken for an odds ratio",
+          any("效应量" in r["finding"] for r in or_word))
+
     cn_dir = rules_of("摘要\n\n治疗后症状评分升高20%（p=0.03）。\n\n结果\n\n治疗后症状评分下降20%（p=0.03）。\n")
     check("chinese direction conflict is flagged", any("方向相反" in r["finding"] for r in cn_dir))
 
+    cn_short = rules_of("摘要\n\n疼痛下降57%。\n\n结果\n\n疼痛上升57%。\n")
+    check("short chinese direction conflict is flagged", any("方向相反" in r["finding"] for r in cn_short))
+
     cn_over = rules_of("摘要\n\n横断面调查显示久坐导致腰痛。\n\n方法\n\n本研究为横断面调查。\n")
     check("chinese observational causal claim is flagged", any("因果" in r["finding"] or "导致" in r["finding"] for r in cn_over))
+
+    cited_causal = rules_of("Abstract\n\nSmith et al. found that sedentary time causes low back pain.\n\n"
+                            "Methods\n\nThis was a cohort study.\n")
+    check("a cited causal claim is not treated as the author's overreach",
+          not any("强断言" in r["finding"] for r in cited_causal))
+
+    procedural = rules_of("Discussion\n\nAll patients completed the 4-week follow-up.\n\n"
+                          "Methods\n\nThis was a cohort study.\n")
+    check("a procedural 'all patients' sentence is not an absolute claim",
+          not any("强断言" in r["finding"] for r in procedural))
+
+    rct = rules_of("Methods\n\nThis single-centre randomized controlled trial enrolled 80 adults.\n\n"
+                   "Discussion\n\nThe drug reduces mortality.\n")
+    check("a single-centre RCT is not treated as an observational design",
+          not any("强断言" in r["finding"] for r in rct))
+
+    short_cn = rules_of("摘要\n\n疼痛下降57%。\n\n结果\n\n疼痛下降47%（p=0.03）。\n")
+    check("short chinese paragraph survives segmentation",
+          any("57%" in r["location"]["quote"] for r in short_cn))
+    check("chinese abstract/result percentage clash is flagged",
+          any("数值不一致" in r["finding"] for r in short_cn))
 
     failed = [name for name, ok in CHECKS if not ok]
     print(("PASS %d/%d" % (len(CHECKS) - len(failed), len(CHECKS))) if not failed

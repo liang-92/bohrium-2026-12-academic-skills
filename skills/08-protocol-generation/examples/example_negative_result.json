@@ -573,6 +573,7 @@
       "resource_math: 250 mL 硼硅玻璃摇瓶: 数量 18 不足以支撑 24（n_total=24, 重复=6）",
       "power_consistency: 方案分组数 3 ≠ 功效设计 k=4"
     ],
+    "consistency_warnings": [],
     "evidence": {
       "exact": 2,
       "near": 0,

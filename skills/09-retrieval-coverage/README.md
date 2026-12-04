@@ -32,7 +32,7 @@ python3 scripts/run.py --input /input --out /app/output --no-derived
 
 `result.json` 顶层：`case_id`、`status`、`status_reason`、`queries`、`records`、`coverage`、`citation_graph`、`iterations`、`supplement_plan`、`quality`、`uncertainties`、`checks`、`evidence`、`provenance`、`change_log`、`result`（轻量主结果封装：query/record id、coverage 摘要、graph 计数、iterations 与补检摘要），另有 `output_contract` 与 `field_status` 记录契约映射。`coverage.recall_estimate` 里同时给 `value`、`wilson_95ci`、`by_source`、`by_iteration`、`excluded_from_denominator`，以及撤稿/不可得记录的排除理由。
 
-`result.json` 采用紧凑 JSON，重复的内部规范化字段（`title_norm`、`venue_norm`、`doi_raw`、`merged_from` 等）不再输出；示例约 84KB，避免在 records 增多时无谓逼近单文件上限。
+`result.json` 采用紧凑 JSON，重复的内部规范化字段（`title_norm`、`venue_norm`、`doi_raw`、`merged_from` 等）不再输出；示例约 90KB，避免在 records 增多时无谓逼近单文件上限。
 
 ## 状态
 
@@ -41,8 +41,9 @@ python3 scripts/run.py --input /input --out /app/output --no-derived
 ## 自检
 
 ```bash
-python3 scripts/selfcheck.py --result examples/example_result.json
-python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output
+python3 scripts/selfcheck.py --result examples/example_result.json --input examples/example_case
+python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output --input /input
+python3 scripts/selftest.py   # 断言“命中未入库”独立规则
 ```
 
 第一条必须 exit 0；第二条同时检查 7 个派生文件。`FAIL` 项逐条修，不跳过。
@@ -62,6 +63,14 @@ python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output
 2. **索引时差单列**：`local_import_lag` 区分“响应池里有、本地索引尚无”，不把增量导入时差误判为数据库缺失。
 3. **证据锚点 + 归因决策树**：每条遗漏按固定顺序排除，落到五类契约字段之一，带标题/检索式/导入状态原句；归不到因就写 `unexplained` 并降为 `partial`。
 
+## 参考文件
+
+- `references/gap-taxonomy.md`：gap_type × 判定条件 × 最小证据字段。
+- `references/matching-rules.md`：DOI/标题/作者/年份匹配优先级。
+- `references/adapters.md`：输入响应与轮次的自适应读取。
+- `references/output-schema.md`：`result.json` 字段、补检计划与 provenance 路径。
+- `references/checklist.md`：交付前逐项检查。
+
 ## 已知限制
 
 不联网、不调用数据库，输入必须已经包含检索结果；不做全文阅读与正式纳排；PDF 只登记为种子文献节点。参考记录既无 DOI 又标题过短时无法构造匹配键，只能排除出分母并说明原因。
@@ -73,3 +82,4 @@ python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output
 ## 复用
 
 `scripts/coverage.py` 的匹配与 Wilson 区间、`scripts/dedupe.py` 的稳定 ID、`scripts/refgraph.py` 的图外记录判定都与本题无关，可单独用于其它检索评估、文献计量或引用网络任务。
+

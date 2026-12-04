@@ -58,7 +58,7 @@ python3 scripts/run_all.py \
     --fill examples/example_fill.json
 ```
 
-预期 `status=partial`、`checks_fail=1`、`checks.domain_definitions_valid=false`，`domain_audit` 中 `incubation_temp_c` 的 `status=malformed_domain`，`parameter_range` 被降为 `not_stated` 并写入风险与 `missing_info`；自检 `{"passed": 215, "failed": 0, "warned": 2}`，exit 0（两条 WARN 属负例预期）。完整摘要见 `example_malformed_expected.json`。
+预期 `status=partial`、`checks_fail=1`、`checks.domain_definitions_valid=false`，`domain_audit` 中 `incubation_temp_c` 的 `status=malformed_domain`，`parameter_range` 被降为 `not_stated` 并写入风险与 `missing_info`；自检 `{"passed": 218, "failed": 0, "warned": 2}`，exit 0（两条 WARN 属负例预期）。完整摘要见 `example_malformed_expected.json`。
 
 ## 不要做的事
 

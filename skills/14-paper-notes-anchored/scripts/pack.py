@@ -38,11 +38,13 @@ def _checks(report):
     return {
         "schema_complete": not any(c.startswith("E-NOTES-KEY") or c.startswith("E-FIELD") for c in codes),
         "anchors_verbatim": not any(c.startswith("E-ANCHOR") for c in codes),
-        "numbers_traced": "E-NUMBER-NOT-IN-QUOTE" not in codes,
-        "units_and_directions": not any(c in codes for c in ("E-UNIT-MISSING", "E-DIRECTION-MISSING")),
+        "numbers_traced": not any(c in codes for c in ("E-NUMBER-NOT-IN-QUOTE", "E-VALUE-MISMATCH")),
+        "units_and_directions": not any(c in codes for c in (
+            "E-UNIT-MISSING", "E-DIRECTION-MISSING", "E-DIRECTION-MISMATCH")),
         "limits_separated": not any(c in codes for c in ("E-LIMIT-ORIGIN", "E-LIMIT-BASIS")),
         "sections_covered": report["stats"]["sections_ratio"] >= 0.8,
-        "answers_complete": report["stats"]["answers"] >= report["stats"]["questions"],
+        "answers_complete": report["stats"]["questions"] > 0 and
+                            report["stats"]["answers"] >= report["stats"]["questions"],
     }
 
 
@@ -55,6 +57,23 @@ def build_result(draft, index, case, out_path, status="auto", summary="",
     notes = draft["notes"]
     _enrich_locations(notes, index)
     status_value, status_reason = audit.decide_status(notes, index, report, explicit=status)
+    if not index.get("questions"):
+        if status_value == "success":
+            status_value = "partial"
+            status_reason = "case 未提供 questions，无法验证问题回答覆盖"
+        notes.setdefault("uncertainty", [])
+        if not any(C.norm_key(item.get("field") or item.get("item") or "") == "questions"
+                   for item in notes["uncertainty"] if isinstance(item, dict)):
+            notes["uncertainty"].append({
+                "item": "case 未提供 questions",
+                "field": "questions",
+                "why": "case.json 没有提供 questions，无法核对问题回答覆盖与答案锚点。",
+                "next": "补充 case.json 的 questions 后重新 prepare/check/pack。",
+                "severity": "major",
+            })
+        report["warnings"].append(audit._warn(
+            "W-CASE-NO-QUESTIONS", "questions",
+            "case 未提供 questions；结果降级为 partial，并在 uncertainty 说明"))
     if status_value in ("partial", "cannot_determine") and not notes.get("uncertainty"):
         report["warnings"].append(audit._warn(
             "W-UNCERTAINTY-EMPTY", "uncertainty",
@@ -129,8 +148,7 @@ def build_result(draft, index, case, out_path, status="auto", summary="",
             "warnings": [w["code"] + ": " + w["message"] for w in report["warnings"]],
         },
     }
-    if index.get("questions"):
-        result["questions"] = index["questions"]
+    result["questions"] = index.get("questions") or []
     # Make every declared output_contract field addressable at the top level.
     # Mapped aliases are copied; unmapped fields are explicit nulls so a reviewer
     # can see the gap instead of silently losing the contract.

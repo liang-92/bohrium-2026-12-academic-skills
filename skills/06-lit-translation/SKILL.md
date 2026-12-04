@@ -13,16 +13,24 @@ description: 学术文献翻译与双语对照 Skill：把论文 PDF/文本切�
 
 核心原则：**先分段、再锁术语、后翻译、最后用脚本对账**。不要边读边译、不要先写一段漂亮中文再回头补术语表。
 
+## 0.1 随包规则
+
+- `references/segmentation-rules.md`：自然段、跨页/跨栏、行内标题与图表题注的类型判定。
+- `references/terminology-policy.md`：术语抽取、锁定、冲突与缩写处理。
+- `references/untranslatable.md`：公式、单位、引用标记、基因/蛋白、仪器型号等不该译/不可译项；交付前逐条对照。
+- `references/verification-checklist.md`：结果交付前的硬检查表。
+- `references/ab-protocol.md`：A/B 的分母、四个比值与记录格式；只报计数，不编造基线分数。
+
 ## 1. 输入与工作目录
 
 | 位置 | 内容 |
 | --- | --- |
 | `/input/task.md` | 题目说明，先读，确认交付字段与禁用项 |
 | `/input/case.json` | `case_id`、输入文件清单、`output_contract` |
-| `/app/work` | 中间产物：`source.txt`、`segments.json`、`glossary.json`、`fill.json` |
+| `/app/work` | 中间产物：`source.txt`、`segments.json`、`glossary.json`、`fill.json` 或 `fill-batches/` |
 | `/app/output/result.json` | 唯一最终交付 |
 
-`case.json` 里的输入可能是 PDF、Markdown、JSON 包装的全文。先列文件再决定抽取方式；不要假设文件名固定。
+`case.json` 里的输入可能是 PDF、Markdown、JSON 包装的全文。先列文件再决定抽取方式；不要假设文件名固定。`prepare.py` 的 PyMuPDF 分支会检测双栏并按列读取，单栏页保持自上而下；`page` 是文件页序，不是期刊页码。
 
 ## 2. 输出契约
 
@@ -160,6 +168,16 @@ python scripts/plan_batches.py --segments /app/work/segments.json \
 
 单批超预算时按 `char_budget` 自然切分，绝不切断一个 `seg_id`。
 
+如果每批译文单独落一个 JSON（推荐，便于中断后继续），放到 `/app/work/fill-batches/`，用 `run_all.py --fill-dir` 合并；不要再手工拼一个大文件：
+
+```bash
+python scripts/run_all.py --input /input/<paper>.pdf --case /input/case.json \
+  --fill-dir /app/work/fill-batches --glossary /app/work/glossary.json \
+  --work /app/work --out /app/output/result.json
+```
+
+合并规则：按文件名排序读取 `*.json`；同一 `seg_id` 重复且 `target_text` 不同、同一术语出现两个目标译名、不同批次 `case_id` 冲突、或同段一批给非空译文另一批列为不可译，都会在组包前报错；相同重复项保留一份。各批的 `untranslated` 与 `status_reason` 会合并，缺段仍由 `assemble` 统一判为 `partial`。
+
 ### Step 5：组包
 
 ```bash
@@ -178,6 +196,8 @@ python scripts/run_all.py --input /input/<paper>.pdf --case /input/case.json \
   --fill /app/work/fill.json --glossary /app/work/glossary.json \
   --work /app/work --out /app/output/result.json
 ```
+
+分批产物用 `--fill-dir /app/work/fill-batches` 替换 `--fill` 即可，其余参数不变。
 
 脚本会自动计算 `coverage` 与六类 `conservation`，并做五件事：
 
@@ -209,6 +229,16 @@ python scripts/selfcheck.py --result /app/output/result.json \
 - `protected_tokens`：行内公式与下标没有丢；丢了会直接判失败。
 - `untranslated_complete`：任何 `target_text` 为空的段都必须在 `untranslated` 里带 `seg_id` 与 `reason`，否则算隐瞒缺口。
 - `style_lint`：中文硬规则（半角标点、叠字、引号/括号不成对、全角空格）。它不评价译得好不好，只拦排版硬伤；`notes` 缺失会单独记 warning。
+
+PDF 输入再跑一次页码断言；它验证 2 页边界、公式/表格桶和无文字层页，防止把多页 PDF 当成一页文本：
+
+```bash
+python scripts/pdf_check.py \
+  --segments examples/pdf-case/segments.json \
+  --result examples/pdf-case/example_result.json
+```
+
+必须输出 `pdf_check: OK 22 segments / page 1-2 boundary / equation 1 / table rows 2 / no-text page`。
 
 ### Step 7：独立审计
 
@@ -298,6 +328,6 @@ python scripts/consistency.py export --result /app/output/result.json \
 
 ## 9. 资源与兼容
 
-- 只依赖 Python 标准库；PDF 抽取按 PyMuPDF → pdfplumber → `pdftotext` 顺序探测，都没有时明确报错，由调用方提供文本。
+- 核心流程只依赖 Python 标准库；PDF 抽取按 PyMuPDF → pdfplumber → `pdftotext` 顺序探测，都没有时明确报错，由调用方提供文本。
 - 所有脚本只读写 `/app/work` 与 `/app/output`，不联网。
 - 输出文件为 UTF-8；字段名英文，正文中文；示例产物必须带 `"EXAMPLE": true`。

@@ -22,6 +22,27 @@
 - 同一缺陷在不同章节重复：按最高严重度定级一次，不重复扣分。
 - 规则产出与模型产出重复：`compose.py` 按 (pid, quote 前 50 字, facet) 去重，保留信息更全的一条（通常模型条）。
 
+## S1–S14 覆盖表（缺陷类型 × 规则 × 严重度）
+
+| 规则 | 缺陷类型 | 默认严重度 | 输出类型 | 不覆盖的情形 |
+|---|---|---|---|---|
+| S1 | p 值无检验名/统计量 | minor | norm_violation | 全篇已出现任一检验名即不报 |
+| S2 | CI 与 p 矛盾、上下界颠倒、零宽 | major（零宽 minor） | error（零宽 norm_violation） | 比值型看是否跨 1，均值差看是否跨 0；同一句多个 CI 时逐条与最近的 p 配对 |
+| S3 | 多组两两比较未校正 | major（明确）；minor（跨句） | error / insufficient_evidence | 已写 Bonferroni/Holm/FDR 即不报 |
+| S4 | 干预性研究样本量无依据 | minor；观察性为 info | insufficient_evidence / reporting_gap | 已声明样本量局限即不报 |
+| S5 | 检验与设计/分布错配 | major | error | 已做变换、稳健或敏感性分析即不报 |
+| S6 | 同一口径 n 不一致 | major | error | 组间不等分配、入组 vs 分析属正常流失不报 |
+| S7 | 百分比与分母算不平 | major | error | 明确写 subgroup/亚组即跳过 |
+| S8 | 观察性设计使用因果措辞 | major | error | 已声明不可推断因果、hedge 句不报 |
+| S9 | 只有 p，无效应量/CI | major | reporting_gap | 量表总分等无效应量惯例的情形由模型复核 |
+| S10 | 缺失值/失访处理未报告 | minor | reporting_gap | 已写完整数据、无缺失、插补即不报 |
+| S11 | 切点/阈值无依据 | minor | insufficient_evidence | 通用诊断标准（如 BMI 25）不报 |
+| S12 | 只报 p<0.05 阈值 | minor | norm_violation | 同句已给精确 p 即不报 |
+| S13 | 多结局/亚组未校正 | major | error | 已声明探索性且给出校正或限制即降级 |
+| S14 | p 值越界（<0 或 >1） | major | error | p<、p≤ 的前缀不参与越界判断 |
+
+规则只做候选：每条都要回原文确认语境；表中"不覆盖"的边界由模型在 facet 复核时补足。
+
 ## 不允许的定级方式
 
 - 全部标 major 或全部标 minor（分布单一，自检会报错）。

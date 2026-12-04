@@ -167,19 +167,31 @@ def main(argv=None):
     ap.add_argument("--out", default="/app/output")
     ap.add_argument("--example", action="store_true",
                     help="mark provenance as example (drop local paths)")
+    ap.add_argument("--draft-from-outline", action="store_true",
+                    help="write a clearly-marked manuscript.md skeleton before stopping")
     args = ap.parse_args(argv)
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(args.out, exist_ok=True)
+    had_manuscript = any(
+        os.path.isfile(os.path.join(args.work, name)) and
+        os.path.getsize(os.path.join(args.work, name)) > 0
+        for name in ("manuscript.md", "manuscript.json"))
 
     rc = call("material_index.py", "--input", args.input,
               "--work", args.work, "--out", args.out)
     if rc != 0:
         print("STOP index failed rc=%d" % rc)
         return rc
-    rc = call("outline.py", "--input", args.input, "--work", args.work)
+    outline_args = ["--input", args.input, "--work", args.work]
+    if args.draft_from_outline and not had_manuscript:
+        outline_args.append("--draft-from-outline")
+    rc = call("outline.py", *outline_args)
     if rc != 0:
         print("STOP outline failed rc=%d" % rc)
         return rc
+    if args.draft_from_outline and not had_manuscript:
+        print("SKELETON_READY 已写 work/manuscript.md 骨架；替换所有【待写】占位段后重跑本命令")
+        return 0
     targets = _target_sections(args.input)
     with open(os.path.join(args.work, "task_meta.json"), "w", encoding="utf-8") as f:
         json.dump({"task_type": "section" if targets else "full",
@@ -209,6 +221,12 @@ def main(argv=None):
     if not os.path.isfile(ms_path):
         # Markdown fast lane: writing prose beats hand-assembling nested JSON.
         if md:
+            with open(md, encoding="utf-8", errors="replace") as fh:
+                _md_text = fh.read()
+            if "【待写】" in _md_text or "【待补】" in _md_text:
+                print("SKELETON_UNFILLED %s 仍是 outline 骨架，先把所有【待写】/"
+                      "【待补】占位替换成正文再重跑" % os.path.basename(md))
+                return 0
             call("md2json.py", "--work", args.work, "--src", md, "--argument", "auto")
 
     if _refs_only_task(args.input, args.work, ms_path):
@@ -257,12 +275,20 @@ def main(argv=None):
             _text = " ".join(str(_ms.get(k) or "") for k in ("abstract",))
             for _sec in _ms.get("sections") or []:
                 if isinstance(_sec, dict):
-                    _text += " " + str(_sec.get("text") or "")
+                    # md2json and common.split_manuscript emit paragraphs[],
+                    # not a flat text field; read both so a one-section task
+                    # with [n] citations still gets its reference list.
+                    _body = str(_sec.get("text") or "")
+                    for _p in _sec.get("paragraphs") or []:
+                        _body += " " + str(_p)
+                    _text += " " + _body
                 else:
                     _text += " " + str(_sec)
             # 摘要通常不挂引用；没有 [n] 时不要把材料文献表硬塞进来，
             # 否则 reference_uncited 会把一份合格摘要判成缺陷。
-            _need_refs = bool(re.search(r"\[\s*\d{1,3}\s*\]", _text))
+            # 支持 [1]、[1,2]、[1-3]、[1–3,5]；单节讨论常用区间引用。
+            _need_refs = bool(re.search(
+                r"\[\s*\d{1,3}(?:\s*[-–,，]\s*\d{1,3})*\s*\]", _text))
             if not _need_refs:
                 print("SECTION_REFS 本节没有 [n] 引用，跳过材料文献注入")
         if isinstance(_ms, dict) and not (_ms.get("references") or []) and _need_refs:

@@ -13,7 +13,7 @@ description: "从两篇（或多篇）真实论文材料抽取实体与带类型
 
 适用：
 
-- 输入是两篇独立论文的 JSON/文本材料（`primary-material.json`、`secondary-material.json`、`material.json`、`corpus-manifest.json`），要求实体、关系、证据与查询。
+- 输入是两篇独立论文的 JSON/文本/带文本层 PDF 材料（`primary-material.*`、`secondary-material.*`、`material.json`、`corpus-manifest.json`），要求实体、关系、证据与查询。PDF 由 `index` 按页取块，`paragraph_id` 为 `源-pNNN`，`page`/`pages` 写入索引；这里的 `page` 是**文件页序**，不是期刊页码。扫描页没有文本层时写 `partial`，不 OCR 猜字。
 - 需要跨篇别名归一、同名冲突判定、合并依据留痕。
 - 需要把图导出为可查询结构，并给出至少 3 个实际执行过的查询。
 
@@ -88,7 +88,7 @@ python3 scripts/build_graph.py index --case /input/case.json \
 
 读出段落数、来源数、warnings；段落数为 0 → 直接 `cannot_determine`，不得凭标题编造内容。核对 `synthetic_id`：若大量段落没有 JATS ID，在 `status_reason` 与 `uncertainties` 写明"位置为自建段号，不是组织方 ID"。
 
-`index` 会自动处理四种常见材料形态：JSON 里逐段给出 `text + paragraph_id`；JSON 用 `{段号: 正文}` 映射；JSON 里塞了一整段 JATS/HTML 全文（按 `<p id="...">` 拆段）；纯文本长文（按空行/句号切成 ≤1200 字段落）。拆完后仍要抽查 2–3 段，确认段落 ID 与原文顺序没有错位。
+`index` 会自动处理五种常见材料形态：JSON 里逐段给出 `text + paragraph_id`；JSON 用 `{段号: 正文}` 映射；JSON 里塞了一整段 JATS/HTML 全文（按 `<p id="...">` 拆段）；纯文本长文（按空行/句号切成 ≤1200 字段落）；带文本层 PDF（PyMuPDF → pdfplumber → `pdftotext`，按页取块，`page` 写入索引）。拆完后仍要抽查 2–3 段，确认段落 ID、页码与原文顺序没有错位。
 
 **Step 2｜候选先行（防止凭常识补全）**
 
@@ -206,7 +206,24 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
   --index /app/work/paragraph-index.json --report /app/output/selfcheck.json
 ```
 
-要求 exit 0。另跑 `--selftest` 证明六类边界（空材料、缺字段、同段多实体、冲突边、段号不存在、同缩写不同全称）行为正确。把覆盖率、命中数、失败项写进 `NOTES.md` 或 `status_reason`。
+要求 exit 0。另跑 `--selftest` 证明八类边界（空材料、缺字段、同段多实体、冲突边、段号不存在、同缩写不同全称等）行为正确。PDF 材料还要跑页码断言：
+
+```bash
+python3 scripts/pdf_check.py \
+  --index examples/pdf-case/paragraph-index.json \
+  --result examples/pdf-case/example_result.json
+```
+
+必须输出 `pdf_check: OK`：2 个 PDF、各 2 页、8 个段落、节点/边锚点全部存在。把覆盖率、命中数、失败项写进 `NOTES.md` 或 `status_reason`。
+
+再跑覆盖审计，把“实际覆盖了什么”量化成可复核计数：
+
+```bash
+python3 scripts/coverage_audit.py --result /app/output/result.json \
+  --index /app/work/paragraph-index.json --out /app/output/coverage-audit.json
+```
+
+审计输出 `entity_types.active/expected`、`relation_types.active/expected`、段落覆盖、引句绑定率、来源平衡、查询命中与 `merges.basis` 计数。`missing` 类型要回材料核对：材料确实没出现就写 `uncertainties`，不能为了让覆盖率好看而补造节点；`--strict` 只在引句未绑定或段落漏覆盖时失败。
 
 ## 4. 异常与降级（四态判定）
 
@@ -250,10 +267,10 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
 
 评审独立复核只需四步，不必读脚本实现：拿任意节点/边的 `paragraph_id` 回原文对应段；确认 `quote` 是该段连续子串（`pack` 已逐条校验，见 `checks.evidence_bound`）；用图内节点/边重算 `coverage` 的每个计数（`selfcheck` 会重算比对）；原样重跑 `queries[]` 里的查询与命中 id。
 
-三个机制都可直接跑：
+四个机制都可直接跑：
 
 ```bash
-# 一键重跑（index -> align -> pack -> export），预期最后一行 run_all: done
+# 一键重跑（index -> align -> pack -> export -> coverage_audit），预期最后一行 run_all: done
 python scripts/run_all.py --case examples/example-case/case.json \
   --input-dir examples/example-case --draft examples/example-case/graph-draft.json \
   --queries examples/query-records.json --out examples/example_result.json \
@@ -265,6 +282,10 @@ python scripts/run_all.py --case examples/example-case/case.json \
 # 证据与冲突组：预期 ok True、graph_linked orphan 0、selftest all 8 fixtures
 python scripts/selfcheck.py --result examples/example_result.json
 python scripts/selfcheck.py --selftest
+
+# PDF 页码与锚点：预期 pdf_check: OK 2 PDFs / 2 pages each / ...
+python scripts/pdf_check.py --index examples/pdf-case/paragraph-index.json \
+  --result examples/pdf-case/example_result.json
 ```
 
 ## 7. 评分点对照（评审可逐条核）
@@ -277,7 +298,9 @@ python scripts/selfcheck.py --selftest
 | ≥3 条真执行查询 | `queries[]` 的 `executed/hits/answer/evidence` | 用 `query_graph.py --save` 生成，再用 `pack --queries` 并入 |
 | 跨篇合并有依据 | `merges[]` 的 `decision/basis/conflict` | `align` 只出候选；`merge` 必须过三一致 |
 | 结论相反不合并 | `conflict: true` + `conflict_group`（组内 ≥2） | `selfcheck` 的 `conflict_groups` |
+| PDF 材料页码正确 | `paragraph-index.json` 的 `page/pages`；`pdf_check.py` | `pdf_check: OK 2 PDFs / 2 pages each / 8 paragraphs`；`page` 是文件页，不是期刊页码 |
 | 覆盖统计可复算 | `coverage.entity_types/relation_types/paragraphs` | `selfcheck` 重算比对，含缺口清单 |
+| 覆盖有量化口径 | `coverage_audit.py` 的 active/expected、引句绑定率、查询命中、`merges.basis` | 跑审计并把 `missing` 类型回材料核对，不补造 |
 | 类型不越界 | `type` 必须落在 `references/entity-relation-schema.md` 的 12 类实体 / 10 类关系内 | `selfcheck` 报 `type not in schema` |
 | 图不是孤点集合 | 每个节点至少被一条边引用 | `selfcheck` 的 `graph_linked`（0 孤立点）+ `stats.edges_per_node` |
 | 不推断图像/补充材料 | 未报告项写 `not_reported`，`uncertainties[]` 列明 | `status_reason` 与 `uncertainties` 逐条可核 |
@@ -297,8 +320,9 @@ python scripts/selfcheck.py --selftest
 ## 9. 资源
 
 - `references/entity-relation-schema.md`：12 类实体、10 类关系的判定条件与反例。
+- `references/coverage-matrix.md`：示例里每类实体/关系的实际计数、缺失原因与覆盖审计命令。
 - `references/merge-policy.md`：合并/不合并规则、证据门槛、冲突裁定。
 - `references/query-templates.md`：8 个可复用查询模板与预期返回形态。
 - `references/output-schema.md`：result.json 字段、示例、常见失败。
-- `scripts/build_graph.py`、`scripts/query_graph.py`、`scripts/selfcheck.py`、`scripts/common.py`。
+- `scripts/build_graph.py`、`scripts/query_graph.py`、`scripts/selfcheck.py`、`scripts/coverage_audit.py`、`scripts/common.py`。
 - `examples/example-case/`：合成的两篇虚拟材料；`examples/example_result.json`：示意结果（**示例，不是正式案例结果**）。

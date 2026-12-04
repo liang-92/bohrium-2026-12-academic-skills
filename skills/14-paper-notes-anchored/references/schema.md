@@ -112,6 +112,8 @@
 - `unit` 必填（数值时）；比值写 `ratio/dimensionless`。
 - `direction`：`increase/decrease/no_change/mixed/not_applicable/not_reported`。
 - `claim` 里的每个数字都要能在 `quote` 找到；CI、p 值可以写，但必须同句有。
+- `value` 必须逐字出现在同一 `quote`；`-28.0` 不能替代 `-28.4`，否则 `E-VALUE-MISMATCH`。
+- `direction` 与 CI 全正/全负、原文动词必须一致；负 CI 配 `no_change` 会报 `E-DIRECTION-MISMATCH`，CI 跨 0 才允许 `no_change`。
 - 只有“显著”没有点估计 → `E-SIGNIFICANCE-ONLY`。
 
 ### conclusion
@@ -230,6 +232,7 @@
 - `status`：`answered/not_reported/cannot_determine`。
 - `answered` 必须有引句；`not_reported` 建议给 `absence_check` 并在 `uncertainty` 说明。
 - 有 case 问题未答 → `E-ANSWER-MISSING`。
+- case 没有 `questions` 时不能报 `success`：脚本会把结果降为 `partial`，并在 `uncertainty` 写 `questions` 缺口。
 
 ## evidence
 

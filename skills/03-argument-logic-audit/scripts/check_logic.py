@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """check_logic.py - deterministic argument-integrity checks over an audit index.
 
-Rules L1-L8. Conservative by design: emits `insufficient_evidence` when the text
+Rules L1-L10 (including L4b). Conservative by design: emits `insufficient_evidence` when the text
 alone cannot settle the question, never asserts a defect it cannot point to.
 """
 import argparse
@@ -18,19 +18,21 @@ CLAIM = re.compile(
     r"\b(show|shows|showed|demonstrate|demonstrates|demonstrated|prove|proves|proved|"
     r"establish|establishes|established|confirm|confirms|confirmed|reveal|reveals|"
     r"indicate|indicates|suggest|suggests|find|finds|found|report|reports|conclude|concludes)\b", re.I)
-CAUSAL = re.compile(r"\b(causes?|caused by|leads? to|results? in|drives?|determines?)\b|"
-                    r"导致|引起|造成|决定了|使得", re.I)
-ABS = re.compile(r"\b(for the first time|first time|novel|unprecedented|always|never|all patients|"
-                 r"every patient|universally|definitively)\b|首次|所有患者|全部患者|无一例外", re.I)
+CAUSAL = re.compile(r"\b(caus(?:e|es|ed|ing)|caused by|lead(?:s|ing)? to|led to|result(?:s|ed|ing)? in|"
+                    r"driv(?:e|es|ing)|drove|driven|determin(?:e|es|ed|ing)|"
+                    r"reduc(?:e|es|ed|ing)|lower(?:s|ed|ing)?|prevent(?:s|ed|ing)?)\b|"
+                    r"导致|引起|造成|决定了|使得|降低|提高|预防", re.I)
+ABS = re.compile(r"\b(always|never|all patients|every patient|universally|definitively)\b|"
+                 r"所有患者|全部患者|无一例外", re.I)
 OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|prospective cohort|cohort|survey|"
-                 r"case[- ]control|single[- ]centre|single[- ]center)\b|横断面|观察性|回顾性|前瞻性队列|"
-                 r"队列研究|病例对照|单中心", re.I)
+                 r"case[- ]control|uncontrolled|single[- ]arm|no comparator)\b|横断面|观察性|回顾性|前瞻性队列|"
+                 r"队列研究|病例对照|单臂|无对照", re.I)
 HEDGE = re.compile(r"\b(may|might|could|possibly|potentially|suggest|suggests|appears?|likely)\b|"
                    r"should be interpreted with caution|preliminary|exploratory|可能|或许|提示|似乎|有待", re.I)
 STRONG = re.compile(r"\b(demonstrat|prove|establish|confirm|show that|clearly|definitively)\w*\b|"
                     r"证明|证实|确定了|明确证明", re.I)
-STRONG_VERB = re.compile(r"\b(proves?|proved|establishes?|established|demonstrates?|demonstrated|"
-                         r"confirms?|confirmed)\b", re.I)
+STRONG_VERB = re.compile(r"\b(prov(?:e|es|ed|ing)|establish(?:es|ed|ing)?|demonstrat(?:e|es|ed|ing)|"
+                         r"confirm(?:s|ed|ing)?)\b", re.I)
 CITE = re.compile(r"\[([0-9]+)(?:[,\-–]\s*[0-9]+)*\]")
 TABLE_REF = re.compile(r"\b(Table|Fig\.?|Figure)\s*(\d+)\b", re.I)
 PROMISE = re.compile(r"\b(we (aim|set out|investigate|examine|test|ask|hypothesi[sz]e)|"
@@ -40,7 +42,9 @@ STOP = set("""the a an of and or in on for with to from by as at is are was were
 we our us it its their they them study paper work result results method methods data analysis analyses
 aim aims aim investigate investigates examined examine test tests tested we i here also more most than such using used
 can could may might not no all any some each other into within without between among across during after before
-however therefore thus although while because if when where which who whom whose what how why""".split())
+however therefore thus although while because if when where which who whom whose what how why
+patients participants subjects group groups score scores outcome outcomes measure measures effect effects
+change changes baseline followup follow-up significant difference differences""".split())
 
 
 def find_block(index, pid):
@@ -84,7 +88,20 @@ def section_kind(name):
 
 
 def rule_overreach(index):
-    if not OBS.search(norm(" ".join(b["text"] for b in index["blocks"]))):
+    items = [it for it in index["items"] if section_kind(it["section"]) != "refs"]
+    joined = norm(" ".join(it["sentence"] for it in items))
+    # design strength is stated in the abstract/methods; an RCT cited in the introduction
+    # does not turn this study into a trial.
+    design = " ".join(it["sentence"] for it in items
+                      if section_kind(it["section"]) in ("abstract", "method")
+                      or re.search(r"title|标题", it.get("section") or "", re.I)) or joined
+    if not OBS.search(joined):
+        return []
+    if re.search(r"(?<!non)(?<!non-)(?<!non )randomi[sz]ed|randomly assigned|\bRCT\b|随机对照|随机分组",
+                 design, re.I) and not re.search(
+            r"cross[- ]sectional|observational|retrospective|survey|case[- ]control|single[- ]arm|"
+            r"no comparator|横断面|观察性|回顾性|病例对照|无对照|单臂", design, re.I):
+        # a randomized trial supports causal claims even when it calls its sample a cohort
         return []
     out = []
     for it in index["items"]:
@@ -93,7 +110,14 @@ def rule_overreach(index):
         if HEDGE.search(it["sentence"]) and not ABS.search(it["sentence"]):
             # a hedged claim is not an overreach
             continue
-        if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and not STRONG_VERB.search(it["sentence"]):
+        if re.search(r"\b(completed|were enrolled|received|underwent|were included|followed up|attended)\b|"
+                     r"完成|接受|纳入|随访", it["sentence"], re.I) and not (
+                CAUSAL.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])):
+            # "all patients completed follow-up" is a procedural fact, not an absolute claim
+            continue
+        if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and not re.search(
+                r"\b(we|our|this study|present study)\b", it["sentence"], re.I):
+            # a cited claim is someone else's wording, not the author's overreach
             continue
         if section_kind(it["section"]) not in ("abstract", "discussion", "conclusion"):
             continue
@@ -102,7 +126,7 @@ def rule_overreach(index):
             continue
         word = CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])
         out.append(mk("R-L1", "claim_overreach", "error", "major", b, it["sentence"],
-                      "观察性/单中心设计却使用「%s」这类强断言，结论强度超出设计。" % word.group(0),
+                      "观察性/无对照设计却使用「%s」这类强断言，结论强度超出设计。" % word.group(0),
                       "规则 L1：设计类型（observation）与主张强度不匹配",
                       "把因果/绝对措辞改为关联措辞（associated with / consistent with），并把强断言降级为“preliminary evidence suggests”。",
                       0.9))
@@ -218,10 +242,12 @@ def rule_abstract_numbers(index):
         a_tok = toks(it["sentence"])
         best, best_ov = None, 0
         for rit, rnums in res_items:
+            if not _same_metric(it["sentence"], rit["sentence"]):
+                continue
             ov = len(a_tok & toks(rit["sentence"]))
-            if ov > best_ov:
+            if best is None or ov > best_ov:
                 best, best_ov = (rit, rnums), ov
-        if best and best_ov >= 2:
+        if best:
             rit, rnums = best
             rpct = [n for n in rnums if n.endswith("%") and n not in abs_nums]
             if rpct and not (set(abs_pct) & set(rpct)):
@@ -254,6 +280,9 @@ def rule_hedge_mismatch(index):
     disc_hedge = None
     for it in index["items"]:
         if section_kind(it["section"]) in ("discussion", "conclusion") and HEDGE.search(it["sentence"]):
+            if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and not re.search(
+                    r"\b(we|our|this study|present study)\b", it["sentence"], re.I):
+                continue
             disc_hedge = it
             break
     if not disc_hedge:
@@ -274,6 +303,8 @@ def rule_hedge_mismatch(index):
 def rule_table_refs(index):
     declared = {"Table": set(), "Figure": set()}
     for b in index["blocks"]:
+        if section_kind(b["section"]) == "refs":
+            continue
         m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
         if m:
             declared["Table"].add(int(m.group(2)))
@@ -285,6 +316,8 @@ def rule_table_refs(index):
     for kind in ("Table", "Figure"):
         cited, where = set(), {}
         for it in index["items"]:
+            if section_kind(it["section"]) == "refs":
+                continue
             for m in TABLE_REF.finditer(it["sentence"]):
                 k = "Table" if m.group(1).lower().startswith("tab") else "Figure"
                 if k != kind:
@@ -323,6 +356,8 @@ def rule_numbering_gap(index):
     declared = {"Table": set(), "Figure": set()}
     first_block = {"Table": None, "Figure": None}
     for b in index["blocks"]:
+        if section_kind(b["section"]) == "refs":
+            continue
         m = re.match(r"^[\s|#>*]*(Table|表)\s*(\d+)(?:[.:：|]|\s*$)", b["text"], re.I)
         kind = "Table" if m else None
         if not m:
@@ -395,13 +430,18 @@ def rule_reference_gap(index):
 def rule_stats_reporting(index):
     """L9: statistical reporting gap — threshold-only p, no effect size/CI anywhere."""
     items = index["items"]
-    p_items = [it for it in items if re.search(r"[pP]\s*(<|≤|=)\s*0?\.\d+", it["sentence"])]
+    p_items = [it for it in items
+               if section_kind(it["section"]) != "refs"
+               and re.search(r"[pP]\s*(<|≤|=)\s*0?\.\d+", it["sentence"])]
     if not p_items:
         return []
-    joined = norm(" ".join(it["sentence"] for it in items))
-    has_es = bool(re.search(r"\b(OR|HR|RR|odds ratio|hazard ratio|risk ratio|beta|β|Cohen'?s d|"
-                            r"effect size|mean difference|eta[- ]squared)\b", joined, re.I))
-    has_ci = bool(re.search(r"95%\s*(CI|confidence interval)|CI\s*[:=]", joined, re.I))
+    joined = norm(" ".join(it["sentence"] for it in items
+                           if section_kind(it["section"]) != "refs"))
+    has_es = bool(re.search(r"\b(?:a?OR|a?RR|a?HR)\b", joined) or
+                  re.search(r"odds ratio|hazard ratio|risk ratio|beta|β|Cohen'?s d|effect size|"
+                            r"mean difference|eta[- ]squared", joined, re.I))
+    has_ci = bool(re.search(r"95%\s*(CI|confidence interval)[^.;]{0,40}[-−]?\d|"
+                           r"(?:CI|confidence interval)\s*[:=]?\s*\[[^\]]*\d", joined, re.I))
     threshold_only = sum(1 for it in p_items
                          if not re.search(r"[pP]\s*=\s*0?\.\d+", it["sentence"]))
     if has_es and has_ci and threshold_only == 0:
@@ -425,7 +465,7 @@ def rule_stats_reporting(index):
 
 DIR_UP = re.compile(r"\b(increas\w+|higher|greater|rose|risen|elevated|improved)\b|升高|增加|提高|上升|增高", re.I)
 DIR_DOWN = re.compile(r"\b(decreas\w+|lower|reduced?|fell|fallen|declined?)\b|降低|下降|减少|减低", re.I)
-NEGATED = re.compile(r"\b(no|not|without|neither|nor)\b|未见|无显著|未|没有", re.I)
+NEGATED = re.compile(r"\b(no|not|without|neither|nor)\b|未见|无显著|未(?!来)|没有", re.I)
 
 
 CJK_STOP = set("的了在与和后前中是有无未见显著差异统计学意义治疗组患者结果方法表示升高增加提高上升增高降低下降减少减低")
@@ -437,7 +477,19 @@ def _same_metric(a, b):
         return True
     ca = {c for c in a if "\u4e00" <= c <= "\u9fff"} - CJK_STOP
     cb = {c for c in b if "\u4e00" <= c <= "\u9fff"} - CJK_STOP
-    return len(ca & cb) >= 4
+    if len(ca & cb) >= 4:
+        return True
+    # Short Chinese sentences ("疼痛下降57%") share only a two-character measure name.
+    # Accept a shared bigram unless it is a generic research word.
+    generic = {"研究", "分析", "结果", "方法", "患者", "受试", "治疗", "组间", "两组", "三组",
+               "数据", "指标", "水平", "变化", "情况", "显著", "差异", "显示", "表明", "升高",
+               "下降", "增加", "减少", "提高", "降低", "分别", "高于", "低于",
+               "评分", "得分", "指数", "量表", "症状", "程度"}
+    ga = {a[i:i + 2] for i in range(len(a) - 1)
+          if all("\u4e00" <= c <= "\u9fff" for c in a[i:i + 2])}
+    gb = {b[i:i + 2] for i in range(len(b) - 1)
+          if all("\u4e00" <= c <= "\u9fff" for c in b[i:i + 2])}
+    return bool((ga & gb) - generic)
 
 
 def rule_direction_conflict(index):
@@ -452,9 +504,12 @@ def rule_direction_conflict(index):
         up_a, down_a = bool(DIR_UP.search(sa)), bool(DIR_DOWN.search(sa))
         if up_a == down_a or NEGATED.search(sa):
             continue
-        ka = _keywords(sa)
         for b in body:
             sb = b["sentence"]
+            if re.search(r"(et al\.?|prior study|previous study|in contrast|unlike|contrary to)",
+                         sb, re.I):
+                # a cited or contrasted result is not this paper's own direction
+                continue
             up_b, down_b = bool(DIR_UP.search(sb)), bool(DIR_DOWN.search(sb))
             if up_b == down_b or NEGATED.search(sb):
                 continue
@@ -509,9 +564,9 @@ def main(argv=None):
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     json.dump({"rule_findings": findings, "count": len(findings),
                "rules": ["L1 主张越级", "L2 悬空引用", "L3 承诺未交付",
-                         "L4 摘要数值不可复现", "L5 模态强度不一致", "L6 图表编号不存在",
-                         "L7 图表编号跳号", "L8 参考文献编号异常", "L9 统计报告不完整",
-                         "L10 摘要/结果方向相反"]},
+                         "L4 摘要数值不可复现", "L4b 摘要/结果数值打架", "L5 模态强度不一致",
+                         "L6 图表编号不存在", "L7 图表编号跳号", "L8 参考文献编号异常",
+                         "L9 统计报告不完整", "L10 摘要/结果方向相反"]},
               open(args.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({"rule_findings": len(findings), "out": args.out}, ensure_ascii=False))
     return 0

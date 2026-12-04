@@ -248,7 +248,8 @@ def assemble(args):
         "uncertainties": uncertainties,
         "checks": {},
         "provenance": {
-            "inputs": [args.segments, args.glossary] + ([args.fill] if args.fill else []),
+            "inputs": [args.segments, args.glossary] + ([args.fill] if args.fill else [])
+                      + list(fill.get("batch_files") or []),
             "scripts": ["scripts/prepare.py", "scripts/segment.py", "scripts/extract_terms.py",
                         "scripts/consistency.py", "scripts/selfcheck.py"],
             "generated_at": datetime.datetime.now().isoformat(timespec="seconds"),

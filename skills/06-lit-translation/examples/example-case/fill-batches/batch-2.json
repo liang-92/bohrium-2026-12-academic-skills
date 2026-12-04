@@ -1,0 +1,54 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "EXAMPLE": true,
+  "status": "success",
+  "status_reason": "",
+  "translations": {
+    "S0009": {
+      "target_text": "k = A exp(-Ea/(RT))（2）",
+      "notes": "独立公式原样保留 k、A、Ea、R、T 与编号，编号改用中文括号（2）；不翻译符号。",
+      "locked_terms": []
+    },
+    "S0010": {
+      "target_text": "表 1. BET 比表面积与积碳含量",
+      "notes": "表题直译；BET 作为标准缩写保留。",
+      "locked_terms": [
+        "BET surface area",
+        "coke"
+      ]
+    },
+    "S0011": {
+      "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
+      "notes": "表头逐项对应；单位 m2 g-1、wt% 原样保留。",
+      "locked_terms": [
+        "BET surface area",
+        "coke"
+      ]
+    },
+    "S0012": {
+      "target_text": "| 新鲜 | 312 | 0.0 |",
+      "notes": "表格行直译；数值 312、0.0 未改动。",
+      "locked_terms": []
+    },
+    "S0013": {
+      "target_text": "| 失活后 | 187 | 4.8 |",
+      "notes": "表格行直译；数值 187、4.8 未改动。",
+      "locked_terms": []
+    },
+    "S0014": {
+      "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
+      "notes": "图注直译；图号 1 保留。",
+      "locked_terms": [
+        "acetylene conversion",
+        "ethylene selectivity"
+      ]
+    },
+    "S0015": {
+      "target_text": "4. 讨论",
+      "notes": "章节标题。",
+      "locked_terms": []
+    }
+  },
+  "glossary_targets": {},
+  "untranslated": []
+}

@@ -4,7 +4,7 @@
 - 状态：`success`
 - 引用体例：顺序编码制
 - 正文段落：13；引用标记：14；文献条目：12
-- 问题：critical 2 / major 6 / minor 5 / info 0
+- 问题：critical 2 / major 6 / minor 3 / info 0
 
 ## 1. 问题清单
 
@@ -18,11 +18,9 @@
 | I006 | major | missing_field | 条目 10 | 条目 10（学位论文）缺少学位授予单位/机构（institution）。 | 在条目中补学位授予单位/机构；无法从材料确认时写 not_reported，不要编造。 |
 | I007 | major | numbering_gap | 条目 12 | 文献表缺编号 12，编号不连续。 | 补入编号 12 的条目；若该号已删除，按首次引用顺序整体重排。 |
 | I008 | major | numbering_order | P005 | 正文首次引用顺序与文献表编号不一致：3、1、2、9、4、5、7、10、11、13。 | 按正文首次出现顺序重排；同号/缺号先处理后，完整建议映射以 renumber_map.json 为准。 |
-| I009 | minor | missing_doi | 条目 4 | 条目 4 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
-| I010 | minor | missing_doi | 条目 5 | 条目 5 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
-| I011 | minor | missing_doi | 条目 8 | 条目 8 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
-| I012 | minor | missing_doi | 条目 11 | 条目 11 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
-| I013 | minor | missing_field | 条目 13 | 条目 13（网页/在线资源）缺少访问日期（accessed）。 | 在条目中补访问日期；无法从材料确认时写 not_reported，不要编造。 |
+| I009 | minor | missing_doi | 条目 5 | 条目 5 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
+| I010 | minor | missing_doi | 条目 8 | 条目 8 未给出 DOI（七要素之一）。 | 查到 DOI 后补为 https://doi.org/…；确实没有 DOI 时写 not_reported。 |
+| I011 | minor | missing_field | 条目 13 | 条目 13（网页/在线资源）缺少访问日期（accessed）。 | 在条目中补访问日期；无法从材料确认时写 not_reported，不要编造。 |
 
 ## 2. 文献条目概览
 
@@ -47,7 +45,7 @@
 ## 4. 改动记录
 
 - `ingest` input：manuscript=manuscript.md; bibliography=references.txt
-- `check` manuscript + references：alignment.numeric；format.fields；dedupe
+- `check` manuscript + references：alignment.numeric；format.fields；source.fabrication；dedupe
 - `replace_citations` manuscript_fixed.md：改写 1 处引用标记；重复条目编号映射 7→2
 - `format_references` references_fixed.txt：按 gb7714 输出 11 条；字段缺失的条目保留原文
 - `merge_duplicates` references_fixed.txt：合并 1 条重复著录

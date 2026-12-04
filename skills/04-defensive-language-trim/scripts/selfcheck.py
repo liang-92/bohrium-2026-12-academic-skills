@@ -53,6 +53,8 @@ SELFTEST_CASES = [
     ("markdown_bullets", "success",
      {"case.json": {"case_id": "S10"},
       "materials/manuscript.md": "* " + ZH_A + "\n* " + ZH_B + "\n"}),
+    ("zero_edits", "success",
+     {"case.json": {"case_id": "S11", "draft": ZH_A + ZH_B}}),
 ]
 
 
@@ -75,6 +77,11 @@ def selftest():
             else:
                 common.write_json(path, body)
         logs, rc_bad = [], False
+        if name == "zero_edits":
+            # Explicit empty edit list must mean "already accurate", not
+            # "missing edits, run auto-suggest".
+            common.write_json(os.path.join(work, "edits.json"),
+                              {"edits": [], "kept": []})
         for script, extra in (("defensive_scan.py", ["--input", inp, "--work", work,
                                                     "--out", out]),
                               ("assemble.py", ["--case", os.path.join(inp, "case.json"),

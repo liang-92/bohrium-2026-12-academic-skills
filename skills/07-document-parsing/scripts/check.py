@@ -100,6 +100,7 @@ def check_result(result, case=None, strict=False):
             continue
         cells = t.get("cells") or []
         grid = {}
+        occupied = {}
         for c in cells:
             r, col = c.get("row"), c.get("col")
             if not (isinstance(r, int) and isinstance(col, int) and 0 <= r < nr and 0 <= col < nc):
@@ -109,11 +110,28 @@ def check_result(result, case=None, strict=False):
             if key in grid:
                 errors.append(f"{t.get('table_id')} 单元格重复：{key}")
             grid[key] = c
+            rs = c.get("rowspan", 1)
+            cs = c.get("colspan", 1)
+            if not (isinstance(rs, int) and isinstance(cs, int) and rs >= 1 and cs >= 1):
+                errors.append(f"{t.get('table_id')} 单元格跨度非法：{key} rowspan={rs} colspan={cs}")
+                continue
+            for rr in range(r, r + rs):
+                for cc in range(col, col + cs):
+                    pos = (rr, cc)
+                    if rr >= nr or cc >= nc:
+                        errors.append(f"{t.get('table_id')} 合并单元格越界：{key} -> {pos}")
+                    elif pos in occupied:
+                        errors.append(f"{t.get('table_id')} 单元格占格重叠：{pos}")
+                    else:
+                        occupied[pos] = key
             bb = c.get("bbox")
             if bb is not None and not (isinstance(bb, list) and len(bb) == 4 and all(_num(x) for x in bb)):
                 errors.append(f"{t.get('table_id')} 单元格 bbox 既不是 null 也不是 4 个数字")
             if bb and (bb[2] < bb[0] or bb[3] < bb[1]):
                 errors.append(f"{t.get('table_id')} 单元格 bbox 反向：{bb}")
+        missing = [(r, c) for r in range(nr) for c in range(nc) if (r, c) not in occupied]
+        if missing:
+            errors.append(f"{t.get('table_id')} 网格缺格：{missing[:8]}{'...' if len(missing) > 8 else ''}")
         filled = sum(1 for c in cells if (c.get("text") or "").strip())
         if filled == 0:
             errors.append(f"{t.get('table_id')} 没有任何单元格文本")

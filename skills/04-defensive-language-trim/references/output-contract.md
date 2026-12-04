@@ -10,6 +10,7 @@
 | `case_id` | string | 与 `/input/case.json` 一致 |
 | `status` | enum | `success / partial / cannot_determine / refused` |
 | `status_reason` | string | 一句话说明完成范围或差在哪 |
+| `task` | string | 原始 `task.md` 文本；契约要求 `task/instruction` 时直接取用 |
 | `result.text` | string | **完整修订正文**，段落结构可编辑；不是摘要、片段、建议 |
 | `edits[]` | array | 见下；准确稿可为 `[]` |
 | `kept[]` | array | 见下；准确稿也要给判据（可为空数组，但需说明"无需保留项"） |

@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "checks": {
+    "top_fields": {
+      "pass": true,
+      "detail": "missing: none"
+    },
+    "status_enum": {
+      "pass": true,
+      "detail": "status='partial'"
+    },
+    "example_flag": {
+      "pass": true,
+      "detail": "EXAMPLE=True"
+    },
+    "translation_list": {
+      "pass": true,
+      "detail": "22 entries"
+    },
+    "segment_alignment": {
+      "pass": true,
+      "detail": "segments=22 translation=22"
+    },
+    "coverage_consistent": {
+      "pass": true,
+      "detail": "checked five buckets"
+    },
+    "glossary_nonempty": {
+      "pass": true,
+      "detail": "21 entries"
+    },
+    "glossary_conflicts_recorded": {
+      "pass": true,
+      "detail": "0 live conflict(s), 1 recorded"
+    },
+    "locked_terms_valid": {
+      "pass": true,
+      "detail": ""
+    },
+    "term_consistency": {
+      "pass": true,
+      "detail": "rate=1.0 missing=[]"
+    },
+    "term_segment_locks": {
+      "pass": true,
+      "detail": "0 segment-level lock violation(s)"
+    },
+    "protected_tokens": {
+      "pass": true,
+      "detail": "0 segment(s) lost math/symbol tokens"
+    },
+    "conservation_pass": {
+      "pass": true,
+      "detail": ""
+    },
+    "conservation_recomputed": {
+      "pass": true,
+      "detail": "mismatched: none"
+    },
+    "untranslated_list": {
+      "pass": true,
+      "detail": ""
+    },
+    "untranslated_complete": {
+      "pass": true,
+      "detail": "silent gaps: none"
+    },
+    "uncertainties_list": {
+      "pass": true,
+      "detail": ""
+    },
+    "checks_object": {
+      "pass": true,
+      "detail": ""
+    },
+    "conservation_ledger": {
+      "pass": true,
+      "detail": "22 records for 22 segments"
+    },
+    "style_lint": {
+      "pass": true,
+      "detail": "0 error(s), 0 warning(s)"
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "stats": {
+    "segments": 22,
+    "translation": 22,
+    "translated": 21,
+    "glossary": 21,
+    "untranslated": 1,
+    "term_conflicts": 1,
+    "notes_missing": 0
+  },
+  "coverage_recomputed": {
+    "paragraphs": {
+      "expected": 14,
+      "translated": 13
+    },
+    "figure_captions": {
+      "expected": 1,
+      "translated": 1
+    },
+    "table_headers": {
+      "expected": 4,
+      "translated": 4
+    },
+    "equations": {
+      "expected": 1,
+      "translated": 1
+    },
+    "references": {
+      "expected": 2,
+      "translated": 2
+    }
+  }
+}

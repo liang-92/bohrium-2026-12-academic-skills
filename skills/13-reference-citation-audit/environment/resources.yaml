@@ -1,0 +1,20 @@
+name: reference-citation-audit
+version: "1.0.0"
+description: 离线、确定性的参考文献与引用管理 Skill；读取 /input，产物写入 /app/output。
+entrypoint: scripts/run.py
+runtime:
+  language: python
+  python: ">=3.10"
+  network: false
+  workdir: /app/work
+  output: /app/output
+  timeout_seconds: 900
+  max_model_requests: 64
+  max_tokens: 16384
+resources:
+  cpu: 1
+  memory: 512Mi
+paths:
+  input: /input
+  work: /app/work
+  output: /app/output

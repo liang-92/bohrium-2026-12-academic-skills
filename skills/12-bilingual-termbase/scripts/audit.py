@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from common import first, norm_match, norm_space
 from corpus import find_quote, locator, quote_at, source_label
@@ -17,6 +18,57 @@ STATUS_KEYS = ("status", "review_status", "状态", "收录状态")
 NOTE_KEYS = ("note", "notes", "备注", "说明")
 BOUNDARY_KEYS = ("boundary", "usage", "使用边界", "适用边界")
 VARIANT_KEYS = ("variants", "aliases", "别名", "变体")
+
+PAIR_ZH_EN = re.compile(r"([\u4e00-\u9fff]{2,12})\s*[（(]\s*([A-Za-z][A-Za-z0-9\-\s/]{1,40})\s*[)）]")
+PAIR_EN_ZH = re.compile(r"([A-Za-z][A-Za-z0-9\-\s/]{1,40})\s*[（(]\s*([\u4e00-\u9fff]{2,12})\s*[)）]")
+PAIR_STOP_EN = {"fig", "figs", "table", "eq", "ref", "refs", "et al", "min", "max", "nm", "ml", "mg", "g", "h", "s", "no"}
+
+
+def _clean_pair_zh(text):
+    """Trim sentence connectives that the parenthesis regex can absorb."""
+    text = norm_space(text)
+    text = re.sub(r"^(?:与|和|及|或|以及|如|例如|见图|见表|参见|包括|说明以|说明|其)", "", text)
+    text = re.split(r"(?:不能替代|可替代|替代|包括|例如|如|与|和|及|或|以及)", text)[-1]
+    return text.strip()
+
+
+def _collect_parallel_pairs(corpus):
+    """Collect explicit bilingual parentheses pairs from the source cards."""
+    pairs = []
+    seen = set()
+    for block in corpus:
+        text = block.get("text", "")
+        if len(re.findall(r"[\u4e00-\u9fff]", text)) < 4:
+            continue
+        for regex, zh_group, en_group in ((PAIR_ZH_EN, 1, 2), (PAIR_EN_ZH, 2, 1)):
+            for match in regex.finditer(text):
+                zh = _clean_pair_zh(match.group(zh_group))
+                en = norm_space(match.group(en_group))
+                if not zh or not en or len(en) < 3:
+                    continue
+                if en.lower().strip(".") in PAIR_STOP_EN:
+                    continue
+                if zh.startswith(("如图", "见表", "参见", "例如")):
+                    continue
+                key = (norm_match(zh), norm_match(en))
+                if key in seen:
+                    continue
+                quote = quote_at(block, match.start(), match.end())
+                if not quote:
+                    continue
+                seen.add(key)
+                pairs.append(
+                    {
+                        "zh": zh,
+                        "en": en,
+                        "zh_key": key[0],
+                        "en_key": key[1],
+                        "quote": quote,
+                        "locator": locator(block),
+                        "source_label": source_label(block),
+                    }
+                )
+    return pairs
 
 
 def normalize_rows(library):
@@ -138,6 +190,7 @@ def audit_library(case, corpus, lex, misconceptions=None):
     seen_zh = {}
     seen_en = {}
     seen_entry = {}
+    parallel_pairs = _collect_parallel_pairs(corpus)
 
     def best_locator(block, record):
         block_locator = locator(block)
@@ -158,6 +211,92 @@ def audit_library(case, corpus, lex, misconceptions=None):
             if record["locator"]:
                 return record["locator"]
         return ""
+
+    def apply_parallel_pair(row):
+        """Use an explicit zh/en co-occurrence when the lexicon has no entry.
+
+        This catches cross-domain mistranslations such as “体内 / in vitro”:
+        the source card itself pairs “体外 / in vitro” and “体内 / in vivo”.
+        Only exact surface pairs are used; no fuzzy semantic matching.
+        """
+        key_zh = _norm_key(row.get("zh", ""))
+        key_en = _norm_key(row.get("en", ""))
+        if not key_zh or not key_en:
+            return False
+        exact = [p for p in parallel_pairs if p["zh_key"] == key_zh and p["en_key"] == key_en]
+        if exact:
+            row["mapping_basis"] = "parallel_quote"
+            row["confidence"] = "high"
+            return True
+        zh_hits = [p for p in parallel_pairs if p["zh_key"] == key_zh]
+        en_hits = [p for p in parallel_pairs if p["en_key"] == key_en]
+        if zh_hits:
+            counts = Counter(p["en"] for p in zh_hits)
+            correct_en, hits = counts.most_common(1)[0]
+            if hits * 2 < len(zh_hits) or _norm_key(correct_en) == key_en:
+                return False
+            example = next(p for p in zh_hits if _norm_key(p["en"]) == _norm_key(correct_en))
+            before = row.get("en", "")
+            add_issue(
+                "concept_mismatch", "critical", row, "en",
+                f"来源原文将“{row.get('zh', '')}”与“{correct_en}”并现，表中英文为 “{before}”",
+                f"将 en 改为 “{correct_en}”；旧译保留在 wrong 便于复核",
+                f"parallel pair at {example['source_label']} · {example['locator']}",
+                quote=example["quote"],
+            )
+            changes.append(
+                {
+                    "change_id": f"CH{len(changes) + 1:03d}",
+                    "term_id": row["row_id"],
+                    "op": "replace",
+                    "field": "en",
+                    "before": before,
+                    "after": correct_en,
+                    "reason": "按来源原文的中英并现改正，旧译记入 wrong",
+                    "basis": f"parallel pair: {example['source_label']} · {example['locator']}",
+                }
+            )
+            row["en"] = correct_en
+            row["wrong"] = sorted(set(row.get("wrong") or []) | {before})
+            row["wrong_reason"] = f"来源原文将“{row.get('zh', '')}”与“{correct_en}”并现，不是 “{before}”"
+            row["mapping_basis"] = "parallel_quote"
+            row["confidence"] = "high"
+            return True
+        if en_hits:
+            counts = Counter(p["zh"] for p in en_hits)
+            correct_zh, hits = counts.most_common(1)[0]
+            if hits * 2 < len(en_hits) or _norm_key(correct_zh) == key_zh:
+                return False
+            example = next(p for p in en_hits if _norm_key(p["zh"]) == _norm_key(correct_zh))
+            before = row.get("zh", "")
+            add_issue(
+                "concept_mismatch", "critical", row, "zh",
+                f"来源原文将“{correct_zh}”与“{row.get('en', '')}”并现，表中中文为 “{before}”",
+                f"将 zh 改为 “{correct_zh}”；如“{before}”只是旧译，不要继续作为别名",
+                f"parallel pair at {example['source_label']} · {example['locator']}",
+                quote=example["quote"],
+            )
+            changes.append(
+                {
+                    "change_id": f"CH{len(changes) + 1:03d}",
+                    "term_id": row["row_id"],
+                    "op": "replace",
+                    "field": "zh",
+                    "before": before,
+                    "after": correct_zh,
+                    "reason": "按来源原文的中英并现改正中文词形",
+                    "basis": f"parallel pair: {example['source_label']} · {example['locator']}",
+                }
+            )
+            row["zh"] = correct_zh
+            if before:
+                row["wrong"] = sorted(set(row.get("wrong") or []) | {before})
+                row["wrong_reason"] = f"来源原文将“{correct_zh}”与“{row.get('en', '')}”并现，旧中文 “{before}” 不是来源用法"
+            row["note"] = (row.get("note", "") + f"；旧中文写法“{before}”不是来源用法").strip("；")
+            row["mapping_basis"] = "parallel_quote"
+            row["confidence"] = "high"
+            return True
+        return False
 
     def add_issue(itype, severity, row, field, problem, fix, basis, quote=""):
         issues.append(
@@ -182,6 +321,40 @@ def audit_library(case, corpus, lex, misconceptions=None):
         entry = lex.lookup_zh(row["zh"]) if row["zh"] else None
         if entry is None and row["en"]:
             entry = lex.lookup_en(row["en"])
+        if entry is None:
+            for candidate in (row.get("abbr", ""), row["zh"], row["en"]):
+                if candidate:
+                    entry = lex.lookup_abbr(candidate)
+                    if entry is not None:
+                        break
+
+        # Abbreviations are surface forms of the same concept, not separate terms.
+        # Expand them to the curated full form and retain the abbreviation as a
+        # variant so duplicate detection and later exports agree.
+        if entry and entry.get("abbr"):
+            for field in ("zh", "en"):
+                value = row.get(field, "")
+                if not value or _norm_key(value) != _norm_key(entry["abbr"]):
+                    continue
+                canonical = entry.get(field, "")
+                if not canonical or _norm_key(canonical) == _norm_key(value):
+                    continue
+                changes.append(
+                    {
+                        "change_id": f"CH{len(changes) + 1:03d}",
+                        "term_id": row["row_id"],
+                        "op": "replace",
+                        "field": field,
+                        "before": value,
+                        "after": canonical,
+                        "reason": "缩写展开为规范全称，缩写保留在 variants",
+                        "basis": f"lexicon {entry['id']}",
+                    }
+                )
+                row[field] = canonical
+                variants = row.setdefault("variants", [])
+                if value and value not in variants:
+                    variants.append(value)
 
         if not row["zh"] or not row["en"]:
             if entry and not row["zh"]:
@@ -243,6 +416,19 @@ def audit_library(case, corpus, lex, misconceptions=None):
         if key_en:
             seen_en.setdefault(key_en, row["row_id"])
         if duplicate_of:
+            canonical = next((t for t in kept if t["row_id"] == duplicate_of), None)
+            if canonical is not None:
+                aliases = canonical.setdefault("variants", [])
+                canonical_keys = {_norm_key(canonical.get("zh", "")), _norm_key(canonical.get("en", ""))}
+                for name in list(row.get("variants") or []) + [row.get("zh", ""), row.get("en", ""), row.get("abbr", "")]:
+                    if name and _norm_key(name) not in canonical_keys and name not in aliases:
+                        aliases.append(name)
+                for eid in row.get("evidence_ids") or []:
+                    if eid not in canonical.setdefault("evidence_ids", []):
+                        canonical["evidence_ids"].append(eid)
+                for wrong in row.get("wrong") or []:
+                    if wrong not in canonical.setdefault("wrong", []):
+                        canonical["wrong"].append(wrong)
             add_issue(
                 "duplicate_term", "major", row, "zh/en",
                 f"与 {duplicate_of} 重复表达同一概念（{row['zh']} / {row['en']}）",
@@ -296,6 +482,12 @@ def audit_library(case, corpus, lex, misconceptions=None):
                 row["wrong"] = sorted(set(row.get("wrong") or []) | {known_error["en"]})
                 row["wrong_reason"] = known_error["why"]
 
+        pair_fixed = False
+        if entry is None and not known_error:
+            pair_fixed = apply_parallel_pair(row)
+            if pair_fixed:
+                key_en = _norm_key(row["en"])
+
         # 3. concept mapping against the curated lexicon
         if entry:
             if row["en"] and _norm_key(row["en"]) != _norm_key(entry["en"]) and not known_error:
@@ -316,19 +508,23 @@ def audit_library(case, corpus, lex, misconceptions=None):
                         f"lexicon {entry['id']} wrong-list",
                         quote=row["en"],
                     )
+                before_en = row["en"]
                 changes.append(
                     {
                         "change_id": f"CH{len(changes) + 1:03d}",
                         "term_id": row["row_id"],
                         "op": "replace",
                         "field": "en",
-                        "before": row["en"],
+                        "before": before_en,
                         "after": entry["en"],
                         "reason": "统一为标准译名",
                         "basis": f"lexicon {entry['id']}",
                     }
                 )
                 row["en"] = entry["en"]
+                if before_en:
+                    row["wrong"] = sorted(set(row.get("wrong") or []) | {before_en})
+                    row["wrong_reason"] = entry["wrong_reason"] or f"标准译名为 “{entry['en']}”，旧译 “{before_en}” 不是标准用法"
             if not row["definition"] and entry["definition"]:
                 row["definition"] = entry["definition"]
                 changes.append(
@@ -388,7 +584,10 @@ def audit_library(case, corpus, lex, misconceptions=None):
             variants = set(row["variants"])
             variants.update(entry["variants"])
             row["variants"] = sorted(v for v in variants if v and _norm_key(v) != _norm_key(row["zh"]))
-        else:
+            if entry["wrong"]:
+                row["wrong"] = sorted(set(row.get("wrong") or []) | set(entry["wrong"]))
+                row["wrong_reason"] = row.get("wrong_reason") or entry["wrong_reason"]
+        elif not pair_fixed:
             add_issue(
                 "not_in_lexicon", "info", row, "zh",
                 f"“{row['zh']}” 不在内置词表中，无法用标准译名核对",

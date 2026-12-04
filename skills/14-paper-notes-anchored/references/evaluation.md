@@ -94,7 +94,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 示例 `check` 0 errors / 0 warnings；`pack` 一次成功；`selfcheck` exit 0。
-- `selfcheck --selftest` 用 14 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问，全部命中预期错误码/警告码。
+- `selfcheck --selftest` 用 17 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问，全部命中预期错误码/警告码；另断言冲突候选命中摘要 31.0 vs 正文 −28.4、case 无 `questions` 时降级为 `partial`。
 - 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762）解析出 28 个章节、594 段、6 个表/图对象，页码 1–15 与段落对应；4 个表格通过坐标合并恢复为可读表行。
 - 无外网依赖；不调用模型；纯 Python 标准库 + 可选 PDF 库。
 - 错误码稳定、可搜索；`hint` 给修法。

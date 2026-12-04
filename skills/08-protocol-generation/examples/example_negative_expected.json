@@ -1,0 +1,26 @@
+{
+  "case": "example_negative_case.json",
+  "input_note": "合成负例：对照组缺失、成功判据不可量化、光照强度 220 超出材料上限 200、资源 18 个摇瓶不足 24、功效 k=4 与分组 3 不一致。",
+  "invocation": "python3 scripts/run_all.py --case examples/example_negative_case.json --task examples/task.md --work /tmp/n08 --out /tmp/n08/out --fill examples/example_negative_fill.json --power-spec examples/example_power_spec.json --example",
+  "expected": {
+    "status": "partial",
+    "checks.elements.variables": false,
+    "checks.plan_gaps": ["variables.controls"],
+    "checks.consistency_failures_count": 9,
+    "checks.consistency_failures_include": [
+      "variables_controls_nonempty",
+      "groups_has_control",
+      "readout_success_quant",
+      "ethics_confirmation",
+      "risks_at_least_3",
+      "parameters_in_domain",
+      "missing_info_nonempty",
+      "resource_math",
+      "power_consistency"
+    ],
+    "checks.evidence": {"exact": 2, "near": 0, "missing": 0, "not_provided": 3},
+    "selfcheck": {"passed": 128, "failed": 7, "warned": 0},
+    "exit_code": 0,
+    "note": "负例故意保留 9 项内容失败；selfcheck 的 7 项 FAIL 是断言设计对负例的预期，不是脚本崩溃。"
+  }
+}

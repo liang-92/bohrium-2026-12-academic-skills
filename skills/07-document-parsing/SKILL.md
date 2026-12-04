@@ -27,7 +27,7 @@ description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页�
 
 一次运行产出（目录结构固定，文件名小写连字符）：
 
-- `result.json`：契约主体。含 `document`（page_count/title/authors/pages 的 width/height）、`blocks[]`（block_id/page/bbox/text/type/order，段落另带 break_reason）、`structure.sections[]`（层级、起止 block）、`tables[]`（cells 带 row/col/rowspan/colspan/bbox/text，空单元格 bbox=null）、`formulas[]`（latex/number/raw_text/confidence）、`references[]`、`evidence_index`、`checks`（coverage/cross_engine/encoding/no_text_layer/geometry/tables/page_order）、`uncertainty`、`gap_report`、`change_log`。
+- `result.json`：契约主体。含 `document`（page_count/title/authors/pages 的 width/height）、`blocks[]`（block_id/page/bbox/text/type/order，段落另带 break_reason）、`structure.sections[]`（层级、起止 block）、`tables[]`（cells 带 row/col/rowspan/colspan/bbox/text，空单元格 bbox=null）、`formulas[]`（latex/number/raw_text/confidence）、`references[]`、`evidence_index`、`checks`（coverage/cross_engine/encoding/no_text_layer/geometry/tables/page_order）、`uncertainty`、`gap_report`、`change_log`。`main_result.tables[]` 另带精简的 `cells`、`cell_count`、`merged_cell_count`、`data_rows`，审阅方无需从顶层 `tables` 反推表结构。
 - 按 `case.json` 的 `required_files` 生成对应文件：`body.md`、`structure.md`、`tables/table_1.md|csv`、`formulas.md`、`refs.md`、`ocr_text.md`、`uncertain.md` 等；未知文件名走通用 markdown。
 - `evidence/*.svg`：逐页叠加图，画出每个 block 的 bbox、阅读序号与 block_id（双栏页另画栏间灰带），供人工抽查。
 - `run.json`：本次运行的参数、后端、耗时与事件，便于复现。
@@ -43,6 +43,60 @@ description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页�
 | `checks` / `gap_report` | 覆盖率、跨引擎、编码、几何、表格、页序与缺口 | 每条缺口带页码/block_id |
 | `uncertainty` | 阅读顺序、OCR、字体等未决项 | 不把未决项写成确定结论 |
 
+## 触发与输入契约
+
+| 场景 | 常见说法 | 走哪条 |
+| --- | --- | --- |
+| 双栏论文 | 双栏、阅读顺序、左右栏串了、通栏标题 | 栏缝/XY-cut + `column-change` |
+| 表格抽取 | 表格、合并单元格、表头、跨页续表 | `ruled_grid` 或列锚点 + 续表合并 |
+| 扫描件 | 扫描页、没有文字层、OCR、图片 PDF | 300dpi OCR；不可用则降级 |
+| 证据回查 | bbox、页码、block_id、原文在哪 | `evidence_index` + `evidence/*.svg` |
+| 质量核查 | 覆盖率、跨引擎、编码、表格自洽 | `check.py` / `selfcheck.py` |
+
+`case.json` 最少给 `case_id`、`input_files`、`required_files`；有 `output_contract` 时按别名表逐字对齐，未知字段进 `contract_unmapped` 并写 `field_status`，不静默丢字段。
+
+## 三种场景的照抄命令
+
+双栏论文，先确认阅读顺序：
+
+```bash
+python scripts/run.py --input examples/demo_case --out ./out_demo
+python scripts/query.py --result ./out_demo/result.json --sections
+python scripts/query.py --result ./out_demo/result.json --search "Reading order" --limit 3
+python scripts/check.py --result ./out_demo/result.json --case examples/demo_case/case.json --strict
+```
+
+有线框/合并表头，重点看单元格矩阵：
+
+```bash
+python scripts/query.py --result ./out_demo/result.json --table 1
+python -c "import json; t=json.load(open('./out_demo/result.json',encoding='utf-8'))['tables'][0]; print(t['n_rows'], t['n_cols'], [(c['row'],c['col'],c['colspan'],c['text']) for c in t['cells'][:3]])"
+```
+
+预期 demo 表 1 为 `4 3`，首格 `(0,0,2,'Group')`；若得到 `4 2` 且 `alpha 12.3` 粘在一格，说明内部分隔竖线被当成“必须贯穿全表”，检查 `pk_table.ruled_grids` 的候选 `xs`。
+
+扫描页，先看 OCR 是否可用：
+
+```bash
+python scripts/run.py --probe
+python scripts/run.py --pdf scan.pdf --out ./out_scan
+python scripts/check.py --result ./out_scan/result.json --strict
+```
+
+有文字层页 + 无文字层页混合时，扫描页会写 `no_text_layer` 缺口，状态为 `partial`；全部页面都没有文字层且 OCR 不可用时为 `cannot_determine`，不会用空白块冒充成功。
+
+## 本地验收基线
+
+| 样例 | 预期 | 说明 |
+| --- | --- | --- |
+| `examples/demo_case` | `partial`，25 blocks，1 table 4×3，1 formula | 双栏 + 合并表头 + 扫描页 |
+| `examples/single_column.pdf` | `success`，10 blocks，1 table 3×2 | 单栏对照，`rule=y-order` |
+| N01-C01 | `success`，38 blocks，表 1 4×4 | 双栏真实样例 |
+| N01-C02 | `success`，7 blocks，表 1 31×5 | 跨页续表 |
+| N01-C03 | `partial`，8 blocks，表 1 4×3 | 扫描页，空单元格不补 |
+
+这些数字是本机实测基线，不是平台分数；换 PDF 或换 OCR 引擎后 block 数可能变化，但状态与缺口必须可解释。
+
 `status` 四态：`success`（无高/中缺口且覆盖率达标）、`partial`（有缺口但已解析部分可用，缺口写进 gap_report）、`cannot_determine`（没有任何可用文本）、`refused`（输入不满足前提，例如加密）。交付给平台时另按 `case.json` 的 `status_enum` 映射（本项目把 `cannot_determine`/`refused` 映射为 `unable`）。
 
 ## 流程
@@ -57,6 +111,24 @@ description: 把 PDF 论文/报告解析成可复核的结构化结果：逐页�
 8. 校验与契约：覆盖率按字符账本（块文本 + 表格单元格文本）对账；跨引擎一致性用 pdftotext 做第二引擎（OCR 页记 `ocr-only`，不给假分数）；编码检查 CID/U+FFFD/私用区/控制符；表格检查填充率与空单元格；契约字段按别名表逐字对齐，映射不上的进 `contract_unmapped`，每个字段记 `field_status`（filled/missing/derived）。
 9. 自检：`python scripts/check.py --result <result.json>` 与 `python scripts/selfcheck.py --result examples/example_result.json` 必须通过；`--strict` 把警告也算失败。`selfcheck.py` 默认允许 `examples/` 下的结果带 `EXAMPLE=true`，也允许直接检查正式产出（`result.json` 不在 `examples/` 时不再要求该标记）；确实要检查一份放在任意路径的示例加 `--production`。
 
+## 表格重建示例
+
+`examples/demo.pdf` 的表 1 是 4 行×3 逻辑列，表头首格横跨前两列：内部竖线只存在于数据行。`pk_table.ruled_grids` 先收集与表格区域有足够重叠的竖线作为候选列边界，`grid_cells` 再逐行用 `_has_v` 判断该行是否真的有线：
+
+- 表头行缺 x1 竖线 → 前两格并查集合并，输出 `row=0,col=0,colspan=2`；
+- 数据行有 x1 竖线 → 保持 `alpha/12.3/low` 三列；
+- `html` 写 `colspan="2"`，`markdown` 用空占位列保留三列宽度，`csv` 保留表头行与数据行（第一行是表头）。
+
+复核命令：
+
+```bash
+python scripts/run.py --input examples/demo_case --out ./out_demo
+python scripts/query.py --result ./out_demo/result.json --table 1
+python scripts/check.py --result ./out_demo/result.json --case examples/demo_case/case.json --strict
+```
+
+预期：`tables[0].n_rows=4`、`n_cols=3`、`cells[0].colspan=2`、`data_rows=3`；`main_result.tables[0].cells` 同样应给出首格 `colspan=2` 与 `cell_count=11`。若解析器把表头读成 2 列，或把 `alpha 12.3` 合成一格，说明候选竖线被错误地要求“贯穿全表”，应回到 `references/table-reconstruction.md` 检查。
+
 ## 命令
 
 ```bash
@@ -69,6 +141,7 @@ python scripts/run.py --input /input --out ./out --backend pdftotext
 
 python scripts/check.py --result ./out/result.json --case /input/case.json
 python scripts/selfcheck.py --result examples/example_result.json
+python scripts/selftest.py   # 断言 demo 合并表头与单栏对照
 
 python scripts/query.py --result ./out/result.json --sections
 python scripts/query.py --result ./out/result.json --section "Methods"

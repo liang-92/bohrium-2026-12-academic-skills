@@ -19,8 +19,8 @@
 - `locate.py`：从 `--input`、环境变量、`/input`、`/app/input`、当前目录和 `cases/*` 定位案例，兼容嵌套目录与常见字段别名。
 - `corpus.py`：把 `.md/.txt/.json/.csv` 切成带 `file/page/section/para` 的块，保留 frontmatter、页码标记和标题层级。
 - `lexicon.py` / `extract.py`：载入 68 条领域词表，按同段中英并现、同来源双语、标准依据和学科惯例抽取术语，并发现词表外的括注对。
-- `audit.py`：审核旧表的错译、英文偏差、重复、缺证据、悬空 ID、引文不可回查、定义与边界缺失。
-- `maintain.py`：处理孔容、合并、来源入口、孔宽、回滞环、未取得全文六类维护请求，写版本链。
+- `audit.py`：审核旧表的错译、英文偏差、重复、缺证据、悬空 ID、引文不可回查、定义与边界缺失；缩写按 `abbr` 与全称合并，词表外条目用来源原文的中英括注核对。
+- `maintain.py`：处理孔容、合并、删除、来源入口、孔宽、回滞环、未取得全文七类维护请求，写版本链；删除写整行快照与 `after=null`。
 - `pipeline.py`：组包、判定 `success/partial/cannot_determine`、生成 10 个产物；`run.py` 是命令行入口；`selfcheck.py` 独立复核契约、引文、CSV、路径和体量，并带 10 个自检夹具。
 
 主要判断规则：同一段中英并现记 `parallel_quote`；同来源双语记 `same_source_bilingual`；单语但有标准依据记 `standard_prior`；只有学科惯例记 `one_side_lexicon`。每条术语必须有中文、英文、含义、使用边界、来源和可回查证据；证据引文按空白与全半角归一后逐字核验。`partial` 必须带 `uncertainty`，无法判断时输出 `cannot_determine`，不伪造结果。
@@ -35,6 +35,7 @@
 - C02：19 条有证据术语、0 条待补证、12 条证据、4 个来源，6 个主题全部覆盖，`core_terms` 给出每个主题 1 条代表词。
 - C03：6 条术语、0 条待补证、6 条证据、9 处修改、4 个来源；6 项变更请求全部有处置记录，`S06→S01` 来源别名归并，回滞环据原文补证后转入主表，未取得全文写入 `uncertainty`。
 - `examples/example_result.json` 自检返回 `ok: True`；三份案例结果自检退出 0；`--selftest` 10/10；正式模式 C02 通过 `--formal`；无输入和坏输入均降级为 `cannot_determine`，自检退出 0。
+- 对抗回归（2026-12-04）：T3 的 4 条跨领域错译（表达向量、敲除、特异性、体内）均按来源原文的中英并现改正；T4 的 MOF 与全称合并、旧译写入 `wrong`；T5 删除 R06 后主表为 5 条，`changes.json` 保留整行 `before` 与 `after=null`，T1/T2/T6 仍通过。
 
 仍会失败或有限制的情况：
 

@@ -220,6 +220,14 @@ def main():
         notice = q(r.get("example_notice"))
         c.check("example_notice_text", "示例" in notice or "EXAMPLE" in notice.upper(), "缺 example_notice 说明")
 
+    # 基线模式没有 fill 的模型判断：内容类断言降级为提醒，但结构/诚实性仍硬失败。
+    if r.get("baseline_auto"):
+        baseline_content = {"readout_failure", "rationale_min", "risks_min",
+                            "optimizations_min", "confirmations_min", "uncertainties_min"}
+        for it in c.items:
+            if not it["ok"] and it["name"] in baseline_content:
+                it["warn"] = True
+
     # cannot_determine 表示输入不足以产出实验设计：内容类断言降级为提醒，
     # 结构/诚实性断言仍然硬失败（不能让空壳冒充合规结果）。
     if r.get("status") == "cannot_determine":

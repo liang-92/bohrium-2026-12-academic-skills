@@ -47,9 +47,11 @@ description: 把输入材料写成可回查的学术论文，适用于原创研�
 
 ```bash
 python3 scripts/run.py --input /input --work /app/work --out /app/output
+# 不想从空白页起写，可加 --draft-from-outline：
+# 生成 work/manuscript.md 的章节骨架（带【待写】占位段），替换后重跑
 ```
 
-第一次运行：索引 → 骨架 → 写 `work/writing-plan.md` 与早期 `partial result.json`，打印 `NEED_MANUSCRIPT` 后退出。把成稿写成 `work/manuscript.md`（推荐，`#`/`##` 标题分节，脚本自动转 JSON 并生成 claim/evidence），或手写 `work/manuscript.json` + `work/argument.json`，再重跑：自动核验 → 装配 → 自检。手写 JSON 却漏了 `argument.json` 时，第二次运行会打印 `NEED_ARGUMENT` 并停在核验前，不会给出自检失败的结果。也可按下面 Step 0–7 分步执行。
+第一次运行：索引 → 骨架 → 写 `work/writing-plan.md` 与早期 `partial result.json`，打印 `NEED_MANUSCRIPT` 后退出。加 `--draft-from-outline` 时改为写 `work/manuscript.md` 骨架并打印 `SKELETON_READY`；骨架里有章节职责与论证节点，但所有占位段都标 `【待写】`，不能当结果提交。把成稿写成 `work/manuscript.md`（推荐，`#`/`##` 标题分节，脚本自动转 JSON 并生成 claim/evidence），或手写 `work/manuscript.json` + `work/argument.json`，再重跑：自动核验 → 装配 → 自检。手写 JSON 却漏了 `argument.json` 时，第二次运行会打印 `NEED_ARGUMENT` 并停在核验前，不会给出自检失败的结果。也可按下面 Step 0–7 分步执行。
 
 ### 推荐写法：先写 Markdown
 
@@ -230,7 +232,7 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 | 文件 | 作用 |
 |---|---|
 | `scripts/common.py` | 读文件、空白归一、句段切分、稿件塑形（字符串/None 容错）、参考文献行解析 |
-| `scripts/run.py` | 一键入口：索引→骨架→（Markdown 自动转 JSON）→核验→装配→自检 |
+| `scripts/run.py` | 一键入口：索引→骨架→（Markdown 自动转 JSON）→核验→装配→自检；`--draft-from-outline` 先落一版带【待写】占位段的 `work/manuscript.md` |
 | `scripts/material_index.py` | 递归扫材料、数值/单位/DOI/图注索引、事实卡、brief |
 | `scripts/outline.py` | 章节检测、约束抽取、6 节点骨架、章节字数预算、gaps |
 | `scripts/md2json.py` | Markdown 成稿 → manuscript.json，并自动生成 claim/evidence |
@@ -242,7 +244,7 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 | `references/` | 材料索引、论证骨架、核验规则、输出契约、写作手册 |
 | `examples/` | EXAMPLE-C11 全链路示例与快照 |
 
-全部 Python 标准库，无网络、无第三方依赖；脚本是确定性文本处理，不消耗模型请求。
+全部 Python 标准库，无网络、无第三方依赖，无需 pip install；脚本是确定性文本处理，不消耗模型请求。
 
 ## 8. 增益
 

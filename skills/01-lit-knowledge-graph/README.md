@@ -4,7 +4,7 @@
 
 一个可被 Agent 加载的文献知识图谱 Skill：从两篇（或多篇）论文材料抽取实体与带类型关系，每个节点/边绑定 `source_id + paragraph_id + quote`，支持合并决策留痕、冲突边分组与真实可执行查询。
 
-纯 Python 标准库，无网络依赖，可直接在离线评测环境运行。
+核心文本/JSON 路径纯 Python 标准库，无网络依赖；PDF 输入按可用性调用 PyMuPDF、pdfplumber 或 poppler `pdftotext -layout`，三者都没有时明确报错，不会静默产出空图。
 
 ## 安装
 
@@ -20,7 +20,7 @@
 
 `SKILL.md` 的 frontmatter 只有 `name` 与 `description` 两个字段，符合平台要求。脚本按自身所在目录定位，不依赖当前工作目录。
 
-要求 Python ≥3.8。没有第三方包。
+要求 Python ≥3.8。文本/JSON 路径无第三方包；PDF 路径优先 PyMuPDF，其次 pdfplumber，最后系统 `pdftotext`。
 
 ## 快速开始
 
@@ -28,7 +28,7 @@
 SKILL_DIR=/skills/weekly-skill
 cd "$SKILL_DIR"
 
-# 1) 建段落索引（自适应 JSON/文本材料）
+# 1) 建段落索引（自适应 JSON/文本/PDF 材料）
 python3 scripts/build_graph.py index --case /input/case.json --input-dir /input \
   --out /app/work/paragraph-index.json
 
@@ -60,7 +60,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json \
   --index /app/work/paragraph-index.json
 ```
 
-草稿就绪后也可以一条命令走完索引、对齐、组包、导出：
+草稿就绪后也可以一条命令走完索引、对齐、组包、导出，并跑一次覆盖审计：
 
 ```bash
 python3 scripts/run_all.py --case /input/case.json --input-dir /input \
@@ -76,12 +76,12 @@ python3 scripts/run_all.py --case /input/case.json --input-dir /input \
 |---|---|---|
 | `/input/task.md` | 任务说明与范围 | 是 |
 | `/input/case.json` | `case_id`、`output_contract`、材料路径 | 是 |
-| `primary-material.json` | 第一篇论文（DOI/标题/作者属于它） | 是（题面给定） |
-| `secondary-material.json` | 第二篇论文 | 是（题面给定） |
+| `primary-material.json` / `.pdf` | 第一篇论文（DOI/标题/作者属于它） | 是（题面给定） |
+| `secondary-material.json` / `.pdf` | 第二篇论文 | 是（题面给定） |
 | `material.json` | 两篇正文段落的汇总索引 | 视题包 |
 | `corpus-manifest.json` | DOI、作者、来源哈希、许可证 | 视题包 |
 
-`index` 不假设固定 schema：它递归识别含 `text/content/body/paragraph_text/full_text` 的字典，也识别 `{段号: 正文}` 映射（键按 `P01/S1/sec-2` 形式保留为 `paragraph_id`）；JSON 里塞 JATS/HTML 全文时按 `<p id="...">` 拆段，长纯文本按空行/句号切成 ≤1200 字段落。无法识别的文件会写 warning，不会静默跳过。段落 ID 缺失时会生成 `源-pNNN` 并标 `synthetic_id: true`，`status_reason` 必须说明"这是自建段号，不是组织方 JATS ID"。
+`index` 不假设固定 schema：它递归识别含 `text/content/body/paragraph_text/full_text` 的字典，也识别 `{段号: 正文}` 映射（键按 `P01/S1/sec-2` 形式保留为 `paragraph_id`）；JSON 里塞 JATS/HTML 全文时按 `<p id="...">` 拆段，长纯文本按空行/句号切成 ≤1200 字段落。PDF 按页取 `blocks`：PyMuPDF 分支检测双栏并按“全宽块分段、左栏先于右栏”排序，单栏页保持自上而下；pdfplumber/`pdftotext -layout` 分支只做文本顺序。`paragraph_id` 为 `源-pNNN`，`page`/`pages` 写入索引。无法识别的文件会写 warning，不会静默跳过。段落 ID 缺失时会生成 `源-pNNN` 并标 `synthetic_id: true`，`status_reason` 必须说明"这是自建段号，不是组织方 JATS ID"。
 
 ## 输出
 
@@ -107,20 +107,24 @@ python3 scripts/run_all.py --case /input/case.json --input-dir /input \
 | `build_graph.py export` | Mermaid `.mmd` + 节点/边 CSV | 只读，不改 `result.json` |
 | `query_graph.py` | 类型/来源/关键词过滤、1–2 跳路径、邻域查询 | 输出可直接并入 `queries[]` |
 | `selfcheck.py` | 契约 + 证据 + 查询 + 合并 + 冲突组校验 | exit 0 才算通过；`--selftest` 跑 8 个边界夹具 |
-| `run_all.py` | 单入口：index → align → pack → export | 任一子步非 0 立即退出；示例一条命令重跑 |
+| `coverage_audit.py` | 量化覆盖：实体/关系类型、段落、引句绑定、来源平衡、查询、合并 `basis` | 只报实际计数，不把“没出现”当“漏抽”；`--strict` 才因未绑定/漏段失败 |
+| `run_all.py` | 单入口：index → align → pack → export → coverage_audit | 任一子步非 0 立即退出；示例一条命令重跑并打印覆盖计数 |
+| `pdf_check.py` | 校验 PDF 示例的页数、段落页码与节点/边锚点 | 缺 PDF 引擎、页序错或锚点丢失都 exit 1 |
 
 ## 自检
 
 ```bash
 python3 scripts/selfcheck.py --result examples/example_result.json   # 期望 exit 0
 python3 scripts/selfcheck.py --selftest                              # 期望 all 8 fixtures pass
+python3 scripts/coverage_audit.py --result examples/example_result.json \
+  --index examples/example-case/paragraph-index.json                 # 覆盖计数，不判语义
 ```
 
 示例目录中的 `paragraph-index.json` 会自动被发现；正式运行时请显式传 `--index`。
 
 ## 限制
 
-1. 只处理文本/JSON 材料；PDF 图像、扫描页、补充附件不在范围，遇到应写 `partial/cannot_determine`。
+1. PDF 只处理带文本层的内容；扫描页/图片页没有 OCR 时写 `partial/cannot_determine`，不猜字。文本/JSON 材料不依赖 PDF 库。
 2. 不推断未报告的数值；`not_reported` 是合法结论。
 3. 实体/关系语义判断由执行 Agent 完成，脚本只校验"是否绑到了原文"，不判断"这个关系类型选得对不对"。
 4. 中文/英文混合材料可索引，但段落 ID 的可靠性取决于输入是否给 ID。
@@ -134,6 +138,16 @@ python3 scripts/selfcheck.py --selftest                              # 期望 al
 - 增量更新：把新论文按同一 `index` 流程加入，保留既有节点 id；新节点用新前缀（如 `n-t3-…`），合并/冲突照 `merges[]` 记录。
 - 导出：`result.json` 的 `graph` 可直接被 Neo4j/Cytoscape 类工具读取（nodes/edges 均为扁平结构）。
 
+## 参考文件
+
+| 文件 | 用途 |
+| --- | --- |
+| `references/entity-relation-schema.md` | 12 类实体、10 类关系的判定条件与反例 |
+| `references/merge-policy.md` | 跨篇合并/不合并规则与冲突裁定 |
+| `references/query-templates.md` | 8 个可复用查询模板与预期返回形态 |
+| `references/output-schema.md` | `result.json` 字段、示例与常见失败 |
+| `references/coverage-matrix.md` | 示例每类实体/关系的实际计数、缺失原因与审计命令 |
+
 ## 对照（A/B）怎么证明增益
 
 同一输入、同一预算，只切换"是否加载本 Skill"：
@@ -142,6 +156,16 @@ python3 scripts/selfcheck.py --selftest                              # 期望 al
 2. 本 Skill 强制产出带 `paragraph_id + quote` 的节点/边、覆盖率、≥3 条真实查询、合并决策账本；
 3. 可比指标：节点证据绑定率、关系方向正确率、跨篇错误合并数、查询可执行率。逐项计数，不写"显著提升"。
 
+节点/边召回率需要同一份人工金标准，按下面的口径算，不拿“节点多”冒充召回高：
+
+- 金标准：在 `paragraph_id` 级标出应出现的节点与边，节点键为 `(type, 规范化 label, source_id, paragraph_id)`，边键为 `(type, source_node_key, target_node_key, paragraph_id)`。
+- 节点召回 = 命中金标准的节点数 / 金标准节点数；节点精确率 = 命中金标准的节点数 / 系统输出节点数。边同理，端点先映射到节点键。
+- 证据绑定率 = 同时有 `paragraph_id` 与原文连续子串 `quote` 的对象数 / 输出对象数；方向正确率 = 方向与金标准一致的边数 / 金标准边数。
+- 跨篇错误合并数 = `decision: merge` 中金标准判为不同实体的条数；查询可执行率 = `executed: true` 且 `hits`/`evidence` id 全部存在的查询数 / 查询总数。
+- 同一 case、同一模型、同一温度各跑 2 次，报告均值与极差；本目录不预置金标准，也不写“预计召回 X%”。
+
+没有金标准时，至少跑 `coverage_audit.py`，把 `7/12` 类实体、`7/10` 类关系、段落覆盖、引句绑定、查询命中与 `merges.basis` 计数原样报出；`missing` 类只表示材料未出现，不等于脚本漏抽。
+
 ## 示例声明
 
-`examples/` 下所有材料均为**合成虚拟材料**（DOI 前缀 `10.0000/example.*`），仅用于演示接口；`examples/example_result.json` 是**示例，不是正式案例结果**，带 `"EXAMPLE": true`。
+`examples/` 下所有材料均为**合成虚拟材料**（DOI 前缀 `10.0000/example.*`），仅用于演示接口；`examples/example-case/` 是 JSON 路径，`examples/pdf-case/` 是同一内容的 2 页合成 PDF 路径（含文本层，2 页 × 2 段）。PDF 示例里的 `page` 是**该合成文件自身的页序**，不是期刊页码；正式题包的 JATS 材料仍只认 `paragraph_id`。两个 `example_result.json` 都是**示例，不是正式案例结果**，带 `"EXAMPLE": true`。

@@ -53,7 +53,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 ### 3.4 冲突：双边记录，不强行裁决
 
-摘要与正文冲突时，`conflicts[]` 同时保存 `abstract` 与 `body` 的文本、引句、锚点，`status=unresolved`，`resolution_basis` 说明暂以哪边为准、为什么。只有材料给出明确更正（勘误、正文说明）才允许 `resolved_text/resolved_data`。
+摘要与正文冲突时，`conflicts[]` 同时保存 `abstract` 与 `body` 的文本、引句、锚点，`status=unresolved`，`resolution_basis` 说明暂以哪边为准、为什么。只有材料给出明确更正（勘误、正文说明）才允许 `resolved_text/resolved_data`。`scan` 的候选先按同指标、同单位、数字不等做交集，并输出 `shared_metric/shared_units`，减少跨指标误报。
 
 示例里摘要写 31.0（95% CI −43.8 to −18.2; p=0.001），正文/Table 2 写 −28.4（95% CI −41.2 to −15.6; p=0.002）。正文可由干预组 −30.5 与对照组 −2.1 复算，摘要不能；笔记仍保留冲突，不判定摘要“错误”。
 
@@ -67,7 +67,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 ### 3.6 状态：覆盖度与证据强度，不是态度
 
-`decide_status` 的顺序：无可读段落 → `cannot_determine`；有阻断错误 → `partial`；章节 <80%、结果 <3、问题未答完、关键图表 major、核心字段空 → `partial`；全过 → `success`。`refused` 只由调用方显式指定。
+`decide_status` 的顺序：无可读段落 → `cannot_determine`；有阻断错误 → `partial`；`case` 没有 `questions` → `partial`（无法验证问题覆盖）；章节 <80%、结果 <3、问题未答完、关键图表 major、核心字段空 → `partial`；全过 → `success`。`refused` 只由调用方显式指定。
 
 阈值（80%、3 条）是工程选择：低于 80% 通常意味着有整节没读；少于 3 条结果很难支撑“发现”字段。它们不是学术标准，可在 `audit.py` 调整。
 
@@ -92,11 +92,12 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 ### 4.2 候选扫描
 
-`scan.py` 输出数字、局限线索、强度线索、冲突候选。冲突候选的收敛经过两轮误报修复：
+`scan.py` 输出数字、局限线索、强度线索、冲突候选。冲突候选的收敛经过三轮误报修复：
 
 - 最初把 “12 weeks” 与 “standing vs sitting” 当成冲突，因为只比较数字集合。
 - 加入“效应数字必须带非时间单位 + 指标词交集”过滤后，示例收敛为 1 条真实冲突（31.0 vs −28.4）。
-- 这条过滤逻辑写在 `scan.py` 的 `conflict_candidates`，规则可读、可调。
+- 再把指标词从“数字前 7 个词”改成整句，并把 `standing desk` 这类干预术语从指标集合剔除；摘要 31.0 与 Results 正文段的 −28.4 命中，摘要 standing 19.7 不再误配讨论段的 sitting 28.4。
+- 候选评分对 `kind=body` 的 Results 段落加分，优先选正文叙述而不是 Table 2 表行或讨论段复述；示例候选落在 P0025。
 
 ### 4.3 校验
 
@@ -107,13 +108,15 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 3. 引句不在指定段落但在别处出现 → `E-ANCHOR-RELOCATED`，并给出实际段落；
 4. 页码与段落实际页码一致，或 `not_reported`；
 5. section 与段落归属一致；
-6. 数字账本无缺失（结果/结论/答案/局限等强字段报错，其余告警）。
+6. 数字账本无缺失（结果/结论/答案/局限等强字段报错，其余告警）；
+7. 数值结果的 `value` 必须逐字出现在同一引句，否则 `E-VALUE-MISMATCH`；
+8. `direction` 与 CI 全正/全负、原文动词交叉核对，矛盾时 `E-DIRECTION-MISMATCH`（CI 跨 0 不误报 `no_change`）。
 
 `validate_draft` 再检查核心字段、结果三件套、局限来源、章节覆盖、问题覆盖、冲突、图表、答案缺口、`absence_check`。
 
 ### 4.4 打包
 
-`pack.py` 归一化草稿、补页码/章节、运行校验、判定状态、生成摘要、去重证据、写 coverage/field_status/contract_status/change_log，并输出 `result.md`/`result.csv`。`EXAMPLE` 只按输出路径是否在 `examples/` 下决定，避免正式结果误带。
+`pack.py` 归一化草稿、补页码/章节、运行校验、判定状态、生成摘要、去重证据、写 coverage/field_status/contract_status/change_log，并输出 `result.md`/`result.csv`。`EXAMPLE` 只按输出路径是否在 `examples/` 下决定，避免正式结果误带。`check`/`pack` 读入 `--case` 时会用当前 case 的 `questions` 覆盖旧索引的问题列表；case 缺 `questions` 不会被旧索引“补回”。
 
 ### 4.5 自检
 
@@ -121,7 +124,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 
 - **结果级**：结构、四态、核心字段、结果三件套、局限分离、冲突双边、图表、问题覆盖、evidence 完整性与数字对账、`EXAMPLE` 规则、本机路径。
 - **包体级**：≤50 个文本文件、单文件 ≤500KB、整包 ≤2MB、UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为公开 URL + `SKILL.md` 两行（未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
-- **`--selftest`**：构造十四个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码。
+- **`--selftest`**：构造十七个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码、value 与引句不一致、direction 与正/负 CI 矛盾；另检查冲突候选命中摘要 31.0 vs 正文 −28.4，以及 case 无 `questions` 时降级为 `partial`。
 
 ## 5 示例与测试记录
 
@@ -134,7 +137,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 - `check`：0 errors / 0 warnings。
 - `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题（4 答 + 1 未报告）、12/12 章节、43/43 锚点、39 条去重证据、78 个数字检查、0 缺失。
 - `selfcheck --result`：exit 0。
-- `selfcheck --selftest`：5 个坏样本全部命中预期错误码。
+- `selfcheck --selftest`：17 个坏样本全部命中预期错误码，另 6 个结构断言通过（冲突候选唯一性/命中、无 questions 两次降级、pack 的 partial 与 uncertainty）。
 - 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762），38,278 字符、594 段、28 个识别章节；页码 1–15 与段落对应，识别到 6 个表/图对象（4 个表格可读）；复杂双栏论文的子节识别仍有限，正文段落与页码锚定可用。
 
 构建过程中修过的真实问题：
@@ -144,6 +147,10 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 3. 表格行引用时，`unit` 不在表行（在表头/题注）会触发 `W-UNIT-NOT-IN-QUOTE`；示例把单位写进表行（`Waist circumference, cm`），并允许该告警作为提示而非错误。
 4. `referenced_only` 的 Table 1 曾因不在 `index.objects` 触发 `W-ANCHOR-OBJECT`；`_object_ids` 已并入 `scan_objects` 的仅引用对象。
 5. `evidence` 最初按 `(pid, quote)` 去重后把 43 个锚点压成 39 条，coverage 显示 39/43 像失败；已改为 `verified=anchors_ok`、`unique_quotes=39`，语义分开。
+6. `value` 只被 `is_numeric` 检查、未回查引句，`-28.0` 能混过 `-28.4`；已加 `E-VALUE-MISMATCH`，并在 selftest 固化为坏样本。
+7. `direction` 原来只查合法枚举，`no_change` 能配负 CI；已加 CI 全正/全负与动词交叉检查 `E-DIRECTION-MISMATCH`，CI 跨 0 不误报。
+8. case 没有 `questions` 时 `answers_complete` 仍为真，`decide_status` 直接 `success`；已改为 `partial`，并在 `uncertainty` 写 `questions` 缺口、在 warnings 记 `W-CASE-NO-QUESTIONS`；`check`/`pack` 还会用当前 case 覆盖旧索引的问题列表。
+9. 按运行契约补 `environment/resources.yaml`：声明 `/input`、`/app/work`、`/app/output`、无网络、900 秒、64 次模型请求与 16384 token 上限，不写本机绝对路径。
 
 ## 6 评分维度对应
 

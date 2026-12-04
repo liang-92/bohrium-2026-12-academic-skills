@@ -328,15 +328,41 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
     # 1) 标识/元数据缺失：没有 DOI，标题又太短，任何检索都无法可靠定位
     toks = _ref_tokens(ref)
     if len(toks) < 3 and not N.norm_doi(ref.get("doi")):
-        ev.append({"anchor": f'{ref.get("ref_id")}/metadata',
-                   "quote": _excerpt(title),
+        ev.append({"anchor": f'{ref.get("ref_id")}/{"title" if title else "doi"}',
+                   "quote": _excerpt(title) or str(ref.get("doi") or ""),
                    "note": "没有可用标题，无法构造可复核的标题匹配键" if not title
                            else "既无可用 DOI，标题实词又少于 3 个，无法构造可复核的匹配键"})
         return ("metadata_missing", "metadata_missing",
                 "参考记录缺少可用标题（或 DOI），无法构造可靠的匹配键", ev, [])
 
-    # 2) 本地增量索引未导入：记录在响应池里，但 organizer 本地索引没有
+    # 2) 命中未入库：检索响应里确实有这条 DOI，但 import_state 的已导入集合没有。
+    # 先做集合差，不能只靠 pending 日志推断；这条规则独立于“待导入队列”。
+    # records 是已解析的响应记录；pool_dois 把尚未进入 records 的响应池也算上，
+    # 否则“响应里有、参考集却匹配不到”的 DOI 永远无法触发这条规则。
     doi = N.norm_doi(ref.get("doi"))
+    hit_dois = {N.norm_doi(r.get("doi") or r.get("DOI") or "")
+                for r in records if r.get("doi") or r.get("DOI")}
+    pool_raw = import_state.get("pool_dois") if import_state else None
+    if isinstance(pool_raw, str):
+        pool = {pool_raw}
+    elif isinstance(pool_raw, dict):
+        pool = set(pool_raw.keys())
+    elif isinstance(pool_raw, (set, list, tuple)):
+        pool = set(pool_raw)
+    else:
+        pool = set()
+    hit_dois |= {N.norm_doi(x) for x in pool}
+    hit_dois.discard("")
+    if import_state and doi and "imported_dois" in import_state and doi in hit_dois:
+        imported = import_state.get("imported_dois") or set()
+        if doi not in imported:
+            ev.append({"anchor": "import_state/imported",
+                       "quote": str(ref.get("doi") or doi),
+                       "note": "检索响应中有该 DOI，但 import_state.imported_dois 不包含它；属命中未入库，不等于数据库缺失"})
+            return ("not_indexed", "local_import_lag",
+                    "检索响应中存在该 DOI，但本地已导入集合不包含它（命中未入库）", ev, [])
+
+    # 3) 本地增量索引未导入：记录在响应池里，但 organizer 本地索引没有
     if import_state and doi:
         imported = import_state.get("imported_dois") or set()
         pending = import_state.get("pending_dois") or set()
@@ -362,7 +388,7 @@ def classify_miss(ref, records, queries, import_state=None, sources_available=No
         ascii_only = all(all(ord(ch) < 128 for ch in (q.get("query_string") or ""))
                          for q in exec_qs)
         if exec_qs and ascii_only:
-            ev.append({"anchor": f'{ref.get("ref_id")}/language',
+            ev.append({"anchor": f'{ref.get("ref_id")}/title',
                        "quote": _excerpt(title) or _excerpt(ref.get("language")),
                        "note": f'该记录语言为 {lang}，不在检索式覆盖范围内（全部检索式为英文）'})
             return ("language", "language",
@@ -691,7 +717,7 @@ def build_gaps(refs, misses, records, matrix, sources_available, publisher_venue
         for r in ver[:20]:
             mid = (r.get("match") or {}).get("record_id")
             rec = rid_map.get(mid) or {}
-            ev.append({"anchor": f'{r["ref_id"]}/doi',
+            ev.append({"anchor": f'{r["ref_id"]}/title',
                        "quote": _excerpt(rec.get("title") or r.get("title")),
                        "note": f'同题记录以另一版本命中：参考 DOI={r.get("doi")}，'
                                f'命中 DOI={rec.get("doi")}；需在结论里注明版本口径'})

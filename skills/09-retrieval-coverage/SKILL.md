@@ -70,7 +70,7 @@ license: MIT
 | `uncertainties` | 无法确认的事项 | 每条有 item/why/next |
 | `checks` | 脚本自检断言 | 全为 true 才视为结构自洽 |
 | `evidence` | 关键结论的 claim/location/quote | 能按 location 回到原句 |
-| `provenance` | 输入文件、`input_root`、是否仅快照 | 只用于回查本次运行，不作为跨机依赖 |
+| `provenance` | 输入文件、`input_root`（相对工作目录，不写用户绝对路径）、是否仅快照 | 只用于回查本次运行，不作为跨机依赖 |
 | `change_log` | 原始条数 → 去重条数 → 命中/未命中 → 缺口组数 | 能复盘处理链 |
 | `output_contract` / `field_status` | 契约回显与逐字段来源 | 缺失的已知字段用语义块补齐；陌生字段写 `alias_generic` 说明 |
 
@@ -84,7 +84,7 @@ license: MIT
 3. 规范化：DOI 去 `https://doi.org/`、`doi:` 前缀与尾随标点；标题去 HTML/JATS 标签、NFKC、小写；作者取姓氏（支持 `Family, Given`、`Family Initial`、复姓与 Jr./III）；年份支持 `issued.date-parts`、`pubYear`。
 4. 去重：同 DOI 直接合并；标题相似度 ≥0.97 且同作者或同年合并；≥0.90 且同作者同年合并。字段冲突写入 `conflict_fields`（doi/year/title/first_author/venue，带取值与来源），不静默取一个。
 5. 覆盖判定：分母 = 参考集去重后的可匹配记录（有 DOI，或标题实词 ≥3，且状态不是撤稿/不可得）；逐条按 DOI 精确 → 标题+第一作者+年份 → 模糊标题（sim≥0.88 + 同作者 + 年 ±1）→ 待裁决（sim≥0.80）判定。预印本/正式版 DOI 不同记 `version_match`，计入分子但单列；撤稿/不可得保留在参考集与 strict 口径，不计入可匹配分母。
-6. 遗漏归因：按固定顺序，先排除“不该算漏”的情况：撤稿/不可得 → 元数据缺失 → 本地导入时差 → 语言 → 年份窗 → 来源缺失/仅出版社 → 版本 → 最相关检索式未执行 → 检索词覆盖 <0.34 → 字段作用域 → 区分性术语从未出现 → 词覆盖 ≥0.75 疑语法/截断 → 未归因。每步都产出 `anchor + quote + note`。
+6. 遗漏归因：按固定顺序，先排除“不该算漏”的情况：撤稿/不可得 → 元数据缺失 → 命中未入库集合差 → 本地导入时差 → 语言 → 年份窗 → 来源缺失/仅出版社 → 版本 → 最相关检索式未执行 → 检索词覆盖 <0.34 → 字段作用域 → 区分性术语从未出现 → 词覆盖 ≥0.75 疑语法/截断 → 未归因。每步都产出 `anchor + quote + note`；`not_indexed` 的“命中未入库”先比较响应 DOI 集合与 `imported_dois`，不靠日志推断。
 7. 引用图：只用输入明确给出的引用关系，不推断。输出连通分量、入度（图内被引）、割点、桥、孤立节点、图外记录。
 8. 迭代：按 `iteration` / `round` / `stage` / `batch` / `-R2` 分轮；轮次归一成从 1 开始的连续编号；算每轮新增命中与累计覆盖率；边际收益为 0 时停止。对残余遗漏生成 `supplement_plan`，只写计划检索式，不假装执行。
 9. 质量与契约：算每条记录的元数据完整度与核验状态；按 `output_contract.required_fields` 逐字段检查，缺少的已知字段用语义块补齐，陌生字段映射到覆盖小结并在 `field_status` 记录来源。
@@ -107,7 +107,7 @@ license: MIT
 | `publisher_only` | 仅出版社来源可见 | `publisher_only` |
 | `metadata_missing` | 缺 DOI 或标题太短，无法可靠匹配 | `metadata_missing` / `retracted_or_unavailable` |
 
-`local_import_lag` 是本 Skill 的关键区分：记录已在响应池或待导入队列，但 organizer 本地索引尚未可见，属于索引时差，不是数据库缺失。证据直接引 `import_state` 的 `last_sync` / `pending_dois`。
+`local_import_lag` 是本 Skill 的关键区分：先检查响应记录/响应池 DOI 是否命中但不在 `import_state.imported_dois`（命中未入库），再检查 `pending_dois` / `pool_dois`。记录已在响应池或待导入队列，但 organizer 本地索引尚未可见，属于索引时差，不是数据库缺失。证据引 DOI 或原始状态值；`last_sync` / 计数写 `note`。
 
 补检诚实边界：
 
@@ -156,16 +156,18 @@ python3 scripts/run.py --input /input --out /app/output
 # 只写 result.json，不生成派生报告：
 python3 scripts/run.py --input /input --out /app/output --no-derived
 # 交付前自检：
-python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output
+python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output --input /input
+python3 scripts/selftest.py   # 断言“命中未入库”独立规则
 ```
 
-`selfcheck.py` 退出码 0 才算可交付，`FAIL` 项必须回去修，不要绕过。
+`selfcheck.py` 退出码 0 才算可交付，`FAIL` 项必须回去修，不要绕过。示例可跑：
+`python3 scripts/selfcheck.py --result examples/example_result.json --input examples/example_case`，它会把每条 gap/结论 quote 回查输入原文。
 
 ## 9. 复用与扩展
 
 - 新来源：在 `normalize.norm_source` 加别名，在 `coverage.build_matrix` 的来源列表加键，在 `build_gaps` 的缺失来源循环加项。
 - 新响应形状：在 `run.Harvester.scan` 加一层识别（参考 `message.items` / `resultList.result` 的写法），不要改判定逻辑。
-- 新缺口原因：先在 `coverage.CAUSE_LABELS` 与 `TYPE_BY_CAUSE` 注册，再在 `classify_miss` 里给出判定顺序与证据；不要只加标签不加证据。
+- 新缺口原因：先在 `coverage.CAUSE_LABELS` 与 `TYPE_BY_CAUSE` 注册，再在 `classify_miss` 里给出判定顺序与证据；不要只加标签不加证据。判定表与最小证据见 `references/gap-taxonomy.md`，输出字段见 `references/output-schema.md`。
 - 换语言：`normalize.title_tokens` 已保留 CJK；非英文检索式需在 `classify_miss` 的语言判定里补对应语言代码。
 
 ## 10. 已知限制

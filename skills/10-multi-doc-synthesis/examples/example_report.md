@@ -1,6 +1,6 @@
 # 多文档比较报告 EX-10-MB-001
 
-**状态**：success — 5 篇文档、8 维、40 格；reported 29 / not_reported 11；证据 exact 29；共识 2 条、冲突 3 条
+**状态**：success — 8 篇文档、8 维、64 格；reported 41 / not_reported 23；证据 exact 41；共识 2 条、冲突 3 条
 
 ## 文档
 | doc_id | 标题 | 年份 | venue |
@@ -10,6 +10,9 @@
 | D3 | Photocatalytic degradation of methylene blue by TiO2 P25 | 2023 | Example Catalysis Journal |
 | D4 | Adsorption of methylene blue by spent coffee grounds | 2020 | Example Biomass Journal |
 | D5 | A mini-review of low-cost adsorbents for methylene blue | 2024 | Example Review Journal |
+| D6 | Pilot adsorption of methylene blue by almond-shell biochar | 2023 | Example Pilot Notes |
+| D7 | A scoping review of adsorbent regeneration for methylene blue removal | 2024 | Example Review Letters |
+| D8 | A shared protocol for batch adsorption interlaboratory comparison | 2022 | Example Protocol Exchange |
 
 ## 维度与可比性
 | 维度 | 定义 | 可比性 | 依据 |
@@ -31,6 +34,9 @@
 | D3 | photocatalytic degradation of MB by TiO2 P25 (p0003) | TiO2 P25 (p0005) | photocatalysis under UV 365 nm; pseudo-first-order kinetics (p0005) | pH 7; 25 °C; 60 min; 0.5 g/L TiO2; 20 mg/L MB; UV365 (p0005) | degradation rate = 95% (p0007) | 95% MB degradation within 60 min under UV 365 nm (p0009) | [not_reported] | [not_reported] |
 | D4 | methylene blue adsorption onto spent coffee grounds (p0003) | spent coffee grounds (SCG) (p0007) | batch adsorption; 50 mL, 0.1 g, 150 rpm, 120 min (p0005) | 25 °C, pH not adjusted, 120 min, 0.1 g/50 mL (p0005) | [not_reported] | [not_reported] | regeneration not tested; material cost not recorded (p0009) | [not_reported] |
 | D5 | compare low-cost adsorbents for methylene blue removal (p0003) | [not_reported] | mini-review; 12 studies, 2010-2020 (p0005) | [not_reported] | [not_reported] | [not_reported] | [not_reported] | [not_reported] |
+| D6 | methylene blue removal by almond-shell biochar (p0003) | almond-shell biochar (p0003) | batch adsorption; 0.05 g, 40 mL, 140 rpm, 90 min (p0005) | 25 °C, pH not adjusted, 90 min, 0.05 g/40 mL (p0005) | [not_reported] | [not_reported] | capacity not measured; regeneration not tested; cost not recorded (p0009) | [not_reported] |
+| D7 | how often regeneration is quantified for methylene blue adsorbents (p0003) | [not_reported] | scoping review; three databases; 2015-2023 (p0005) | [not_reported] | [not_reported] | [not_reported] | [not_reported] | [not_reported] |
+| D8 | common batch protocol for methylene blue adsorption (p0003) | [not_reported] | 0.1 g/100 mL, pH 7, 25 °C, 120 rpm, 24 h (p0005) | pH 7, 25 °C, 120 rpm, 24 h (p0005) | qmax and raw absorbance (p0007) | [not_reported] | no regeneration test; no certified absorbance reference (p0009) | [not_reported] |
 
 ## 共识
 - D1、D2、D3 都以亚甲基蓝（MB）为目标污染物，污染物层面可对齐；但任务与材料不同，不能据此合并效应量。（D1, D2, D3，strong）
@@ -56,5 +62,5 @@
 - 稻壳生物炭与 TiO2 的成本-效果能否比较？
 
 ## 检查
-- 矩阵：{'cells': 40, 'reported': 29, 'not_reported': 11, 'unclear': 0, 'exact': 29, 'near': 0, 'missing': 0, 'auto_filled': 0}
+- 矩阵：{'cells': 64, 'reported': 41, 'not_reported': 23, 'unclear': 0, 'exact': 41, 'near': 0, 'missing': 0, 'auto_filled': 0}
 - 失败项：0

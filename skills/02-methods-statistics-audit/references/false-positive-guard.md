@@ -12,7 +12,7 @@
 
 ## 三个高频误报
 
-1. **把"相关"读成"因果"**：只有出现显式因果动词（cause/lead to/result in/drive）才报，`associated with`、`correlates` 不报。
+1. **把"相关"读成"因果"**：只有出现显式因果动词（cause/lead to/result in/reduce/lower/prevent）才报，`associated with`、`correlates` 不报。
 2. **把"未报告"读成"没做"**：材料里没有 = `not_reported`，不是缺陷；只有"声称做了但没给关键参数"才报。
 3. **把统计不显著读成"结论错误"**：不显著只是不能拒绝零假设；若作者写"no effect"而非"no evidence of effect"，报一条 minor 措辞问题。
 

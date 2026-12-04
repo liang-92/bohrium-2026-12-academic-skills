@@ -1,0 +1,17 @@
+{
+  "case": "example_case.json",
+  "mode": "baseline_without_fill",
+  "invocation": "python3 scripts/run_all.py --case examples/example_case.json --task examples/task.md --work /tmp/b08 --out /tmp/b08/out --power-spec examples/example_power_spec.json --example",
+  "expected": {
+    "status": "partial",
+    "baseline_auto": true,
+    "plan_gaps": ["rationale", "risks", "optimizations"],
+    "missing_info_items": 4,
+    "missing_info_includes": ["设计依据 rationale", "风险清单 risks", "优化点 optimizations", "确认项 confirmations / uncertainties"],
+    "checks.consistency_failures_count": 2,
+    "checks.consistency_warnings_count": 4,
+    "selfcheck": {"passed": 94, "failed": 0, "warned": 6},
+    "exit_code": 0,
+    "note": "2 项硬失败是真实控制映射缺失与 light_intensity=220 越界，不能降级；4 条 WARN 是基线未做模型判断的内容项，不是脚本崩溃。"
+  }
+}

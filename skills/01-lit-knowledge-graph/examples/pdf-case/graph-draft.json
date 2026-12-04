@@ -1,0 +1,427 @@
+{
+  "EXAMPLE": true,
+  "case_id": "EXAMPLE-KG-01-PDF",
+  "status": "success",
+  "status_reason": "Two synthetic text-layer PDFs indexed (8 paragraphs, 2 pages each, pymupdf); every node and edge is anchored to a PDF page paragraph id and a verbatim quote; five queries executed (one intentionally unmatched).",
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-p2",
+        "type": "Method",
+        "label": "zinc-rich epoxy primer",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "The primer uses a zinc dust filler at 80 wt%."
+      },
+      {
+        "id": "n-p3",
+        "type": "Material",
+        "label": "zinc dust filler (80 wt%)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "zinc dust filler at 80 wt%"
+      },
+      {
+        "id": "n-p4",
+        "type": "Experiment",
+        "label": "salt-spray exposure (720 h)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "After 720 h of salt-spray exposure"
+      },
+      {
+        "id": "n-p5",
+        "type": "Metric",
+        "label": "barrier resistance",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "barrier resistance of 1.2 GPa cm"
+      },
+      {
+        "id": "n-p6",
+        "type": "Finding",
+        "label": "no blistering at 720 h (AA2024)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "showed no blistering"
+      },
+      {
+        "id": "n-p7",
+        "type": "Limitation",
+        "label": "single substrate alloy (AA2024)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p004",
+        "quote": "only one substrate alloy (AA2024) was tested"
+      },
+      {
+        "id": "n-p8",
+        "type": "Method",
+        "label": "electrochemical impedance spectroscopy (EIS)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p002",
+        "quote": "Electrochemical impedance spectroscopy (EIS)",
+        "merged_from": [
+          {
+            "source_id": "secondary",
+            "paragraph_id": "SEC-Q02",
+            "quote": "measured by EIS over 720 h",
+            "basis": "same technique and same acronym expansion"
+          }
+        ]
+      },
+      {
+        "id": "n-s1",
+        "type": "Method",
+        "label": "chromate-free epoxy primer",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "two chromate-free primers on steel"
+      },
+      {
+        "id": "n-s2",
+        "type": "Material",
+        "label": "zinc particles (60 wt%)",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p002",
+        "quote": "zinc particles at 60 wt%"
+      },
+      {
+        "id": "n-s3",
+        "type": "Experiment",
+        "label": "EIS barrier-resistance measurement (720 h)",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p002",
+        "quote": "Barrier resistance was measured by EIS over 720 h."
+      },
+      {
+        "id": "n-s4",
+        "type": "Metric",
+        "label": "barrier resistance",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "barrier resistance of 0.8 GPa cm"
+      },
+      {
+        "id": "n-s5",
+        "type": "Metric",
+        "label": "corrosion current density",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p003",
+        "quote": "corrosion current density by 62%"
+      },
+      {
+        "id": "n-s6",
+        "type": "Finding",
+        "label": "0.8 GPa cm barrier resistance, below zinc-rich primer",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p003",
+        "quote": "barrier resistance of 0.8 GPa cm"
+      },
+      {
+        "id": "n-s7",
+        "type": "Finding",
+        "label": "blistering after 480 h (steel Q235)",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p004",
+        "quote": "blistering appeared after 480 h"
+      },
+      {
+        "id": "n-s8",
+        "type": "Material",
+        "label": "chromate additive",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "The chromate additive"
+      },
+      {
+        "id": "n-s9",
+        "type": "Problem",
+        "label": "anodic corrosion of steel",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "anodic corrosion reaction on the steel surface"
+      },
+      {
+        "id": "n-s10",
+        "type": "Finding",
+        "label": "62% lower corrosion current density",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p003",
+        "quote": "reduced the corrosion current density by 62%"
+      },
+      {
+        "id": "n-p9",
+        "type": "Material",
+        "label": "AA2024 aluminium panels",
+        "source_id": "primary",
+        "paragraph_id": "primary-p002",
+        "quote": "degreased AA2024 panels"
+      },
+      {
+        "id": "n-p10",
+        "type": "Finding",
+        "label": "barrier resistance fell from 2.0 to 1.2 GPa cm (720 h)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p003",
+        "quote": "barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm"
+      },
+      {
+        "id": "n-p11",
+        "type": "Finding",
+        "label": "corrosion onset delayed about 300 h at 80 wt% zinc",
+        "source_id": "primary",
+        "paragraph_id": "primary-p003",
+        "quote": "zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h"
+      },
+      {
+        "id": "n-p12",
+        "type": "Finding",
+        "label": "barrier resistance 1.2 GPa cm at 720 h (AA2024)",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "retained a barrier resistance of 1.2 GPa cm"
+      },
+      {
+        "id": "n-s11",
+        "type": "Experiment",
+        "label": "salt-spray exposure (480 h, Q235)",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p004",
+        "quote": "Under the same salt-spray condition, blistering appeared after 480 h"
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-p1",
+        "type": "uses",
+        "source": "n-p2",
+        "target": "n-p3",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "The primer uses a zinc dust filler at 80 wt%.",
+        "direction": "method->material",
+        "condition": "80 wt% zinc dust loading",
+        "conflict": false
+      },
+      {
+        "id": "e-p2",
+        "type": "evaluates",
+        "source": "n-p4",
+        "target": "n-p2",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels.",
+        "direction": "experiment->method",
+        "condition": "720 h salt spray",
+        "conflict": false
+      },
+      {
+        "id": "e-p3",
+        "type": "measures",
+        "source": "n-p8",
+        "target": "n-p5",
+        "source_id": "primary",
+        "paragraph_id": "primary-p002",
+        "quote": "measured the barrier resistance every 120 h",
+        "direction": "method->metric",
+        "condition": "every 120 h",
+        "conflict": false
+      },
+      {
+        "id": "e-p5",
+        "type": "limits",
+        "source": "n-p7",
+        "target": "n-p2",
+        "source_id": "primary",
+        "paragraph_id": "primary-p004",
+        "quote": "only one substrate alloy (AA2024) was tested",
+        "direction": "limitation->method",
+        "condition": "single alloy",
+        "conflict": false
+      },
+      {
+        "id": "e-p6",
+        "type": "reports",
+        "source": "n-p4",
+        "target": "n-p6",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "showed no blistering",
+        "direction": "experiment->finding",
+        "condition": "salt spray, 720 h, AA2024",
+        "conflict": true,
+        "conflict_group": "g-blistering"
+      },
+      {
+        "id": "e-s1",
+        "type": "uses",
+        "source": "n-s1",
+        "target": "n-s2",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p002",
+        "quote": "epoxy binder containing zinc particles at 60 wt%",
+        "direction": "method->material",
+        "condition": "60 wt% zinc particles on steel Q235",
+        "conflict": false
+      },
+      {
+        "id": "e-s2",
+        "type": "measures",
+        "source": "n-s3",
+        "target": "n-s4",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p002",
+        "quote": "Barrier resistance was measured by EIS over 720 h.",
+        "direction": "experiment->metric",
+        "condition": "720 h",
+        "conflict": false
+      },
+      {
+        "id": "e-s3",
+        "type": "reports_value_of",
+        "source": "n-s6",
+        "target": "n-s4",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "barrier resistance of 0.8 GPa cm",
+        "direction": "finding->metric",
+        "condition": "after 720 h",
+        "conflict": false
+      },
+      {
+        "id": "e-s4",
+        "type": "reports",
+        "source": "n-s11",
+        "target": "n-s7",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p004",
+        "quote": "Under the same salt-spray condition, blistering appeared after 480 h",
+        "direction": "experiment->finding",
+        "condition": "salt spray, 480 h, steel Q235",
+        "conflict": true,
+        "conflict_group": "g-blistering"
+      },
+      {
+        "id": "e-s5",
+        "type": "inhibits",
+        "source": "n-s8",
+        "target": "n-s9",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p001",
+        "quote": "The chromate additive inhibits the anodic corrosion reaction",
+        "direction": "material->process",
+        "condition": "on steel surface",
+        "conflict": false
+      },
+      {
+        "id": "e-s6",
+        "type": "reports_value_of",
+        "source": "n-s10",
+        "target": "n-s5",
+        "source_id": "secondary",
+        "paragraph_id": "secondary-p003",
+        "quote": "reduced the corrosion current density by 62%",
+        "direction": "finding->metric",
+        "condition": "relative to zinc-only primer",
+        "conflict": false
+      },
+      {
+        "id": "e-p13",
+        "type": "evaluates",
+        "source": "n-p4",
+        "target": "n-p9",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels.",
+        "direction": "experiment->material",
+        "condition": "720 h salt spray",
+        "conflict": false
+      },
+      {
+        "id": "e-p14",
+        "type": "reports_value_of",
+        "source": "n-p10",
+        "target": "n-p5",
+        "source_id": "primary",
+        "paragraph_id": "primary-p003",
+        "quote": "barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm",
+        "direction": "finding->metric",
+        "condition": "salt-spray 720 h",
+        "conflict": false
+      },
+      {
+        "id": "e-p15",
+        "type": "reports",
+        "source": "n-p4",
+        "target": "n-p11",
+        "source_id": "primary",
+        "paragraph_id": "primary-p003",
+        "quote": "zinc dust loading of 80 wt% delayed the onset of corrosion by about 300 h",
+        "direction": "experiment->finding",
+        "condition": "vs zinc-free control",
+        "conflict": false
+      },
+      {
+        "id": "e-p16",
+        "type": "reports_value_of",
+        "source": "n-p12",
+        "target": "n-p5",
+        "source_id": "primary",
+        "paragraph_id": "primary-p001",
+        "quote": "retained a barrier resistance of 1.2 GPa cm",
+        "direction": "finding->metric",
+        "condition": "salt-spray 720 h",
+        "conflict": false
+      }
+    ]
+  },
+  "queries": [],
+  "merges": [
+    {
+      "a": "primary::electrochemical impedance spectroscopy (EIS)",
+      "b": "secondary::EIS",
+      "decision": "merge",
+      "basis": "Same analytical technique; secondary expands the same acronym. Merged into n-p8 with the secondary anchor kept in merged_from.",
+      "conflict": "none"
+    },
+    {
+      "a": "primary::zinc-rich epoxy primer",
+      "b": "secondary::zinc-rich primer reported by Chen et al.",
+      "decision": "keep_separate",
+      "basis": "The secondary paper only cites Chen et al.; it does not describe its own sample, batch or substrate. Merging would attribute a third-party result to the secondary experiment.",
+      "conflict": "different substrate and ownership"
+    },
+    {
+      "a": "primary::zinc dust filler (80 wt%)",
+      "b": "secondary::zinc particles (60 wt%)",
+      "decision": "keep_separate",
+      "basis": "Same generic material class but different loading (80 vs 60 wt%), different binder and different substrate; not the same physical sample.",
+      "conflict": "composition differs"
+    },
+    {
+      "a": "primary::barrier resistance",
+      "b": "secondary::barrier resistance",
+      "decision": "keep_separate",
+      "basis": "Same measured quantity and unit (GPa cm) but two independent measurement instances on different coatings; values 1.2 and 0.8 GPa cm must not be pooled into one result.",
+      "conflict": "values differ, conditions differ"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "blistering conflict",
+      "why": "The two experiments differ in substrate (AA2024 vs steel Q235) and reported time (720 h vs 480 h); the contradiction may be condition-dependent rather than a true disagreement.",
+      "next": "Check the original full texts for salt concentration and coating thickness before treating this as a direct contradiction."
+    },
+    {
+      "item": "zinc-rich primer of Chen et al.",
+      "why": "The secondary text cites a third-party primer but gives no DOI or full citation in the provided paragraphs.",
+      "next": "Locate the cited work in the reference list before creating any node for it."
+    },
+    {
+      "item": "missing numeric details",
+      "why": "Salt concentration, coating thickness of the secondary coating and replicate count are not reported in the provided paragraphs.",
+      "next": "Mark as not_reported; do not infer values."
+    }
+  ],
+  "checks": {}
+}

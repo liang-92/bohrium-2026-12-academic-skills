@@ -15,10 +15,12 @@ scripts/
   check.py                独立契约/几何校验（可单独跑）
   query.py                在 result.json 上定点查询（章节/表/公式/关键词）
   selfcheck.py            提交包自检（目录、SKILL 六问、语法、示例契约）
+  selftest.py             示例结构断言（合并表头、单栏/双栏对照）
   make_demo_pdf.py        生成示例用合成 PDF（双栏 + 有线框表 + 编号公式 + 扫描页）
 references/
   format-contract.md      输出字段与四态语义
   layout-and-tables.md    版面与表格算法细节
+  table-reconstruction.md 合并表头、跨页续表与空单元格验收
   backends-and-ocr.md     后端回退、探针与 OCR 安装
 examples/
   demo.pdf                EXAMPLES 用合成样例（双栏 + 扫描页，不是真实论文）
@@ -47,6 +49,7 @@ python scripts/run.py --input /input --out /app/output
 python scripts/run.py --pdf examples/single_column.pdf --out ./out_single
 python scripts/check.py --result /app/output/result.json --case /input/case.json
 python scripts/selfcheck.py --result examples/example_result.json
+python scripts/selftest.py
 ```
 
 `run.py` 会在输出目录写 `result.json`、契约要求的 `required_files`、逐页 overlay `evidence/*.svg` 与 `run.json`。
@@ -59,9 +62,29 @@ python scripts/selfcheck.py --result examples/example_result.json
 | --- | --- | --- | --- |
 | N01-C01 | 双栏 2 页 | `success` | 标题/3 位作者/11 个章节/表 1（4×4，表头逐字对齐）/公式 (1)(2)/6 条参考文献；两页覆盖率 1.0 与 0.90→修正后 1.0 |
 | N01-C02 | 跨页续表 | `success` | 表 1 合并为 31 行×5 列（表头 + 30 行数据），续页重复表头丢弃，题注从续页带回；公式 (3) 的 `k_{obs}` 下标正确 |
-| N01-C03 | 扫描件 2 页 | `partial` | OCR（rapidocr）重建正文；表 1 为 4×3，第 1 列 3 个 Step 值 OCR 未检出 → 留空并记 `table_cells_empty`，不推断补写；章节层级不重建，记 `structure_not_reconstructed` |
+| N01-C03 | 扫描件 2 页 | `partial` | OCR（rapidocr）重建正文；表 1 为 4×3，第 1 列 3 个 Step 值 OCR 未检出 → 留空并记 `table_cells_empty`，不推断补写；章节层级不重建，记 `section_hierarchy_not_reconstructed` |
 
-示例 `examples/demo.pdf` 是合成件（双栏、有线框 3×4 表、公式 (1)、第二页纯图像），解析结果为 `partial`（`no_text_layer`，OCR 成功），仅用于演示与自检，不是真实论文。
+示例 `examples/demo.pdf` 是合成件（双栏、有线框 4×3 表且表头首格 `colspan=2`、公式 (1)、第二页纯图像），解析结果为 `partial`（`no_text_layer`，OCR 成功），仅用于演示与自检，不是真实论文。
+
+## OCR 依赖与降级
+
+扫描页 OCR 是可选依赖，按以下顺序尝试：
+
+1. `tesseract`：系统装二进制后，Python 侧还需 `pytesseract`；适合已有 Tesseract 的机器。
+2. `rapidocr_onnxruntime`：纯 Python，推荐在评测/无系统二进制的环境使用：
+
+```bash
+pip install rapidocr_onnxruntime
+python scripts/run.py --probe
+```
+
+3. 两者都没有时，不安装额外模型，直接按缺口降级：
+   - 混合文档（有文字层页 + 扫描页）：`status=partial`，扫描页写 `no_text_layer`，正文/表格只用已解析部分；
+   - 全部页面都没有文字层：`status=cannot_determine`，`status_reason` 说明 OCR 不可用或未产出文本；
+   - 显式 `--no-ocr`：按同一规则降级，不把空白页写成成功。
+4. OCR 成功时仍写 `no_text_layer` 中等级缺口，`coverage` 记 `ocr_reconstructed`，不把 OCR 文本伪装成原生文字层；单字漏检的表格单元格留空并记 `table_cells_empty`，不猜测补写。
+
+`run.json` 的 `ocr` 字段记录实际引擎、置信度和错误；没有 OCR 依赖时也能完整跑完，只是扫描页内容为空并明确写缺口。
 
 ## 已知边界
 

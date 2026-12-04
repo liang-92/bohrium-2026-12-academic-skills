@@ -635,7 +635,8 @@ def build_result(case, case_path, pdf_path, parsed, opts):
         page_infos.append({"page": pno, "width": pg["rect"]["width"], "height": pg["rect"]["height"],
                            "n_columns": route["n_columns"], "gutters": route["gutters"],
                            "rule": route["rule"], "blocks": [b["block_id"] for b in page_blocks],
-                           "no_text_layer": len(T.squeeze(pg["raw"])) == 0,
+                           "no_text_layer": bool((pg.get("_ocr") or {}).get(
+                               "no_text_layer", len(T.squeeze(pg["raw"])) == 0)),
                            "body_size": body_size})
         for b in page_blocks:
             blocks_all.append(b)
@@ -796,7 +797,7 @@ def build_result(case, case_path, pdf_path, parsed, opts):
                         s["end_order"] = tail_last["order"]
                         s["end_block"] = tail_last["block_id"]
                         s["end_clamped_to_text_layer"] = True
-        gaps.append({"page": ocr_pages[0], "kind": "structure_not_reconstructed", "severity": "medium",
+        gaps.append({"page": ocr_pages[0], "kind": "section_hierarchy_not_reconstructed", "severity": "medium",
                      "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
                      "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
                      "next": "需要章节结构时对照原页图像人工标注"})
@@ -896,6 +897,13 @@ def build_result(case, case_path, pdf_path, parsed, opts):
         except ValueError:
             rel_inputs.append(os.path.basename(p))
     result["provenance"]["inputs"] = rel_inputs
+    try:
+        rel_root = os.path.relpath(os.path.abspath(root_dir), os.getcwd()).replace("\\", "/")
+    except ValueError:
+        rel_root = os.path.basename(root_dir)
+    if os.path.isabs(rel_root) or rel_root.startswith(".."):
+        rel_root = os.path.basename(root_dir)
+    result["provenance"]["input_root"] = rel_root
     if str(result.get("case_id") or "").upper().startswith("EXAMPLE"):
         result["EXAMPLE"] = True
     return result
@@ -1123,7 +1131,10 @@ def decide_status(gaps, checks, blocks, parsed):
         return "cannot_determine", "所有页面都没有文字层，且 OCR 不可用或未产出文本"
     if severe or medium:
         kinds = sorted({g["kind"] for g in severe + medium})
-        return "partial", f"存在高/中等级缺口：{', '.join(kinds)}；已解析部分可用，缺口已写入 gap_report"
+        reason = f"存在高/中等级缺口：{', '.join(kinds)}；已解析部分可用，缺口已写入 gap_report"
+        if "section_hierarchy_not_reconstructed" in kinds:
+            reason += "（章节层级缺口仅指 OCR 页，表格骨架与单元格仍按线框/几何重建）"
+        return "partial", reason
     cov = checks["totals"].get("coverage_min")
     if cov is not None and cov < 0.95:
         return "partial", f"最低页覆盖率 {cov:.2%}，低于 0.95"
@@ -1230,11 +1241,20 @@ def map_contract(case, partial_result):
 def compose_main_result(result):
     tables = []
     for t in result.get("tables", []):
+        cells = [{"row": c["row"], "col": c["col"],
+                  "rowspan": c.get("rowspan", 1), "colspan": c.get("colspan", 1),
+                  "bbox": c.get("bbox"), "text": c.get("text", "")}
+                 for c in t.get("cells") or []]
         tables.append({"table_id": t["table_id"], "table_no": t.get("table_no"),
                        "caption": t.get("caption"), "pages": t.get("pages", [t["page"]]),
                        "n_rows": t["n_rows"], "n_cols": t["n_cols"],
+                       "data_rows": t.get("data_rows", max(0, t["n_rows"] - 1)),
+                       "cell_count": len(cells),
+                       "merged_cell_count": sum(1 for c in cells
+                                                if c["rowspan"] > 1 or c["colspan"] > 1),
                        "header": TB.table_matrix(t)[0] if t["cells"] else [],
                        "preview_rows": TB.table_matrix(t)[1:4],
+                       "cells": cells,
                        "detection": t["detection"]})
     formulas = [{"formula_id": f["formula_id"], "number": f["number"], "latex": f["latex"],
                  "page": f["page"], "block_id": f["block_id"], "raw_text": f["raw_text"]}

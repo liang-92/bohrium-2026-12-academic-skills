@@ -1,6 +1,6 @@
 # methods-statistics-audit
 
-研究方法与统计审查 Skill。输入一篇稿件（PDF/TXT/MD/JSON 材料），输出**可回查**的审查结果：每条问题带原文锚点、严重度判据与可执行改法。
+研究方法与统计审查 Skill。输入一篇稿件（PDF/DOCX/TXT/MD/JSON 材料），输出**可回查**的审查结果：每条问题带原文锚点、严重度判据与可执行改法。
 
 ## 安装与调用
 
@@ -8,6 +8,9 @@
 
 ```bash
 cd /skills/weekly-skill
+# 一条命令跑完（模型 findings 放 /app/work/agent_findings.json）
+python3 scripts/run_all.py --case /input/case.json --work /app/work --out /app/output/result.json
+# 或分步执行，便于定位失败步骤
 python3 scripts/build_index.py --case /input/case.json --work /app/work
 python3 scripts/check_stats.py --index /app/work/index.json --out /app/work/rule_findings.json
 python3 scripts/claim_seed.py --index /app/work/index.json --out /app/work/claim_stat_seed.json
@@ -25,6 +28,7 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 |---|---|---|
 | 干净稿（双盲 RCT，功效分析 62/组、ANOVA + Holm、效应量带 95% CI、多重插补敏感性分析、局限性写明不可推断因果） | **0 条** | 无缺陷稿件不产生噪声 |
 | 缺陷稿（10 处植入缺陷） | **11 条**（critical 1 / major 7 / minor 2 / info 1） | 植入项全部命中 |
+| 反例：作者已声明"未做功效分析、便利样本、underpowered"（`examples/example_case_declared.json`） | **S4 0 条** | 已声明的局限不重复当缺陷；其余规则照常 |
 
 第一版在干净稿上误报 1 条（128 = 2 × 64 被判"n 不一致"），改为样本量角色化判定后归零。这条误报留在 `references/severity.md` 作为守卫示例。
 
@@ -32,10 +36,11 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 | 文件 | 作用 |
 |---|---|
-| `scripts/audit_core.py` | 发现材料（内联文本/`.txt`/`.md`/`.json`/`.docx`/`.pdf`，PDF 依次尝试 PyMuPDF/pdfplumber/pdftotext）、分块、建句级索引、引句回查 |
+| `scripts/audit_core.py` | 发现材料（内联文本/`.txt`/`.md`/`.json`/`.docx`/`.pdf`，PDF 依次尝试 PyMuPDF/pdfplumber/pdftotext）、分块、建句级索引、引句回查；docx 用 stdlib zip 解 `word/document.xml` |
+| `scripts/run_all.py` | 交付单入口：按序跑索引→规则→对齐→合并，参数只有 `--case/--work/--out`（可选 `--agent`） |
 | `scripts/build_index.py` | 入口；`--text` 可接平台 `pdf-text-tool` 导出的纯文本 |
 | `scripts/check_stats.py` | 14 条确定性规则（S1–S14），只报机械可判问题 |
-| `scripts/selftest.py` | 离线不变量自测（标题/引句/规则），输出 PASS n/n |
+| `scripts/selftest.py` | 离线不变量自测（标题/引句/docx/规则），输出 PASS n/n |
 | `scripts/claim_seed.py` | 主张↔统计量对齐兜底；模型没写 `claim_stat_matrix` 时自动接管 |
 | `scripts/compose.py` | 合并规则与模型结论、去重、按契约落 `result.json`；引句回查失败的一律丢弃并记录 |
 | `scripts/selfcheck.py` | 契约字段、引句回查、严重度分布、空泛建议、对齐表合法性、status 自洽 |
@@ -75,4 +80,5 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 ## 示例
 
-`examples/example_case.json` 是一篇**虚构**的缺陷样例（横断面宣称因果、CI 与 p 矛盾、n 不一致、百分比分母不符），`examples/example_result.json` 是对应的示意输出，均标注 `EXAMPLE`，不是正式案例结果。
+`examples/example_case.json` 是一篇**虚构**的缺陷样例（横断面宣称因果、CI 与 p 矛盾、n 不一致、百分比分母不符），`examples/example_result.json` 是对应的示意输出；`examples/example_agent_findings.json` 给出模型 findings 的填写形状；`examples/example_case_declared.json` 是已声明样本量局限的反例。均标注 `EXAMPLE`，不是正式案例结果。
+

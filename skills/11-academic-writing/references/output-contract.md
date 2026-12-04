@@ -9,6 +9,7 @@
   "case_id": "…",
   "status": "success|partial|cannot_determine|refused",
   "status_reason": "…",
+  "task": "原始 task.md 文本（契约要求 task 时可直接取）",
   "result": {
     "manuscript": {},
     "argument_map": [],

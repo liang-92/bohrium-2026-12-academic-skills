@@ -1,0 +1,20 @@
+name: paper-notes-anchored
+version: "1.0.0"
+description: 离线、确定性的文献总结与结构化笔记 Skill；脚本只读 /input，产物写 /app/output。
+entrypoint: scripts/notes.py
+runtime:
+  language: python
+  python: ">=3.10"
+  network: false
+  workdir: /app/work
+  output: /app/output
+  timeout_seconds: 900
+  max_model_requests: 64
+  max_tokens: 16384
+resources:
+  cpu: 1
+  memory: 512Mi
+paths:
+  input: /input
+  work: /app/work
+  output: /app/output

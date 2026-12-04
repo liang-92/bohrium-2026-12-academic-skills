@@ -1,7 +1,7 @@
 # NOTES — defensive-redundancy-trimmer（04 去除冗余防御性表达）
 
 题目：科研写作｜去除稿件中的冗余防御性表达（challenge-44dab433）
-目标：≥90。现有最高 87.04。本目录只交 Skill 本体与资源，未提交平台、未写正式案例答案。
+目标：≥90。第2轮预审预估 94/105（豆包预审，不是平台分）。本目录只交 Skill 本体与资源，未提交平台、未写正式案例答案。
 
 ## 本轮修复（按评审建议）
 
@@ -126,7 +126,7 @@ all_pass = False
 - 超长：扫描按段落分块判定，守卫对全文一次性跑；
 - 重复运行：脚本无随机性，同一输入 `result.text` 与 `conservation` 一致。
 
-对抗输入（10 例，`selfcheck.py --selftest` 一条命令可复跑，全部 rc=0、无 traceback）：
+对抗输入（11 例，`selfcheck.py --selftest` 一条命令可复跑，全部 rc=0、无 traceback）：
 
 | 输入 | 结果 |
 |---|---|
@@ -140,6 +140,7 @@ all_pass = False
 | 原稿放在 `materials/draft.json`（嵌套 `text`） | success（取最长文本字段） |
 | 同名 JSON 只有 `id/lang` 元数据 | `cannot_determine`（不把元数据当正文） |
 | `materials/manuscript.md` 项目符号稿 | success |
+| 显式 `edits.json` 为 `{"edits":[]}` | success（`edits_source=none`，不被 auto-suggest 覆盖） |
 
 `--selftest` 的判定不只是"没崩"：它还比对 `status` 是否符合该形状应得的终态，
 success 的再跑一遍 `selfcheck.py`，确保短原稿不会被"结果过短"误杀
@@ -165,6 +166,28 @@ ratio 0.7768、issues 0、自检 27 项全过。
 
 未验项：
 - 真实平台 C01–C03 案例（本地无 `/input/case.json` 与材料包）。
+
+## 第 2 轮预审后的增量（2026-12-04）
+
+1. **长稿回归 `examples_long/`**：21 句、8 段，16 条 edits、7 条 kept、ratio 0.725；
+   含双重否定 2 例（e03、e15）与先扩界再否认 2 例（e04、e16）。
+   `ASSEMBLE success | edits=16 kept=7 ratio=0.725 issues=0`，`SUMMARY pass=27 fail=0`；
+   `task.md` 只留任务要求，正文只在 `materials/draft.md`，避免把稿件混进任务。
+2. **A/B 守卫基线**：同一长稿上，34 个候选 span 直接全删会触及 2/8 个 protected 句
+   （P6.S1、P7.S1，25%）；本 Skill 的 16 条 edits 对 7 条 kept 的删除数为 0，自检 27/27。
+   README 明确写"不伪造裸模型分"，模型 A/B 需同一稿跑两遍后人工计数。
+3. **`references/taxonomy.md` 增加 F 节**：六类冗余各配正例（可删）与反例（必留），
+   覆盖双重否定、情态堆叠、空泛免责、无信息范围、先扩界再否认、模板化局限。
+4. **DOCX 实测**：`scripts/common.py --selftest` 用标准库临时构造真实 zip 容器，
+   读取 `word/document.xml`，验证段落换行与 `&amp;`/`&lt;` 反转义，输出
+   `DOCX_SELFTEST pass`；不携带二进制样例，避免资源格式风险。
+5. **材料索引防自证**：`defensive_scan.py` 不再把 `edits.json`、`scan.json`、
+   `result.json`、`fact_check.json`、`example_*`、`README.md`、`edit-ledger.md`
+   计入材料索引，防止工作产物给原稿"补事实"。
+6. 短示例随扫描规则更新：19 句 / 9 protected / 22 候选 / 6 edits / 8 kept / ratio 0.777，
+   仍为 27/27。
+
+未验项仍是真实平台案例；上述数字是本地脚本与示例回归，不是平台分。
 
 ## 四、3 条风险
 

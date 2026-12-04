@@ -1,6 +1,7 @@
 """Maintain an existing table from explicit change requests (C03)."""
 from __future__ import annotations
 
+import json
 import re
 
 from common import first, norm_match, norm_space
@@ -9,7 +10,7 @@ from extract import _term_from_entry
 
 REQUEST_KEYS = ("request", "instruction", "description", "text", "内容", "请求", "task")
 TYPE_KEYS = ("type", "kind", "类型")
-TARGET_KEYS = ("target", "term", "term_id", "对象", "条目")
+TARGET_KEYS = ("target", "target_id", "term", "term_id", "row_id", "entry_id", "对象", "条目", "条目id", "术语id")
 
 
 def normalize_requests(value):
@@ -41,6 +42,8 @@ def normalize_requests(value):
 
 def _classify(request):
     text = (request.get("type", "") + " " + request.get("request", "")).lower()
+    if re.search(r"\b(?:delete|remove)\b|删除|移除|剔除", text):
+        return "delete"
     if re.search(r"合并|重复词形|duplicate|merge|同义", text):
         return "merge"
     if re.search(r"同一(篇)?论文|不同入口|入口|same paper|duplicate entry|来源别名", text):
@@ -64,6 +67,50 @@ def _find_exact(terms, zh_values, en_values):
     zh_set = {norm_match(value) for value in zh_values}
     en_set = {norm_match(value) for value in en_values}
     return [t for t in terms if norm_match(t.get("zh", "")) in zh_set or norm_match(t.get("en", "")) in en_set]
+
+
+def _delete_targets(terms, pending, request):
+    """Resolve a delete request to explicit rows without fuzzy bulk deletion."""
+    text = request.get("request", "")
+    target = norm_space(request.get("target", "")).strip("“”\"'「」")
+    target = re.split(r"[（(]", target)[0].strip()
+    target = re.sub(r"(?:条目|词条|术语|这一?行)$", "", target).strip()
+    wanted = {norm_match(target)} if target else set()
+    if target and re.fullmatch(r"[A-Za-z]?\d{1,3}", norm_match(target)):
+        wanted.add("p-" + norm_match(target))
+    for match in re.findall(r"\b(?:P-)?R\d{1,3}\b", text + " " + target, re.I):
+        wanted.add(norm_match(match))
+    if target and not re.search(r"[A-Za-z]\d|\d", target):
+        wanted.add(norm_match(target))
+    if not wanted:
+        phrase = re.search(r"(?:删除|移除|剔除)\s*[“\"「]?(.+?)(?:[”\"」]?(?:条目|词条|术语|这一?行|（|\()|$)", text)
+        if phrase:
+            raw = re.sub(r"(?:条目|词条|术语|这一?行)$", "", phrase.group(1)).strip()
+            if raw:
+                wanted.add(norm_match(raw))
+    matched_terms = [
+        term for term in terms
+        if norm_match(term.get("term_id") or term.get("row_id", "")) in wanted
+        or norm_match(term.get("zh", "")) in wanted
+        or norm_match(term.get("en", "")) in wanted
+    ]
+    matched_pending = [
+        item for item in pending
+        if norm_match(item.get("candidate_id", "")) in wanted
+        or norm_match(item.get("zh", "")) in wanted
+        or norm_match(item.get("en", "")) in wanted
+    ]
+    return matched_terms, matched_pending
+
+
+def _row_snapshot(term):
+    keys = (
+        "term_id", "row_id", "candidate_id", "zh", "en", "abbr", "domain",
+        "definition", "definition_basis", "boundary", "variants", "wrong",
+        "wrong_reason", "source", "evidence_ids", "confidence", "mapping_basis",
+        "review_status", "status", "note",
+    )
+    return json.dumps({k: term.get(k) for k in keys if k in term}, ensure_ascii=False, sort_keys=True)
 
 
 def _add_change(changes, term, op, field, before, after, reason, basis):
@@ -93,6 +140,54 @@ def maintain(case, corpus, lex, base_terms, base_pending, base_issues, base_chan
     for request in requests:
         kind = _classify(request)
         handled.append({"request_id": request["request_id"], "kind": kind, "request": request["request"]})
+
+        if kind == "delete":
+            doomed_terms, doomed_pending = _delete_targets(terms, pending, request)
+            deleted_ids = {
+                str(t.get("term_id") or t.get("row_id", ""))
+                for t in doomed_terms
+            } | {str(p.get("candidate_id", "")) for p in doomed_pending}
+            if not doomed_terms and not doomed_pending:
+                uncertainty.append(
+                    {
+                        "item": request["request_id"],
+                        "why": f"删除请求未定位到条目：{request.get('target') or request.get('request', '')}",
+                        "next": "确认目标 ID 或中文/英文词形后再删除，避免误删",
+                    }
+                )
+                handled[-1]["note"] = "未定位到可删除条目，未改动"
+                continue
+            # Drop stale audit edits for rows that no longer exist; the delete
+            # record below is the only change that should remain for them.
+            changes[:] = [
+                change for change in changes
+                if str(change.get("term_id", "")) not in deleted_ids
+            ]
+            for term in doomed_terms:
+                _add_change(
+                    changes, term, "delete", "row",
+                    _row_snapshot(term),
+                    None,
+                    "按维护请求删除重复且无证据的条目",
+                    f"request {request['request_id']}",
+                )
+            for item in doomed_pending:
+                _add_change(
+                    changes, {"term_id": item.get("candidate_id", "")}, "delete", "candidate",
+                    _row_snapshot(item),
+                    None,
+                    "按维护请求删除待补证条目",
+                    f"request {request['request_id']}",
+                )
+            terms[:] = [t for t in terms if t not in doomed_terms]
+            pending[:] = [p for p in pending if p not in doomed_pending]
+            def _issue_refs(issue):
+                location = issue.get("location", {})
+                return {str(location.get(key, "")) for key in ("row_id", "term_id", "candidate_id") if location.get(key)}
+            issues[:] = [issue for issue in issues if not (_issue_refs(issue) & deleted_ids)]
+            removed = len(doomed_terms) + len(doomed_pending)
+            handled[-1]["note"] = f"已删除 {removed} 条：" + "、".join(sorted(deleted_ids))
+            continue
 
         if kind == "pore_volume":
             rows = _find_exact(terms, ("孔容", "孔体积"), ("pore volume",))

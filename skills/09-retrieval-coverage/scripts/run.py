@@ -47,6 +47,20 @@ def _squash(x):
     return re.sub(r"\s+", " ", str(x or "")).strip()
 
 
+def display_path(path):
+    """给 provenance 用的可移植路径：优先相对当前工作目录，不泄露绝对主目录。"""
+    if not path:
+        return ""
+    p = os.path.abspath(str(path))
+    try:
+        rel = os.path.relpath(p, os.getcwd())
+    except ValueError:
+        rel = p
+    if rel == ".." or rel.startswith(".." + os.sep) or os.path.isabs(rel):
+        rel = os.path.basename(os.path.normpath(p)) or p
+    return rel.replace("\\", "/")
+
+
 # ------------------------------------------------------------------ 识别
 
 RECORD_TITLE_KEYS = ("title", "Title", "title_list", "titleList", "article-title",
@@ -1190,13 +1204,16 @@ def plan_supplement(refs, queries, records):
             if ref.get("doi"):
                 plans.append({
                     "ref_id": ref["ref_id"],
+                    "cause": cause or "metadata_missing",
                     "query": ref["doi"],
+                    "planned_query": ref["doi"],
                     "source": "crossref/europepmc/publisher",
                     "purpose": "按 DOI 定向补检并核对元数据",
+                    "note": "参考记录无有效标题词，只能用 DOI 做定向核验",
                     "executed": False,
                     "executed_note": "仅生成补检式，未在本次快照中执行",
                     "expected_signal": "DOI 精确命中；若仍无记录，再检查来源覆盖",
-                    "related_gap": miss.get("cause") or "unexplained",
+                    "related_gap": cause or "unexplained",
                 })
             continue
         if cause == "query_term_gap":
@@ -1227,11 +1244,14 @@ def plan_supplement(refs, queries, records):
         plans.append({
             "ref_id": ref["ref_id"],
             "cause": cause,
+            "query": q,
             "planned_query": q,
             "source": src,
+            "purpose": note,
             "note": note,
             "executed": False,
             "executed_note": "离线快照中无该检索式响应；未执行，不计入命中",
+            "related_gap": cause,
         })
     return plans
 
@@ -1649,9 +1669,14 @@ def build_result(input_dir, out_dir, opts):
     cover_quote = ((refs[0].get("title") or refs[0].get("doi")) if refs
                    else (case.get("case_id") or case.get("caseId") or case.get("id") or ""))
     if cover_quote:
+        if rec.get("value") is None:
+            claim = (f'覆盖率无法计算（分母 {rec.get("denominator")}），'
+                     f'原因是检索未执行或没有可匹配分母；不把未知写成 0')
+        else:
+            claim = (f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
+                     f'分母来自参考集而非检索结果')
         evidence.append({
-            "claim": f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
-                     f'分母来自参考集而非检索结果',
+            "claim": claim,
             "location": "coverage.recall_estimate",
             "quote": str(cover_quote),
         })
@@ -1733,12 +1758,14 @@ def build_result(input_dir, out_dir, opts):
         })
 
     records_view = public_records(records)
+    queries_view = [{k: v for k, v in q.items() if not k.startswith("_")} for q in queries]
+    root_view = display_path(input_dir)
     result = {
         "case_id": (case.get("case_id") or case.get("caseId") or case.get("id")
                     if isinstance(case, dict) else None) or "unknown",
         "status": status,
         "status_reason": reason,
-        "queries": queries,
+        "queries": queries_view,
         "records": records_view,
         "coverage": cov,
         "citation_graph": graph,
@@ -1753,7 +1780,7 @@ def build_result(input_dir, out_dir, opts):
                         if isinstance(case, dict) else None) or "unknown",
             "status": status,
             "status_reason": reason,
-            "query_ids": [q["id"] for q in queries],
+            "query_ids": [q["id"] for q in queries_view],
             "record_ids": [r["record_id"] for r in records_view],
             "coverage": {
                 "seed_set_version": cov.get("seed_set_version"),
@@ -1774,21 +1801,21 @@ def build_result(input_dir, out_dir, opts):
             },
             "iterations": iterations,
             "supplement_plan": [{k: p.get(k) for k in
-                                 ("ref_id", "planned_query", "source", "purpose",
-                                  "executed", "related_gap")}
+                                 ("ref_id", "cause", "planned_query", "source", "purpose",
+                                  "note", "executed", "executed_note", "related_gap")}
                                 for p in supplement],
             "quality": quality.get("stats"),
             "uncertainties": uncertainties,
             "checks": checks,
             "evidence": evidence,
             "provenance": {
-                "input_root": str(input_dir).replace("\\", "/"),
+                "input_root": root_view,
                 "inputs": list(h.files[:50]),
                 "snapshot_only": True,
             },
         },
         "provenance": {
-            "input_root": str(input_dir).replace("\\", "/"),
+            "input_root": root_view,
             "inputs": list(h.files[:50]),
             "scripts": ["scripts/run.py", "scripts/normalize.py", "scripts/dedupe.py",
                         "scripts/coverage.py", "scripts/refgraph.py"],

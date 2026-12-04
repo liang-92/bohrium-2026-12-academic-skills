@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import hashlib
+import tempfile
 import zipfile
 
 TEXT_EXT = {".txt", ".md", ".markdown", ".tex", ".csv", ".tsv", ".json",
@@ -45,7 +46,8 @@ def _read_docx(path):
     xml = re.sub(r"<w:br[^>]*/>", "\n", xml)
     text = re.sub(r"<[^>]+>", "", xml)
     text = (text.replace("&amp;", "&").replace("&lt;", "<")
-                .replace("&gt;", ">").replace("&quot;", '"'))
+                .replace("&gt;", ">").replace("&quot;", '"')
+                .replace("&apos;", "'"))
     return text, "docx xml text"
 
 
@@ -330,3 +332,35 @@ def classify_role(rel, text):
     if len(text) > 0 and re.search(r"(methods?|结果|讨论|discussion)", text[:400], re.I):
         return "paper"
     return "other"
+
+
+def _docx_selftest():
+    """Exercise the stdlib-only DOCX branch with a real ZIP container."""
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        '<w:body><w:p><w:r><w:t>第一段：样本 42 例。</w:t></w:r></w:p>'
+        '<w:p><w:r><w:t>A&amp;B &lt;test&gt;</w:t></w:r></w:p></w:body></w:document>'
+    )
+    fd, path = tempfile.mkstemp(suffix=".docx")
+    os.close(fd)
+    try:
+        with zipfile.ZipFile(path, "w") as zf:
+            zf.writestr("word/document.xml", xml.encode("utf-8"))
+        text, note = read_text(path)
+    finally:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+    ok = ("第一段" in text and "42 例" in text and "A&B <test>" in text
+          and note == "docx xml text")
+    print("DOCX_SELFTEST %s | note=%s | text=%r" % ("pass" if ok else "fail", note, text))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(_docx_selftest())
+    print("common.py is a shared module; run with --selftest")
+

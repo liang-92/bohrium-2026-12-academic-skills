@@ -31,7 +31,7 @@
 - [ ] `strict` 口径同时给出；`wilson_95ci` 合法。
 - [ ] `matrix.cells` 行数 = 检索式数；`reported_hits` 与 `bound_records` 分开。
 - [ ] 每条 gap 有 `type` / `cause` / `detail` / `actionable` / 至少一条 `anchor + quote`；`quote` 是输入原文，统计串在 `note`。
-- [ ] `result.json` 不超过 500KB；示例紧凑 JSON 约 84KB，避免把内部规范化字段重复输出。
+- [ ] `result.json` 不超过 500KB；示例紧凑 JSON 约 90KB，避免把内部规范化字段重复输出。
 - [ ] `citation_graph` 边端点都在节点集中；分量规模之和 = 节点数。
 - [ ] `iterations` 轮次连续；`coverage_after` 不下降；`marginal_gain` 非负。
 - [ ] `quality.records` 与 `records` 数量一致；`verification` ∈ `verified` / `unverified` / `conflict`。
@@ -64,3 +64,4 @@
 1. 分母必须来自参考集，不能来自检索结果。
 2. 缺口必须有原文锚点，不能只写“覆盖不足”。
 3. 补检必须诚实：没跑就说没跑，0 增益就写 0。
+

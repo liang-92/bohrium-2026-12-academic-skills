@@ -189,6 +189,26 @@ def selftest():
     rows.append(("bi_abstract_en", bool(got_ms.get("abstract_en")), "abstract_en 丢失"))
     rows.append(("bi_glossary", bool(got_ms.get("glossary")), "glossary 丢失"))
 
+    # 单节任务：sections[].paragraphs 里的 [1] 必须触发材料文献注入；
+    # 旧实现只读 sections[].text，md2json/手写 JSON 的 paragraphs 会漏触发。
+    ms_sec = {"title": "单节讨论", "abstract": "", "sections": [
+        {"heading": "讨论", "paragraphs": [
+            "干预组 IL-6 由 32.4 pg/mL 降至 24.1 pg/mL（p=0.16），"
+            "与既往研究[1-2]方向不完全一致。"]}], "references": []}
+    rc, blob, res = run(
+        "section_refs",
+        {"task.md": "只写讨论：请根据材料写讨论一节，正文引用[1]。",
+         "materials/protocol.md": SELF_PROTOCOL,
+         "materials/references.md": SELF_REFS},
+        work_files={"manuscript.json": ms_sec,
+                    "argument.json": {"claims": [], "evidence": []}})
+    got_refs = ((res.get("result") or {}).get("manuscript") or {}).get("references") or []
+    rows.append(("section_rc", rc == 0 and "Traceback" not in blob, "rc=%d" % rc))
+    rows.append(("section_refs_injected", "SECTION_REFS" in blob and bool(got_refs),
+                 "SECTION_REFS 未触发或 references 为空"))
+    rows.append(("section_target", (res.get("target_sections") or []) == ["discussion"],
+                 "target_sections=%r" % (res.get("target_sections"),)))
+
     failed = [r for r in rows if not r[1]]
     for name, ok, detail in rows:
         print("%s %-16s %s" % ("PASS" if ok else "FAIL", name, "" if ok else detail))
@@ -203,7 +223,7 @@ def main(argv=None):
     ap.add_argument("--materials", default=None)
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--selftest", action="store_true",
-                    help="run three end-to-end shapes through run.py")
+                    help="run five end-to-end shapes through run.py")
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest()

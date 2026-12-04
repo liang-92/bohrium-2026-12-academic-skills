@@ -25,12 +25,14 @@
 
 ## 本地自测（Windows, Python 3.13）
 
-1. 缺陷样例 `examples/example_case.json` → 6 blocks / 6 sections，规则命中 6 条：
+1. 缺陷样例 `examples/example_case.json` → 6 blocks / 6 sections，规则直接命中 7 条：
    - 观察性设计使用 all patients / demonstrates（L1，2 条）
    - 引用 [7] 超出参考文献最大 [4]（L2）
    - 引言承诺（剂量优化、12 个月安全、复发率比较）在结果中无交付（L3，命中率 15%）
    - 摘要 0.04 / 57% 在结果中无对应（L4）
-2. 合并模型结论后 10 findings：critical 1 / major 6 / minor 3，`selfcheck.py` exit 0（problems 0 / warnings 0）。
+   - 正文引用 Table 2 但材料无题注（L6）
+   - 只报 p 未给效应量/CI（L9）
+2. 与模型 6 条合并去重后 10 findings：critical 1 / major 6 / minor 3，`selfcheck.py` exit 0（problems 0 / warnings 0）。
 3. 去重策略回归：规则 major 与模型 critical 同句时，保留 critical（已验证 F001）；规则 major 与模型 major 同句时按文本信息量择优，另一处进 `related_locations`。
 4. claims_seed 在示例稿上抽 3 条（该稿只有短摘要 + 讨论两段），模型版台账 5 条，两者一致的是 3 条核心断言。
 5. 契约健壮性（`test_contract.py`）：required_fields 换成 `case_id/status/review_report/sources/notes/main_result` 后，6 个字段全部非空，`field_status` 记 9 条映射。这一测抓到真实缺陷：原实现只输出 required_fields，`evidence`/`uncertainty`/`change_log` 被丢掉 → 自检报"缺少顶层字段"；已改为契约字段优先、审计三件套恒保留。
@@ -46,7 +48,7 @@
 
 1. L3 承诺交付用关键词重合率判断（阈值 34%），同义改写可能漏报或误报；最终由模型复核，规则条只当提示。
 2. L5 模态一致性只在"摘要强断言 + 讨论出现弱化"时触发，反向（摘要弱、讨论强）未覆盖，需模型补查。
-3. 图表编号规则在没有任何表题时跳过（避免把正文表引用误判为缺失），因此"表 2 不存在"这类要靠模型发现。
+3. 图表编号在没有任何题注时仍按正文引用报缺失；图片表格的单元格数值不抽取，表格被解析为纯文本时行列关系会丢失。
 
 ## 已修缺陷（本轮实测发现）
 
@@ -61,6 +63,23 @@
 ### 本轮再修（L6/L10 + 引句）
 
 - L6：正文引用表/图但全文没有任何对应题注时也报（原先 declared 为空直接跳过，漏掉「只引不做」的缺陷）；题注存在时仍只报编号不存在。
-- L10 支持中文：英文按实词重叠 ≥2，中文按去停用字后的共享汉字 ≥4 判断同一指标，覆盖「摘要升高、结果下降」这类方向冲突。
+- L10 支持中文：英文按实词重叠 ≥2，中文按去停用字后的共享汉字 ≥4，或共享一个非泛用双字词（如“疼痛”）判断同一指标；短句“疼痛下降57%”也能触发方向冲突。
 - compose/selfcheck 对中文引句放宽到 4 字（英文仍 8 字）。
 - L1/L5 支持中文：横断面/观察性/回顾性/队列/病例对照/单中心等设计词，导致/引起/造成/使得等因果词，证明/证实等强断言与可能/或许/提示/似乎等 hedge，使中文稿也能触发主张越级与模态不一致。
+
+### 第 2 轮评分建议落地
+
+- 新增 `scripts/run_all.py`：`--case/--work/--out`（可选 `--agent`）串起索引→规则→主张兜底→合并，失败即非零退出；无模型 findings 时产出 `partial` 规则版。
+- 新增 docx 实测用例：`selftest.py` 用 stdlib zip 现场生成最小 `.docx` 并读回正文，覆盖 `discover_documents` 的 docx 分支。
+- `references/checklist.md` 增加 L1–L10「论证缺陷 × 规则 × 严重度 × 不覆盖情形」覆盖表。
+- 新增 `examples/example_case_format_clean.json` 与自测：标题、统计量、参考文献全部规范的稿子仍因“队列设计写 causes”触发 L1，证明判断不靠格式。
+
+### 第 3 轮自查（短中文 / 引述 / 参考文献）
+
+- `audit_core` 中文短段门槛放宽为“汉字 ≥4 且含数字”，`疼痛下降57%` 这类短结果句不再被分块层丢掉；两包共用文件保持逐字节一致。
+- `_same_metric` 增加“非泛用双字词”回退：短句共享“疼痛”即可视为同一指标；同时把“评分/得分/指数/量表/症状/研究/显示”等泛词排除，避免焦虑与抑郁被当成同一结局。
+- L4b/L10 现在覆盖短中文摘要与结果；L10 跳过 `et al. / prior study / in contrast / unlike` 等引述或对照句，避免把他人结果当成作者自己的方向。
+- L1/L5 的引述守卫改为“含 `et al.`/编号/年份且不含 we/our”一律跳过，修复“Smith et al. found X causes Y”被当成作者越级的问题。
+- L6/L7 扫描图表题注与正文引用时跳过参考文献段；L9 的 p 值与效应量/CI 守卫也排除 refs。
+- 规则清单补 L4b，脚本头注释由 L1–L8 改为 L1–L10；SKILL 的 success 条件改为“六个核心检查面全 checked”。
+- 自测 23 项；示例仍 10 条（critical 1 / major 6 / minor 3）。

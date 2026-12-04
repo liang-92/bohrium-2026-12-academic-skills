@@ -1,0 +1,14 @@
+{
+  "case": "example_workorder.json",
+  "mode": "baseline_without_fill",
+  "invocation": "python3 scripts/run_all.py --workorder examples/example_workorder.json --input-dir examples --work /tmp/b10 --out /tmp/b10/out",
+  "expected": {
+    "status": "partial",
+    "provisional": true,
+    "matrix_cells": 64,
+    "missing_info_items": 2,
+    "selfcheck": {"passed": 601, "failed": 0, "warned": 4},
+    "warn_note": "4 条 WARN 是 agreements/conflicts/synthesis 关系层为空；基线模式不把这些空值伪装成 FAIL，也不伪造判断。",
+    "exit_code": 0
+  }
+}

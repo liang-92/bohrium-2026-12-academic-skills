@@ -20,7 +20,7 @@
 | `uncertainties` | array | 是 | 每条含 `item` / `why` / `next` |
 | `checks` | object | 是 | 布尔自检断言 + `counts` |
 | `evidence` | array | 是 | 关键结论的 `claim` / `location` / `quote` |
-| `provenance` | object | 是 | `input_root` / `inputs` / `snapshot_only` |
+| `provenance` | object | 是 | `input_root`（相对当前工作目录，不写用户绝对路径）/ `inputs` / `snapshot_only` |
 | `change_log` | array | 是 | 处理链的计数变化 |
 | `output_contract` | object | 由契约决定 | 回显 `required_fields` / `required_files` 与原始契约 |
 | `field_status` | array | 由契约决定 | 每个契约字段的来源（`builtin` / `alias:*`） |
@@ -127,7 +127,7 @@
 
 `iterations[]`：`iteration` / `trigger` / `queries` / `new_records` / `new_matched_refs` / `cumulative_matched_refs` / `coverage_after` / `marginal_gain` / `decision` / `decision_reason`。
 
-`supplement_plan[]`：`ref_id` / `cause` / `planned_query` / `source` / `note` / `executed`（恒为 false）/ `executed_note`。计划检索式只作为建议，不计入分子。
+`supplement_plan[]`：`ref_id` / `cause` / `planned_query` / `source` / `purpose` / `note` / `executed`（恒为 false）/ `executed_note` / `related_gap`。计划检索式只作为建议，不计入分子；`planned_query` 对 DOI-only 参考也必须给出。
 
 ## quality
 

@@ -1,9 +1,9 @@
 {
  "case_id": "EXAMPLE-C11",
- "case_path": "examples/case_article.json",
+ "case_path": "examples/case.json",
  "files": [
   {
-   "rel": "case_article.json",
+   "rel": "case.json",
    "role": "other",
    "chars": 450,
    "line_count": 22,
@@ -46,7 +46,7 @@
  "number_index": {
   "2": [
    {
-    "rel": "case_article.json",
+    "rel": "case.json",
     "line": 3,
     "quote": "\"task_title\": \"复方颗粒对2型糖尿病患者血清IL-6与TNF-α的影响\","
    },
@@ -88,7 +88,7 @@
   ],
   "6": [
    {
-    "rel": "case_article.json",
+    "rel": "case.json",
     "line": 3,
     "quote": "\"task_title\": \"复方颗粒对2型糖尿病患者血清IL-6与TNF-α的影响\","
    },

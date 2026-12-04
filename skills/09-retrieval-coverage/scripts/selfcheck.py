@@ -4,8 +4,8 @@
 
 用法：
   python scripts/selfcheck.py --result /app/output/result.json
-  python scripts/selfcheck.py --result examples/example_result.json
-  python scripts/selfcheck.py --result /app/output/result.json --dir /app/output
+  python scripts/selfcheck.py --result examples/example_result.json --input examples/example_case
+  python scripts/selfcheck.py --result /app/output/result.json --dir /app/output --input /input
 
 退出码：0 全部通过；1 有错误。warn 不影响退出码。
 """
@@ -14,6 +14,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,7 +50,55 @@ def _nonempty(v):
     return isinstance(v, str) and v.strip() != ""
 
 
-def check(result, out_dir=None):
+def _norm_ws(v):
+    return re.sub(r"\s+", " ", str(v or "")).strip()
+
+
+def load_corpus(input_dir):
+    """把输入目录的文本证据拼成可检索字符串；用于核验 quote 是否原文。"""
+    if not input_dir or not os.path.isdir(input_dir):
+        return None
+    skip_dirs = {"out", "output", "work", "results", "artifacts", "__pycache__"}
+    skip_files = {"result.json", "example_result.json", "run.json", "selfcheck.json",
+                  "score.json", "manifest.json"}
+    chunks = []
+    for root, dirs, files in os.walk(input_dir):
+        dirs[:] = sorted(d for d in dirs if d.lower() not in skip_dirs)
+        for fn in sorted(files):
+            if fn.lower() in skip_files:
+                continue
+            ext = os.path.splitext(fn)[1].lower()
+            if ext not in (".json", ".md", ".txt", ".csv", ".yaml", ".yml",
+                           ".html", ".htm"):
+                continue
+            path = os.path.join(root, fn)
+            try:
+                with open(path, "r", encoding="utf-8-sig") as f:
+                    raw = f.read()
+            except (OSError, UnicodeError):
+                continue
+            if ext == ".json":
+                try:
+                    obj = json.loads(raw)
+
+                    def walk(x):
+                        if isinstance(x, str):
+                            chunks.append(x)
+                        elif isinstance(x, dict):
+                            for v in x.values():
+                                walk(v)
+                        elif isinstance(x, list):
+                            for v in x:
+                                walk(v)
+                    walk(obj)
+                except Exception:
+                    chunks.append(raw)
+            else:
+                chunks.append(raw)
+    return _norm_ws(" ".join(chunks))
+
+
+def check(result, out_dir=None, corpus=None):
     c = Checker()
     if not isinstance(result, dict):
         c.errors.append("result 不是 JSON 对象")
@@ -88,6 +137,9 @@ def check(result, out_dir=None):
         if q.get("executed") is False:
             c.req(_nonempty(q.get("executed_note")),
                   f"queries[{i}] 未执行但没有 executed_note 说明原因")
+        for k in q:
+            c.req(not str(k).startswith("_"),
+                  f"queries[{i}] 泄露内部字段：{k}")
     c.req(len(qids) == len(set(qids)), "query id 不唯一")
 
     # ---------------- records
@@ -300,6 +352,37 @@ def check(result, out_dir=None):
         c.req(isinstance(comp, (int, float)) and 0 <= comp <= 1, f"quality[{i}] completeness 非法")
         c.req(_nonempty(q.get("basis")), f"quality[{i}] basis 为空")
 
+    # ---------------- supplement plan / provenance
+    def plan_check(plans, label):
+        for i, p in enumerate(plans or []):
+            c.req(isinstance(p, dict), f"{label}[{i}] 不是对象")
+            if not isinstance(p, dict):
+                continue
+            c.req(p.get("ref_id") in ref_set, f"{label}[{i}] ref_id 不在参考集")
+            c.req(_nonempty(p.get("planned_query")), f"{label}[{i}] 缺 planned_query")
+            c.req(_nonempty(p.get("source")), f"{label}[{i}] 缺 source")
+            c.req(_nonempty(p.get("purpose")), f"{label}[{i}] 缺 purpose")
+            c.req(_nonempty(p.get("note")), f"{label}[{i}] 缺 note")
+            c.req(isinstance(p.get("executed"), bool), f"{label}[{i}] executed 非布尔")
+            c.req(_nonempty(p.get("executed_note")), f"{label}[{i}] 缺 executed_note")
+            c.req(_nonempty(p.get("related_gap")) or p.get("related_gap") is None,
+                  f"{label}[{i}] related_gap 非法")
+
+    plan_check(result.get("supplement_plan"), "supplement_plan")
+    plan_check((result.get("result") or {}).get("supplement_plan"), "result.supplement_plan")
+
+    absolute = re.compile(r"^(?:[A-Za-z]:[\\/]|/|\\\\)")
+    for label, prov in (("provenance", result.get("provenance")),
+                        ("result.provenance", (result.get("result") or {}).get("provenance"))):
+        c.req(isinstance(prov, dict), f"{label} 不是对象")
+        if not isinstance(prov, dict):
+            continue
+        root = prov.get("input_root")
+        c.req(_nonempty(root), f"{label}.input_root 为空")
+        if isinstance(root, str):
+            c.req(not absolute.match(root), f"{label}.input_root 不能是绝对路径：{root!r}")
+        c.req(isinstance(prov.get("inputs"), list), f"{label}.inputs 必须是数组")
+
     # ---------------- uncertainties / checks / evidence
     for i, u in enumerate(result.get("uncertainties") or []):
         c.req(isinstance(u, dict) and _nonempty(u.get("item")) and _nonempty(u.get("why"))
@@ -317,6 +400,19 @@ def check(result, out_dir=None):
     for i, e in enumerate(result.get("evidence") or []):
         c.req(isinstance(e, dict) and _nonempty(e.get("claim")) and _nonempty(e.get("location"))
               and _nonempty(e.get("quote")), f"evidence[{i}] 缺 claim/location/quote")
+
+    if corpus is not None:
+        quote_refs = []
+        for i, e in enumerate(result.get("evidence") or []):
+            if isinstance(e, dict) and _nonempty(e.get("quote")):
+                quote_refs.append((f"evidence[{i}]", e.get("quote")))
+        for i, g in enumerate(gaps):
+            for j, e in enumerate(g.get("evidence") or []):
+                if isinstance(e, dict) and _nonempty(e.get("quote")):
+                    quote_refs.append((f"gaps[{i}].evidence[{j}]", e.get("quote")))
+        for label, quote in quote_refs:
+            c.req(_norm_ws(quote) in corpus,
+                  f"{label}.quote 不在输入原文中：{quote!r}")
 
     # ---------------- 状态自洽
     causes = {g.get("cause") for g in gaps if isinstance(g, dict)}
@@ -358,6 +454,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--result", default="/app/output/result.json")
     ap.add_argument("--dir", default=None)
+    ap.add_argument("--input", default=None,
+                    help="输入目录；提供后核验 evidence.quote 是否为输入原文")
     args = ap.parse_args()
     if not os.path.exists(args.result):
         print(f"FAIL 结果文件不存在：{args.result}")
@@ -373,7 +471,8 @@ def main():
         cand = os.path.dirname(os.path.abspath(args.result))
         if os.path.exists(os.path.join(cand, "coverage-report.md")):
             out_dir = cand
-    c = check(result, out_dir)
+    corpus = load_corpus(args.input) if args.input else None
+    c = check(result, out_dir, corpus)
     for w in c.warns:
         print(f"WARN {w}")
     if c.errors:

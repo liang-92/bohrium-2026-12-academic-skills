@@ -17,7 +17,9 @@
 4. 20 条引句 `exact` 回验、0 near、0 missing；另有 2 条 `not_stated` 约束的缺口说明记为 `declared_gap`（不是引句，不参与回验）。
 5. `selfcheck.py`：`{"passed": 229, "failed": 0, "warned": 0}`，exit 0；示例标记不再计 WARN。
 6. 三个方案结论拉开：v1 18.6 / v2 15.6 → `infeasible`；v3 83.2 → `conditional`。
-8. 参数域矛盾负例：`examples/example_malformed_case.json` 把 `incubation_temp_c` 改成 `min=999 > max=0`，运行后 `status=partial`、`domain_definitions_valid=false`、`domain_audit` 记 `malformed_domain`，`parameter_range` 降为 `not_stated` 并进风险/缺口；自检 215/0/2（WARN 为负例预期），摘要见 `examples/example_malformed_expected.json`。
+8. 参数域矛盾负例：`examples/example_malformed_case.json` 把 `incubation_temp_c` 改成 `min=999 > max=0`，运行后 `status=partial`、`domain_definitions_valid=false`、`domain_audit` 记 `malformed_domain`，`parameter_range` 降为 `not_stated` 并进风险/缺口；自检 218/0/2（WARN 为负例预期），摘要见 `examples/example_malformed_expected.json`。
+9. 参数域物理越界自动检测：pH 域超出 0–14 或百分比域超出 0–100 时，`domain_audit` 记 `invalid_domain`，`parameter_range` 降级，`domain_definitions_valid=false`，并自动生成 `auto:domain_audit` 风险；已用合成 pH=-1..15 案例实测。
+10. 任务书格式实测：同一案例分别用 `--task` 指向 DOCX 与带文本层 PDF，均 `success`、自检 229/0/0；DOCX 用标准库读 `word/document.xml`，PDF 走文本层提取。回归脚本 `scripts/test_task_formats.py` 自动生成最小 DOCX/PDF 并断言 `read_material` 取到「39」与 `n=6`。
 
 ## 自测命令与输出
 

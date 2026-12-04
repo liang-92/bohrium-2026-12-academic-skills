@@ -12,7 +12,7 @@
 4. **扫描页诚实降级**：`[[no_text_layer]]` 进入分段，空文本段保留 `flags`，整体 `partial`。宁可不译，也不编造。
 5. **双检查器分工**：`selfcheck.py` 查契约（字段、段序、覆盖声明、术语表完整性）；`consistency.py check` 重算术语一致率与六类守恒。两者都不改数据，只报问题。
 6. **兼容通用 result 封装**：顶层保留任务字段，同时写 `result`、`evidence`、`provenance`；正式评测按题目字段读取，通用封装不会冲突。
-7. **不依赖外部库**：PDF 抽取按 PyMuPDF → pdfplumber → `pdftotext` 顺序探测，全部缺失时明确报错，不偷偷降级成“猜正文”。
+7. **不把外部库当硬依赖**：核心 Markdown/JSON 链路纯标准库；PDF 抽取按 PyMuPDF → pdfplumber → `pdftotext` 顺序探测，全部缺失时明确报错，不偷偷降级成“猜正文”。
 
 ## 2. 脚本
 
@@ -207,7 +207,42 @@ assemble：21/22 译，coverage equations 1/1，conservation numbers 34/34、equ
 selfcheck：ok True，selftest 9/9；check / --strict-terms / style_lint / export：全 0
 ```
 
-## 13. 交付统计（打包时）
+## 13. 增量优化（第八轮：PDF 整链）
 
-- 文本文件 32 个，合计约 270.4 KB，最大单文件约 47.7 KB（`examples/example_result.json`）。
+1. **PDF 示例进包**：新增 `examples/pdf-case/paper.pdf`（2 页：第 1 页有文本层，第 2 页空白扫描页），由同一份合成论文生成；`run_all --input paper.pdf` 跑通 `prepare → segment → plan → assemble`，输出 `examples/pdf-case/example_result.json`。
+2. **PDF 文本层取块**：`prepare.py` 的 PyMuPDF 分支从整页 `get_text("text")` 改为按 `blocks` 排序后以空行连接，保留段落/表格/公式边界；`pdftotext`/`pdfplumber` 仍作降级。
+3. **修编号标题识别**：`segment.py` 的 `HEADING_NUM_RE` 原来不认 `2. Methods` 这类“数字 + 点”章节号，PDF 文本会把它判成 `body`；改为允许可选 `.` 后，PDF 示例恢复 `heading 6 / body 8`，与主示例的段落结构一致。
+4. **页码断言**：新增 `scripts/pdf_check.py`，断言 22 段、S0001–S0021 在第 1 页、S0022 在第 2 页且带 `no_text_layer`、`coverage.equations` 1/1、`untranslated` 含 S0022；全部通过才 exit 0。
+5. **文档同步**：README/examples/README/SKILL 增加 PDF 输入、`pdf_check` 命令和 PDF 示例说明；主示例的 22 段/公式/守恒数字保持不变。
+
+实测（第八轮）：
+
+```text
+prepare：2 page(s) via pymupdf，page 2 无文字层
+segment：22 段，equation 1 / table_header 1 / table_row 2
+assemble：21/22 译，coverage equations 1/1
+selfcheck：ok True；pdf_check：OK 22 segments / page 1-2 boundary / equation 1 / table rows 2 / no-text page
+```
+
+## 14. 增量优化（第九轮：分批译文与双栏 PDF）
+
+1. **`--fill-dir` 合并**：`run_all.py` 新增 `--fill-dir`；按文件名排序读取 `*.json`，合并 `translations`、`glossary_targets`、`untranslated`、`status_reason`。同一 `seg_id` 重复但译文不同、同一术语两个目标译名、不同批次 `case_id` 冲突、或同段一批给非空译文另一批列为不可译，都会在组包前非 0 退出；相同重复项保留一份。合并文件写到 `work/fill.merged.json`，其路径与各批文件写入 `provenance.inputs`。
+2. **批次夹具**：`examples/example-case/fill-batches/` 把现有 `fill.json` 按 8/7/7 段拆成 3 批；`--fill-dir` 跑出的 `translation/coverage/conservation/glossary` 与单文件 `--fill` 字节级一致。
+3. **PDF 双栏顺序**：`prepare.py` 新增 `order_blocks()`，PyMuPDF 按 bbox 识别左右栏、用全宽块分 band，band 内左栏先于右栏；单栏页保持 `(y,x)`。现有 PDF 示例的 `source.txt` 哈希不变；1 页 3+3 块双栏探针输出不再左右交错。
+4. **不可译/不该译清单**：新增 `references/untranslatable.md`，区分“原样保留”（公式/单位/引用/基因名/仪器型号/DOI）与“必须标未译”（无文字层/图片公式/残缺引用），防止为了通顺改标识。
+5. **A/B 口径补比值**：README 与 `references/ab-protocol.md` 给出段落完整率、术语一致率、事实保持率、人工步骤四个指标的分母与记录格式；明确不把“格式整齐”当翻译质量提升。
+6. **测试**：主示例单文件/分批、PDF 单文件/分批四条链全部 exit 0；`selfcheck` 主/PDF exit 0，`selftest` 9/9，`style_lint --selftest` exit 0，`check --strict-terms` / `style_lint` / `export` / `pdf_check` 全 0；同段“非空译文 vs 不可译”的临时负例已在合并阶段报错。
+
+实测（第九轮）：
+
+```text
+fill-dir: merged 3 batch file(s)
+main：22 段 21 译；coverage equations 1/1；selfcheck ok
+pdf ：22 段 21 译；pdf_check OK 22 segments / page 1-2 boundary / equation 1 / table rows 2 / no-text page
+A/B：仅文档口径，无编造基线分数
+```
+
+## 15. 交付统计（打包时）
+
+- 文本文件 48 个，合计约 393.0 KB，最大单文件约 48.1 KB（`examples/example_result.json`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

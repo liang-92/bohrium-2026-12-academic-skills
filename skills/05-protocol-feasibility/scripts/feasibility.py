@@ -206,10 +206,6 @@ def domain_audit(index, plan_rec):
                 hit = all(t in key for t in tokens)
             if hit:
                 matched.append(n)
-        if not matched:
-            rows.append({"parameter": name, "status": "not_stated", "path": dom.get("path", ""),
-                         "detail": "方案未给出该参数取值", "values": []})
-            continue
         mn = fnum(dom.get("min"))
         mx = fnum(dom.get("max"))
         step = fnum(dom.get("step"))
@@ -218,6 +214,22 @@ def domain_audit(index, plan_rec):
             rows.append({"parameter": name, "status": "malformed_domain", "path": dom.get("path", ""),
                          "detail": f"参数域自身矛盾：min={dom.get('min')} max={dom.get('max')} step={dom.get('step')}",
                          "values": [n["value"] for n in matched]})
+            continue
+        unit_txt = str(dom.get("unit") or "").strip().lower()
+        physical = ""
+        if nn == "ph" or "ph" in tokens or unit_txt == "ph":
+            if (mn is not None and mn < 0) or (mx is not None and mx > 14):
+                physical = f"pH 参数域超出物理范围 0–14：min={dom.get('min')} max={dom.get('max')}"
+        elif "percent" in nn or unit_txt in ("%", "percent", "pct"):
+            if (mn is not None and mn < 0) or (mx is not None and mx > 100):
+                physical = f"百分比参数域超出 0–100：min={dom.get('min')} max={dom.get('max')}"
+        if physical:
+            rows.append({"parameter": name, "status": "invalid_domain", "path": dom.get("path", ""),
+                         "detail": physical, "values": [n["value"] for n in matched]})
+            continue
+        if not matched:
+            rows.append({"parameter": name, "status": "not_stated", "path": dom.get("path", ""),
+                         "detail": "方案未给出该参数取值", "values": []})
             continue
         for n in matched:
             v = fnum(n["value"])
@@ -348,14 +360,14 @@ def apply_auto_flags(constraints, checks, audits):
             c["evidence"] = (c.get("evidence") or "") + f"｜机器核对：{chk['expression']} 不成立（{chk['note']}）"
             changed.append({"facet": facet, "from": c.get("model_state", ""), "by": chk["id"]})
     for a in audits:
-        if a.get("status") == "malformed_domain":
+        if a.get("status") in ("malformed_domain", "invalid_domain"):
             c = idx.get("parameter_range")
             if c and c["state"] != "violated":
                 c.setdefault("model_state", c["state"])
                 c["state"] = "not_stated"
                 c["auto_enforced"] = True
                 c["evidence"] = (c.get("evidence") or "") + f"｜参数域审计：{a.get('detail')}"
-                changed.append({"facet": "parameter_range", "from": c.get("model_state", ""), "by": "domain_audit_malformed"})
+                changed.append({"facet": "parameter_range", "from": c.get("model_state", ""), "by": "domain_audit_" + a.get("status")})
             continue
         if a.get("status") not in ("out_of_range", "off_grid"):
             continue

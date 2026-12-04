@@ -126,8 +126,10 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 | `E-ANCHOR-PAGE` | 页码与段落不符或编造 | 改为实际页码或 `not_reported` |
 | `E-ANCHOR-SECTION` | 章节与段落不符 | 改成段落所属 `sid` |
 | `E-NUMBER-NOT-IN-QUOTE` | 结论数字不在引句 | 换含该数字的句子，或删数字 |
+| `E-VALUE-MISMATCH` | 数值结果的 `value` 与引句数字不一致（四舍五入/手填错） | 逐字复制点估计；不能改写成近似值 |
 | `E-UNIT-MISSING` | 数值缺单位 | 补 `min/day`、`cm`、`%` 等 |
 | `E-DIRECTION-MISSING` | 缺方向 | `increase/decrease/no_change/mixed/not_applicable` |
+| `E-DIRECTION-MISMATCH` | `direction` 与数值、95% CI 或原文动词矛盾 | 按 CI 全正/全负或原文措辞改方向 |
 | `E-SIGNIFICANCE-ONLY` | 只写“显著”没有点估计 | 补数值、单位、方向 |
 | `E-LIMIT-ORIGIN` | 局限来源非法 | `author_stated` / `reviewer_identified` |
 | `E-LIMIT-BASIS` | 复核者局限没写依据 | 补 `basis` |
@@ -146,6 +148,7 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 | 警告码 | 含义 |
 |---|---|
 | `W-ANSWER-OFFTOPIC` | 答案没有出现该问题类型的核心词，可能答非所问 |
+| `W-CASE-NO-QUESTIONS` | case 未给 questions；结果会降级为 partial 并在 uncertainty 说明 |
 | `W-CONTRACT-MISSING` | case 声明的 output_contract 字段未填充（`checks.schema_complete=false`） |
 | `W-ANSWER-EXTRA` | 答案 qid 不在 case 问题列表 |
 | `W-NUMBER-UNUSED` | 引句里有数字但结论没用到，检查是否漏报 |
@@ -161,7 +164,7 @@ python scripts/notes.py pack --draft /app/work/notes-draft.json --out /app/outpu
 
 会做：归一化字段、补齐段落页码/章节、运行校验、判定四态、生成 `summary`、去重生成 `evidence[]`、写 `coverage`、`field_status`、`contract_status`、`change_log`，并额外生成 `result.md` 与 `result.csv` 便于人读。
 
-`--status` 可显式指定 `success/partial/cannot_determine/refused`；默认 `auto` 按规则判定。`--force` 只在明确要交付“带错误的 partial”时使用。
+`--status` 可显式指定 `success/partial/cannot_determine/refused`；默认 `auto` 按规则判定。`case` 没有 `questions` 时，即使显式传 `success` 也会降级为 `partial`，因为无法验证问题覆盖。`--force` 只在明确要交付“带错误的 partial”时使用。
 
 ### selfcheck：交付前最后一道门
 
@@ -172,7 +175,7 @@ python scripts/selfcheck.py --selftest
 
 检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/UTF-8/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter。
 
-`--selftest` 会构造十四个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），确认校验器真的能拦住。
+`--selftest` 会构造十七个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与正/负 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），并断言冲突候选能命中摘要 31.0 vs 正文 −28.4、case 无 `questions` 时降级为 `partial`。
 
 ## 笔记 schema
 
@@ -271,7 +274,7 @@ python scripts/selfcheck.py --selftest
 
 - 材料没有可读段落 → `cannot_determine`。
 - 有阻断错误且已有内容 → `partial`；没有内容 → `cannot_determine`。
-- 章节覆盖 <80%、结果 <3 条、问题未答完、关键图表 `major` 不可读、核心字段为空 → `partial`。
+- 章节覆盖 <80%、结果 <3 条、问题未答完、`case` 未提供 `questions`、关键图表 `major` 不可读、核心字段为空 → `partial`。
 - 全部通过 → `success`。
 - 用户/任务明确要求拒答 → `refused`（需写理由）。
 
@@ -309,6 +312,7 @@ scripts/
   scan.py                数字/局限/强度/冲突候选
   audit.py               校验引擎、状态判定、证据构建、契约映射
   pack.py                组装 result.json 与 result.md/result.csv
+  render.py              result.md/result.csv 渲染
   notes.py               CLI 入口
   selfcheck.py           结果级 + 包体自检，含 --selftest
 examples/
@@ -321,6 +325,8 @@ references/
   evidence-rules.md      引句/数字/页码/缺失证据规则
   workflow.md            阅读流程与 token 预算
   evaluation.md          评分维度映射与演示方法
+environment/
+  resources.yaml         容器运行声明（输入/工作/输出路径、无网络、预算）
 ```
 
 ## 常见故障

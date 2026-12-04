@@ -31,8 +31,19 @@ ALIASES = {
     "fact_check": "fact_check", "checks": "checks",
     "limitations": "limitations", "uncertainties": "uncertainties",
     "status": "status", "status_reason": "status_reason", "case_id": "case_id",
+    "task": "task", "task_description": "task", "instruction": "task",
     "result": "result",
 }
+
+
+def read_task(input_dir):
+    """Return the original task text, if the harness provided one."""
+    for name in ("task.md", "TASK.md", "instruction.md"):
+        path = os.path.join(input_dir, name)
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                return fh.read()
+    return ""
 
 
 def contract_fields(case):
@@ -300,6 +311,7 @@ def main(argv=None):
                     help="task asks only for reference formatting: no body required")
     args = ap.parse_args(argv)
     os.makedirs(args.out, exist_ok=True)
+    task = read_task(args.input)
 
     mats = common.read_json(os.path.join(args.work, "materials.json"), {}) or {}
     outl = common.read_json(os.path.join(args.work, "outline.json"), {}) or {}
@@ -322,6 +334,7 @@ def main(argv=None):
         payload = {
             "case_id": case_id, "status": "refused",
             "status_reason": str(refusal["reason"]),
+            "task": task,
             "result": {"manuscript": empty_ms, "argument_map": [],
                        "evidence": [], "fact_check": {}, "limitations": []},
             "manuscript": empty_ms, "argument_map": [], "evidence": [],
@@ -361,6 +374,7 @@ def main(argv=None):
             reason += "；%d 条存在字段丢失，见 fact-check/references" % len(issues)
         payload = {
             "case_id": case_id, "status": status, "status_reason": reason,
+            "task": task,
             "task_type": "reference_format",
             "result": {"manuscript": ms_refs, "argument_map": [], "evidence": [],
                        "fact_check": {}, "limitations": [],
@@ -406,6 +420,7 @@ def main(argv=None):
         result = {
             "case_id": case_id, "status": "cannot_determine",
             "status_reason": "未找到 manuscript.json 或章节为空；材料索引与骨架已保存，未臆造正文",
+            "task": task,
             "result": {"manuscript": ms, "argument_map": [], "evidence": [],
                        "fact_check": {}, "limitations": []},
             "manuscript": ms, "argument_map": [], "evidence": [],
@@ -493,6 +508,7 @@ def main(argv=None):
         result_obj["references_style"] = refs_fmt.get("style")
     payload = {
         "case_id": case_id, "status": status, "status_reason": reason,
+        "task": task,
         "result": result_obj,
         "manuscript": ms, "manuscript_text": ms_text,
         "argument_map": claims, "evidence": evidence,

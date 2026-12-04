@@ -666,6 +666,7 @@
       "assumption_in_uncertainties": true
     },
     "consistency_failures": [],
+    "consistency_warnings": [],
     "evidence": {
       "exact": 3,
       "near": 0,

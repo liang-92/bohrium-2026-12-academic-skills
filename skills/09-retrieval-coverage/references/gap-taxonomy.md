@@ -12,13 +12,27 @@
 | `publisher_only` | 记录只能从出版社来源命中，Crossref/EuropePMC 未返回 | 记录 `source_log` 全部为 publisher |
 | `metadata_missing` | 缺 DOI 或标题太短，无法构造可靠匹配键；或撤稿/不可得 | 标题原文片段；DOI/标题词数写入 `note` |
 
+## 1.1 缺陷类型库（条件与例子）
+
+| type / cause | 判定条件 | 示例参考记录 | 首选证据 |
+| --- | --- | --- | --- |
+| `not_indexed` / `query_term_gap` | 最接近检索式覆盖 <0.34，或区分性术语从未出现 | `Anion exchange kinetics in cesium lead halide nanocrystals` | 参考标题原文 + 检索式原句 |
+| `not_indexed` / `time_window` | 相关检索式的时间窗不覆盖参考年份 | `Machine learning guided discovery of stable perovskite nanocrystals`（窗口 2010–2021） | 检索式原句 + 年份写入 `note` |
+| `not_indexed` / `local_import_lag` | 响应记录或响应池 DOI 不在 `imported_dois`，或在 `pending_dois` | `Colloidal stability of perovskite nanocrystal inks` / `10.0000/ex.2021.024` | DOI 原文 + 导入状态写入 `note` |
+| `version` | 同题记录 sim≥0.90 但 DOI 不同 | `Ligand passivation mechanisms in cesium lead halide nanocrystals` | 参考标题原文；两个 DOI 写 `note` |
+| `language` | 参考语言非英文，已执行检索式全为 ASCII | `钙钛矿纳米晶的配体钝化与稳定性` | 参考标题原文 + `language` |
+| `publisher_only` | 记录只出现在出版社来源，Crossref/EuropePMC 无响应 | `Stability of organic photovoltaics under damp heat` | 期刊名/来源名原文 |
+| `metadata_missing` | 无 DOI 且标题实词 <3；或状态为撤稿/不可得 | `Precursor route` | 标题原文；词数/状态写 `note` |
+
+这张表只用于归因，不是“命中/未命中”的判定表；归一化匹配仍以 `matching-rules.md` 为准。
+
 ## 2. 归因顺序（先排除，再归因）
 
 | 顺序 | 判定 | cause | 产出 |
 | --- | --- | --- | --- |
 | 0 | 参考记录状态为 `retracted` / `withdrawn` / `unavailable` | `retracted_or_unavailable` | 说明“按分母口径单独统计，不计入应检未检” |
 | 1 | 无 DOI，且标题实词 <3 | `metadata_missing` | 标题原文片段；`title_tokens=n` 写入 `note` |
-| 2 | DOI 在待导入队列；或 DOI 在响应池但不在 imported 集合 | `local_import_lag` | `import_state` 的 `last_sync` / `pending_dois` / `pool_dois` |
+| 2 | DOI 在待导入队列；或 DOI 在响应记录/响应池但不在 imported 集合 | `local_import_lag` | `import_state` 的 `last_sync` / `pending_dois` / `pool_dois` |
 | 3 | 参考语言非英文，而所有已执行检索式为 ASCII | `language` | 语言代码 + “检索式均为英文” |
 | 4 | 有主题相关检索式（标题实词覆盖 ≥0.34），其时间窗不覆盖参考年份 | `time_window` | 该检索式原句 + 时间窗 + 参考年份 |
 | 5 | 参考期刊在 `publisher_venues` 且没有 publisher 响应 | `publisher_only` | 期刊名 + 缺失来源 |

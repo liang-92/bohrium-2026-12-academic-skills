@@ -1,12 +1,14 @@
 # 设计说明与自测记录
 
+第2轮预审预估 94/105（豆包预审，不是平台分）；本目录只交 Skill 本体与资源，未提交平台、未写正式案例答案。
+
 ## 本轮修复（按评审建议）
 
-1. `provenance.inputs` 改为**相对 input 根**的路径（`case_article.json` / `task.md` / `materials/protocol.md` 等），并新增 `input_root` 逻辑名（`input`）；`run.py` 的日志不再打印解释器与脚本绝对路径。`--example` 下 `inputs=[]`、`input_root="input"`。实测结果 JSON 内无 `C:\`、`/app`、`/tmp` 路径。
+1. `provenance.inputs` 改为**相对 input 根**的路径（`case.json` / `task.md` / `materials/protocol.md` 等），并新增 `input_root` 逻辑名（`input`）；`run.py` 的日志不再打印解释器与脚本绝对路径。`--example` 下 `inputs=[]`、`input_root="input"`。实测结果 JSON 内无 `C:\`、`/app`、`/tmp` 路径。
 2. 缺稿自检降噪：`manuscript` 为空时内容类断言转 `SKIP`，只报 1 条 `manuscript_present`，Summary 从 `pass=15 fail=8` 变为 `pass=8 fail=1 skip=16`；`assemble` 的 `cannot_determine` 与材料索引快照都补上 `output_contract`/`contract_coverage`，契约键检查不再误判。
 3. 英文标题误判修复：`canon_section` 的罗马数字前缀正则会把 `Introduction` 的 `I` 当编号截掉，导致"缺引言"和整节 0 字。现要求编号后必须跟 `.`/`)`/空白，`I. Introduction`、`IV. Methods` 仍能正确剥离。
 4. APA 姓名解析修复：`split_authors` 之前按逗号切分，`Zhang, L., & Wang, H.` 被切成 4 段，输出 `Zhang, L, Wang, & H`。现先按 `Family, I. I.` 模式整体匹配（容忍末点缺失），再退回逗号切分；`refstyle --selftest` 增加 `apa-names` 往返用例。
-5. 补英文对照示例 `examples_en/`：英文任务 + 英文材料 + 722 词成稿 + `status=success`/28 项全过/`references_style=apa` 的结果快照，验证标题检测、APA 往返与数值出处不只对中文有效。
+5. 补英文对照示例 `examples_en/`：英文任务 + 英文材料 + 893 词成稿（8 条文献、13 条 claim、6 个结果指标）+ `status=success`/28 项全过/`references_style=apa` 的结果快照，验证标题检测、APA 往返、数值出处与引用双向检查不只对中文有效。
 6. 表注渲染去重：`manuscript.md` 原来输出 `**1.** Table 1. 两组基线…`，编号重复且与 Markdown 输入不一致；现在识别 `Table 1.` 前缀并只加粗标签，渲染文本与 `examples/example_manuscript.md` 逐字一致，A/B 两条复现路线产物相同。
 
 ## 本轮加固（预审后自查）
@@ -23,6 +25,8 @@
 10. **摘要不硬塞文献**：只写摘要且正文无 `[n]` 时跳过材料文献注入，避免 `reference_uncited`；自检 26/26（仅 1 条字数 warn）。
 11. **case.json 内嵌文献**：`collect_refs` 在没有独立文献文件时递归读取 `case.json` 的 `references`，纯格式任务的输入面更宽。
 12. **整篇任务默认骨架**：任务只说“写一篇论文/文章/报告”、除参考文献外没点名章节时，`outline.py` 补默认 IMRaD，不再出现 `required_sections` 只有 `references`、模型无正文骨架可写。
+13. **`--draft-from-outline`**：`outline.py` 新增 `write_skeleton()`，把章节职责、六个论证节点与参考文献占位落成带 `【待写】` 的 `work/manuscript.md`；`run.py` 加同名参数，第一次运行即可打印 `SKELETON_READY`，已有 `manuscript.md/json` 时不覆盖。骨架只是首稿脚手架，占位内容不能当结果提交。
+14. **3000 字长稿示例**：`examples_long/` 为 3024 词（中文字符+英文词计）中文稿，5 节、2 条文献、13 条 claim；`task_long.md` 要求 2500–3500 字，`word_limit` 与 `sections_balanced` 均为 true，自检 28/28。为守住 50 文件上限，只保留案例、任务、材料、成稿、结果快照五个文件，不另放 README 或材料快照。
 
 ## 1. 设计取舍
 
@@ -68,8 +72,11 @@
 | 一键入口（有稿） | `run.py ...` | 全链路 exit 0 |
 | 一键入口（无稿） | `run.py ...` | `NEED_MANUSCRIPT`，exit 0，写出 writing-plan.md |
 | Markdown 快车道 | `run.py` + 仅 `work/manuscript.md` | 自动转 JSON，claims=6 evidence=12，`DRAFT_CHECK PASS`，`success`，自检 28/28 |
-| 端到端自测 | `selfcheck.py --selftest` | 15/15 PASS，exit 0（Markdown 快车道 / 空输入 / 坏 JSON / 双语） |
-| 英文示例 | `run.py --input examples_en ... --example` | `status=success`，5 节 / 722 词 / 2 文献，`apa`，自检 28/28 |
+| 端到端自测 | `python scripts/selfcheck.py --selftest` | 18/18 PASS，exit 0（Markdown 快车道 / 空输入 / 坏 JSON / 双语 / 单节引用注入） |
+| 英文示例 | `run.py --input examples_en ... --example` | `status=success`，5 节 / 893 词 / 8 文献 / 13 claim，`apa`，自检 28/28 |
+| 骨架首稿 | `run.py ... --draft-from-outline` | `SKELETON_READY`，写 `work/manuscript.md`（章节职责 + `【待写】` 占位），exit 0；已有稿时不覆盖；未替换占位重跑会打印 `SKELETON_UNFILLED`，不装配成正式稿 |
+| 骨架不覆盖 | 先在 `work/manuscript.md` 放完整稿，再带 `--draft-from-outline` | 不生成骨架，继续走核验/装配 |
+| 3000 字长稿 | `run.py --input examples_long ...` | `status=success`，3024 词，`word_limit`/`sections_balanced` true，自检 28/28 |
 | 纯引用格式任务 | 无正文，materials 只有 2 条 GB 文献 | `task_type=reference_format`，`success`，`[1] 张三…中华医学杂志, 2020, 12(3): 45-50.`，自检 11/11 |
 | 只写讨论 | `work/manuscript.md` 仅 `## 讨论` + 参考文献 | `task_type=section`、`target_sections=["discussion"]`，`sections_count` 下限 1，自检 28/28 |
 | 单节引用补全 | 讨论正文带 `[1][2]`，本节无 References 段 | `run.py` 从材料文献表补 2 条到 `manuscript.json`，`citation_without_reference` 消失；自检 28/28 |
@@ -81,7 +88,7 @@
 | 无稿装配 | `assemble.py` 空 work | `cannot_determine`，exit 0 |
 | 拒绝分支 | `assemble.py` + `refusal.json` | `refused`，写 `status_reason`，exit 0 |
 
-示例字数 1128，落在任务要求的 800–1200 内；`contract_coverage.missing=[]`。`checks.counts` 里带 `words/sections/references/claims/evidence`，便于外部复核。
+示例字数 1128，落在任务要求的 800–1200 内；`contract_coverage.missing=[]`。`checks.counts` 里带 `words/sections/references/claims/evidence`，便于外部复核。英文示例为 893 词、8 条文献、13 条 claim、80 个数值、36 条 evidence，`numbers_have_evidence` 与 `citations_bidirectional` 均为 true；这是脚本终态，不是裸模型 A/B 分。
 
 修复记录（对抗测试暴露的真实缺陷）：
 

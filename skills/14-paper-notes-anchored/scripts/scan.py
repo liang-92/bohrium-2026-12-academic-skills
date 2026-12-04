@@ -215,19 +215,26 @@ def _sentence_units(text):
 
 GENERIC_METRIC = {
     "time", "group", "groups", "week", "weeks", "day", "days", "min", "minutes",
-    "compared", "control", "intervention", "reduced", "reduced", "increased",
+    "compared", "control", "intervention", "reduced", "increased",
     "increase", "decrease", "change", "changed", "difference", "between",
     "relative", "baseline", "follow", "trial", "study", "participants",
     "研究", "结果", "方法", "比较", "组间", "干预", "对照", "下降", "增加", "变化",
 }
 
 
-def _last_content_words(text, count=7):
-    words = re.findall(r"[A-Za-z][A-Za-z\-]{3,}", C.norm(text))
-    out = [w.lower() for w in words[-count:] if w.lower() not in STOP]
-    for run in re.findall(r"[\u4e00-\u9fff]{2,}", C.norm(text))[-4:]:
-        out.append(run)
-    return out
+def _metric_words(text):
+    """Content words for a metric, excluding intervention jargon.
+
+    "standing desk" is the intervention, not the outcome; if it leaks into
+    the metric set it can pair a standing-time abstract number with a
+    sitting-time discussion sentence.
+    """
+    words = _content_words(text)
+    compact = C.norm_key(text)
+    if "standing desk" in compact or "standing-desk" in compact or "standing_desk" in compact:
+        words.discard("standing")
+        words.discard("desk")
+    return {w for w in words if w not in GENERIC_METRIC}
 
 
 def _effect_numbers(text):
@@ -242,7 +249,10 @@ def _effect_numbers(text):
         if not unit or unit.lower() in TIME_UNITS or kind in ("p_value", "ci", "year"):
             continue
         prefix = text[:token["start"]]
-        metric = {w for w in _last_content_words(prefix, 7) if w not in GENERIC_METRIC}
+        # Use the whole sentence as the metric context: the effect sentence
+        # often names the metric before the verb (e.g. "sitting time decreased
+        # by 30.5 ... difference of -28.4"), not immediately before the number.
+        metric = _metric_words(text) | _metric_words(prefix)
         out.append({"raw": token["raw"], "value": token.get("value"),
                     "unit": unit.lower(), "metric": metric})
     return out
@@ -301,11 +311,26 @@ def scan_abstract_conflicts(index, limit=12):
                 ratio = len(overlap) / max(1, min(len(abs_words), len(body_words)))
                 if len(overlap) < 2 or ratio < 0.28:
                     continue
+                body_role = next((s["role"] for s in index["sections"]
+                                  if s["sid"] == body_paragraph["sid"]), "")
+                # Prefer a Results prose sentence over a table row or a
+                # discussion restatement when both match the same abstract
+                # number. The candidate is a reading lead, not a verdict.
                 score = ratio + 0.1 * len(overlap) + 0.05 * len(missing)
+                if body_paragraph["kind"] == "body":
+                    score += 0.18
+                if body_role == "results":
+                    score += 0.12
                 if best is None or score > best[0]:
                     best = (score, body_paragraph, body_sentence, body_effects, ratio, missing)
             if best:
                 score, body_paragraph, body_sentence, body_effects, ratio, missing = best
+                body_metric = set()
+                for b in body_effects:
+                    body_metric |= b.get("metric", set())
+                body_units = {b["unit"] for b in body_effects}
+                body_role = next((s["role"] for s in index["sections"]
+                                  if s["sid"] == body_paragraph["sid"]), "")
                 candidates.append({
                     "topic": "摘要与正文的数值差异（待核对）",
                     "abstract": {
@@ -316,9 +341,12 @@ def scan_abstract_conflicts(index, limit=12):
                     },
                     "body": {
                         "pid": body_paragraph["pid"], "sid": body_paragraph["sid"],
+                        "kind": body_paragraph["kind"], "role": body_role,
                         "page": body_paragraph["page"], "sentence": body_sentence,
                         "numbers": [b["raw"] for b in body_effects],
                     },
+                    "shared_metric": sorted(abs_metric & body_metric),
+                    "shared_units": sorted({a["unit"] for a in abs_effects} & body_units),
                     "similarity": round(ratio, 3),
                     "score": round(score, 3),
                     "note": "两条都要保留并标 conflict；不得自行择一或取平均",

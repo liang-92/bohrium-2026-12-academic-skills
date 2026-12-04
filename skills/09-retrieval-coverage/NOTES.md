@@ -4,6 +4,18 @@
 
 1. `coverage.py` 的 gap 证据分家：`quote` 只放原文/元数据里的可回查片段，检索式、日志串改放 `evidence_note`。时间窗与来源缺失两处原先拿 `query_string` 当引句，已改为引标题、把检索式放 note；示例重生成后 gaps=7、引句全为文献标题，自检通过。
 2. 示例结果补 `EXAMPLE=true`，避免与正式产出混淆。
+3. 第三轮：`classify_miss` 增加“命中未入库”独立规则——响应 DOI 命中但不在 `import_state.imported_dois` 时直接归 `local_import_lag`，不再只靠 pending 日志推断；`gap-taxonomy.md` 增补 gap_type × 判定条件 × 示例表；新增 `scripts/selftest.py`，用合成状态断言该规则及“导入后不再命中”。
+
+## 第四轮自审（契约与可移植性）
+
+- `provenance.input_root` 不再写绝对主目录：有相对路径就写相对路径，跨盘/跨目录则写 basename；新增 `selfcheck` 断言，绝对路径直接报错。
+- `supplement_plan` 的 DOI-only 分支补齐 `planned_query` / `purpose` / `note` / `related_gap`；`result.supplement_plan` 同步导出 `cause`、`note`、`executed_note`，不再出现契约字段缺失。正常计划的 `purpose` 与 `note` 也补齐，便于执行者直接复制检索式。
+- “命中未入库”规则把 `import_state.pool_dois` 纳入响应 DOI 集合，避免规则因 `records` 先被匹配过滤而永远不可达；仍以 `imported_dois` 集合差为准，不改用日志推断。
+- `queries` 顶层视图剥离 `_has_response` 等内部字段；`selfcheck` 新增内部字段与 provenance 绝对路径检查。
+- `selfcheck.py --input <输入目录>` 新增引句回查：把 `evidence[]` 与 `gaps[].evidence[]` 的 `quote` 去空白后在输入 JSON/MD/TXT 里查找，找不到直接 FAIL；已用故意篡改的 `NOT_IN_INPUT` 验证失败路径，示例的 30 条引句全部命中。
+- 示例增加第 3 轮零新增命中的检索式（Q10），验证 `iterations[2].decision=stop` 与边际收益递减；示例仍为 `success`、24 refs、19 records、7 gaps、覆盖率 0.6957，`result.json` 约 90KB。
+- 用空输入、只有参考集、无参考集、DOI-only、单来源零命中五组临时案例跑过 `run.py + selfcheck`，均可正常落盘并给出状态；示例仍为 `success` / 24 refs / 19 records / 7 gaps / 0.6957。
+
 
 ## 环境
 
@@ -16,7 +28,7 @@ python scripts/make_example.py --out examples/example_case --run
 python scripts/run.py --input examples/example_case --out <tmp>/ex09
 ```
 
-输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 9 条，覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`。`result.json` 约 84KB（紧凑 JSON；顶层保留完整字段，`result` 只放轻量封装，内部规范化字段不再重复输出）。
+输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 10 条（3 轮），覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`；第 3 轮边际收益为 0，`iterations[2].decision=stop`。`result.json` 约 90KB（紧凑 JSON；顶层保留完整字段，`result` 只放轻量封装，内部规范化字段不再重复输出）。
 
 ## 自测 2：selfcheck
 
@@ -79,7 +91,7 @@ python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
 - `responses` 为 `{Q1: {...}}`、`{crossref_q1: {...}}`、`{Q1-R2: {...}}`：qid 归一、轮次可推断。
 - 出版社 HTML `<meta name="citation_*">`、`queries.csv`、`records.csv`、`reference_set.csv`：均能读取。
 - `--input` 直接指向单个 `case.json`：可运行。
-- `result.json` 由 206KB 压到约 84KB（紧凑 JSON、裁剪内部字段、`result` 轻量封装），低于 100KB；单文件仍低于 500KB，文件数 33 低于 50。
+- `result.json` 由 206KB 压到约 90KB（紧凑 JSON、裁剪内部字段、`result` 轻量封装），低于 100KB；单文件仍低于 500KB，当前文件数 34 低于 50。
 
 ## 已修缺陷（本轮实测发现）
 
@@ -99,3 +111,5 @@ python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
 ## 示例声明
 
 `examples/` 下所有文献、DOI、检索式与来源响应均为构造数据（`case.json` 中 `EXAMPLE: true`，DOI 以 `10.0000/` 开头），用于演示接口与完整流程，不代表真实检索结果，也不得当作正式案例答案。
+
+

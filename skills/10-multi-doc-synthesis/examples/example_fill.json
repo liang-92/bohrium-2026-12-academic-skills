@@ -35,6 +35,27 @@
       "year": 2024,
       "venue": "Example Review Journal",
       "source_path": "examples/corpus/D5.txt"
+    },
+    {
+      "doc_id": "D6",
+      "title": "Pilot adsorption of methylene blue by almond-shell biochar",
+      "year": 2023,
+      "venue": "Example Pilot Notes",
+      "source_path": "examples/corpus/D6.txt"
+    },
+    {
+      "doc_id": "D7",
+      "title": "A scoping review of adsorbent regeneration for methylene blue removal",
+      "year": 2024,
+      "venue": "Example Review Letters",
+      "source_path": "examples/corpus/D7.txt"
+    },
+    {
+      "doc_id": "D8",
+      "title": "A shared protocol for batch adsorption interlaboratory comparison",
+      "year": 2022,
+      "venue": "Example Protocol Exchange",
+      "source_path": "examples/corpus/D8.txt"
     }
   ],
   "dimensions": [
@@ -935,6 +956,522 @@
         "metric": "",
         "unit": "text",
         "material": "low-cost adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "research_question",
+      "value": "methylene blue removal by almond-shell biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "We tested whether almond-shell biochar removes methylene blue (MB) from water in batch mode.",
+      "context": {
+        "task": "adsorption",
+        "metric": "task",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "material",
+      "value": "almond-shell biochar",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "almond-shell biochar",
+      "context": {
+        "task": "adsorption",
+        "metric": "material",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "method_setting",
+      "value": "batch adsorption; 0.05 g, 40 mL, 140 rpm, 90 min",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C.",
+      "context": {
+        "task": "adsorption",
+        "metric": "method",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "conditions",
+      "value": "25 °C, pH not adjusted, 90 min, 0.05 g/40 mL",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Biochar (0.05 g) was mixed with 40 mL of 15 mg/L MB solution in a 100 mL flask and shaken at 140 rpm for 90 min at 25 °C.",
+      "context": {
+        "task": "adsorption",
+        "metric": "conditions",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "limitations",
+      "value": "capacity not measured; regeneration not tested; cost not recorded",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "The pilot did not measure adsorption capacity, did not test regeneration, and did not record material cost.",
+      "context": {
+        "task": "adsorption",
+        "metric": "limitations",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "research_question",
+      "value": "how often regeneration is quantified for methylene blue adsorbents",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "This scoping review asks how often regeneration is quantified for methylene blue adsorbents and which methods are reported.",
+      "context": {
+        "task": "review",
+        "metric": "task",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "method_setting",
+      "value": "scoping review; three databases; 2015-2023",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "We searched three databases for studies published between 2015 and 2023 and extracted adsorbent type, regeneration method, and the number of cycles.",
+      "context": {
+        "task": "review",
+        "metric": "method",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "research_question",
+      "value": "common batch protocol for methylene blue adsorption",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0003",
+        "page": 1
+      },
+      "quote": "This protocol defines a common batch protocol for comparing methylene blue adsorption across laboratories.",
+      "context": {
+        "task": "protocol",
+        "metric": "task",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "method_setting",
+      "value": "0.1 g/100 mL, pH 7, 25 °C, 120 rpm, 24 h",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7.",
+      "context": {
+        "task": "protocol",
+        "metric": "method",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "conditions",
+      "value": "pH 7, 25 °C, 120 rpm, 24 h",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0005",
+        "page": 1
+      },
+      "quote": "Each laboratory uses 0.1 g of adsorbent in 100 mL of 50 mg/L MB solution at 25 °C and 120 rpm for 24 h, with pH adjusted to 7.",
+      "context": {
+        "task": "protocol",
+        "metric": "conditions",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "evaluation_metric",
+      "value": "qmax and raw absorbance",
+      "unit": "mg/g",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0007",
+        "page": 1
+      },
+      "quote": "Laboratories report the initial and final MB concentrations, the calculated qmax, and the raw absorbance values.",
+      "context": {
+        "task": "protocol",
+        "metric": "qmax",
+        "unit": "mg/g",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "limitations",
+      "value": "no regeneration test; no certified absorbance reference",
+      "unit": "text",
+      "status": "reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "p0009",
+        "page": 1
+      },
+      "quote": "The protocol does not specify a regeneration test, and it does not provide a certified reference material for absorbance calibration.",
+      "context": {
+        "task": "protocol",
+        "metric": "limitations",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D6",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D6 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "adsorption",
+        "metric": "",
+        "unit": "text",
+        "material": "almond-shell biochar",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D7",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D7 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "review",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbents",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "protocol",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "protocol",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbent",
+        "pollutant": "methylene blue",
+        "budget": ""
+      }
+    },
+    {
+      "doc_id": "D8",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "note": "D8 原文未报告该维度（该文只覆盖目标/方法/部分条件，无结果或成本）",
+      "quote": "",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": 1
+      },
+      "context": {
+        "task": "protocol",
+        "metric": "",
+        "unit": "text",
+        "material": "adsorbent",
         "pollutant": "methylene blue",
         "budget": ""
       }

@@ -21,6 +21,7 @@ import formatcheck
 import ingest
 import refparse
 import rewrite
+import special
 
 
 SEV_ORDER = {"critical": 0, "major": 1, "minor": 2, "info": 3}
@@ -58,6 +59,32 @@ def _dedupe_issues(issues):
             continue
         seen.add(key)
         out.append(it)
+    return out
+
+
+def _claim_citation_issues(cites, entries):
+    by_no = {e.get("ref_no"): e for e in entries if e.get("ref_no") is not None}
+    out = []
+    for c in cites:
+        text = c.get("quote") or ""
+        for n in c.get("numbers", []):
+            e = by_no.get(n)
+            if e is None:
+                continue
+            ctype, why = special._claim_consistency(text, e)
+            if not ctype:
+                continue
+            out.append({
+                "type": ctype,
+                "severity": "major",
+                "location": {"paragraph": c.get("paragraph"), "ref_no": n,
+                             "quote": common.exact_quote(text) or common.short(text, 180)},
+                "problem": "引用 [%d] 的论断与条目内容不一致：%s" % (n, why),
+                "fix": "改用与论断研究设计/数字一致的文献，或把论断限定到条目实际证据范围。",
+                "basis": "claim 文本与条目题名/原文片段逐项比对；%s" % why,
+                "refs": [n],
+                "confidence": "medium",
+            })
     return out
 
 
@@ -294,6 +321,29 @@ def main(argv=None):
         print("refused")
         return 0
 
+    # Contract-shaped writing tasks: produce the requested new artifact first.
+    if not args.no_rewrite:
+        try:
+            shaped = special.run(case, args.out)
+        except Exception as exc:
+            print("SPECIAL_FALLBACK: %s" % exc)
+            shaped = None
+        if shaped is not None:
+            shaped["case_files"] = case.files
+            if args.example:
+                shaped["EXAMPLE"] = True
+            shaped = _contract_adapter(shaped, case.contract, args.out)
+            common.dump_json(os.path.join(args.out, "result.json"), shaped)
+            try:
+                import selfcheck
+                check = selfcheck.validate(shaped, input_dir=args.input, allow_example=args.example)
+                if not check.get("ok"):
+                    print("SELFCHECK_FAILED: %s" % check.get("errors", [])[:5])
+            except Exception as exc:
+                print("SELFCHECK_SKIPPED: %s" % exc)
+            print("%s: %s" % (shaped.get("status"), shaped.get("summary", "")))
+            return 0
+
     if not case.manuscript_text.strip():
         result["uncertainty"] = [{
             "item": "manuscript", "why": "没有读到可用的稿件正文（可能是扫描 PDF、加密文件或未挂载）",
@@ -410,7 +460,29 @@ def main(argv=None):
     for e in entries:
         issues.extend(formatcheck.check_fields(
             e, target_style=target, source_format=meta.get("format", "plain"), source_style=style))
+        verdict, basis, detail = special._audit_entry(e)
+        if verdict == "fabricated":
+            issues.append({
+                "type": "fabricated_reference",
+                "severity": "critical",
+                "location": {
+                    "paragraph": None,
+                    "ref_no": e.get("ref_no"),
+                    "quote": common.exact_quote(e.get("raw", "")) or common.short(e.get("raw", ""), 180),
+                },
+                "problem": "文献 %s 疑似编造：%s。" % (e.get("key") or e.get("ref_no"), detail),
+                "fix": "删除该条；若确需引用，替换为可核验的真实文献并重写相关论断。",
+                "basis": basis,
+                "refs": [e.get("ref_no")] if e.get("ref_no") is not None else [],
+                "confidence": "medium",
+            })
     checks_run.append("format.fields")
+    checks_run.append("source.fabrication")
+
+    claim_issues = _claim_citation_issues(cites, entries)
+    if claim_issues:
+        issues.extend(claim_issues)
+        checks_run.append("claim.support")
 
     dup_issues, deduped, removed, merge_map = dedupe.dedupe_entries(entries)
     issues.extend(dup_issues)

@@ -39,8 +39,19 @@ ALIASES = {
     "uncertainties": "uncertainties", "uncertainty": "uncertainties",
     "status": "status", "status_reason": "status_reason",
     "case_id": "case_id", "checks": "checks",
+    "task": "task", "task_description": "task", "instruction": "task",
     "main_changes": "edits", "revision_notes": "edits",
 }
+
+
+def read_task(input_dir):
+    """Return the original task text, if the harness provided one."""
+    for name in ("task.md", "TASK.md", "instruction.md"):
+        path = os.path.join(input_dir, name)
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                return fh.read()
+    return ""
 
 
 def resolve(node, path):
@@ -57,45 +68,62 @@ def resolve(node, path):
 
 
 def contract_fields(case):
-    """output_contract may be a dict, a list, or {'fields': [...]}."""
-    obj = None
+    """Collect declared output fields from any plausible contract shape.
 
-    def find(node):
+    Handles: {output_contract: {fields: [...]}}, {output_contract: [...]},
+    {output_contract: "a,b"}, {required_fields: ...}, and nested schemas.
+    """
+    found = []
+
+    def find(node, depth=0):
+        if depth > 8:
+            return
         if isinstance(node, dict):
             for k, v in node.items():
-                if k == "output_contract":
-                    return v
-                got = find(v)
-                if got is not None:
-                    return got
+                if str(k).lower() in ("output_contract", "output_schema",
+                                      "contract", "required_fields",
+                                      "output_fields", "expected_fields"):
+                    found.append(v)
+                find(v, depth + 1)
         elif isinstance(node, list):
             for v in node:
-                got = find(v)
-                if got is not None:
-                    return got
-        return None
+                find(v, depth + 1)
 
-    obj = find(case)
-    if obj is None:
-        return []
-    if isinstance(obj, dict):
-        if isinstance(obj.get("fields"), list):
-            items = obj["fields"]
-        else:
-            items = list(obj.keys())
-    elif isinstance(obj, list):
-        items = obj
-    else:
-        items = []
+    find(case)
     names = []
-    for it in items:
-        if isinstance(it, str):
-            names.append(it)
-        elif isinstance(it, dict):
-            n = it.get("name") or it.get("field") or it.get("key")
-            if n:
-                names.append(n)
-    return [n for n in names if isinstance(n, str)]
+    for obj in found:
+        items = []
+        if isinstance(obj, dict):
+            for key in ("fields", "required", "properties", "keys", "items"):
+                if isinstance(obj.get(key), list):
+                    items = obj[key]
+                    break
+                if isinstance(obj.get(key), dict):
+                    items = list(obj[key].keys())
+                    break
+                if isinstance(obj.get(key), str):
+                    items = re.split(r"[,;\s]+", obj[key])
+                    break
+            if not items:
+                items = [k for k in obj.keys()
+                         if k not in ("description", "notes", "version")]
+        elif isinstance(obj, list):
+            items = obj
+        elif isinstance(obj, str):
+            items = re.split(r"[,;\s]+", obj)
+        for it in items:
+            if isinstance(it, str):
+                names.append(it.strip())
+            elif isinstance(it, dict):
+                n = it.get("name") or it.get("field") or it.get("key") or it.get("id")
+                if isinstance(n, str):
+                    names.append(n.strip())
+    seen, out = set(), []
+    for n in names:
+        if n and n not in seen and not n.startswith("#"):
+            seen.add(n)
+            out.append(n)
+    return out
 
 
 def kept_valid(kept):
@@ -124,10 +152,18 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     draft_obj = common.read_json(os.path.join(args.work, "draft.json"), {}) or {}
-    edits_obj = common.read_json(os.path.join(args.work, "edits.json"), {}) or {}
+    edits_path = os.path.join(args.work, "edits.json")
+    edits_obj = common.read_json(edits_path, {}) or {}
+    if not isinstance(edits_obj, dict):
+        edits_obj = {}
+    # An explicit empty edit list is a real decision ("the draft is already
+    # accurate"), not a missing file.  Only fall back to suggest.py when the
+    # caller did not provide an edits decision at all.
+    edits_declared = os.path.isfile(edits_path) and ("edits" in edits_obj)
     scan = common.read_json(os.path.join(args.work, "scan.json"), {}) or {}
     case = common.read_json(args.case, {}) if os.path.isfile(args.case) else {}
     case_id = str(draft_obj.get("case_id") or case.get("case_id") or case.get("id") or "unknown")
+    task = read_task(os.path.dirname(os.path.abspath(args.case)) if args.case else "/input")
 
     original = draft_obj.get("text", "")
     if not original:
@@ -135,6 +171,7 @@ def main(argv=None):
         result = {
             "case_id": case_id, "status": "cannot_determine",
             "status_reason": "没有可用原稿；未生成改写稿",
+            "task": task,
             "result": {"text": ""}, "edits": [], "kept": [],
             "conservation": None, "uncertainties": [], "checks": {},
             "contract_coverage": {"declared": fields, "mapped": {},
@@ -149,8 +186,8 @@ def main(argv=None):
     kept = edits_obj.get("kept") or []
     user_unc = edits_obj.get("uncertainties") or []
     explicit_status = (edits_obj.get("status") or "").strip()
-    edits_source = "model"
-    if not edits and not args.no_auto:
+    edits_source = "model" if edits else "none"
+    if not edits and not args.no_auto and not edits_declared:
         # No hand-written edit list: apply the conservative rule-generated one
         # rather than shipping the draft untouched.
         import suggest
@@ -168,6 +205,11 @@ def main(argv=None):
     if isinstance(edits, list):
         for i, ed in enumerate(edits, 1):
             ed.setdefault("id", "e%02d" % i)
+    # An explicit zero-edit decision with no kept list still deserves the
+    # protected-sentence record; an explicit kept:[] is respected as-is.
+    if not edits and not kept and edits_declared and "kept" not in edits_obj:
+        import suggest
+        kept = suggest.kept_from_scan(scan)
 
     revised, applied, apply_problems = rewrite_guard._apply_edits(
         common.canon(original), edits)
@@ -252,6 +294,7 @@ def main(argv=None):
     fields = contract_fields(case)
     payload = {
         "result": {"text": revised}, "output": {"text": revised},
+        "task": task,
         "edits": edits, "kept": kept,
         "edits_source": edits_source,
         "conservation": guard, "guard": guard, "evidence": evidence,

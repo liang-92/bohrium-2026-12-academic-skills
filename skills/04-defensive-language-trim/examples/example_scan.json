@@ -252,7 +252,7 @@
    "hits": [
     "队列"
    ],
-   "record_support": "supported",
+   "record_support": "absent",
    "keep_reason": "设计信息是读者判断证据强度的前提，删掉等于抬高证据等级"
   },
   {
@@ -264,7 +264,7 @@
    "hits": [
     "95% CI"
    ],
-   "record_support": "supported",
+   "record_support": "absent",
    "keep_reason": "统计量与不确定性是结论强度的直接依据，删掉等于夸大"
   },
   {
@@ -679,12 +679,6 @@
  "warnings": [],
  "material_index": [
   {
-   "rel": "README.md",
-   "role": "requirements",
-   "chars": 1169,
-   "note": "decoded as utf-8"
-  },
-  {
    "rel": "case_mixed.json",
    "role": "paper",
    "chars": 374,
@@ -700,30 +694,6 @@
    "rel": "edit_requirements.md",
    "role": "requirements",
    "chars": 202,
-   "note": "decoded as utf-8"
-  },
-  {
-   "rel": "edits.json",
-   "role": "paper",
-   "chars": 3550,
-   "note": "decoded as utf-8"
-  },
-  {
-   "rel": "example_result.json",
-   "role": "paper",
-   "chars": 15863,
-   "note": "decoded as utf-8"
-  },
-  {
-   "rel": "example_revision.md",
-   "role": "paper",
-   "chars": 599,
-   "note": "decoded as utf-8"
-  },
-  {
-   "rel": "example_scan.json",
-   "role": "paper",
-   "chars": 12037,
    "note": "decoded as utf-8"
   },
   {

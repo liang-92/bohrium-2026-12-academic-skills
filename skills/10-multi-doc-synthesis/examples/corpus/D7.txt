@@ -1,0 +1,13 @@
+A scoping review of adsorbent regeneration for methylene blue removal
+
+1. Scope
+
+This scoping review asks how often regeneration is quantified for methylene blue adsorbents and which methods are reported.
+
+2. Review method
+
+We searched three databases for studies published between 2015 and 2023 and extracted adsorbent type, regeneration method, and the number of cycles.
+
+3. Evidence gaps
+
+Most included studies reported only one adsorption cycle; alkaline desorption and thermal regeneration were the most common methods.

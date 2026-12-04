@@ -55,7 +55,11 @@ python3 scripts/query_graph.py --graph /tmp/example_result.json \
   --save /tmp/query-records.json
 
 python3 scripts/selfcheck.py --result examples/example_result.json
+python3 scripts/coverage_audit.py --result examples/example_result.json \
+  --index examples/example-case/paragraph-index.json
 ```
+
+覆盖审计输出 `7/12 entity types, 7/10 relation types`、段落 8/8、引句绑定 37/37、查询 5/5（4 条有命中）、合并 4/4 有 `basis`。缺失的 5 类实体是合成材料没有出现，不是脚本漏抽；不通过补造节点凑数。
 
 ## 这个示例演示了什么
 
@@ -66,3 +70,4 @@ python3 scripts/selfcheck.py --result examples/example_result.json
 5. 5 条真实执行的查询，其中 1 条 `Method>uses>Dataset` 无命中，保留空 `hits` 与「材料可能未报告」的 `answer`，证明没有伪造结果。
 6. `export` 生成的可读视图：Mermaid 图可直接渲染，CSV 可进 Excel 复核每个节点/边的 `paragraph_id` 与引句。
 7. `three-way-align/` 单独演示三篇同名材料：候选只有一组，决定是 1 条 `merge` + 2 条 `keep_separate`，证明“同名 ≠ 合并”。
+8. `pdf-case/` 用两个 2 页 PDF 走通同一条链：`index: 8 paragraphs`、`page` 1/2、`pack: 22 nodes / 15 edges / 5 queries`，并由 `pdf_check.py` 断言页码与锚点；详见 `pdf-case/README.md`。

@@ -65,6 +65,17 @@
 - 其他字段（如 `methods` 摘要、`structure` gist）→ `W-NUMBER-NOT-IN-QUOTE` 警告。
 - 派生值：`location.derived=true` + `location.derivation="..."` → 降为 `W-NUMBER-DERIVED`。
 
+### 2.2.1 数值与方向回查
+
+- 数值结果的 `value` 必须逐字出现在同一 `location.quote`；`-28.0` 不能替代 `-28.4`，否则 `E-VALUE-MISMATCH`。
+- `direction` 必须和 `value`、95% CI、原文动词三者一致：
+  - CI 全正（如 `8.9 to 30.5`）→ `increase`；
+  - CI 全负（如 `-41.2 to -15.6`）→ `decrease`；
+  - CI 跨 0（如 `-2.1 to 6.3`）→ 才允许 `no_change`；
+  - CI 全负却写 `no_change`，或 CI 全正却写 `decrease` → `E-DIRECTION-MISMATCH`。
+- 方向不靠“数值正负”单独判断：负号只说明差值为负，是否“下降”还要看指标语义；因此 CI 与原文动词优先。
+- 表格行的 `value` 若取自组间差列，也要把该列数字写进 quote，不能只引行标题。
+
 ### 2.3 派生值怎么写
 
 例：样本 108/132 = 81.8%，但原文只写 108 与 132。

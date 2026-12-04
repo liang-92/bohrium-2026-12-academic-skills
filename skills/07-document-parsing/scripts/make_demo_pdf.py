@@ -71,19 +71,25 @@ def demo_page1(page):
         "reader must report colspan=2 for that cell and keep three logical columns.",
     ], width=34)
 
-    # 有线框表：3 列 × 4 行（表头 + 3 行数据）
+    # 有线框表：3 列 × 4 行（表头 + 3 行数据）；表头首格横跨前两列
     x0, x1, x2, x3 = 310, 387, 464, 538
     ys = [390, 412, 434, 456, 478]
     for y in ys:
         page.draw_line((x0, y), (x3, y), color=(0, 0, 0), width=0.8)
     for x in (x0, x1, x2, x3):
-        page.draw_line((x, ys[0]), (x, ys[-1]), color=(0, 0, 0), width=0.8)
+        if x == x1:
+            # 表头行不画 x1 竖线，留下一个 colspan=2 的合并单元格
+            page.draw_line((x, ys[1]), (x, ys[-1]), color=(0, 0, 0), width=0.8)
+        else:
+            page.draw_line((x, ys[0]), (x, ys[-1]), color=(0, 0, 0), width=0.8)
 
-    rows = [("Group", "Metric", "Value"), ("alpha", "12.3", "low"),
+    rows = [("Group", None, "Value"), ("alpha", "12.3", "low"),
             ("beta", "19.2", "mid"), ("gamma", "30.1", "high")]
     for i, row in enumerate(rows):
         base = ys[i] + 14
         for j, txt in enumerate(row):
+            if txt is None:
+                continue
             put(page, [x0, x1, x2][j] + 4, base, txt, 9, "hebo" if i == 0 else "helv")
     put(page, x0, ys[-1] + 16, "Table 1. Example measurements (synthetic).", 8)
 

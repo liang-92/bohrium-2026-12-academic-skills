@@ -46,6 +46,9 @@ STOP_NAMES = {
     "report", "review", "reviewed", "this", "these", "it", "they", "however", "in",
     "the", "a", "an", "we", "our", "trial", "analysis", "method", "methods", "article",
     "paper", "work", "author", "authors", "reference", "references", "section",
+    "doi", "url", "http", "https", "www", "pdf", "csv", "json", "bibtex", "gb", "gbt",
+    "fig", "eq", "eqs", "no", "vol", "pp", "accessed", "available", "retrieved",
+    "supplementary", "appendix", "note", "notes",
 }
 
 
@@ -576,6 +579,22 @@ def check_numeric(cites, entries, style, max_items=500):
                 if n not in first:
                     first.append(n)
         valid_first = [n for n in first if n in list_nums]
+        jumps = []
+        for a, b in zip(valid_first, valid_first[1:]):
+            if b > a + 1:
+                jumps.append((a, b))
+        if jumps and valid_first == sorted(valid_first):
+            a, b = jumps[0]
+            issues.append(_issue(
+                "first_citation_gap", "major",
+                next(c["paragraph"] for c in cites if c["numbers"]),
+                next(c["quote"] for c in cites if c["numbers"]),
+                "正文首次引用编号从 %d 跳到 %d，中间编号未在正文首次出现。" % (a, b),
+                "按正文首次出现顺序连续编号；检查 %d–%d 是否应被引用或从文献表删除。" % (a, b - 1),
+                "首次出现序列为 %s；连续编号不应跳过首次引用号。" % valid_first[:20],
+                refs=[n for pair in jumps for n in pair],
+                extra={"first_appearance": valid_first, "jumps": jumps},
+            ))
         if valid_first != sorted(valid_first):
             mapping = {old: i + 1 for i, old in enumerate(valid_first)}
             detail = ", ".join("%d→%d" % (k, v) for k, v in list(mapping.items())[:12])

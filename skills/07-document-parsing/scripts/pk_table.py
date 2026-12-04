@@ -103,22 +103,33 @@ def ruled_grids(page, drawings, page_rect, min_w=40, min_h=20):
         return []
     hc = _cluster(hs, 2.0)
     vc = _cluster(vs, 2.0)
-    # 横向线段按 x 范围分组：x 重叠 >= 75% 视为同一张表
+    # 横向线段按 x 范围分组：x 重叠 >= 60% 且纵向相邻，视为同一张表。
+    # 不能只看 x：上下两张同宽表若中间隔了正文，仍会被并成一张大表。
     groups = []
-    for h in sorted(hc, key=lambda s: s["c"]):
+    for h in sorted(hc, key=lambda s: (s["c"], s["a"])):
         placed = None
         for g in groups:
             inter = min(g["x1"], h["b"]) - max(g["x0"], h["a"])
             span = max(1.0, min(g["x1"] - g["x0"], h["b"] - h["a"]))
-            if inter / span >= 0.6:
+            gaps = [b - a for a, b in zip(g["ys"], g["ys"][1:]) if b > a]
+            med = T._median(gaps, 20.0) if gaps else 20.0
+            gap_limit = max(30.0, 2.6 * med)
+            # 表内跨过较大行距时，通常有贯穿该段的外框竖线；用它把同一张表
+            # 与“上下两张同宽但彼此独立的表”区分开。
+            if any(v["a"] <= g["last_y"] + 2 and v["b"] >= h["c"] - 2
+                   and g["x0"] - 2 <= v["c"] <= g["x1"] + 2 for v in vc):
+                gap_limit = max(gap_limit, 120.0)
+            if inter / span >= 0.6 and h["c"] - g["last_y"] <= gap_limit:
                 placed = g
                 break
         if placed:
             placed["ys"].append(h["c"])
             placed["x0"] = min(placed["x0"], h["a"])
             placed["x1"] = max(placed["x1"], h["b"])
+            placed["last_y"] = h["c"]
         else:
-            groups.append({"x0": h["a"], "x1": h["b"], "ys": [h["c"]]})
+            groups.append({"x0": h["a"], "x1": h["b"], "ys": [h["c"]],
+                           "last_y": h["c"]})
 
     grids = []
     for g in groups:
@@ -128,9 +139,13 @@ def ruled_grids(page, drawings, page_rect, min_w=40, min_h=20):
         bbox = [g["x0"], ys[0], g["x1"], ys[-1]]
         if bbox[2] - bbox[0] < min_w or bbox[3] - bbox[1] < min_h:
             continue
+        # 竖线不必贯穿整张表：合并表头会让内部分隔线只出现在数据行。
+        # 只要与表格区域有足够重叠，就把它当作候选列边界；逐行是否真有线
+        # 交给 grid_cells 的 _has_v 判断，从而得到 colspan。
+        table_h = max(1.0, bbox[3] - bbox[1])
         xs = sorted({round(v["c"], 1) for v in vc
                      if bbox[0] - 2 <= v["c"] <= bbox[2] + 2
-                     and v["a"] <= bbox[1] + 2 and v["b"] >= bbox[3] - 2})
+                     and min(v["b"], bbox[3]) - max(v["a"], bbox[1]) >= 0.2 * table_h})
         grids.append({"bbox": [round(v, 2) for v in bbox], "ys": ys, "xs": xs,
                       "hlines": hc, "vlines": vc, "page": page})
     return grids
@@ -340,15 +355,17 @@ def assign_cell_texts(table, spans, page_no):
 
     只接受“单元格尺寸”的 span：横跨整行/跨列的长行（例如与表格混排的参考文献行）
     不写入单元格，交给正文流，避免把外部文本塞进表里。
+    返回被真正接收的 span 下标集合，供正文消费逻辑精确复用。
     """
     table_w = max(1.0, table["bbox"][2] - table["bbox"][0])
+    used = set()
     for cell in table["cells"]:
         b = cell.get("bbox")
         if not b:
             continue
         cw = max(1.0, b[2] - b[0])
         got = []
-        for sp in spans:
+        for idx, sp in enumerate(spans):
             cx = (sp["x0"] + sp["x1"]) / 2
             cy = (sp["y0"] + sp["y1"]) / 2
             if not (b[0] - 1.5 <= cx <= b[2] + 1.5 and b[1] - 1.5 <= cy <= b[3] + 1.5):
@@ -358,20 +375,32 @@ def assign_cell_texts(table, spans, page_no):
             if sp["x1"] > b[2] + 6 and sp["x0"] < b[2] - 0.4 * cw:
                 continue
             got.append(sp)
+            used.add(idx)
         if got:
             lines = []
             for line in T.build_lines(got):
                 lines.append(line["text"])
             cell["text"] = _clean(" ".join(lines))
-    return table
+    return used
 
 
-def consume_span_set(tables, spans):
-    """返回被表格占用的 span id 集合。"""
+def consume_span_set(tables, spans, used_by_table=None):
+    """返回被表格占用的 span 下标集合。
+
+    used_by_table 用 ``id(table) -> set`` 传入 assign_cell_texts 的精确结果；
+    未提供时按“中心落在格内”估计，仅作兼容旧调用的兜底。
+    """
+    if used_by_table is not None:
+        used = set()
+        for t in tables:
+            used |= set(used_by_table.get(id(t)) or ())
+        return used
     used = set()
     for t in tables:
         for cell in t["cells"]:
             b = cell["bbox"]
+            if not b:
+                continue
             for i, sp in enumerate(spans):
                 cx = (sp["x0"] + sp["x1"]) / 2
                 cy = (sp["y0"] + sp["y1"]) / 2

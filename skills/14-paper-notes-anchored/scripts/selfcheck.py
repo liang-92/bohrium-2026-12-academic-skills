@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -24,6 +25,8 @@ sys.path.insert(0, HERE)
 import audit  # noqa: E402
 import common as C  # noqa: E402
 import ingest  # noqa: E402
+import pack as P  # noqa: E402
+import scan as S  # noqa: E402
 
 REQUIRED_TOP = ("status", "case_id", "notes", "evidence", "uncertainty",
                 "change_log", "summary", "checks")
@@ -35,7 +38,8 @@ FORBIDDEN = ("C:" + "\\Users\\", "C:" + "/Users" + "/", "/home/" + "user/",
              "/Users" + "/", "/mnt" + "/", "/private" + "/", "/tmp" + "/")
 REQUIRED_FILES = ("SKILL.md", "README.md", "NOTES.md", "GITHUB_URL.txt",
                   "scripts/notes.py", "scripts/selfcheck.py",
-                  "examples/example_result.json", "examples/example_draft.json")
+                  "examples/example_result.json", "examples/example_draft.json",
+                  "environment/resources.yaml")
 
 
 class Checker:
@@ -294,6 +298,16 @@ def check_package(checker):
         checker.check("description:" in head, "SKILL.md frontmatter 缺 description")
         checker.check("allowed-tools" not in head, "SKILL.md 不应包含 allowed-tools")
 
+    resources = os.path.join(ROOT, "environment", "resources.yaml")
+    if os.path.isfile(resources):
+        text = open(resources, encoding="utf-8").read()
+        checker.check("entrypoint: scripts/notes.py" in text,
+                      "resources.yaml 的 entrypoint 不是 scripts/notes.py")
+        checker.check("network: false" in text,
+                      "resources.yaml 未声明 network: false")
+        checker.check("/app/output" in text,
+                      "resources.yaml 未声明 /app/output")
+
 
 def check_selftest(checker):
     case_path = os.path.join(ROOT, "examples", "example-case", "case.json")
@@ -305,6 +319,34 @@ def check_selftest(checker):
     draft = C.load_json(draft_path)
     report = audit.validate_draft(copy.deepcopy(draft), index, case)
     checker.check(not report["errors"], "基线 draft 存在错误：%s" % [e["code"] for e in report["errors"]])
+
+    conflicts = S.scan_abstract_conflicts(index)
+    checker.check(len(conflicts) == 1,
+                  "示例应只有 1 条冲突候选，实际 %d 条" % len(conflicts))
+    checker.check(any(c["abstract"]["pid"] == "P0008" and c["body"]["pid"] == "P0025"
+                      and "31.0" in c["abstract"]["numbers"]
+                      and "-28.4" in c["body"]["numbers"] for c in conflicts),
+                  "冲突候选未识别摘要 31.0 与正文 Results 段 -28.4 的差异")
+
+    no_question_index = copy.deepcopy(index)
+    no_question_index["questions"] = []
+    no_question_report = audit.validate_draft(copy.deepcopy(draft), no_question_index, case)
+    no_question_status, _ = audit.decide_status(draft["notes"], no_question_index, no_question_report)
+    checker.check(no_question_status == "partial",
+                  "case 无 questions 时状态应为 partial，实际为 %s" % no_question_status)
+    forced_status, _ = audit.decide_status(draft["notes"], no_question_index,
+                                           no_question_report, explicit="success")
+    checker.check(forced_status == "partial",
+                  "case 无 questions 时显式 success 也应降级，实际为 %s" % forced_status)
+    with tempfile.TemporaryDirectory() as tmp:
+        packed, _ = P.build_result(copy.deepcopy(draft), no_question_index, case,
+                                   os.path.join(tmp, "result.json"),
+                                   status="auto", write_preview=False)
+        checker.check(bool(packed) and packed.get("status") == "partial",
+                      "pack 在 case 无 questions 时应产出 partial")
+        checker.check(bool(packed) and any(
+            item.get("field") == "questions" for item in packed.get("uncertainty") or []
+            if isinstance(item, dict)), "pack 未在 uncertainty 记录 questions 缺口")
 
     cases = []
     bad = copy.deepcopy(draft)
@@ -329,6 +371,15 @@ def check_selftest(checker):
     bad = copy.deepcopy(draft)
     bad["notes"]["results"][0]["direction"] = ""
     cases.append(("数值结果缺方向", bad, "E-DIRECTION-MISSING"))
+    bad = copy.deepcopy(draft)
+    bad["notes"]["results"][0]["value"] = -28.0
+    cases.append(("value 与引句不一致", bad, "E-VALUE-MISMATCH"))
+    bad = copy.deepcopy(draft)
+    bad["notes"]["results"][0]["direction"] = "no_change"
+    cases.append(("direction 与负 CI 不一致", bad, "E-DIRECTION-MISMATCH"))
+    bad = copy.deepcopy(draft)
+    bad["notes"]["results"][1]["direction"] = "decrease"
+    cases.append(("direction 与正 CI 不一致", bad, "E-DIRECTION-MISMATCH"))
     bad = copy.deepcopy(draft)
     bad["notes"]["answers"].pop(0)
     cases.append(("问题未回答", bad, "E-ANSWER-MISSING"))

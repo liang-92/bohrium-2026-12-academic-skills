@@ -32,10 +32,13 @@ class Lexicon:
         self.by_zh = {}
         self.by_zh_norm = {}
         self.by_en = {}
+        self.by_abbr = {}
         for entry in entries:
             self.by_zh.setdefault(entry["zh"], entry)
             self.by_zh_norm.setdefault(norm_match(entry["zh"]), entry)
             self.by_en.setdefault(entry["en"].lower(), entry)
+            if entry.get("abbr"):
+                self.by_abbr.setdefault(norm_match(entry["abbr"]), entry)
             for variant in entry["variants"]:
                 if CJK_RE.search(variant):
                     self.by_zh.setdefault(variant, entry)
@@ -77,6 +80,13 @@ class Lexicon:
                 best = entry
                 best_len = len(key)
         return best
+
+    def lookup_abbr(self, text):
+        """Resolve an abbreviation to its curated full-form entry."""
+        key = norm_match(text)
+        if not key:
+            return None
+        return self.by_abbr.get(key)
 
     def lookup_en(self, text):
         text = (text or "").strip().lower().replace("–", "-")

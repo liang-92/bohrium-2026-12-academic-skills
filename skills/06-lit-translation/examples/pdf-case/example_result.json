@@ -1,0 +1,1604 @@
+{
+  "case_id": "EXAMPLE-TR-01",
+  "status": "partial",
+  "status_reason": "21 of 22 segments translated; page 2 is a scanned page without a text layer and is reported as untranslated.",
+  "translation": [
+    {
+      "seg_id": "S0001",
+      "seq": 1,
+      "type": "body",
+      "section": null,
+      "source_location": "p.1 / S0001",
+      "page": 1,
+      "source_text": "Zeolite-Supported Pd Catalyst for Acetylene Semi-Hydrogenation",
+      "target_text": "沸石负载 Pd 催化剂用于乙炔半加氢",
+      "notes": "标题直译；保留 Pd 与半加氢的专业表述。",
+      "locked_terms": [
+        "catalyst",
+        "Acetylene",
+        "semi-hydrogenation"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0002",
+      "seq": 2,
+      "type": "body",
+      "section": null,
+      "source_location": "p.1 / S0002",
+      "page": 1,
+      "source_text": "SYNTHETIC EXAMPLE - NOT A REAL PUBLICATION. All values are invented for interface testing.",
+      "target_text": "合成示例——非真实出版物。所有数值均为接口测试而虚构。",
+      "notes": "否定语气按原文保留（NOT -> 非）。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0003",
+      "seq": 3,
+      "type": "heading",
+      "section": "Abstract",
+      "source_location": "p.1 / S0003",
+      "page": 1,
+      "source_text": "Abstract",
+      "target_text": "摘要",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0004",
+      "seq": 4,
+      "type": "body",
+      "section": "Abstract",
+      "source_location": "p.1 / S0004",
+      "page": 1,
+      "source_text": "Acetylene semi-hydrogenation over a Pd/zeolite catalyst was tested in this synthetic demonstration. At 200 h on stream, acetylene conversion remained at 98.2% while ethylene selectivity fell to 86.5%. A carbonaceous deposit accumulated on the Pd surface. Regeneration in air recovered 72% of the initial activity.",
+      "target_text": "本合成演示考察了 Pd/沸石催化剂上的乙炔半加氢反应。运行 200 h 后，乙炔转化率保持在 98.2%，而乙烯选择性降至 86.5%。碳质沉积物在 Pd 表面积累。空气再生恢复了初始活性的 72%。",
+      "notes": "保留 200 h、98.2%、86.5%、72%；conversion 统一译作转化率，selectivity 统一译作选择性。",
+      "locked_terms": [
+        "Acetylene",
+        "semi-hydrogenation",
+        "catalyst",
+        "conversion",
+        "selectivity",
+        "ethylene",
+        "carbonaceous deposit",
+        "Regeneration"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0005",
+      "seq": 5,
+      "type": "heading",
+      "section": "2. Methods",
+      "source_location": "p.1 / S0005",
+      "page": 1,
+      "source_text": "2. Methods",
+      "target_text": "2. 方法",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0006",
+      "seq": 6,
+      "type": "body",
+      "section": "2. Methods",
+      "source_location": "p.1 / S0006",
+      "page": 1,
+      "source_text": "Temperature-programmed oxidation (TPO) quantified the carbonaceous deposit; electrochemical impedance spectroscopy (EIS) was not used in this study. The catalyst contained 2.1 wt% Pd and was reduced at 300 °C for 2 h under H2.",
+      "target_text": "程序升温氧化（TPO）定量了碳质沉积物；本研究未使用电化学阻抗谱（EIS）。催化剂含 2.1 wt% Pd，并在 H2 气氛下于 300 °C 还原 2 h。",
+      "notes": "保留 2.1 wt%、300 °C、2 h；否定句 was not used 译作未使用。",
+      "locked_terms": [
+        "Temperature-programmed oxidation",
+        "TPO",
+        "carbonaceous deposit",
+        "electrochemical impedance spectroscopy",
+        "EIS",
+        "catalyst"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0007",
+      "seq": 7,
+      "type": "heading",
+      "section": "3. Results",
+      "source_location": "p.1 / S0007",
+      "page": 1,
+      "source_text": "3. Results",
+      "target_text": "3. 结果",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0008",
+      "seq": 8,
+      "type": "body",
+      "section": "3. Results",
+      "source_location": "p.1 / S0008",
+      "page": 1,
+      "source_text": "The rate constant for coke burn-off is k = 2.5×10-3 s-1 (1). As reported previously [12,14], the apparent activation energy is 85 kJ mol-1. The carbonaceous deposit contained 4.8 wt% carbon after 200 h.",
+      "target_text": "积碳烧除的速率常数 k = 2.5×10-3 s-1（1）。如先前报道 [12,14]，表观活化能为 85 kJ mol-1。运行 200 h 后，碳质沉积物含 4.8 wt% 碳。",
+      "notes": "公式与编号 (1) 原样保留（中文全角括号仅作排版），引用标记 [12,14] 原样保留；保留 2.5×10-3、85 kJ mol-1、4.8 wt%、200 h。",
+      "locked_terms": [
+        "rate constant",
+        "coke",
+        "activation energy",
+        "carbonaceous deposit"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0009",
+      "seq": 9,
+      "type": "equation",
+      "section": "3. Results",
+      "source_location": "p.1 / S0009",
+      "page": 1,
+      "source_text": "k = A exp(-Ea/(RT)) (2)",
+      "target_text": "k = A exp(-Ea/(RT))（2）",
+      "notes": "独立公式原样保留 k、A、Ea、R、T 与编号，编号改用中文括号（2）；不翻译符号。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0010",
+      "seq": 10,
+      "type": "table_caption",
+      "section": "3. Results",
+      "source_location": "p.1 / S0010",
+      "page": 1,
+      "source_text": "Table 1. BET surface area and coke content",
+      "target_text": "表 1. BET 比表面积与积碳含量",
+      "notes": "表题直译；BET 作为标准缩写保留。",
+      "locked_terms": [
+        "BET surface area",
+        "coke"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0011",
+      "seq": 11,
+      "type": "table_header",
+      "section": "3. Results",
+      "source_location": "p.1 / S0011",
+      "page": 1,
+      "source_text": "| Sample | BET area (m2 g-1) | Coke (wt%) |",
+      "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
+      "notes": "表头逐项对应；单位 m2 g-1、wt% 原样保留。",
+      "locked_terms": [
+        "BET surface area",
+        "coke"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0012",
+      "seq": 12,
+      "type": "table_row",
+      "section": "3. Results",
+      "source_location": "p.1 / S0012",
+      "page": 1,
+      "source_text": "| Fresh | 312 | 0.0 |",
+      "target_text": "| 新鲜 | 312 | 0.0 |",
+      "notes": "表格行直译；数值 312、0.0 未改动。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0013",
+      "seq": 13,
+      "type": "table_row",
+      "section": "3. Results",
+      "source_location": "p.1 / S0013",
+      "page": 1,
+      "source_text": "| Spent | 187 | 4.8 |",
+      "target_text": "| 失活后 | 187 | 4.8 |",
+      "notes": "表格行直译；数值 187、4.8 未改动。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0014",
+      "seq": 14,
+      "type": "figure_caption",
+      "section": "3. Results",
+      "source_location": "p.1 / S0014",
+      "page": 1,
+      "source_text": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream.",
+      "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
+      "notes": "图注直译；图号 1 保留。",
+      "locked_terms": [
+        "acetylene conversion",
+        "ethylene selectivity"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0015",
+      "seq": 15,
+      "type": "heading",
+      "section": "4. Discussion",
+      "source_location": "p.1 / S0015",
+      "page": 1,
+      "source_text": "4. Discussion",
+      "target_text": "4. 讨论",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0016",
+      "seq": 16,
+      "type": "body",
+      "section": "4. Discussion",
+      "source_location": "p.1 / S0016",
+      "page": 1,
+      "source_text": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before and after regeneration.",
+      "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
+      "notes": "保留 480 h 与表号 1；blistering 统一译作起泡。",
+      "locked_terms": [
+        "Blistering",
+        "catalyst",
+        "BET surface area",
+        "Regeneration"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0017",
+      "seq": 17,
+      "type": "heading",
+      "section": "5. Conclusion",
+      "source_location": "p.1 / S0017",
+      "page": 1,
+      "source_text": "5. Conclusion",
+      "target_text": "5. 结论",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0018",
+      "seq": 18,
+      "type": "body",
+      "section": "5. Conclusion",
+      "source_location": "p.1 / S0018",
+      "page": 1,
+      "source_text": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
+      "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
+      "notes": "only partial 译作仅为部分恢复，保留限定语气。",
+      "locked_terms": [
+        "catalyst",
+        "coke",
+        "Regeneration"
+      ],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0019",
+      "seq": 19,
+      "type": "heading",
+      "section": "References",
+      "source_location": "p.1 / S0019",
+      "page": 1,
+      "source_text": "References",
+      "target_text": "参考文献",
+      "notes": "章节标题。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0020",
+      "seq": 20,
+      "type": "reference",
+      "section": "References",
+      "source_location": "p.1 / S0020",
+      "page": 1,
+      "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0021",
+      "seq": 21,
+      "type": "reference",
+      "section": "References",
+      "source_location": "p.1 / S0021",
+      "page": 1,
+      "source_text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+      "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+      "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
+      "locked_terms": [],
+      "translation_status": "translated",
+      "flags": []
+    },
+    {
+      "seg_id": "S0022",
+      "seq": 22,
+      "type": "body",
+      "section": "References",
+      "source_location": "p.2 / S0022",
+      "page": 2,
+      "source_text": "",
+      "target_text": "",
+      "notes": "扫描页无文字层，未生成译文，避免编造内容。",
+      "locked_terms": [],
+      "translation_status": "untranslated",
+      "flags": [
+        "no_text_layer"
+      ]
+    }
+  ],
+  "result": {
+    "translation": [
+      {
+        "seg_id": "S0001",
+        "seq": 1,
+        "type": "body",
+        "section": null,
+        "source_location": "p.1 / S0001",
+        "page": 1,
+        "source_text": "Zeolite-Supported Pd Catalyst for Acetylene Semi-Hydrogenation",
+        "target_text": "沸石负载 Pd 催化剂用于乙炔半加氢",
+        "notes": "标题直译；保留 Pd 与半加氢的专业表述。",
+        "locked_terms": [
+          "catalyst",
+          "Acetylene",
+          "semi-hydrogenation"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0002",
+        "seq": 2,
+        "type": "body",
+        "section": null,
+        "source_location": "p.1 / S0002",
+        "page": 1,
+        "source_text": "SYNTHETIC EXAMPLE - NOT A REAL PUBLICATION. All values are invented for interface testing.",
+        "target_text": "合成示例——非真实出版物。所有数值均为接口测试而虚构。",
+        "notes": "否定语气按原文保留（NOT -> 非）。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0003",
+        "seq": 3,
+        "type": "heading",
+        "section": "Abstract",
+        "source_location": "p.1 / S0003",
+        "page": 1,
+        "source_text": "Abstract",
+        "target_text": "摘要",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0004",
+        "seq": 4,
+        "type": "body",
+        "section": "Abstract",
+        "source_location": "p.1 / S0004",
+        "page": 1,
+        "source_text": "Acetylene semi-hydrogenation over a Pd/zeolite catalyst was tested in this synthetic demonstration. At 200 h on stream, acetylene conversion remained at 98.2% while ethylene selectivity fell to 86.5%. A carbonaceous deposit accumulated on the Pd surface. Regeneration in air recovered 72% of the initial activity.",
+        "target_text": "本合成演示考察了 Pd/沸石催化剂上的乙炔半加氢反应。运行 200 h 后，乙炔转化率保持在 98.2%，而乙烯选择性降至 86.5%。碳质沉积物在 Pd 表面积累。空气再生恢复了初始活性的 72%。",
+        "notes": "保留 200 h、98.2%、86.5%、72%；conversion 统一译作转化率，selectivity 统一译作选择性。",
+        "locked_terms": [
+          "Acetylene",
+          "semi-hydrogenation",
+          "catalyst",
+          "conversion",
+          "selectivity",
+          "ethylene",
+          "carbonaceous deposit",
+          "Regeneration"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0005",
+        "seq": 5,
+        "type": "heading",
+        "section": "2. Methods",
+        "source_location": "p.1 / S0005",
+        "page": 1,
+        "source_text": "2. Methods",
+        "target_text": "2. 方法",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0006",
+        "seq": 6,
+        "type": "body",
+        "section": "2. Methods",
+        "source_location": "p.1 / S0006",
+        "page": 1,
+        "source_text": "Temperature-programmed oxidation (TPO) quantified the carbonaceous deposit; electrochemical impedance spectroscopy (EIS) was not used in this study. The catalyst contained 2.1 wt% Pd and was reduced at 300 °C for 2 h under H2.",
+        "target_text": "程序升温氧化（TPO）定量了碳质沉积物；本研究未使用电化学阻抗谱（EIS）。催化剂含 2.1 wt% Pd，并在 H2 气氛下于 300 °C 还原 2 h。",
+        "notes": "保留 2.1 wt%、300 °C、2 h；否定句 was not used 译作未使用。",
+        "locked_terms": [
+          "Temperature-programmed oxidation",
+          "TPO",
+          "carbonaceous deposit",
+          "electrochemical impedance spectroscopy",
+          "EIS",
+          "catalyst"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0007",
+        "seq": 7,
+        "type": "heading",
+        "section": "3. Results",
+        "source_location": "p.1 / S0007",
+        "page": 1,
+        "source_text": "3. Results",
+        "target_text": "3. 结果",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0008",
+        "seq": 8,
+        "type": "body",
+        "section": "3. Results",
+        "source_location": "p.1 / S0008",
+        "page": 1,
+        "source_text": "The rate constant for coke burn-off is k = 2.5×10-3 s-1 (1). As reported previously [12,14], the apparent activation energy is 85 kJ mol-1. The carbonaceous deposit contained 4.8 wt% carbon after 200 h.",
+        "target_text": "积碳烧除的速率常数 k = 2.5×10-3 s-1（1）。如先前报道 [12,14]，表观活化能为 85 kJ mol-1。运行 200 h 后，碳质沉积物含 4.8 wt% 碳。",
+        "notes": "公式与编号 (1) 原样保留（中文全角括号仅作排版），引用标记 [12,14] 原样保留；保留 2.5×10-3、85 kJ mol-1、4.8 wt%、200 h。",
+        "locked_terms": [
+          "rate constant",
+          "coke",
+          "activation energy",
+          "carbonaceous deposit"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0009",
+        "seq": 9,
+        "type": "equation",
+        "section": "3. Results",
+        "source_location": "p.1 / S0009",
+        "page": 1,
+        "source_text": "k = A exp(-Ea/(RT)) (2)",
+        "target_text": "k = A exp(-Ea/(RT))（2）",
+        "notes": "独立公式原样保留 k、A、Ea、R、T 与编号，编号改用中文括号（2）；不翻译符号。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0010",
+        "seq": 10,
+        "type": "table_caption",
+        "section": "3. Results",
+        "source_location": "p.1 / S0010",
+        "page": 1,
+        "source_text": "Table 1. BET surface area and coke content",
+        "target_text": "表 1. BET 比表面积与积碳含量",
+        "notes": "表题直译；BET 作为标准缩写保留。",
+        "locked_terms": [
+          "BET surface area",
+          "coke"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0011",
+        "seq": 11,
+        "type": "table_header",
+        "section": "3. Results",
+        "source_location": "p.1 / S0011",
+        "page": 1,
+        "source_text": "| Sample | BET area (m2 g-1) | Coke (wt%) |",
+        "target_text": "| 样品 | BET 比表面积 (m2 g-1) | 积碳 (wt%) |",
+        "notes": "表头逐项对应；单位 m2 g-1、wt% 原样保留。",
+        "locked_terms": [
+          "BET surface area",
+          "coke"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0012",
+        "seq": 12,
+        "type": "table_row",
+        "section": "3. Results",
+        "source_location": "p.1 / S0012",
+        "page": 1,
+        "source_text": "| Fresh | 312 | 0.0 |",
+        "target_text": "| 新鲜 | 312 | 0.0 |",
+        "notes": "表格行直译；数值 312、0.0 未改动。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0013",
+        "seq": 13,
+        "type": "table_row",
+        "section": "3. Results",
+        "source_location": "p.1 / S0013",
+        "page": 1,
+        "source_text": "| Spent | 187 | 4.8 |",
+        "target_text": "| 失活后 | 187 | 4.8 |",
+        "notes": "表格行直译；数值 187、4.8 未改动。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0014",
+        "seq": 14,
+        "type": "figure_caption",
+        "section": "3. Results",
+        "source_location": "p.1 / S0014",
+        "page": 1,
+        "source_text": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream.",
+        "target_text": "图 1. 乙炔转化率与乙烯选择性随时间的变化。",
+        "notes": "图注直译；图号 1 保留。",
+        "locked_terms": [
+          "acetylene conversion",
+          "ethylene selectivity"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0015",
+        "seq": 15,
+        "type": "heading",
+        "section": "4. Discussion",
+        "source_location": "p.1 / S0015",
+        "page": 1,
+        "source_text": "4. Discussion",
+        "target_text": "4. 讨论",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0016",
+        "seq": 16,
+        "type": "body",
+        "section": "4. Discussion",
+        "source_location": "p.1 / S0016",
+        "page": 1,
+        "source_text": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before and after regeneration.",
+        "target_text": "第二次运行 480 h 后，催化剂层出现起泡。表 1 汇总了再生前后的 BET 比表面积。",
+        "notes": "保留 480 h 与表号 1；blistering 统一译作起泡。",
+        "locked_terms": [
+          "Blistering",
+          "catalyst",
+          "BET surface area",
+          "Regeneration"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0017",
+        "seq": 17,
+        "type": "heading",
+        "section": "5. Conclusion",
+        "source_location": "p.1 / S0017",
+        "page": 1,
+        "source_text": "5. Conclusion",
+        "target_text": "5. 结论",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0018",
+        "seq": 18,
+        "type": "body",
+        "section": "5. Conclusion",
+        "source_location": "p.1 / S0018",
+        "page": 1,
+        "source_text": "The catalyst loses activity through coke accumulation. Regeneration is only partial.",
+        "target_text": "催化剂因积碳积累而失活。再生仅为部分恢复。",
+        "notes": "only partial 译作仅为部分恢复，保留限定语气。",
+        "locked_terms": [
+          "catalyst",
+          "coke",
+          "Regeneration"
+        ],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0019",
+        "seq": 19,
+        "type": "heading",
+        "section": "References",
+        "source_location": "p.1 / S0019",
+        "page": 1,
+        "source_text": "References",
+        "target_text": "参考文献",
+        "notes": "章节标题。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0020",
+        "seq": 20,
+        "type": "reference",
+        "section": "References",
+        "source_location": "p.1 / S0020",
+        "page": 1,
+        "source_text": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+        "target_text": "[1] 示例作者. 合成测试条目. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+        "notes": "文献条目只译说明性文字，刊名、年份、卷页与标记原样保留。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0021",
+        "seq": 21,
+        "type": "reference",
+        "section": "References",
+        "source_location": "p.1 / S0021",
+        "page": 1,
+        "source_text": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+        "target_text": "[2] 示例作者. 第二合成测试条目. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]",
+        "notes": "同上；编号 [2] 与页码 6-9 原样保留。",
+        "locked_terms": [],
+        "translation_status": "translated",
+        "flags": []
+      },
+      {
+        "seg_id": "S0022",
+        "seq": 22,
+        "type": "body",
+        "section": "References",
+        "source_location": "p.2 / S0022",
+        "page": 2,
+        "source_text": "",
+        "target_text": "",
+        "notes": "扫描页无文字层，未生成译文，避免编造内容。",
+        "locked_terms": [],
+        "translation_status": "untranslated",
+        "flags": [
+          "no_text_layer"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "source_term": "carbonaceous deposit",
+        "target_term": "碳质沉积物",
+        "category": "term",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 4,
+        "status": "locked"
+      },
+      {
+        "source_term": "catalyst",
+        "target_term": "催化剂",
+        "category": "material",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 3,
+        "status": "locked"
+      },
+      {
+        "source_term": "Acetylene",
+        "target_term": "乙炔",
+        "category": "term",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 2,
+        "status": "locked"
+      },
+      {
+        "source_term": "Regeneration",
+        "target_term": "再生",
+        "category": "term",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 2,
+        "status": "locked"
+      },
+      {
+        "source_term": "selectivity",
+        "target_term": "选择性",
+        "category": "metric",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "conversion",
+        "target_term": "转化率",
+        "category": "metric",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "ethylene",
+        "target_term": "乙烯",
+        "category": "term",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "acetylene conversion",
+        "target_term": "乙炔转化率",
+        "category": "metric",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "locked during translation",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "ethylene selectivity",
+        "target_term": "乙烯选择性",
+        "category": "metric",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "locked during translation",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "semi-hydrogenation",
+        "target_term": "半加氢",
+        "category": "term",
+        "first_occurrence": "S0004",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 0,
+        "status": "locked"
+      },
+      {
+        "source_term": "electrochemical impedance spectroscopy",
+        "target_term": "电化学阻抗谱",
+        "category": "method",
+        "first_occurrence": "S0006",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "Temperature-programmed oxidation",
+        "target_term": "程序升温氧化",
+        "category": "term",
+        "first_occurrence": "S0006",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "TPO",
+        "target_term": "TPO",
+        "category": "abbreviation",
+        "first_occurrence": "S0006",
+        "abbr": "TPO",
+        "basis": "locked during translation",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "EIS",
+        "target_term": "EIS",
+        "category": "abbreviation",
+        "first_occurrence": "S0006",
+        "abbr": "EIS",
+        "basis": "locked during translation",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "coke",
+        "target_term": "积碳",
+        "category": "term",
+        "first_occurrence": "S0008",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 3,
+        "status": "locked"
+      },
+      {
+        "source_term": "activation energy",
+        "target_term": "活化能",
+        "category": "term",
+        "first_occurrence": "S0008",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 0,
+        "status": "locked"
+      },
+      {
+        "source_term": "rate constant",
+        "target_term": "速率常数",
+        "category": "metric",
+        "first_occurrence": "S0008",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 0,
+        "status": "locked"
+      },
+      {
+        "source_term": "surface area",
+        "target_term": "比表面积",
+        "category": "term",
+        "first_occurrence": "S0010",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 2,
+        "status": "locked"
+      },
+      {
+        "source_term": "BET",
+        "target_term": "BET",
+        "category": "abbreviation",
+        "first_occurrence": "S0010",
+        "abbr": "BET",
+        "basis": "locked during translation",
+        "occurrences": 2,
+        "status": "locked"
+      },
+      {
+        "source_term": "BET surface area",
+        "target_term": "BET 比表面积",
+        "category": "term",
+        "first_occurrence": "S0010",
+        "abbr": "",
+        "basis": "locked during translation",
+        "occurrences": 1,
+        "status": "locked"
+      },
+      {
+        "source_term": "Blistering",
+        "target_term": "起泡",
+        "category": "term",
+        "first_occurrence": "S0016",
+        "abbr": "",
+        "basis": "built-in common academic term",
+        "occurrences": 0,
+        "status": "locked"
+      }
+    ],
+    "coverage": {
+      "paragraphs": {
+        "expected": 14,
+        "translated": 13
+      },
+      "figure_captions": {
+        "expected": 1,
+        "translated": 1
+      },
+      "table_headers": {
+        "expected": 4,
+        "translated": 4
+      },
+      "equations": {
+        "expected": 1,
+        "translated": 1
+      },
+      "references": {
+        "expected": 2,
+        "translated": 2
+      }
+    },
+    "conservation": {
+      "numbers": {
+        "expected": 34,
+        "preserved": 34,
+        "missing": [],
+        "pass": true
+      },
+      "units": {
+        "expected": 13,
+        "preserved": 13,
+        "missing": [],
+        "pass": true
+      },
+      "equation_numbers": {
+        "expected": 2,
+        "preserved": 2,
+        "missing": [],
+        "pass": true
+      },
+      "citation_markers": {
+        "expected": 3,
+        "preserved": 3,
+        "missing": [],
+        "pass": true
+      },
+      "negation": {
+        "expected": 2,
+        "preserved": 2,
+        "missing": [],
+        "pass": true
+      },
+      "modality": {
+        "expected": 0,
+        "preserved": 0,
+        "missing": [],
+        "pass": "not_applicable"
+      }
+    },
+    "untranslated": [
+      {
+        "seg_id": "S0022",
+        "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
+      }
+    ]
+  },
+  "glossary": [
+    {
+      "source_term": "carbonaceous deposit",
+      "target_term": "碳质沉积物",
+      "category": "term",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 4,
+      "status": "locked"
+    },
+    {
+      "source_term": "catalyst",
+      "target_term": "催化剂",
+      "category": "material",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 3,
+      "status": "locked"
+    },
+    {
+      "source_term": "Acetylene",
+      "target_term": "乙炔",
+      "category": "term",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 2,
+      "status": "locked"
+    },
+    {
+      "source_term": "Regeneration",
+      "target_term": "再生",
+      "category": "term",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 2,
+      "status": "locked"
+    },
+    {
+      "source_term": "selectivity",
+      "target_term": "选择性",
+      "category": "metric",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "conversion",
+      "target_term": "转化率",
+      "category": "metric",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "ethylene",
+      "target_term": "乙烯",
+      "category": "term",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "acetylene conversion",
+      "target_term": "乙炔转化率",
+      "category": "metric",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "locked during translation",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "ethylene selectivity",
+      "target_term": "乙烯选择性",
+      "category": "metric",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "locked during translation",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "semi-hydrogenation",
+      "target_term": "半加氢",
+      "category": "term",
+      "first_occurrence": "S0004",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 0,
+      "status": "locked"
+    },
+    {
+      "source_term": "electrochemical impedance spectroscopy",
+      "target_term": "电化学阻抗谱",
+      "category": "method",
+      "first_occurrence": "S0006",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "Temperature-programmed oxidation",
+      "target_term": "程序升温氧化",
+      "category": "term",
+      "first_occurrence": "S0006",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "TPO",
+      "target_term": "TPO",
+      "category": "abbreviation",
+      "first_occurrence": "S0006",
+      "abbr": "TPO",
+      "basis": "locked during translation",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "EIS",
+      "target_term": "EIS",
+      "category": "abbreviation",
+      "first_occurrence": "S0006",
+      "abbr": "EIS",
+      "basis": "locked during translation",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "coke",
+      "target_term": "积碳",
+      "category": "term",
+      "first_occurrence": "S0008",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 3,
+      "status": "locked"
+    },
+    {
+      "source_term": "activation energy",
+      "target_term": "活化能",
+      "category": "term",
+      "first_occurrence": "S0008",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 0,
+      "status": "locked"
+    },
+    {
+      "source_term": "rate constant",
+      "target_term": "速率常数",
+      "category": "metric",
+      "first_occurrence": "S0008",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 0,
+      "status": "locked"
+    },
+    {
+      "source_term": "surface area",
+      "target_term": "比表面积",
+      "category": "term",
+      "first_occurrence": "S0010",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 2,
+      "status": "locked"
+    },
+    {
+      "source_term": "BET",
+      "target_term": "BET",
+      "category": "abbreviation",
+      "first_occurrence": "S0010",
+      "abbr": "BET",
+      "basis": "locked during translation",
+      "occurrences": 2,
+      "status": "locked"
+    },
+    {
+      "source_term": "BET surface area",
+      "target_term": "BET 比表面积",
+      "category": "term",
+      "first_occurrence": "S0010",
+      "abbr": "",
+      "basis": "locked during translation",
+      "occurrences": 1,
+      "status": "locked"
+    },
+    {
+      "source_term": "Blistering",
+      "target_term": "起泡",
+      "category": "term",
+      "first_occurrence": "S0016",
+      "abbr": "",
+      "basis": "built-in common academic term",
+      "occurrences": 0,
+      "status": "locked"
+    }
+  ],
+  "glossary_conflicts": [
+    {
+      "source_term": "carbonaceous deposit",
+      "target_terms": [
+        "碳质沉积物",
+        "积碳沉积物"
+      ],
+      "resolution": "kept the locked term '碳质沉积物'; fill variant rejected",
+      "resolved": true
+    }
+  ],
+  "coverage": {
+    "paragraphs": {
+      "expected": 14,
+      "translated": 13
+    },
+    "figure_captions": {
+      "expected": 1,
+      "translated": 1
+    },
+    "table_headers": {
+      "expected": 4,
+      "translated": 4
+    },
+    "equations": {
+      "expected": 1,
+      "translated": 1
+    },
+    "references": {
+      "expected": 2,
+      "translated": 2
+    }
+  },
+  "conservation": {
+    "numbers": {
+      "expected": 34,
+      "preserved": 34,
+      "missing": [],
+      "pass": true
+    },
+    "units": {
+      "expected": 13,
+      "preserved": 13,
+      "missing": [],
+      "pass": true
+    },
+    "equation_numbers": {
+      "expected": 2,
+      "preserved": 2,
+      "missing": [],
+      "pass": true
+    },
+    "citation_markers": {
+      "expected": 3,
+      "preserved": 3,
+      "missing": [],
+      "pass": true
+    },
+    "negation": {
+      "expected": 2,
+      "preserved": 2,
+      "missing": [],
+      "pass": true
+    },
+    "modality": {
+      "expected": 0,
+      "preserved": 0,
+      "missing": [],
+      "pass": "not_applicable"
+    }
+  },
+  "untranslated": [
+    {
+      "seg_id": "S0022",
+      "reason": "page 2 is a scanned page without a text layer; OCR is unavailable in this run"
+    }
+  ],
+  "uncertainties": [
+    {
+      "item": "page 2 scanned appendix",
+      "why": "no text layer, so no source text can be cited",
+      "next": "supply a text-layer PDF or OCR output before translating this page"
+    },
+    {
+      "item": "carbonaceous deposit",
+      "why": "two Chinese renderings were proposed (碳质沉积物 vs 积碳沉积物)",
+      "next": "locked to 碳质沉积物 for every segment; 积碳沉积物 rejected"
+    },
+    {
+      "item": "untranslated paragraphs",
+      "why": "1 of 14 paragraph units have no translation",
+      "next": "translate the listed seg_ids before claiming full coverage"
+    },
+    {
+      "item": "glossary conflict",
+      "why": "same source term has multiple targets: [{'source_term': 'carbonaceous deposit', 'target_terms': ['碳质沉积物', '积碳沉积物'], 'resolution': \"kept the locked term '碳质沉积物'; fill variant rejected\", 'resolved': True}]",
+      "next": "keep one locked target and re-apply it to all segments"
+    }
+  ],
+  "checks": {
+    "segment_alignment": true,
+    "conservation_pass": true,
+    "coverage_declared": true,
+    "conservation_segments": [
+      {
+        "seg_id": "S0001",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0002",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0003",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0004",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0005",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0006",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0007",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0008",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0009",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0010",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0011",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0012",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0013",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0014",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0015",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0016",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0017",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0018",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0019",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0020",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0021",
+        "failed": [],
+        "missing": {}
+      },
+      {
+        "seg_id": "S0022",
+        "failed": [
+          "untranslated"
+        ],
+        "missing": []
+      }
+    ],
+    "conservation_failed_segments": [],
+    "term_segment_pairs_checked": 44,
+    "term_segment_violations": [],
+    "term_segment_pass": true,
+    "protected_tokens_checked": 21,
+    "protected_token_failures": [],
+    "protected_tokens_pass": true,
+    "problems": []
+  },
+  "provenance": {
+    "inputs": [
+      "C:\\Users\\王亮\\AppData\\Local\\Temp\\pdf06work\\segments.json",
+      "examples/pdf-case/glossary.json",
+      "examples/pdf-case/fill.json"
+    ],
+    "scripts": [
+      "scripts/prepare.py",
+      "scripts/segment.py",
+      "scripts/extract_terms.py",
+      "scripts/consistency.py",
+      "scripts/selfcheck.py"
+    ],
+    "generated_at": "2026-12-04T21:51:44"
+  },
+  "evidence": [
+    {
+      "seg_id": "S0001",
+      "source_location": "p.1 / S0001",
+      "quote": "Zeolite-Supported Pd Catalyst for Acetylene Semi-Hydrogenation"
+    },
+    {
+      "seg_id": "S0002",
+      "source_location": "p.1 / S0002",
+      "quote": "SYNTHETIC EXAMPLE - NOT A REAL PUBLICATION. All values are invented for interface testing."
+    },
+    {
+      "seg_id": "S0003",
+      "source_location": "p.1 / S0003",
+      "quote": "Abstract"
+    },
+    {
+      "seg_id": "S0004",
+      "source_location": "p.1 / S0004",
+      "quote": "Acetylene semi-hydrogenation over a Pd/zeolite catalyst was tested in this synthetic demonstration. At 200 h on stream, "
+    },
+    {
+      "seg_id": "S0005",
+      "source_location": "p.1 / S0005",
+      "quote": "2. Methods"
+    },
+    {
+      "seg_id": "S0006",
+      "source_location": "p.1 / S0006",
+      "quote": "Temperature-programmed oxidation (TPO) quantified the carbonaceous deposit; electrochemical impedance spectroscopy (EIS)"
+    },
+    {
+      "seg_id": "S0007",
+      "source_location": "p.1 / S0007",
+      "quote": "3. Results"
+    },
+    {
+      "seg_id": "S0008",
+      "source_location": "p.1 / S0008",
+      "quote": "The rate constant for coke burn-off is k = 2.5×10-3 s-1 (1). As reported previously [12,14], the apparent activation ene"
+    },
+    {
+      "seg_id": "S0009",
+      "source_location": "p.1 / S0009",
+      "quote": "k = A exp(-Ea/(RT)) (2)"
+    },
+    {
+      "seg_id": "S0010",
+      "source_location": "p.1 / S0010",
+      "quote": "Table 1. BET surface area and coke content"
+    },
+    {
+      "seg_id": "S0011",
+      "source_location": "p.1 / S0011",
+      "quote": "| Sample | BET area (m2 g-1) | Coke (wt%) |"
+    },
+    {
+      "seg_id": "S0012",
+      "source_location": "p.1 / S0012",
+      "quote": "| Fresh | 312 | 0.0 |"
+    },
+    {
+      "seg_id": "S0013",
+      "source_location": "p.1 / S0013",
+      "quote": "| Spent | 187 | 4.8 |"
+    },
+    {
+      "seg_id": "S0014",
+      "source_location": "p.1 / S0014",
+      "quote": "Figure 1. Acetylene conversion and ethylene selectivity versus time on stream."
+    },
+    {
+      "seg_id": "S0015",
+      "source_location": "p.1 / S0015",
+      "quote": "4. Discussion"
+    },
+    {
+      "seg_id": "S0016",
+      "source_location": "p.1 / S0016",
+      "quote": "Blistering of the catalyst layer appeared after 480 h in a second run. Table 1 summarizes the BET surface area before an"
+    },
+    {
+      "seg_id": "S0017",
+      "source_location": "p.1 / S0017",
+      "quote": "5. Conclusion"
+    },
+    {
+      "seg_id": "S0018",
+      "source_location": "p.1 / S0018",
+      "quote": "The catalyst loses activity through coke accumulation. Regeneration is only partial."
+    },
+    {
+      "seg_id": "S0019",
+      "source_location": "p.1 / S0019",
+      "quote": "References"
+    },
+    {
+      "seg_id": "S0020",
+      "source_location": "p.1 / S0020",
+      "quote": "[1] Example Author. Synthetic reference entry. J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]"
+    },
+    {
+      "seg_id": "S0021",
+      "source_location": "p.1 / S0021",
+      "quote": "[2] Example Author. Second synthetic reference entry. J. Synth. Catal. 2025, 2, 6-9. [SYNTHETIC TEST ENTRY]"
+    }
+  ],
+  "EXAMPLE": true,
+  "output_contract": {
+    "required_fields": [
+      "translation",
+      "glossary",
+      "coverage",
+      "conservation",
+      "untranslated",
+      "status"
+    ],
+    "echo": {
+      "result_json": {
+        "required_fields": [
+          "translation",
+          "glossary",
+          "coverage",
+          "conservation",
+          "untranslated",
+          "status"
+        ]
+      }
+    }
+  },
+  "field_status": [
+    {
+      "field": "translation",
+      "source": "builtin"
+    },
+    {
+      "field": "glossary",
+      "source": "builtin"
+    },
+    {
+      "field": "coverage",
+      "source": "builtin"
+    },
+    {
+      "field": "conservation",
+      "source": "builtin"
+    },
+    {
+      "field": "untranslated",
+      "source": "builtin"
+    },
+    {
+      "field": "status",
+      "source": "builtin"
+    }
+  ]
+}

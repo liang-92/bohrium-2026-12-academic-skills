@@ -1,0 +1,142 @@
+{
+  "generated_at": "2026-12-04T21:50:07",
+  "case": "case.json",
+  "sources": [
+    {
+      "source_id": "primary",
+      "file": "primary-material.pdf",
+      "paragraph_count": 4,
+      "meta": {
+        "pdf_engine": "pymupdf",
+        "pages": 2
+      }
+    },
+    {
+      "source_id": "secondary",
+      "file": "secondary-material.pdf",
+      "paragraph_count": 4,
+      "meta": {
+        "pdf_engine": "pymupdf",
+        "pages": 2
+      }
+    }
+  ],
+  "paragraphs": [
+    {
+      "source_id": "primary",
+      "paragraph_id": "primary-p001",
+      "order": 1,
+      "section": null,
+      "text": "We evaluate a zinc-rich epoxy primer on AA2024 aluminium panels. The primer uses a zinc dust filler at 80 wt%.\nAfter 720 h of salt-spray exposure, the coating retained a barrier resistance of 1.2 GPa cm and showed no\nblistering.",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\primary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "primary-p002",
+      "order": 2,
+      "section": null,
+      "text": "The primer was applied by brush to degreased AA2024 panels. The dry coating thickness was 45 um.\nElectrochemical impedance spectroscopy (EIS) measured the barrier resistance every 120 h.",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\primary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "primary-p003",
+      "order": 3,
+      "section": null,
+      "text": "After 720 h, the barrier resistance fell from 2.0 GPa cm to 1.2 GPa cm. The zinc dust loading of 80 wt% delayed the\nonset of corrosion by about 300 h compared with a zinc-free control.",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\primary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "primary",
+      "paragraph_id": "primary-p004",
+      "order": 4,
+      "section": null,
+      "text": "A limitation of this study is that only one substrate alloy (AA2024) was tested. The primer was not evaluated under\ncyclic ultraviolet exposure.",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\primary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "secondary-p001",
+      "order": 5,
+      "section": null,
+      "text": "We compare two chromate-free primers on steel. The chromate additive inhibits the anodic corrosion reaction on\nthe steel surface. EIS measurements show a barrier resistance of 0.8 GPa cm after 720 h.",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\secondary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "secondary-p002",
+      "order": 6,
+      "section": null,
+      "text": "Steel Q235 coupons were coated with an epoxy binder containing zinc particles at 60 wt%. The coating layer\ncontains zinc particles dispersed in an epoxy binder. Barrier resistance was measured by EIS over 720 h.",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\secondary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "secondary-p003",
+      "order": 7,
+      "section": null,
+      "text": "The chromate additive reduced the corrosion current density by 62% relative to the zinc-only primer. However, the\nbarrier resistance of 0.8 GPa cm remained lower than that of the zinc-rich primer reported by Chen et al.",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\secondary-material.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "secondary",
+      "paragraph_id": "secondary-p004",
+      "order": 8,
+      "section": null,
+      "text": "In contrast to the zinc-rich primer of Chen et al., our coating contains a lower zinc loading of 60 wt%. Under the\nsame salt-spray condition, blistering appeared after 480 h, which conflicts with the no-blistering result reported for\nAA2024.",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\pdf-case\\secondary-material.pdf",
+      "synthetic_id": true
+    }
+  ],
+  "warnings": [],
+  "detected": {
+    "text_keys": [],
+    "other_keys_sample": []
+  },
+  "contract_fields": [
+    "graph",
+    "queries",
+    "merges",
+    "coverage",
+    "status"
+  ]
+}

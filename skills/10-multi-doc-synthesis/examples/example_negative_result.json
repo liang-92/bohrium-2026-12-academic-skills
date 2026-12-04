@@ -1,7 +1,7 @@
 {
   "case_id": "EX-10-MB-001",
   "status": "partial",
-  "status_reason": "有 5 项未通过：matrix_missing_cells: 17 格未填，已按未报告保留; cell_D1:evaluation_metric: evidence=missing_quote; agreement_0_support_docs: 只有 1 篇，共识至少 2 篇; conflict_0_type: 非法 unknown_type; certainty_0_refs: 矩阵格不存在 D9:material",
+  "status_reason": "有 5 项未通过：matrix_missing_cells: 41 格未填，已按未报告保留; cell_D1:evaluation_metric: evidence=missing_quote; agreement_0_support_docs: 只有 1 篇，共识至少 2 篇; conflict_0_type: 非法 unknown_type; certainty_0_refs: 矩阵格不存在 D9:material",
   "documents": [
     {
       "doc_id": "D1",
@@ -47,6 +47,33 @@
       "venue": "Example Review Journal",
       "format": "txt",
       "source_path": "corpus/D5.txt"
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "title": "Pilot adsorption of methylene blue by almond-shell biochar",
+      "year": 2023,
+      "venue": "Example Pilot Notes",
+      "format": "txt",
+      "source_path": "corpus/D6.txt"
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "title": "A scoping review of adsorbent regeneration for methylene blue removal",
+      "year": 2024,
+      "venue": "Example Review Letters",
+      "format": "txt",
+      "source_path": "corpus/D7.txt"
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "title": "A shared protocol for batch adsorption interlaboratory comparison",
+      "year": 2022,
+      "venue": "Example Protocol Exchange",
+      "format": "txt",
+      "source_path": "corpus/D8.txt"
     }
   ],
   "dimensions": [
@@ -1182,6 +1209,582 @@
       "auto_filled": true,
       "evidence_status": "not_applicable",
       "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "research_question",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "研究问题"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "材料/对象"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "method_setting",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "方法与体系"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "关键条件"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "评价指标"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "主要结论"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "局限"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D6",
+      "source_document_id": "D6",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D6",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "成本/预算"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "research_question",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "研究问题"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "材料/对象"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "method_setting",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "方法与体系"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "关键条件"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "评价指标"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "主要结论"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "局限"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D7",
+      "source_document_id": "D7",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D7",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "成本/预算"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "research_question",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "研究问题"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "material",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "材料/对象"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "method_setting",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "方法与体系"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "conditions",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "关键条件"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "evaluation_metric",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "评价指标"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "main_conclusion",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "主要结论"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "limitations",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "局限"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
+    },
+    {
+      "doc_id": "D8",
+      "source_document_id": "D8",
+      "dimension_id": "budget",
+      "value": "",
+      "unit": "",
+      "status": "not_reported",
+      "location": {
+        "source_document_id": "D8",
+        "paragraph_id": "",
+        "page": "",
+        "table": "",
+        "char_start": "",
+        "char_end": ""
+      },
+      "quote": "",
+      "context": {
+        "metric": "成本/预算"
+      },
+      "note": "fill.json 未提供该格，按未报告保留（auto_filled）",
+      "auto_filled": true,
+      "evidence_status": "not_applicable",
+      "evidence_ratio": null
     }
   ],
   "agreements": [
@@ -1480,6 +2083,39 @@
       "needs_ocr": false,
       "auto_filled": true,
       "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D6",
+      "blocks_total": 9,
+      "blocks_read": 9,
+      "sections_read": [],
+      "dimensions_reported": 0,
+      "dimensions_not_reported": 8,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D7",
+      "blocks_total": 7,
+      "blocks_read": 7,
+      "sections_read": [],
+      "dimensions_reported": 0,
+      "dimensions_not_reported": 8,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+    },
+    {
+      "doc_id": "D8",
+      "blocks_total": 9,
+      "blocks_read": 9,
+      "sections_read": [],
+      "dimensions_reported": 0,
+      "dimensions_not_reported": 8,
+      "needs_ocr": false,
+      "auto_filled": true,
+      "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
     }
   ],
   "uncertainties": [
@@ -1508,14 +2144,14 @@
   ],
   "checks": {
     "matrix_counts": {
-      "cells": 40,
+      "cells": 64,
       "reported": 22,
-      "not_reported": 18,
+      "not_reported": 42,
       "unclear": 0,
       "exact": 21,
       "near": 0,
       "missing": 0,
-      "auto_filled": 17
+      "auto_filled": 41
     },
     "comparability": [
       {
@@ -1801,10 +2437,43 @@
         "needs_ocr": false,
         "auto_filled": true,
         "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D6",
+        "blocks_total": 9,
+        "blocks_read": 9,
+        "sections_read": [],
+        "dimensions_reported": 0,
+        "dimensions_not_reported": 8,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D7",
+        "blocks_total": 7,
+        "blocks_read": 7,
+        "sections_read": [],
+        "dimensions_reported": 0,
+        "dimensions_not_reported": 8,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
+      },
+      {
+        "doc_id": "D8",
+        "blocks_total": 9,
+        "blocks_read": 9,
+        "sections_read": [],
+        "dimensions_reported": 0,
+        "dimensions_not_reported": 8,
+        "needs_ocr": false,
+        "auto_filled": true,
+        "note": "coverage 未由 fill 提供；blocks_read 取 ingest 切分出的段落数（机器读过全部段落，非模型逐段判断数）"
       }
     ],
     "failures": [
-      "matrix_missing_cells: 17 格未填，已按未报告保留",
+      "matrix_missing_cells: 41 格未填，已按未报告保留",
       "cell_D1:evaluation_metric: evidence=missing_quote",
       "agreement_0_support_docs: 只有 1 篇，共识至少 2 篇",
       "conflict_0_type: 非法 unknown_type",
@@ -1813,15 +2482,18 @@
     "notes": [
       "limitations: 标 partially_comparable 但矩阵没记录差异上下文，需人工复核",
       "coverage_D4: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
-      "coverage_D5: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto"
+      "coverage_D5: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D6: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D7: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto",
+      "coverage_D8: fill 未给 coverage，已按 ingest 实际切分的段落数回填 blocks_read，并在行内标 auto"
     ],
-    "documents_with_blocks": 5
+    "documents_with_blocks": 8
   },
   "limits": [
-    "17 个矩阵格未在 fill.json 中给出，已按未报告保留并标 auto_filled：D3:limitations、D4:research_question、D4:material、D4:method_setting、D4:conditions、D4:evaluation_metric、D4:main_conclusion、D4:limitations",
+    "41 个矩阵格未在 fill.json 中给出，已按未报告保留并标 auto_filled：D3:limitations、D4:research_question、D4:material、D4:method_setting、D4:conditions、D4:evaluation_metric、D4:main_conclusion、D4:limitations",
     "1 个 reported 格的引句未逐字命中原文（evidence_status 见各格），结论只能算待核",
     "fill 自带 2 条不确定性，已原样保留在 uncertainties",
-    "coverage 未由 fill 提供，已按管线处理段落数回填 blocks_read 并标 auto：D4、D5"
+    "coverage 未由 fill 提供，已按管线处理段落数回填 blocks_read 并标 auto：D4、D5、D6、D7、D8"
   ],
   "sources": {
     "workorder": "examples/example_workorder.json",
@@ -1850,9 +2522,24 @@
         "doc_id": "D5",
         "path": "corpus/D5.txt",
         "sha256": "e7f5ad5311926968684188fa66b1200a3dfff0a8fa7b431dbe73562c0b9a30c0"
+      },
+      {
+        "doc_id": "D6",
+        "path": "corpus/D6.txt",
+        "sha256": "5c91df3624bb076737a9a40a87d93aa8e1f9cc8996601bfd064a74a2b8bc5ed2"
+      },
+      {
+        "doc_id": "D7",
+        "path": "corpus/D7.txt",
+        "sha256": "ad66a010434ec77f88d21c02362c2f295fb8283335c77ad798637d3593bc6358"
+      },
+      {
+        "doc_id": "D8",
+        "path": "corpus/D8.txt",
+        "sha256": "94f040672038f06d920933a1df8811ac0a3d62d09343a317b70f220a8b39e7ab"
       }
     ],
-    "blocks_total": 47,
+    "blocks_total": 72,
     "quoted_cells": 22
   },
   "evidence": [

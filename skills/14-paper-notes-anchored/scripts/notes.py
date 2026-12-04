@@ -44,9 +44,12 @@ def _default_case():
 def _load_index(args, build_if_missing=True):
     if getattr(args, "index", "") and os.path.exists(args.index):
         index = C.load_json(args.index)
-        case_path = getattr(args, "case", "") or ""
+        case_path = getattr(args, "case", "") or _default_case()
         if case_path and os.path.exists(case_path):
             case = C.load_json(case_path)
+            # case.json is the input contract: a stale index must not keep
+            # questions that the current case no longer declares.
+            index["questions"] = C.extract_questions(case)
         else:
             case = {"output_contract": index.get("contract") or []}
         return index, case
@@ -57,6 +60,7 @@ def _load_index(args, build_if_missing=True):
         raise SystemExit("找不到 index：请先跑 notes.py index --case %s" % case_path)
     index, case = ingest.build_index(case_path, getattr(args, "input_dir", ""),
                                      getattr(args, "task", ""))
+    index["questions"] = C.extract_questions(case)
     return index, case
 
 

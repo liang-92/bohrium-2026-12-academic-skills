@@ -6,7 +6,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `case_article.json` | 案例输入，声明 `output_contract.fields` |
+| `case.json` | 案例输入，声明 `output_contract.fields` |
 | `task.md` | 写作任务：章节、字数、引用制、伦理要求 |
 | `materials/protocol.md` | 研究方案：设计、样本、干预、统计、伦理 |
 | `materials/results.csv` | 结果表：IL-6 / TNF-α 基线与 12 周、p 值 |
@@ -29,7 +29,7 @@
 ```bash
 SKILL=/skills/weekly-skill
 mkdir -p /tmp/c11/in /tmp/c11/work /tmp/c11/out
-cp examples/case_article.json examples/task.md /tmp/c11/in/
+cp examples/case.json examples/task.md /tmp/c11/in/
 cp -r examples/materials /tmp/c11/in/
 
 # A) 直接给结构化稿件
@@ -47,15 +47,17 @@ python3 "$SKILL/scripts/run.py" --input /tmp/c11/in --work /tmp/c11/work --out /
 python3 scripts/material_index.py --input /tmp/c11/in --work /tmp/c11/work --out /tmp/c11/out
 python3 scripts/outline.py --input /tmp/c11/in --work /tmp/c11/work
 python3 scripts/draft_check.py --work /tmp/c11/work --out /tmp/c11/work/fact_check.json
-python3 scripts/assemble.py --case /tmp/c11/in/case_article.json --work /tmp/c11/work --out /tmp/c11/out --example
-python3 scripts/selfcheck.py --result /tmp/c11/out/result.json --case /tmp/c11/in/case_article.json --materials /tmp/c11/work/materials.json
+python3 scripts/assemble.py --case /tmp/c11/in/case.json --work /tmp/c11/work --out /tmp/c11/out --example
+python3 scripts/selfcheck.py --result /tmp/c11/out/result.json --case /tmp/c11/in/case.json --materials /tmp/c11/work/materials.json
 ```
 
 期望：`DRAFT_CHECK PASS issues=0`、`ASSEMBLE success`、`SUMMARY pass=28 fail=0`，exit 0。
 
 ## 英文对照示例
 
-`examples_en/` 是同一条链路的英文样本：英文标题、APA 引用、722 词、5 节。
+`examples_en/` 是同一条链路的英文样本：英文标题、APA 引用、893 词、8 条文献、13 条 claim、5 节。
+`examples_long/` 是 3024 词中文长稿，用于验证 `word_limit` 与 `sections_balanced`
+不误报；两套示例均以 `status=success`、`SUMMARY pass=28 fail=0` 收尾。
 `python3 scripts/run.py --input examples_en --work <work> --out <out> --example`
 得到 `status=success`、`SUMMARY pass=28 fail=0`、`references_style=apa`；
 APA 姓名往返（`Zhang, L., & Wang, H.` 不被逗号拆散）由 `refstyle.py --selftest` 的

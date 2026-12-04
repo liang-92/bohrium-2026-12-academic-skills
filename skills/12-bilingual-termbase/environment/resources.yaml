@@ -1,0 +1,14 @@
+# Declared runtime for this skill. Bundled paths are relative to this directory.
+runtime: python3
+python: ">=3.9"
+packages:
+  required: []
+  optional: []
+system_tools: []
+bundled:
+  - scripts/          # locate / corpus / audit / maintain / pipeline / selfcheck
+  - resources/        # 68-term lexicon, misconceptions, schemas, evidence policy
+  - examples/         # synthetic C01/C02/C03 inputs and example result
+limits:
+  network: not required
+  files: "49 files, 1 MB each, 2 MB total, no symlinks"

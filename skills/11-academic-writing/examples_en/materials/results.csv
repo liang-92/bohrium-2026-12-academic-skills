@@ -1,3 +1,7 @@
 marker,intervention_baseline,intervention_week12,control_baseline,control_week12,p
 IL-6 (pg/mL),32.4,24.1,31.8,29.6,0.16
 TNF-alpha (pg/mL),18.7,15.2,18.9,17.4,0.21
+CRP (mg/L),4.8,3.6,4.9,4.4,0.08
+IL-10 (pg/mL),8.2,10.5,8.0,8.6,0.04
+HbA1c (%),8.1,7.4,8.0,7.7,0.12
+Fasting glucose (mmol/L),8.6,7.5,8.5,7.9,0.09

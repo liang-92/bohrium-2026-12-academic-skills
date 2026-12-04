@@ -11,7 +11,7 @@
 
 ## 已知限制
 
-1. 只支持文本/JSON 材料；PDF 解析需先由 harness 的 `pdf-text-tool` 抽成文本再喂 `index`（本 Skill 不内置 PDF 引擎）。
+1. 支持文本/JSON 与 PDF 材料；PDF 读取按 PyMuPDF → pdfplumber → `pdftotext -layout` 探测，三者都缺失时 `index` 直接报错，不静默产出空图；扫描页没有文字层时需先 OCR，本包不内置 OCR。
 2. 段落 ID 若在材料里缺失，只能生成 `源-pNNN`，无法满足"组织方 JATS ID"的可核验性；此时状态应为 `partial` 并写明。
 3. `align` 只按规范化 label 找候选，别名（不同写法同指）需模型在节点 `aliases` 中登记后才能被发现。
 4. 关系类型选得对不对，脚本无法判断；`selfcheck` 只保证有证据、方向字段存在、端点存在。
@@ -19,7 +19,7 @@
 
 ## 自测记录
 
-环境：Windows 11，Python 3.13.18，纯标准库，无外网。
+环境：Windows 11，Python 3.13.18；JSON/Markdown 链路纯标准库，PDF 自测使用 PyMuPDF，无外网。
 
 ### 1) 示例索引
 
@@ -206,7 +206,39 @@ selfcheck：ok True，queries_count 5，coverage_totals 22/15，coverage_paragra
 selftest：8/8；run_all：index→align→pack→export 全 0
 ```
 
+## 增量优化（第八轮：PDF 整链）
+
+1. **PDF 材料进包**：新增 `examples/pdf-case/`，两个合成 PDF（`primary-material.pdf`、`secondary-material.pdf`），各 2 页、每页 2 个正文块；`index` 输出 8 段，每段带 `page`/`pages`。
+2. **PDF 取块**：`build_graph.py` 新增 `read_pdf`/`pdf_units`，优先 PyMuPDF `get_text("blocks")`，其次 pdfplumber，最后 poppler `pdftotext -layout`；没有引擎直接报错，不静默产出空图。`case_files` 同时发现 `.pdf` 材料。
+3. **整链跑通**：`run_all --case examples/pdf-case/case.json --input-dir examples/pdf-case --draft ... --queries ...` 全 0；`pack` 22 nodes / 15 edges / 5 queries；`selfcheck` ok。
+4. **页码断言**：新增 `scripts/pdf_check.py`，检查两个 PDF、各 2 页、8 个段落的 `page` 顺序，以及所有节点/边 `paragraph_id` 都能回到 PDF 索引；输出 `pdf_check: OK 2 PDFs / 2 pages each / 8 paragraphs / 22 nodes / 15 edges`。
+5. **文档同步**：README 的输入表/脚本表/限制、SKILL 的适用边界/Step 1/Step 8/评分点对照、examples/README 均增加 PDF 路径与断言命令。
+
+实测（第八轮）：
+
+```text
+index：8 paragraphs from 2 source(s)，pdf_engine=pymupdf，pages=2
+pack：22 nodes / 15 edges / 5 queries，exit 0
+selfcheck：ok True；pdf_check：OK 2 PDFs / 2 pages each / 8 paragraphs / 22 nodes / 15 edges
+run_all（PDF 案例）：index→align→pack→export 全 0
+```
+
+## 增量优化（第九轮：覆盖审计与双栏阅读）
+
+1. **PDF 双栏阅读顺序**：`build_graph.py read_pdf` 增加 `order_blocks()`；PyMuPDF 按块 bbox 识别左右栏，以全宽块（标题/跨栏表/分隔标题）切分横向 band，band 内先左栏后右栏。单栏页仍走原来的 `(y,x)` 顺序，现有 PDF 示例 8 段顺序不变。用 1 页 3+3 块的双栏探针实测，输出由“左1/右1/左2/右2”交错变为“标题/左1/左2/左3/右1/右2/右3”。
+2. **覆盖量化**：新增 `scripts/coverage_audit.py`，读 `result.json`（可选 `--index`）输出实体/关系 active/expected、段落覆盖、引句绑定率、来源平衡、查询执行/命中、合并 `basis` 计数；`--strict` 只因未绑定引句或漏段失败，不因“材料没出现某类型”失败。主示例实测 `7/12 entity types, 7/10 relation types`、段落 8/8、引句 37/37、查询 5/5（4 条有命中）、合并 4/4 有 basis。
+3. **覆盖口径文档**：新增 `references/coverage-matrix.md`，按 12 类实体/10 类关系逐类列示例节点/边、判定边界与“为什么没有硬凑 Dataset/Claim/Model/Task/Lab”；明确 `7/12` 是材料未出现，不是脚本漏抽。
+4. **A/B 口径补召回**：README 的 A/B 段增加节点/边键定义、节点/边召回率与精确率公式、证据绑定率、方向正确率、错误合并数、查询可执行率，以及“没有金标准时不写预计召回”的边界。
+5. **测试**：`selfcheck` 主/PDF 均 exit 0，`selftest` 8/8，`pdf_check` OK，`coverage_audit` 主/PDF 均 exit 0；`run_all` 最后自动跑一次 `coverage_audit`，不因材料缺少某类实体而失败；双栏探针只用于临时验证，不进包。
+
+实测（第九轮）：
+
+```text
+01 main：22 nodes / 15 edges / 5 queries；coverage_audit 7/12 + 7/10，quote 37/37
+01 PDF：8 paragraphs，pack 22/15/5，pdf_check OK；双栏探针顺序正确
+```
+
 ## 交付统计（打包时）
 
-- 文本文件 35 个，合计约 248.6 KB，最大单文件约 49.5 KB（`examples/example_result.json`）。
+- 文本文件 44 个，合计约 356.9 KB，最大单文件约 51.8 KB（`scripts/build_graph.py`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

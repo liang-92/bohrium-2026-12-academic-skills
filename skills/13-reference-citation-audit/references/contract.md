@@ -36,6 +36,14 @@
 - `report.md`：人可读报告。
 - `renumber_map.json`：编号建议/实际映射（如有）。
 
+当契约要求写作类交付物时，还会生成：
+
+- `manuscript_cited.md` + `citation_placement.csv`
+- `manuscript_renumbered.md` + `references_renumbered.md` + `id_map.csv`
+- `refs_dedup.bib` + `merge_log.csv`
+- `references_gbt.md` + `field_report.csv`
+- `audit.csv` + `claim_support.csv`
+
 ## result.json
 
 必需字段：

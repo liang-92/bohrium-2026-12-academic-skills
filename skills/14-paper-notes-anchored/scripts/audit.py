@@ -13,6 +13,7 @@ Every note anchor is re-checked against the paragraph index:
 from __future__ import annotations
 
 import difflib
+import re
 
 import common as C
 import scan as S
@@ -305,6 +306,44 @@ def _covers(notes, *needles):
     return any(C.norm_key(n) and C.norm_key(n) in haystack for n in needles)
 
 
+def _direction_mismatch(value, direction, claim, quote):
+    """Return a human-readable reason when direction contradicts value/CI/text."""
+    direction = C.norm_key(direction)
+    if direction not in C.DIRECTIONS or direction in ("not_applicable", "not_reported", "mixed"):
+        return ""
+    text = C.norm("%s %s" % (claim or "", quote or ""))
+    match = re.search(
+        r"(?:95\s*%\s*)?(?:\bCI\b|confidence interval|置信区间)\s*[:：]?\s*"
+        r"([-+]?\d+(?:\.\d+)?)\s*(?:to|至|到|,|，)\s*([-+]?\d+(?:\.\d+)?)",
+        text, re.I)
+    if match:
+        lo, hi = float(match.group(1)), float(match.group(2))
+        if lo > hi:
+            lo, hi = hi, lo
+        if lo <= 0 <= hi:
+            # A CI spanning zero can legitimately accompany no_change, and
+            # should not be overruled by isolated verbs in the sentence.
+            return ""
+        if lo > 0 and direction in ("decrease", "no_change"):
+            return "CI %.2f to %.2f 全为正，direction=%s 不一致" % (lo, hi, direction)
+        if hi < 0 and direction in ("increase", "no_change"):
+            return "CI %.2f to %.2f 全为负，direction=%s 不一致" % (lo, hi, direction)
+    dec = re.search(r"下降|降低|减少|缩短|decreas|reduc|lower|declin", text, re.I)
+    inc = re.search(r"增加|上升|提高|延长|increas|higher|rais|grew|grow", text, re.I)
+    no = re.search(r"无显著|没有显著|未显著|无变化|不变|no significant|no change|"
+                   r"did not change|unchanged", text, re.I)
+    if direction == "decrease" and inc and not dec:
+        return "文字只出现增加/上升，direction=decrease 不一致"
+    if direction == "increase" and dec and not inc:
+        return "文字只出现下降/降低，direction=increase 不一致"
+    if direction == "no_change" and (inc or dec) and not no:
+        return "文字出现增加/下降，direction=no_change 不一致"
+    number = C.to_float(value)
+    if direction == "increase" and number is not None and number < 0:
+        return "value=%.4g 为负，direction=increase 不一致" % number
+    return ""
+
+
 def _answer_topic(question):
     """Return (label, needles) for a question's likely topic, or None."""
     q = C.norm_key(question)
@@ -453,6 +492,21 @@ def validate_draft(draft, index, case=None):
             errors.append(_err("E-SIGNIFICANCE-ONLY", path,
                                "把「显著」当结果写，没有点估计", "写数值、单位、方向；p 值单独给"))
         add(_check_location(index, path, claim, item.get("location") or {}, kind="result"))
+        location = item.get("location") or {}
+        quote = location.get("quote") or ""
+        if numeric and quote:
+            missing = C.number_ledger(str(value), quote)["missing"]
+            if missing:
+                errors.append(_err(
+                    "E-VALUE-MISMATCH", path + ".value",
+                    "value 的数字 %s 不在引句里" % ", ".join(missing),
+                    "value 必须是引句中的点估计；不要用四舍五入或改写值"))
+            direction_reason = _direction_mismatch(value, direction, claim, quote)
+            if direction_reason:
+                errors.append(_err(
+                    "E-DIRECTION-MISMATCH", path + ".direction",
+                    direction_reason,
+                    "让 direction 与 value、CI 或原文动词一致"))
         if numeric and unit and item.get("location", {}).get("quote"):
             if not C.unit_present(unit, item["location"]["quote"]):
                 warnings.append(_warn("W-UNIT-NOT-IN-QUOTE", path + ".unit",
@@ -785,6 +839,8 @@ def validate_draft(draft, index, case=None):
 
 def decide_status(notes, index, report, explicit=None):
     if explicit and explicit != "auto":
+        if explicit == "success" and not index.get("questions"):
+            return "partial", "case 未提供 questions，无法验证问题回答覆盖"
         return explicit, "explicit status from caller"
     if not index.get("paragraphs"):
         return "cannot_determine", "材料没有可读段落"
@@ -797,6 +853,8 @@ def decide_status(notes, index, report, explicit=None):
         return "partial", "章节覆盖率 %.0f%% < 80%%" % (stats["sections_ratio"] * 100)
     if stats["results"] < 3:
         return "partial", "关键结果只有 %d 条（<3）" % stats["results"]
+    if not stats["questions"]:
+        return "partial", "case 未提供 questions，无法验证问题回答覆盖"
     if stats["questions"] and stats["answers"] < stats["questions"]:
         return "partial", "问题未全部回答（%d/%d）" % (stats["answers"], stats["questions"])
     if any(str((t or {}).get("readable", "")).lower() == "unable_to_read"

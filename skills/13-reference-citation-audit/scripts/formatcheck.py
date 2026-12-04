@@ -40,7 +40,7 @@ REQUIRED = {
     "unknown": [("authors", "major"), ("title", "critical"), ("year", "major")],
 }
 
-DOI_REQUIRED_TYPES = {"journal", "conference", "preprint"}
+DOI_REQUIRED_TYPES = {"journal", "preprint"}
 
 
 def _issue(itype, severity, ref_no, quote, problem, fix, basis, entry=None,
@@ -214,6 +214,9 @@ def _gb_author(a):
     if "," in a:
         family, given = a.split(",", 1)
         family = family.strip()
+        given = re.sub(r"\\([\"'`^~=\.])([A-Za-z])", r"\2", given)
+        given = re.sub(r"\\[A-Za-z]+\s*", "", given)
+        given = given.replace("{", "").replace("}", "")
         tokens = re.findall(r"[A-Za-z]+", given)
         given = " ".join(tok[0] if len(tok) > 1 else tok for tok in tokens)
         return ("%s %s" % (family, given)).strip()
@@ -221,9 +224,12 @@ def _gb_author(a):
 
 
 def _fmt_authors_gb(authors, raw):
+    authors = [a for a in (authors or []) if str(a).strip().lower() not in ("others", "et al", "et al.")]
     if not authors:
         return ""
     names = [_gb_author(a) for a in authors]
+    if re.search(r"\bet\s+al\b|\bothers\b", raw or "", re.I) and names:
+        return ", ".join(names) + (", 等" if common.has_cjk(raw) else ", et al")
     if len(names) > 3:
         head = ", ".join(names[:3])
         return head + (", 等" if common.has_cjk(raw) else ", et al")
@@ -268,7 +274,8 @@ def format_entry(entry, target_style="gb7714", number=None):
     if not f.get("title"):
         return ""
     authors = f.get("authors", [])
-    title = f.get("title", "").strip(" .")
+    title = f.get("title", "").strip(" .").replace("{", "").replace("}", "")
+    title = re.sub(r"^(?:[A-Z][A-Za-z\-']+\s+[A-Z]\.?\s*,\s*)+", "", title).strip(" .")
     year = f.get("year", "")
     pages = f.get("pages", "")
     doi = f.get("doi", "")

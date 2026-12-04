@@ -433,6 +433,14 @@ def main(argv=None):
     record_parts = []
     for path in common.list_text_files(args.input):
         rel = common.rel_of(path, args.input)
+        # Work products are not source material.  Keep them out of the record
+        # index so a previous edits/scan/result file cannot supply "facts" that
+        # the original research record does not contain.
+        base = os.path.basename(rel)
+        if base in ("edits.json", "scan.json", "result.json",
+                    "fact_check.json", "README.md", "revision.md",
+                    "edit-ledger.md") or base.startswith("example_"):
+            continue
         text, note = common.read_text(path)
         if not text.strip():
             warnings.append("%s: %s" % (rel, note))

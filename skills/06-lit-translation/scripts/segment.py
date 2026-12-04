@@ -31,7 +31,7 @@ HEADING_WORDS = (
     "摘要", "引言", "前言", "方法", "材料与方法", "结果", "讨论", "结论",
     "参考文献", "致谢", "关键词", "附录",
 )
-HEADING_NUM_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\s+[A-Z\u4e00-\u9fff]")
+HEADING_NUM_RE = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+[A-Z\u4e00-\u9fff]")
 FIG_CAP_RE = re.compile(r"^\s*(?:Fig(?:ure)?\.?|图)\s*\d+[A-Za-z]?\s*[.:：]?", re.I)
 TAB_CAP_RE = re.compile(r"^\s*(?:Table|表)\s*\d+[A-Za-z]?\s*[.:：]?", re.I)
 EQ_ONLY_RE = re.compile(r"^\s*\(\s*\d+[a-z]?\s*\)\s*$")

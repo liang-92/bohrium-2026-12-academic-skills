@@ -1066,7 +1066,7 @@ def format_index_summary(index):
     lines.append("case_id: %s" % (index.get("case_id") or "(none)"))
     lines.append("sources: %d | sections: %d | paragraphs: %d | chars: %d | pages: %d" % (
         stats["sources"], stats["sections"], stats["paragraphs"], stats["chars"], stats["pages"]))
-    lines.append("section_quality: %s | page_mode: %s | objects: %d | questions: %d" % (
+    lines.append("section_quality: %s | page_mode: %s | parsed objects: %d | questions: %d" % (
         index["source_quality"], index["page_mode"], stats["objects"], stats["questions"]))
     for source in index["sources"]:
         lines.append("  - %s [%s] %s (%s chars%s)" % (

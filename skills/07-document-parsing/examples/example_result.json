@@ -2,7 +2,7 @@
   "case_id": "EXAMPLE-DEMO",
   "status": "partial",
   "status_detail": "partial",
-  "status_reason": "存在高/中等级缺口：no_text_layer, structure_not_reconstructed；已解析部分可用，缺口已写入 gap_report",
+  "status_reason": "存在高/中等级缺口：no_text_layer, section_hierarchy_not_reconstructed；已解析部分可用，缺口已写入 gap_report（章节层级缺口仅指 OCR 页，表格骨架与单元格仍按线框/几何重建）",
   "document": {
     "page_count": 2,
     "title": "EXAMPLE · A Synthetic Two-Column Demo Document",
@@ -16,7 +16,7 @@
     "keywords": [],
     "doi": null,
     "language": "en",
-    "sha256": "7db4fe5ca308a3b540bcac2f3ddefa02445d06a3ef2e3aa470ad6ad327632a8b",
+    "sha256": "6cfd74fe7871c1dd69b57a26b06d993c2176730abda950bda742fad4839c9612",
     "backend": "pymupdf",
     "pages": [
       {
@@ -70,7 +70,7 @@
           "p02-b010",
           "p02-b011"
         ],
-        "no_text_layer": false,
+        "no_text_layer": true,
         "body_size": 10.3
       }
     ]
@@ -833,27 +833,14 @@
           "row": 0,
           "col": 0,
           "rowspan": 1,
-          "colspan": 1,
+          "colspan": 2,
           "bbox": [
             310.0,
-            390.0,
-            387.0,
-            412.0
-          ],
-          "text": "Group"
-        },
-        {
-          "row": 0,
-          "col": 1,
-          "rowspan": 1,
-          "colspan": 1,
-          "bbox": [
-            387.0,
             390.0,
             464.0,
             412.0
           ],
-          "text": "Metric"
+          "text": "Group"
         },
         {
           "row": 0,
@@ -1000,9 +987,9 @@
         496.39
       ],
       "table_no": "1",
-      "markdown": "| Group | Metric | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
-      "html": "<table>\n<tr>\n<th>Group</th>\n<th>Metric</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>alpha</td>\n<td>12.3</td>\n<td>low</td>\n</tr>\n<tr>\n<td>beta</td>\n<td>19.2</td>\n<td>mid</td>\n</tr>\n<tr>\n<td>gamma</td>\n<td>30.1</td>\n<td>high</td>\n</tr>\n</table>",
-      "csv": "Group,Metric,Value\nalpha,12.3,low\nbeta,19.2,mid\ngamma,30.1,high\n",
+      "markdown": "| Group |  | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
+      "html": "<table>\n<tr>\n<th colspan=\"2\">Group</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>alpha</td>\n<td>12.3</td>\n<td>low</td>\n</tr>\n<tr>\n<td>beta</td>\n<td>19.2</td>\n<td>mid</td>\n</tr>\n<tr>\n<td>gamma</td>\n<td>30.1</td>\n<td>high</td>\n</tr>\n</table>",
+      "csv": "Group,,Value\nalpha,12.3,low\nbeta,19.2,mid\ngamma,30.1,high\n",
       "table_no_source": "caption",
       "merge_log": [],
       "data_rows": 3
@@ -1286,8 +1273,8 @@
     "coverage": [
       {
         "page": 1,
-        "chars_raw": 1037,
-        "chars_extracted": 1036,
+        "chars_raw": 1031,
+        "chars_extracted": 1030,
         "ratio": 0.999,
         "note": null
       },
@@ -1304,7 +1291,7 @@
         "page": 1,
         "engine": "pdftotext",
         "agreement": 0.9922,
-        "detail": "tokens_main=193, tokens_second=194, overlap=192"
+        "detail": "tokens_main=192, tokens_second=193, overlap=191"
       },
       {
         "page": 2,
@@ -1630,7 +1617,7 @@
       "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
     },
     {
-      "item": "structure_not_reconstructed",
+      "item": "section_hierarchy_not_reconstructed",
       "page": 2,
       "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
       "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
@@ -1649,7 +1636,7 @@
     },
     {
       "page": 2,
-      "kind": "structure_not_reconstructed",
+      "kind": "section_hierarchy_not_reconstructed",
       "severity": "medium",
       "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
       "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
@@ -1700,9 +1687,12 @@
           ],
           "n_rows": 4,
           "n_cols": 3,
+          "data_rows": 3,
+          "cell_count": 11,
+          "merged_cell_count": 1,
           "header": [
             "Group",
-            "Metric",
+            "",
             "Value"
           ],
           "preview_rows": [
@@ -1721,6 +1711,151 @@
               "30.1",
               "high"
             ]
+          ],
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 2,
+              "bbox": [
+                310.0,
+                390.0,
+                464.0,
+                412.0
+              ],
+              "text": "Group"
+            },
+            {
+              "row": 0,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                464.0,
+                390.0,
+                538.0,
+                412.0
+              ],
+              "text": "Value"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                310.0,
+                412.0,
+                387.0,
+                434.0
+              ],
+              "text": "alpha"
+            },
+            {
+              "row": 1,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                387.0,
+                412.0,
+                464.0,
+                434.0
+              ],
+              "text": "12.3"
+            },
+            {
+              "row": 1,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                464.0,
+                412.0,
+                538.0,
+                434.0
+              ],
+              "text": "low"
+            },
+            {
+              "row": 2,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                310.0,
+                434.0,
+                387.0,
+                456.0
+              ],
+              "text": "beta"
+            },
+            {
+              "row": 2,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                387.0,
+                434.0,
+                464.0,
+                456.0
+              ],
+              "text": "19.2"
+            },
+            {
+              "row": 2,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                464.0,
+                434.0,
+                538.0,
+                456.0
+              ],
+              "text": "mid"
+            },
+            {
+              "row": 3,
+              "col": 0,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                310.0,
+                456.0,
+                387.0,
+                478.0
+              ],
+              "text": "gamma"
+            },
+            {
+              "row": 3,
+              "col": 1,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                387.0,
+                456.0,
+                464.0,
+                478.0
+              ],
+              "text": "30.1"
+            },
+            {
+              "row": 3,
+              "col": 2,
+              "rowspan": 1,
+              "colspan": 1,
+              "bbox": [
+                464.0,
+                456.0,
+                538.0,
+                478.0
+              ],
+              "text": "high"
+            }
           ],
           "detection": "ruled_grid"
         }
@@ -1812,7 +1947,7 @@
         "next": "对照原页图像核对 OCR 文本，必要时人工改正后 --ocr-json 回填"
       },
       {
-        "item": "structure_not_reconstructed",
+        "item": "section_hierarchy_not_reconstructed",
         "page": 2,
         "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
         "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
@@ -1859,7 +1994,7 @@
   "run": {
     "version": "1.0.0",
     "backend": "pymupdf",
-    "elapsed_s": 6.61,
+    "elapsed_s": 5.92,
     "events": [
       "OCR page 2 via rapidocr conf=0.799"
     ],
@@ -1879,7 +2014,8 @@
       "scripts/pk_text.py",
       "scripts/pk_table.py",
       "scripts/pk_sem.py"
-    ]
+    ],
+    "input_root": "examples/demo_case"
   },
   "EXAMPLE": true,
   "evidence": [
@@ -1972,9 +2108,12 @@
         ],
         "n_rows": 4,
         "n_cols": 3,
+        "data_rows": 3,
+        "cell_count": 11,
+        "merged_cell_count": 1,
         "header": [
           "Group",
-          "Metric",
+          "",
           "Value"
         ],
         "preview_rows": [
@@ -1993,6 +2132,151 @@
             "30.1",
             "high"
           ]
+        ],
+        "cells": [
+          {
+            "row": 0,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 2,
+            "bbox": [
+              310.0,
+              390.0,
+              464.0,
+              412.0
+            ],
+            "text": "Group"
+          },
+          {
+            "row": 0,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              464.0,
+              390.0,
+              538.0,
+              412.0
+            ],
+            "text": "Value"
+          },
+          {
+            "row": 1,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              310.0,
+              412.0,
+              387.0,
+              434.0
+            ],
+            "text": "alpha"
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              387.0,
+              412.0,
+              464.0,
+              434.0
+            ],
+            "text": "12.3"
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              464.0,
+              412.0,
+              538.0,
+              434.0
+            ],
+            "text": "low"
+          },
+          {
+            "row": 2,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              310.0,
+              434.0,
+              387.0,
+              456.0
+            ],
+            "text": "beta"
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              387.0,
+              434.0,
+              464.0,
+              456.0
+            ],
+            "text": "19.2"
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              464.0,
+              434.0,
+              538.0,
+              456.0
+            ],
+            "text": "mid"
+          },
+          {
+            "row": 3,
+            "col": 0,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              310.0,
+              456.0,
+              387.0,
+              478.0
+            ],
+            "text": "gamma"
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              387.0,
+              456.0,
+              464.0,
+              478.0
+            ],
+            "text": "30.1"
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "rowspan": 1,
+            "colspan": 1,
+            "bbox": [
+              464.0,
+              456.0,
+              538.0,
+              478.0
+            ],
+            "text": "high"
+          }
         ],
         "detection": "ruled_grid"
       }

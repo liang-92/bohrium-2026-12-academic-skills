@@ -9,10 +9,10 @@ parsing, and number provenance work outside Chinese text. Every value is either 
 | `case_en.json` | minimal case: `case_id`, `language: en`, `output_contract` |
 | `task.md` | English task: sections, 700–900 words, APA, ethics statement, specific limitations |
 | `materials/protocol.md` | design, 42 participants (21/21), 10 g twice daily, 12 weeks, ethics approval |
-| `materials/results.csv` | IL-6 and TNF-α at baseline and week 12 with p values |
-| `materials/references.md` | two EXAMPLE references in APA form |
-| `manuscript_en.md` | finished English manuscript (722 words, 5 sections, 2 references) |
-| `example_result_en.json` | `run.py --example` output: `status=success`, 28/28 self-checks pass |
+| `materials/results.csv` | IL-6, TNF-α, CRP, IL-10, HbA1c and fasting glucose at baseline and week 12 with p values |
+| `materials/references.md` | eight EXAMPLE references in APA form |
+| `manuscript_en.md` | finished English manuscript (893 words, 5 sections, 8 references, 13 mapped claims) |
+| `example_result_en.json` | `run.py`/`assemble.py` output: `status=success`, 28/28 self-checks pass |
 | `example_materials_en.json` | material index used by the run (`case_path` rewritten to a repo-relative path) |
 
 ## Reproduce

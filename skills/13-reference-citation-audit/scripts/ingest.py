@@ -387,7 +387,10 @@ def _guess_bib_format(text, default="plain"):
 
 def _candidate_score(path, text):
     ext = os.path.splitext(path)[1].lower()
+    name = os.path.basename(path).lower()
     score = 0
+    if re.match(r"(rubric|评分表|评分标准|merge_rules|format_spec|verify_policy|edit_note|instructions?|task|readme)", name):
+        return -100
     if ext in (".docx", ".md", ".markdown", ".tex", ".pdf", ".txt", ".text", ".rst",
                ".html", ".htm"):
         score += 10
@@ -403,6 +406,8 @@ def _candidate_score(path, text):
 def _bib_score(path, text):
     ext = os.path.splitext(path)[1].lower()
     name = os.path.basename(path).lower()
+    if re.match(r"(rubric|评分表|评分标准|merge_rules|format_spec|verify_policy|edit_note|instructions?|task|readme|claims?)", name):
+        return -100
     score = 0
     if ext in (".bib", ".ris", ".enw", ".nbib", ".ciw"):
         score += 40
@@ -724,7 +729,7 @@ def load_case(input_dir):
             elif isinstance(item, dict):
                 declared.append({
                     "path": item.get("path") or item.get("file") or item.get("name") or item.get("filename") or "",
-                    "role": str(item.get("role") or item.get("kind") or item.get("type") or "").lower().strip(),
+                    "role": str(item.get("role") or item.get("kind") or "").lower().strip(),
                     "type": str(item.get("type") or "").lower(),
                 })
 
@@ -738,7 +743,8 @@ def load_case(input_dir):
         role = item["role"]
         if role in ("manuscript", "draft", "paper", "article", "source", "main",
                     "document", "text", "body", "content", "正文", "稿件") or (
-            not role and _candidate_score(path, text) >= _bib_score(path, text)
+            not role and _candidate_score(path, text) >= 10 and
+            _candidate_score(path, text) >= _bib_score(path, text)
         ):
             if not case.manuscript_text or len(text) > len(case.manuscript_text):
                 case.manuscript_text, case.manuscript_path = text, path

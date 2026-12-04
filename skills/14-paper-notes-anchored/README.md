@@ -25,7 +25,7 @@ python scripts/notes.py pack --draft /app/work/notes-draft.json --out /app/outpu
 python scripts/selfcheck.py --result /app/output/result.json
 ```
 
-Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Linux 平台路径为 `/app/work`、`/app/output`；Windows 本地自动回退到当前目录的 `work/`、`output/`。
+Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Linux 平台路径为 `/app/work`、`/app/output`；Windows 本地自动回退到当前目录的 `work/`、`output/`。容器内 `/input/case.json` 已就位时可省略参数；本地跑示例请显式指定：`python scripts/notes.py prepare --input-dir examples/example-case --case examples/example-case/case.json`。
 
 ## 产物
 
@@ -42,7 +42,7 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 | status | 含义 | 典型触发 |
 |---|---|---|
 | `success` | 章节、结果、证据、问题全部通过 | 全部校验通过 |
-| `partial` | 有内容但存在明确缺口 | 章节 <80%、结果 <3、问题未答完、关键图表不可读、仍有阻断错误 |
+| `partial` | 有内容但存在明确缺口 | 章节 <80%、结果 <3、问题未答完、`case` 缺 `questions`、关键图表不可读、仍有阻断错误 |
 | `cannot_determine` | 材料不足以下结论 | 没有可读段落、扫描件无文本层、核心字段无法确定 |
 | `refused` | 明确拒绝 | 任务越界、材料不可用且用户要求停止 |
 
@@ -64,6 +64,9 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 - 页码编造，或与段落实际页码不一致。
 - 结论里的数字在引句里找不到。
 - 数值结果缺单位、缺方向，或只写“显著”。
+- `value` 被四舍五入/手填成引句里没有的数（如 `-28.0` 对 `-28.4`）。
+- `direction` 与 95% CI 全正/全负或原文动词矛盾（如负 CI 写 `no_change`）。
+- `case.json` 没有 `questions` 却想报 `success`；会降级 `partial` 并写 uncertainty。
 - 把作者没说的局限写成 `author_stated`，或复核者局限没有依据。
 - 漏掉实质章节，或问题没有答案。
 - 声称“未报告”，但全文其实有命中（`absence_check` 对账）。
@@ -101,9 +104,10 @@ SKILL.md
 README.md
 NOTES.md
 GITHUB_URL.txt
-scripts/       common / ingest / scan / audit / pack / notes / selfcheck
+scripts/       common / ingest / scan / audit / pack / render / notes / selfcheck
 examples/      example-case / draft / result / md / csv
 references/    schema / evidence-rules / workflow / evaluation
+environment/   resources.yaml（容器运行声明；无凭据）
 ```
 
 ## 边界与许可

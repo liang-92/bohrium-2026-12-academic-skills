@@ -6,7 +6,7 @@
 快速开始：`python3 scripts/run.py --input /input --work /app/work --out /app/output`（扫描 → 装配 → 自检）。
 分步执行：`python3 scripts/defensive_scan.py --input /input --work /app/work --out /app/output`
 → 写 `work/edits.json`（可跳过）→ `python3 scripts/assemble.py --case /input/case.json --work /app/work --out /app/output`。
-只想验证环境：`python3 scripts/selfcheck.py --selftest`，期望 `SELFTEST pass=10 fail=0`。
+只想验证环境：`python3 scripts/selfcheck.py --selftest`，期望 `SELFTEST pass=11 fail=0`。
 
 ## 安装
 
@@ -32,6 +32,7 @@ python3 "$SKILL_DIR/scripts/defensive_scan.py" \
 
 # 2) 由 Agent 读 work/scan.json，写 work/edits.json（每句四选一，见 references/taxonomy.md）
 #    若跳过这一步，assemble 会用 suggest.py 生成只删冗余 span 的保守改稿（edits_source=auto-suggest）
+#    若明确写 {"edits": []}，视为“原稿已准确”，不触发 auto-suggest（edits_source=none）
 
 # 3) 装配 + 守恒回验 + 自检
 python3 "$SKILL_DIR/scripts/assemble.py" \
@@ -41,7 +42,7 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --result /app/output/result.json
 
 `assemble.py` 同时产出：
 
-- `result.json`：机器结果（`case_id`、`status`、`result.text`、`edits`、`kept`、
+- `result.json`：机器结果（`case_id`、`status`、`task`、`result.text`、`edits`、`kept`、
   `conservation`、`evidence`、`uncertainties`、`checks`、`output_contract` 镜像）；
 - `revision.md`：完整修订稿，可直接在 Word/Markdown 续改；
 - `edit-ledger.md`：before → after → reason → risk 的修改账。
@@ -82,19 +83,44 @@ python3 scripts/selfcheck.py --result examples/example_result.json --case exampl
 # 期望：SUMMARY pass=27 fail=0 warn=0，exit 0
 
 python3 scripts/selfcheck.py --selftest
-# 期望：SELFTEST pass=10 fail=0，exit 0
+# 期望：SELFTEST pass=11 fail=0，exit 0
 
 python3 scripts/rewrite_guard.py --selftest
 # 期望：SELFTEST pass=3 fail=0（普通删除 / PDF 断词引句 / 数字丢失必失败）
 
 python3 scripts/suggest.py --selftest
 # 期望：SELFTEST pass=2 fail=0（中文/英文句首删除不吞整段、不从单词中间切）
+
+python3 scripts/common.py --selftest
+# 期望：DOCX_SELFTEST pass（标准库 zip+XML 读取真实 docx 容器，含 &amp; 与 <tag> 转义）
 ```
 
-`--selftest` 会在临时目录里造 10 种输入形状（字符串/数组/嵌套 draft、null、
-空目录、纯英文、中英混排、JSON 原稿、只有元数据的 JSON、Markdown 项目符号稿），
-各自跑一遍 scan → assemble → selfcheck，用来验证"换形状不崩、没原稿就降级"。
-它不依赖 `examples/`，可单独作为回归测试。
+`examples_long/` 是 21 句长稿回归案例：16 条 edits、7 条 kept、ratio 0.725，
+覆盖双重否定与"先扩界再否认"各 2 例；`ASSEMBLE success | issues=0`，
+`SUMMARY pass=27 fail=0`。它证明长稿不会因句数增加而漏判，也不把
+`不能排除选择偏倚` 这类具体否定误删。
+
+## A/B 对照口径（防误删，不伪造模型分）
+
+本仓库没有模型调用，因此不声称跑过"裸模型 vs 本 Skill"的模型分。可复现的是
+**同一份 `examples_long` 上的守卫基线**：
+
+| 口径 | 无守卫的候选直删 | 本 Skill |
+|---|---|---|
+| protected 句被触及 | 2/8 句（P6.S1、P7.S1，25%） | 0/8 句 |
+| 候选句漏处理 | 0/14（但以过删为代价） | 0/14（2 个 protected 按 keep，2 个由相邻合并 edit 覆盖） |
+| 处理方式 | 34 个候选 span 全删，包含必要边界 | 16 条最小 edits + 7 条 kept |
+| 结果自检 | 无守恒检查 | `SUMMARY pass=27 fail=0` |
+
+裸模型 A/B 的复现方法：同一 `materials/draft.md` 分别让裸模型改写一次、让本 Skill
+的 `scan → edits → assemble` 跑一次，按 `protected` 句是否被改、候选句是否漏改
+两项人工计数；不要用模型自评代替。表里的 2/8 与 0/8 是脚本可复算的守卫基线，
+不是平台分，也不是裸模型分。
+
+`--selftest` 会在临时目录里造 11 种输入形状（字符串/数组/嵌套 draft、null、
+空目录、纯英文、中英混排、JSON 原稿、只有元数据的 JSON、Markdown 项目符号稿、
+显式零改动 edits），各自跑一遍 scan → assemble → selfcheck，用来验证“换形状不崩、
+没原稿就降级、显式零改动不被 auto-suggest 覆盖”。它不依赖 `examples/`，可单独作为回归测试。
 
 `examples/` 是**示例，不是正式案例结果**：
 `case_mixed.json` + `draft.md` + `research_record.md` + `edit_requirements.md` 是输入，
@@ -128,6 +154,9 @@ scripts/{common,defensive_scan,rewrite_guard,suggest,assemble,selfcheck,run}.py
 examples/{case_mixed.json,draft.md,research_record.md,edit_requirements.md,
           edits.json,example_scan.json,example_result.json,example_revision.md,
           README.md}
+examples_long/{case.json,task.md,edits.json,example_scan.json,
+               example_result.json,example_revision.md,edit-ledger.md,
+               README.md,materials/*}
 GITHUB_URL.txt
 NOTES.md
 ```

@@ -189,8 +189,32 @@ def brief(index):
 
 
 def read_material(p):
-    """读文本材料；PDF 只做文本层提取，失败返回空串（不猜内容）。"""
-    if p.suffix.lower() != ".pdf":
+    """读文本材料；DOCX/PDF 只做文本层提取，失败返回空串（不猜内容）。"""
+    suffix = p.suffix.lower()
+    if suffix == ".docx":
+        try:
+            import zipfile
+            from xml.etree import ElementTree as ET
+            with zipfile.ZipFile(str(p)) as z:
+                xml = z.read("word/document.xml")
+            root = ET.fromstring(xml)
+            ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+            paras = []
+            for para in root.iter(ns + "p"):
+                buf = []
+                for node in para.iter():
+                    if node.tag == ns + "t" and node.text:
+                        buf.append(node.text)
+                    elif node.tag == ns + "tab":
+                        buf.append("\t")
+                    elif node.tag == ns + "br":
+                        buf.append("\n")
+                if "".join(buf).strip():
+                    paras.append("".join(buf))
+            return "\n".join(paras)
+        except Exception:
+            return ""
+    if suffix != ".pdf":
         return core.read_text(p)
     for mod in ("pypdf", "PyPDF2"):
         try:
@@ -221,7 +245,7 @@ def build_source_pool(input_dir, case_path, work):
         return "", 0
     parts, chars = [], 0
     for p in sorted(root.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in (".md", ".txt", ".csv", ".pdf"):
+        if not p.is_file() or p.suffix.lower() not in (".md", ".txt", ".csv", ".pdf", ".docx"):
             continue
         if p.name.lower() in ("task.md", "readme.md") or p.resolve() == Path(case_path).resolve():
             continue
@@ -259,7 +283,7 @@ def main():
         return 2
 
     case = core.load_json(case_path)
-    task_text = core.read_text(args.task) if Path(args.task).exists() else ""
+    task_text = read_material(Path(args.task)) if Path(args.task).exists() else ""
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
 

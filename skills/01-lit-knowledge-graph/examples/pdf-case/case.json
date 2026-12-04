@@ -1,0 +1,16 @@
+{
+  "case_id": "EXAMPLE-KG-01-PDF",
+  "synthetic": true,
+  "note": "FICTIONAL PDF example. Both PDFs contain synthetic paragraphs copied from the text demo; do not cite them.",
+  "input_files": [
+    "primary-material.pdf",
+    "secondary-material.pdf"
+  ],
+  "output_contract": {
+    "graph": "nodes[] with id/type/label/source_id/paragraph_id/quote; edges[] with id/type/source/target plus the same evidence fields",
+    "queries": "at least 3 executed queries, each with hits, answer and evidence",
+    "merges": "cross-paper merge or keep-separate decisions with basis and conflict",
+    "coverage": "entity-type and relation-type counts",
+    "status": "success|partial|cannot_determine|refused"
+  }
+}
