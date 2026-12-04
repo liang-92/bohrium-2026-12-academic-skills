@@ -1,2 +1,1 @@
 https://github.com/liang-92/bohrium-2026-12-academic-skills/tree/main/skills/07-document-parsing
-SKILL.md
