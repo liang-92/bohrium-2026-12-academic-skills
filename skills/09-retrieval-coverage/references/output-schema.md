@@ -19,7 +19,7 @@
 | `quality` | object | 是 | 记录级完整度与核验状态 |
 | `uncertainties` | array | 是 | 每条含 `item` / `why` / `next` |
 | `checks` | object | 是 | 布尔自检断言 + `counts` |
-| `evidence` | array | 是 | 关键结论的 `claim` / `location` / `quote` |
+| `evidence` | array | 是 | 关键结论的 `type`（`quote`）/ `claim` / `location` / `quote` |
 | `provenance` | object | 是 | `input_root`（相对当前工作目录，不写用户绝对路径）/ `inputs` / `snapshot_only` |
 | `change_log` | array | 是 | 处理链的计数变化 |
 | `output_contract` | object | 由契约决定 | 回显 `required_fields` / `required_files` 与原始契约 |
@@ -103,12 +103,17 @@
 | `records` | array | 区域级缺口的记录 id（可选） |
 | `implicated_queries` | array | 被牵连的检索式编号 |
 | `detail` | string | 一句话说明 |
-| `evidence` | array | 每条含 `anchor` / `quote` / `note` |
+| `evidence` | array | 每条含 `type`（`quote` / `derived`）与 `anchor` / `note`；quote 带 `quote`，derived 带 `evidence_note` 且不带 `quote` |
 | `per_ref` | array | 每条参考的细节（可选） |
 | `severity` | enum | `high` / `medium` / `low` |
 | `actionable` | string | 可执行的下一步 |
+| `planned_query` | string | 每条 gap 自动生成的一条改写式；只生成，不计入命中 |
+| `rewrite_template` | string | 该 cause 的模板（带 `{term}` 占位） |
+| `rewrite` | object | `strategy` / `planned_query` / `source` / `basis_refs` / `why` / `template` / `executed=false` / `executed_note` |
 
-`gaps[].evidence[].quote` 只放输入原文（标题、检索式、状态值、DOI、来源名）；`doi=None, title_tokens=2`、`ref_doi=… matched_doi=…`、`no response in snapshot` 这类运行日志一律放 `note`，不写入 `quote`。
+`gaps[].planned_query` 与 `gaps[].rewrite.planned_query` 必须一致；`rewrite.executed` 必须为 `false`。`checks.every_gap_has_planned_query` 为 `true`，`gap-report.md` 会逐条打印改写式与依据。
+
+`gaps[].evidence[].quote` 只放输入原文（标题、检索式、状态值、DOI、来源名）；`doi=None, title_tokens=2`、`ref_doi=… matched_doi=…`、`no response in snapshot` 这类运行日志一律放 `note` 或 `type=derived` 的 `evidence_note`，不写入 `quote`。
 
 ## citation_graph
 
@@ -127,7 +132,7 @@
 
 `iterations[]`：`iteration` / `trigger` / `queries` / `new_records` / `new_matched_refs` / `cumulative_matched_refs` / `coverage_after` / `marginal_gain` / `decision` / `decision_reason`。
 
-`supplement_plan[]`：`ref_id` / `cause` / `planned_query` / `source` / `purpose` / `note` / `executed`（恒为 false）/ `executed_note` / `related_gap`。计划检索式只作为建议，不计入分子；`planned_query` 对 DOI-only 参考也必须给出。
+`supplement_plan[]`：`ref_id` / `cause` / `planned_query` / `source` / `purpose` / `note` / `executed`（恒为 false）/ `executed_note` / `related_gap`（对应 `G1` 这类 gap_id，不是 cause）。计划检索式只作为建议，不计入分子；`planned_query` 对 DOI-only 参考也必须给出；每条 gap 的 `rewrite` 另见 §coverage.gaps。
 
 ## quality
 

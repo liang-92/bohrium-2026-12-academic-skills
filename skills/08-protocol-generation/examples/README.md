@@ -16,7 +16,7 @@
 | `example_negative_fill.json` | 负向 fill：缺对照、光照 220 越界、18 瓶不足 24、判读「效果明显」、伦理未确认、风险 2 条、missing_info 空 |
 | `example_negative_result.json` | 负向输出：status=partial，9 项失败留痕 |
 | `example_negative_expected.json` | 负例回归基线：9 项失败键、证据 2/0/0/3、selfcheck 128/7、exit 0 |
-| `example_baseline_expected.json` | 无 fill 基线：partial、missing_info 4 项、2 项硬失败 + 4 项 WARN、selfcheck 94/0/6 |
+| `example_baseline_expected.json` | 无 fill 基线：partial、missing_info 4 项、2 项硬失败 + 4 项 WARN、selfcheck 95/0/5 |
 
 ## 复跑成功示例
 
@@ -89,7 +89,7 @@ python3 scripts/run_all.py --case examples/example_case.json --task examples/tas
   --work /tmp/b08 --out /tmp/b08/out --power-spec examples/example_power_spec.json --example
 ```
 
-预期 `status=partial`、`baseline_auto=true`、`missing_info` 4 项；`checks.consistency_failures` 只留「控制映射缺失」与「light_intensity=220 越界」2 项硬失败，内容类 4 项移到 `checks.consistency_warnings`；selfcheck 94/0/6，exit 0。完整摘要见 `example_baseline_expected.json`。
+预期 `status=partial`、`baseline_auto=true`、`missing_info` 4 项；`checks.consistency_failures` 只留「控制映射缺失」与「light_intensity=220 越界」2 项硬失败，内容类 4 项移到 `checks.consistency_warnings`；selfcheck 95/0/5，exit 0。完整摘要见 `example_baseline_expected.json`。
 
 ## 覆盖的设计分支
 
@@ -107,4 +107,5 @@ python3 scripts/run_all.py --case examples/example_case.json --task examples/tas
 ## 注意
 
 示例中的文献 S1/S2、价格 80 元/L、摇床参数均为虚构，仅用于演示；真实案例必须用 `case.json` 给的合同/文献值。
+
 

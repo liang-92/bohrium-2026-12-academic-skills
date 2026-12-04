@@ -43,7 +43,7 @@ python3 "$SKILL/scripts/assemble.py" --case /input/case.json --work /app/work --
 python3 "$SKILL/scripts/selfcheck.py" --result /app/output/result.json
 ```
 
-`selfcheck` exit 0 表示 28 项断言全过。`draft_check` 的 `all_pass=false` 时，`assemble` 自动把状态降为 `partial`，不会假装成功。
+`selfcheck` exit 0 表示中文 28 项、英文 31 项断言全过（英文额外核验被动语态比例、冠词误用和术语混用）。`draft_check` 的 `all_pass=false` 时，`assemble` 自动把状态降为 `partial`，不会假装成功。
 
 ## 任务类型分流
 
@@ -140,7 +140,7 @@ python3 scripts/draft_check.py --selftest
 python3 scripts/style_lint.py --selftest
 # PASS ×3，exit 0
 python3 scripts/refstyle.py --selftest
-# PASS ×6（GB/T 7714 / APA / Vancouver / MLA / APA 姓名往返 / GB 中文条目卷期页解析），exit 0
+# PASS ×7（GB/T 7714 / APA / Vancouver / MLA / APA 姓名往返 / GB 中文条目卷期页解析 / APA 尾注），exit 0
 
 python3 scripts/selfcheck.py --result examples/example_result.json \
   --case examples/case.json --materials examples/example_materials.json
@@ -148,25 +148,25 @@ python3 scripts/selfcheck.py --result examples/example_result.json \
 
 python3 scripts/selfcheck.py --result examples_en/example_result_en.json \
   --case examples_en/case_en.json --materials examples_en/example_materials_en.json
-# SUMMARY pass=28 fail=0，references_style=apa，exit 0
+# SUMMARY pass=31 fail=0，references_style=apa，exit 0（含三项英文专属断言）
 
 python3 scripts/selfcheck.py --result examples_long/example_result_long.json \
   --case examples_long/case_long.json
 # SUMMARY pass=28 fail=0；字数 3024，word_limit 与 sections_balanced 均 true
 
 python3 scripts/selfcheck.py --selftest
-# SELFTEST pass=18 fail=0，exit 0
+# SELFTEST pass=20 fail=0，exit 0
 ```
 
 没有成稿时 `selfcheck` 不再刷一屏 FAIL：内容类断言显示 `SKIP`，只留 1 条
-`manuscript_present` 说明"补稿后重跑"，Summary 形如 `pass=8 fail=1 skip=16`。
+`manuscript_present` 说明"补稿后重跑"，Summary 形如 `pass=6 fail=1 skip=19`。
 
 `selfcheck.py --selftest` 起五个临时工程端到端跑 `run.py`：Markdown 快车道（含
 `result.manuscript.title`/`review` 这类点路径契约）、空输入、`work/manuscript.json`
 是坏 JSON 的情况、双语任务（`title_en`/`abstract_en`/`glossary` 必须原样出现在结果里），
 以及单节讨论（`sections[].paragraphs` 里的 `[1]` 必须触发材料文献注入，`target_sections`
 必须为 `["discussion"]`）。它断言的是终态而不是"没崩"：该 success 的必须 success 且
-自检 28 项全过，坏 JSON 必须打印 `BAD_MANUSCRIPT` 并停在可修复的状态。
+自检项全过，坏 JSON 必须打印 `BAD_MANUSCRIPT` 并停在可修复的状态。
 
 反例覆盖：缺节、悬空引用、悬空图引用、数值无出处、计划写成已完成。
 
@@ -196,3 +196,4 @@ examples_en/{case_en.json,task.md,manuscript_en.md,README.md,
 examples_long/{case_long.json,task_long.md,manuscript_long.md,
                example_result_long.json,materials/protocol.md}
 ```
+

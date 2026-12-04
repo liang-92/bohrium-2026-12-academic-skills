@@ -1,0 +1,25 @@
+{
+  "merges_total": 3,
+  "decisions": {
+    "merge": 1,
+    "keep_separate": 2
+  },
+  "all_have_basis": true,
+  "merges": [
+    {
+      "a": "Paper A::zinc-rich epoxy primer",
+      "b": "Paper B::zinc-rich epoxy primer",
+      "decision": "keep_separate"
+    },
+    {
+      "a": "Paper B::zinc-rich epoxy primer",
+      "b": "Paper C::zinc-rich epoxy primer",
+      "decision": "keep_separate"
+    },
+    {
+      "a": "Paper A::zinc-rich epoxy primer",
+      "b": "Paper C::zinc-rich epoxy primer",
+      "decision": "merge"
+    }
+  ]
+}

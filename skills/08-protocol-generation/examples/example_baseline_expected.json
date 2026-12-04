@@ -10,8 +10,9 @@
     "missing_info_includes": ["设计依据 rationale", "风险清单 risks", "优化点 optimizations", "确认项 confirmations / uncertainties"],
     "checks.consistency_failures_count": 2,
     "checks.consistency_warnings_count": 4,
-    "selfcheck": {"passed": 94, "failed": 0, "warned": 6},
+    "selfcheck": {"passed": 95, "failed": 0, "warned": 5},
     "exit_code": 0,
     "note": "2 项硬失败是真实控制映射缺失与 light_intensity=220 越界，不能降级；4 条 WARN 是基线未做模型判断的内容项，不是脚本崩溃。"
   }
 }
+

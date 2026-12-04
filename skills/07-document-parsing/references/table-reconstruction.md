@@ -23,8 +23,12 @@
 - 数据行：`alpha/12.3/low`、`beta/19.2/mid`、`gamma/30.1/high`；
 - 结构断言：2 个表头单元 × 3 行数据；`data_rows=3`，不是把 `Group` 和 `Value` 当两列数据；
 - `html` 首行两个 `<th>`，第一个带 `colspan="2"`；
-- `markdown` 用 `| Group |  | Value |` 保留三列占位；
+- `markdown` 首行前写“合并单元格：row=0 col=0 colspan=2 …；Markdown 不表达 colspan，完整网格见 html”，表格行仍保留三列占位（Markdown 语法不支持 colspan，不能靠空单元格假装合并）；
 - `csv` 第一行保留表头，其后是数据行；不把表头重复写成数据。
+
+## 表题只出现一次
+
+表题行保留为独立的 `type=caption` 块，带 `table_id` 与 `caption_for`；表格块只写 `[TABLE n]`，并带 `caption_block` 回指。`tables[].caption` 存表题原文，禁止再把表题拼进表格块文本，否则正文会出现两份表题且无法判断哪份是阅读顺序中的主副本。
 
 ## 跨页续表
 
@@ -47,4 +51,4 @@ python scripts/query.py --result ./out_demo/result.json --table 1
 python scripts/selftest.py
 ```
 
-`check.py` 会检查表格填充率、空单元格、几何越界与表号冲突；`query.py --table 1` 直接打印单元格矩阵和 `table_id`，用于人工对照原表。
+`check.py` 会检查表格填充率、空单元格、几何越界、表号冲突，以及 `rowspan/colspan` 占格重叠与 `n_rows × n_cols` 缺格；`query.py --table 1` 直接打印单元格矩阵和 `table_id`，用于人工对照原表。

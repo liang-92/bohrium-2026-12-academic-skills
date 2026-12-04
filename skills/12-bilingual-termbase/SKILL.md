@@ -21,7 +21,7 @@ description: 专业领域中英术语库建设与维护 Skill：从离线文献�
 | `environment/resources.yaml` | 平台资源声明，只读；本 Skill 不依赖网络或外部模型 |
 | 同目录 `sources.json` | 来源索引：`source_id` / `title` / `year` / `doi` / `file` / `access` |
 | 同目录 `source-cards/*.md` | 来源卡：短引文 + 位置；frontmatter 可写 `source_id` / `title` / `year` |
-| `existing-library.json`、`existing-evidence.json` | C01/C03 的旧表与旧证据 |
+| `existing-library.json`（可内嵌 `evidence`）、`existing-evidence.json` | C01/C03 的旧表与旧证据 |
 | `change-requests.json` | C03 的变更请求 |
 | `/app/work` | 可选中间产物；不写也能跑 |
 | `/app/output` | 最终产物目录（不可写时退回 `./output`） |

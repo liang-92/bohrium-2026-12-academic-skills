@@ -12,7 +12,7 @@ parsing, and number provenance work outside Chinese text. Every value is either 
 | `materials/results.csv` | IL-6, TNF-α, CRP, IL-10, HbA1c and fasting glucose at baseline and week 12 with p values |
 | `materials/references.md` | eight EXAMPLE references in APA form |
 | `manuscript_en.md` | finished English manuscript (893 words, 5 sections, 8 references, 13 mapped claims) |
-| `example_result_en.json` | `run.py`/`assemble.py` output: `status=success`, 28/28 self-checks pass |
+| `example_result_en.json` | `run.py`/`assemble.py` output: `status=success`, 31/31 self-checks pass（含英文专属三项） |
 | `example_materials_en.json` | material index used by the run (`case_path` rewritten to a repo-relative path) |
 
 ## Reproduce
@@ -26,6 +26,6 @@ python3 scripts/selfcheck.py --result /tmp/c11en/out/result.json \
     --case examples_en/case_en.json --materials /tmp/c11en/work/materials.json
 ```
 
-Expected: `ASSEMBLE success`, `SUMMARY pass=28 fail=0`, `references_style=apa`, and
+Expected: `ASSEMBLE success`, `SUMMARY pass=31 fail=0`, `references_style=apa`, and
 formatted entries that keep `Zhang, L., & Wang, H.` intact (commas inside names are
 not treated as author separators).

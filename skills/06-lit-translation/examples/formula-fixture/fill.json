@@ -1,0 +1,55 @@
+{
+  "case_id": "EXAMPLE-06-FORMULA",
+  "EXAMPLE": true,
+  "status": "success",
+  "status_reason": "Synthetic formula/table fixture; every segment has a translation and the equation plus table rows are preserved.",
+  "translations": {
+    "S0001": {
+      "target_text": "合成公式与表格夹具",
+      "notes": "标题直译",
+      "locked_terms": []
+    },
+    "S0002": {
+      "target_text": "速率常数遵循式 (2)。如先前报道 [3]，表观活化能为 85 kJ mol-1。",
+      "notes": "保留式号、引用和单位",
+      "locked_terms": []
+    },
+    "S0003": {
+      "target_text": "k = A exp(-Ea/(RT)) (2)",
+      "notes": "独立公式原样保留",
+      "locked_terms": []
+    },
+    "S0004": {
+      "target_text": "表 2. 合成夹具的速率参数",
+      "notes": "表题",
+      "locked_terms": []
+    },
+    "S0005": {
+      "target_text": "| 样品 | k (s-1) | Ea (kJ mol-1) |",
+      "notes": "表头保留三列结构",
+      "locked_terms": []
+    },
+    "S0006": {
+      "target_text": "| A | 2.5×10-3 | 85 |",
+      "notes": "数据行原样保留数值",
+      "locked_terms": []
+    },
+    "S0007": {
+      "target_text": "| B | 1.8×10-3 | 92 |",
+      "notes": "数据行原样保留数值",
+      "locked_terms": []
+    },
+    "S0008": {
+      "target_text": "图 1. 合成速率比较。",
+      "notes": "图注",
+      "locked_terms": []
+    },
+    "S0009": {
+      "target_text": "[1] Example Author. 合成参考文献条目。J. Synth. Catal. 2024, 1, 1-5. [SYNTHETIC TEST ENTRY]",
+      "notes": "参考文献条目，刊名与编号保持",
+      "locked_terms": []
+    }
+  },
+  "glossary_targets": {},
+  "untranslated": []
+}

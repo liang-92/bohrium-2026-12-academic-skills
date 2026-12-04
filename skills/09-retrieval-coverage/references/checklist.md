@@ -30,8 +30,9 @@
 - [ ] 覆盖率 `numerator ≤ denominator`；`value` 与分子/分母一致；分母 0 时 `value=null`。
 - [ ] `strict` 口径同时给出；`wilson_95ci` 合法。
 - [ ] `matrix.cells` 行数 = 检索式数；`reported_hits` 与 `bound_records` 分开。
-- [ ] 每条 gap 有 `type` / `cause` / `detail` / `actionable` / 至少一条 `anchor + quote`；`quote` 是输入原文，统计串在 `note`。
-- [ ] `result.json` 不超过 500KB；示例紧凑 JSON 约 90KB，避免把内部规范化字段重复输出。
+- [ ] 每条 gap 有 `type` / `cause` / `detail` / `actionable` / 至少一条 `type=quote` 的 `anchor + quote`；派生统计放 `type=derived` + `evidence_note`，不带 `quote`。
+- [ ] 每条 gap 有非空 `planned_query` 与 `rewrite.strategy`，`rewrite.planned_query` 与之一致，`rewrite.executed=false`；`checks.every_gap_has_planned_query=true`。
+- [ ] `result.json` 不超过 500KB；示例扩到 50 条参考/40 条记录后约 150KB，仍避免把内部规范化字段重复输出。
 - [ ] `citation_graph` 边端点都在节点集中；分量规模之和 = 节点数。
 - [ ] `iterations` 轮次连续；`coverage_after` 不下降；`marginal_gain` 非负。
 - [ ] `quality.records` 与 `records` 数量一致；`verification` ∈ `verified` / `unverified` / `conflict`。

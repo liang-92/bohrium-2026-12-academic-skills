@@ -207,7 +207,7 @@ def kept_from_scan(scan):
         basis = p.get("record_support") or "unknown"
         kept.append({
             "location": p.get("location"),
-            "text": p.get("text", "")[:200],
+            "text": p.get("text", ""),
             "criterion": crits[0] if crits else "fact_strength_scope",
             "criteria": crits,
             "basis": ("材料支持：%s" % "、".join(p.get("hits") or [])) if basis == "supported"

@@ -1,0 +1,223 @@
+{
+  "case_id": "EXAMPLE-KG-3WAY",
+  "status": "partial",
+  "status_reason": "Alignment fixture only: three materials are indexed to show same-label candidates; no graph is packed.",
+  "graph": {
+    "nodes": [
+      {
+        "id": "n-a",
+        "type": "Method",
+        "label": "zinc-rich epoxy primer",
+        "source_id": "a",
+        "paragraph_id": "A-P1",
+        "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+        "quote_truncated": false
+      },
+      {
+        "id": "n-b",
+        "type": "Method",
+        "label": "zinc-rich epoxy primer",
+        "source_id": "b",
+        "paragraph_id": "B-P1",
+        "quote": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc.",
+        "quote_truncated": false
+      },
+      {
+        "id": "n-c",
+        "type": "Method",
+        "label": "zinc-rich epoxy primer",
+        "source_id": "c",
+        "paragraph_id": "C-P1",
+        "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+        "quote_truncated": false
+      }
+    ],
+    "edges": []
+  },
+  "result": {
+    "graph": {
+      "nodes": [
+        {
+          "id": "n-a",
+          "type": "Method",
+          "label": "zinc-rich epoxy primer",
+          "source_id": "a",
+          "paragraph_id": "A-P1",
+          "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+          "quote_truncated": false
+        },
+        {
+          "id": "n-b",
+          "type": "Method",
+          "label": "zinc-rich epoxy primer",
+          "source_id": "b",
+          "paragraph_id": "B-P1",
+          "quote": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc.",
+          "quote_truncated": false
+        },
+        {
+          "id": "n-c",
+          "type": "Method",
+          "label": "zinc-rich epoxy primer",
+          "source_id": "c",
+          "paragraph_id": "C-P1",
+          "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc.",
+          "quote_truncated": false
+        }
+      ],
+      "edges": []
+    },
+    "queries": [],
+    "merges": [
+      {
+        "a": "Paper A::zinc-rich epoxy primer",
+        "b": "Paper B::zinc-rich epoxy primer",
+        "decision": "keep_separate",
+        "basis": "Same method name, but substrate (AA2024 vs Q235) and zinc loading (80 vs 60 wt%) differ; not the same sample or condition.",
+        "conflict": "substrate and composition differ"
+      },
+      {
+        "a": "Paper B::zinc-rich epoxy primer",
+        "b": "Paper C::zinc-rich epoxy primer",
+        "decision": "keep_separate",
+        "basis": "Same method name, but substrate (Q235 vs AA2024) and zinc loading (60 vs 80 wt%) differ.",
+        "conflict": "substrate and composition differ"
+      },
+      {
+        "a": "Paper A::zinc-rich epoxy primer",
+        "b": "Paper C::zinc-rich epoxy primer",
+        "decision": "merge",
+        "basis": "Same method, same substrate (AA2024) and same zinc loading (80 wt%); the two papers describe the same coating concept.",
+        "conflict": "none"
+      }
+    ],
+    "coverage": {
+      "entity_types": {
+        "Method": 3
+      },
+      "relation_types": {},
+      "by_source": {
+        "a": {
+          "nodes": 1,
+          "edges": 0
+        },
+        "b": {
+          "nodes": 1,
+          "edges": 0
+        },
+        "c": {
+          "nodes": 1,
+          "edges": 0
+        }
+      },
+      "paragraphs": {
+        "total": 3,
+        "covered": 3,
+        "uncovered": 0,
+        "uncovered_paragraphs": []
+      },
+      "totals": {
+        "nodes": 3,
+        "edges": 0
+      }
+    }
+  },
+  "queries": [],
+  "merges": [
+    {
+      "a": "Paper A::zinc-rich epoxy primer",
+      "b": "Paper B::zinc-rich epoxy primer",
+      "decision": "keep_separate",
+      "basis": "Same method name, but substrate (AA2024 vs Q235) and zinc loading (80 vs 60 wt%) differ; not the same sample or condition.",
+      "conflict": "substrate and composition differ"
+    },
+    {
+      "a": "Paper B::zinc-rich epoxy primer",
+      "b": "Paper C::zinc-rich epoxy primer",
+      "decision": "keep_separate",
+      "basis": "Same method name, but substrate (Q235 vs AA2024) and zinc loading (60 vs 80 wt%) differ.",
+      "conflict": "substrate and composition differ"
+    },
+    {
+      "a": "Paper A::zinc-rich epoxy primer",
+      "b": "Paper C::zinc-rich epoxy primer",
+      "decision": "merge",
+      "basis": "Same method, same substrate (AA2024) and same zinc loading (80 wt%); the two papers describe the same coating concept.",
+      "conflict": "none"
+    }
+  ],
+  "coverage": {
+    "entity_types": {
+      "Method": 3
+    },
+    "relation_types": {},
+    "by_source": {
+      "a": {
+        "nodes": 1,
+        "edges": 0
+      },
+      "b": {
+        "nodes": 1,
+        "edges": 0
+      },
+      "c": {
+        "nodes": 1,
+        "edges": 0
+      }
+    },
+    "paragraphs": {
+      "total": 3,
+      "covered": 3,
+      "uncovered": 0,
+      "uncovered_paragraphs": []
+    },
+    "totals": {
+      "nodes": 3,
+      "edges": 0
+    }
+  },
+  "uncertainties": [],
+  "checks": {
+    "evidence_bound": true,
+    "queries_executed": false,
+    "quote_limit_80": true,
+    "truncated_quotes": 0
+  },
+  "provenance": {
+    "inputs": [
+      "examples/three-way-align/paragraph-index.json"
+    ],
+    "scripts": [
+      "scripts/build_graph.py",
+      "scripts/query_graph.py",
+      "scripts/selfcheck.py"
+    ],
+    "parser": "build_graph.py index/seed/pack (JSON/Markdown stdlib; PDF via PyMuPDF/pdfplumber/pdftotext when available)",
+    "generated_at": "2026-12-04T22:44:09"
+  },
+  "evidence": [
+    {
+      "node_id": "n-a",
+      "source_id": "a",
+      "paragraph_id": "A-P1",
+      "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc."
+    },
+    {
+      "node_id": "n-b",
+      "source_id": "b",
+      "paragraph_id": "B-P1",
+      "quote": "We tested a zinc-rich epoxy primer on Q235 steel at 60 wt% zinc."
+    },
+    {
+      "node_id": "n-c",
+      "source_id": "c",
+      "paragraph_id": "C-P1",
+      "quote": "We tested a zinc-rich epoxy primer on AA2024 panels at 80 wt% zinc."
+    }
+  ],
+  "EXAMPLE": true,
+  "output_contract": {
+    "required_fields": []
+  },
+  "field_status": []
+}

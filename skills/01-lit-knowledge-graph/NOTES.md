@@ -238,7 +238,21 @@ run_all（PDF 案例）：index→align→pack→export 全 0
 01 PDF：8 paragraphs，pack 22/15/5，pdf_check OK；双栏探针顺序正确
 ```
 
+## 增量优化（第十轮：期望断言与双栏夹具）
+
+1. **双栏 PDF 进包**：新增 `examples/two-column-case/paper.pdf`（2 页、12 段）与 `case.json`/`paragraph-index.json`；全宽标题切 band，左栏 `p002-p004` 先于右栏 `p005-p007`，第 2 页同样左先于右。
+2. **阅读顺序断言**：`pdf_check.py` 增加 `--order` 模式，按 `paragraph_id` 完全匹配才 exit 0；原 `--index + --result` 模式保留，主 PDF 示例仍报 `OK 2 PDFs / 2 pages each / 8 paragraphs / 22 nodes / 15 edges`。
+3. **合并决策断言**：`examples/three-way-align/expected.json` 写明 3 条、1 merge / 2 keep；`coverage_audit.py --expected` 逐对比较 `a/b/decision`，并检查每条 `basis` 非空；`three-way-align/example_result.json` 用 `pack` 从 draft 生成，不手工编结果。
+4. **PDF 输入替换说明**：`examples/pdf-case/README.md` 补 5 步“换成自己的 PDF”字段说明，明确 `paragraph_id`、`quote`、`page` 与双栏/扫描页边界。
+
+实测（第十轮）：
+
+```text
+two-column：index 12 paragraphs；pdf_check --order OK reading order (12 paragraphs, 1 source)
+three-way：pack 3 nodes / 0 edges；coverage_audit --expected expected merges OK
+```
+
 ## 交付统计（打包时）
 
-- 文本文件 44 个，合计约 356.9 KB，最大单文件约 51.8 KB（`scripts/build_graph.py`）。
+- 文本文件 49 个，合计约 379.9 KB，最大单文件约 51.8 KB（`scripts/build_graph.py`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

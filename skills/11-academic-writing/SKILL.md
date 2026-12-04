@@ -159,12 +159,12 @@ python3 "$SKILL/scripts/selfcheck.py" --result /app/output/result.json
 # 有案例与索引时加严：
 python3 "$SKILL/scripts/selfcheck.py" --result /app/output/result.json \
   --case /input/case.json --materials /app/work/materials.json
-# 可选：四个形状端到端回归（Markdown 快车道 / 空输入 / 坏 JSON）
+# 可选：五个端到端形状 + 术语规则回归（Markdown 快车道 / 空输入 / 坏 JSON / 双语 / 单节引用注入）
 python3 "$SKILL/scripts/selfcheck.py" --selftest
 ```
 
-28 项断言，覆盖结构、摘要、引用双向、图表、claim、evidence、fact_check、checks 全 true、契约覆盖、局限具体、success 一致性。exit 0 才算通过。
-没有成稿时（`sections` 为空）内容类断言转 `SKIP`，只留 1 条 `manuscript_present`，Summary 形如 `pass=8 fail=1 skip=16`——这是预期降级，补 `work/manuscript.md` 后重跑即可。
+28 项中文断言 + 3 项英文专属断言（被动语态比例、明显冠词误用、IL-6/TNF 术语混用），覆盖结构、摘要、引用双向、图表、claim、evidence、fact_check、checks 全 true、契约覆盖、局限具体、success 一致性。exit 0 才算通过。
+没有成稿时（`sections` 为空）内容类断言转 `SKIP`，只留 1 条 `manuscript_present`，Summary 形如 `pass=6 fail=1 skip=19`——这是预期降级，补 `work/manuscript.md` 后重跑即可。
 
 ### Step 7：交稿
 
@@ -240,7 +240,7 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 | `scripts/style_lint.py` | 中式英语/套话/模糊限定/长句/重复的句级建议；`--selftest` 3 例 |
 | `scripts/refstyle.py` | 参考文献重排为 GB/T 7714 / APA / Vancouver / MLA，带字段保全复核；`--selftest` 7 例（含 APA 姓名往返、GB 中文条目卷期页解析、APA 尾置年份） |
 | `scripts/assemble.py` | 契约镜像、四态、result.json/manuscript.md/fact-check.md |
-| `scripts/selfcheck.py` | 28 项交付自检 |
+| `scripts/selfcheck.py` | 28 项中文 + 3 项英文专属交付自检 |
 | `references/` | 材料索引、论证骨架、核验规则、输出契约、写作手册 |
 | `examples/` | EXAMPLE-C11 全链路示例与快照 |
 
@@ -263,3 +263,4 @@ python3 "$SKILL/scripts/selfcheck.py" --selftest
 - 不做 Figure 渲染；只写图注与正文引用。
 - 不替代同行评审；`fact_check` 是规则守卫，不是科学判断。
 - 不保证期刊格式（APA/Vancouver 等）逐字合规；按任务给的字数/引用制执行，格式细节需人工复核。
+

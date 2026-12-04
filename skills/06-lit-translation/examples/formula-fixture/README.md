@@ -12,6 +12,21 @@ python scripts/segment.py --text examples/formula-fixture/source.txt \
   --out examples/formula-fixture/segments.json
 ```
 
+端到端公式/表行保留断言（不写回示例目录，输出到临时目录）：
+
+```bash
+python scripts/run_all.py --input examples/formula-fixture/source.txt \
+  --case examples/example-case/case.json \
+  --fill examples/formula-fixture/fill.json \
+  --work /tmp/formula06-work --out /tmp/formula06.json
+
+python scripts/selfcheck.py --result /tmp/formula06.json \
+  --segments /tmp/formula06-work/segments.json \
+  --expected examples/formula-fixture/expected.json
+```
+
+`expected.json` 断言 9 段全部有译文、`S0003` 仍是 `equation` 且公式原样、`S0006/S0007` 仍是带竖线的 `table_row`；`formula_tokens` 里的 `k`、`A`、`Ea`、`RT`、`(2)` 任一丢失都会 exit 1。
+
 ## 预期输出
 
 ```text

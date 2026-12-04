@@ -210,7 +210,7 @@ def _with_fixed(issues, entry, target_style):
 
 
 def _gb_author(a):
-    a = (a or "").strip()
+    a = (a or "").strip().replace("{", "").replace("}", "")
     if "," in a:
         family, given = a.split(",", 1)
         family = family.strip()
@@ -422,6 +422,9 @@ def format_entry(entry, target_style="gb7714", number=None):
         if not link and doi:
             link = "https://doi.org/%s" % doi
         text = head + "."
+        container = f.get("container", "").strip(" .")
+        if container:
+            text += " " + container + "."
         if date:
             text += " " + date
             if not acc_part:

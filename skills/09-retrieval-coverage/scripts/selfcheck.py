@@ -277,13 +277,40 @@ def check(result, out_dir=None, corpus=None):
         c.req(_nonempty(g.get("cause")), f"gaps[{i}] cause 为空")
         c.req(_nonempty(g.get("detail")), f"gaps[{i}] detail 为空")
         c.req(_nonempty(g.get("actionable")), f"gaps[{i}] actionable 为空")
+        c.req(_nonempty(g.get("planned_query")),
+              f"gaps[{i}] 缺少 planned_query（每条 gap 必须自动生成一条改写式）")
+        rw = g.get("rewrite")
+        c.req(isinstance(rw, dict), f"gaps[{i}] rewrite 必须是对象")
+        if isinstance(rw, dict):
+            c.req(_nonempty(rw.get("strategy")), f"gaps[{i}].rewrite 缺 strategy")
+            c.req(_nonempty(rw.get("planned_query")),
+                  f"gaps[{i}].rewrite 缺 planned_query")
+            c.req(rw.get("planned_query") == g.get("planned_query"),
+                  f"gaps[{i}] 的 planned_query 与 rewrite.planned_query 不一致")
+            c.req(rw.get("executed") is False,
+                  f"gaps[{i}].rewrite.executed 必须为 False（只生成，不假装执行）")
+            c.req(_nonempty(rw.get("executed_note")),
+                  f"gaps[{i}].rewrite 缺 executed_note")
         c.req(g.get("count") is None or (isinstance(g.get("count"), int) and g.get("count") >= 0),
               f"gaps[{i}] count 非法")
         ev = g.get("evidence")
         c.req(isinstance(ev, list) and len(ev) >= 1, f"gaps[{i}] 缺少 evidence")
         for j, e in enumerate(ev or []):
-            c.req(isinstance(e, dict) and _nonempty(e.get("anchor")) and _nonempty(e.get("quote")),
-                  f"gaps[{i}].evidence[{j}] 缺少 anchor/quote 原文")
+            c.req(isinstance(e, dict) and _nonempty(e.get("anchor")),
+                  f"gaps[{i}].evidence[{j}] 缺 anchor")
+            c.req(isinstance(e, dict) and e.get("type") in ("quote", "derived"),
+                  f"gaps[{i}].evidence[{j}] type 必须是 quote/derived")
+            if isinstance(e, dict) and e.get("type") == "quote":
+                c.req(_nonempty(e.get("quote")),
+                      f"gaps[{i}].evidence[{j}] quote 证据缺原文")
+            if isinstance(e, dict) and e.get("type") == "derived":
+                c.req(_nonempty(e.get("evidence_note") or e.get("note")),
+                      f"gaps[{i}].evidence[{j}] 派生证据缺 evidence_note")
+                c.req("quote" not in e,
+                      f"gaps[{i}].evidence[{j}] 派生证据不应带 quote 键")
+        c.req(any(isinstance(e, dict) and e.get("type") == "quote" and _nonempty(e.get("quote"))
+                  for e in (ev or [])),
+              f"gaps[{i}] 至少需要一条 type=quote 原文证据")
         for rid in g.get("refs") or []:
             c.req(rid in ref_set, f"gaps[{i}] 引用了不存在的 ref_id：{rid}")
         if g.get("refs") and isinstance(g.get("count"), int):
@@ -400,6 +427,8 @@ def check(result, out_dir=None, corpus=None):
     for i, e in enumerate(result.get("evidence") or []):
         c.req(isinstance(e, dict) and _nonempty(e.get("claim")) and _nonempty(e.get("location"))
               and _nonempty(e.get("quote")), f"evidence[{i}] 缺 claim/location/quote")
+        c.req(isinstance(e, dict) and e.get("type") in (None, "quote"),
+              f"evidence[{i}] 顶层证据只接受 quote 类型")
 
     if corpus is not None:
         quote_refs = []

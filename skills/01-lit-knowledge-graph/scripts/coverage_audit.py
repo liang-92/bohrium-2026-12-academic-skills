@@ -122,12 +122,47 @@ def audit(result, index=None):
     }
 
 
+def expected_problems(result, expected):
+    """Compare merge decisions with a hand-written expected ledger."""
+    problems = []
+    merges = [m for m in result.get("merges", []) if isinstance(m, dict)]
+    if expected.get("merges_total") is not None and len(merges) != expected["merges_total"]:
+        problems.append("merges.total: expected %r, got %d" % (
+            expected["merges_total"], len(merges)))
+    decisions = count_by(merges, "decision")
+    for decision, count in (expected.get("decisions") or {}).items():
+        if decisions.get(decision, 0) != count:
+            problems.append("decision %s: expected %r, got %r" % (
+                decision, count, decisions.get(decision, 0)))
+    if expected.get("all_have_basis"):
+        missing = [m.get("id") or merge_key(m) for m in merges
+                   if not str(m.get("basis") or "").strip()]
+        if missing:
+            problems.append("merge(s) without basis: %r" % (missing,))
+    actual_by_key = {merge_key(m): m for m in merges}
+    for item in expected.get("merges") or []:
+        key = merge_key(item)
+        actual = actual_by_key.get(key)
+        if not actual:
+            problems.append("missing expected merge pair %r" % (key,))
+        elif str(actual.get("decision")) != str(item.get("decision")):
+            problems.append("pair %r: expected %r, got %r" % (
+                key, item.get("decision"), actual.get("decision")))
+    return problems
+
+
+def merge_key(item):
+    return (str(item.get("a") or ""), str(item.get("b") or ""))
+
+
 def main():
     common.setup_stdout()
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--result", required=True)
     parser.add_argument("--index", default="")
+    parser.add_argument("--expected", default="",
+                        help="optional expected merge ledger to assert decisions and basis")
     parser.add_argument("--out", default="")
     parser.add_argument("--strict", action="store_true",
                         help="exit 1 if any object lacks a quote or paragraph coverage is incomplete")
@@ -153,6 +188,14 @@ def main():
         json.dumps(report["merges"]["decisions"], ensure_ascii=False)))
     print("  missing entity types: %s" % (", ".join(report["entity_types"]["missing"]) or "none"))
     print("  missing relation types: %s" % (", ".join(report["relation_types"]["missing"]) or "none"))
+
+    if args.expected:
+        problems = expected_problems(result, common.load_json(args.expected))
+        if problems:
+            for problem in problems:
+                print("coverage_audit: EXPECTED FAIL: %s" % problem)
+            return 1
+        print("coverage_audit: expected merges OK")
 
     if args.out:
         common.dump_json(report, args.out)

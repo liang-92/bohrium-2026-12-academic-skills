@@ -98,6 +98,9 @@ def _apply_edits(original, edits):
     current = original
     applied, problems = [], []
     for ed in edits:
+        if not isinstance(ed, dict):
+            problems.append({"id": None, "code": "edit_not_object"})
+            continue
         before = (ed.get("before") or "").strip()
         after = ed.get("after") or ""
         if not before or not after.strip():
@@ -133,7 +136,7 @@ def _grade(text):
 
 
 def check(original, revised, edits=None, min_ratio=0.75, max_ratio=1.05):
-    edits = edits or []
+    edits = [ed for ed in (edits or []) if isinstance(ed, dict)] if isinstance(edits, list) else []
     issues, warnings = [], []
     on, rn = common.canon(original), common.canon(revised)
 

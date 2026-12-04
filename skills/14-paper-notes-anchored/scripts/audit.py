@@ -306,6 +306,27 @@ def _covers(notes, *needles):
     return any(C.norm_key(n) and C.norm_key(n) in haystack for n in needles)
 
 
+def _value_mismatch_hint(value, quote):
+    """Explain whether a mismatched value looks rounded or derived."""
+    target = C.to_float(value)
+    if target is None:
+        return "value 必须是引句中的点估计；不要用四舍五入或改写值"
+    numbers = [t["value"] for t in C.number_tokens(quote) if t.get("value") is not None]
+    for a in numbers:
+        for b in numbers:
+            if abs(a - b) < 1e-9:
+                continue
+            if abs((a - b) - target) < 1e-6 or abs((a + b) - target) < 1e-6:
+                return ("value 可由引句中的数字派生（如两数之差/和）；"
+                        "value 只填原文点估计，派生计算写进 claim 或 uncertainty")
+    if numbers:
+        nearest = min(abs(abs(target) - abs(n)) for n in numbers)
+        if nearest <= max(0.05, abs(target) * 0.05):
+            return ("value 与引句数字接近但不等，可能是四舍五入值；"
+                    "请回填原文点估计，派生值不要替代 value")
+    return "value 必须是引句中的点估计；不要用四舍五入或改写值"
+
+
 def _direction_mismatch(value, direction, claim, quote):
     """Return a human-readable reason when direction contradicts value/CI/text."""
     direction = C.norm_key(direction)
@@ -500,7 +521,7 @@ def validate_draft(draft, index, case=None):
                 errors.append(_err(
                     "E-VALUE-MISMATCH", path + ".value",
                     "value 的数字 %s 不在引句里" % ", ".join(missing),
-                    "value 必须是引句中的点估计；不要用四舍五入或改写值"))
+                    _value_mismatch_hint(value, quote)))
             direction_reason = _direction_mismatch(value, direction, claim, quote)
             if direction_reason:
                 errors.append(_err(

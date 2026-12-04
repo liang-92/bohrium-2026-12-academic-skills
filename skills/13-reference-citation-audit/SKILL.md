@@ -53,13 +53,13 @@ python scripts/run.py --input examples/example_case --out examples --example
 - `report.md`：人可读的问题清单、条目概览与修复建议。
 - `renumber_map.json`：编号建议/实际映射（存在编号问题时）。
 
-当 `case.json.output_contract.required_files` 声明了写作类交付物时，脚本会先走专用管线，直接生成契约点名的文件：
+当 `case.json.output_contract.required_files` 声明了写作类交付物时，脚本会先走专用管线，直接生成契约点名的文件。专用管线只按 `required_files` 的显式文件名选择，不按 `task.md` 关键词猜测；契约声明的文件若未真实生成，结果强制降为 `partial`，不允许以 `success` 交付半成品。
 
 - 引用插入：`manuscript_cited.md`、`citation_placement.csv`（claim、句、插入编号、理由、排除的干扰项）。
 - 编号重排：`manuscript_renumbered.md`、`references_renumbered.md`、`id_map.csv`。
-- BibTeX 去重：`refs_dedup.bib`、`merge_log.csv`（保留条目、被合并条目、理由、字段处置）。
+- BibTeX 去重：`refs_dedup.bib`、`merge_log.csv`（保留条目、被合并条目、理由、字段处置；`unique` 阶段丢弃的重复也记入日志）。
 - GB/T 转换：`references_gbt.md`、`field_report.csv`（`key,volume,number,pages,doi,status`）。
-- 来源核验：`audit.csv`（`key,verdict,basis,detail`）、`claim_support.csv`（`claim,key,judgement,reason`）。
+- 来源核验：`audit.csv`（`key,verdict,basis,detail`）、`claim_support.csv`（`claim,key,judgement,reason`）；离线只做结构/白名单判断，`verified` 不等于联网确认全文。
 
 `status` 四态：
 

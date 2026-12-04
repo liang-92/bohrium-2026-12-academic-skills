@@ -331,8 +331,13 @@ def scan_abstract_conflicts(index, limit=12):
                 body_units = {b["unit"] for b in body_effects}
                 body_role = next((s["role"] for s in index["sections"]
                                   if s["sid"] == body_paragraph["sid"]), "")
+                shared_units = sorted({a["unit"] for a in abs_effects} & body_units)
+                abstract_values = ", ".join(a["raw"] for a in missing)
+                body_values = ", ".join(
+                    b["raw"] for b in body_effects if b["unit"] in shared_units)
                 candidates.append({
-                    "topic": "摘要与正文的数值差异（待核对）",
+                    "topic": "摘要 %s 与正文 %s 的 %s 数值差异（待核对）" % (
+                        abstract_values, body_values, "/".join(shared_units)),
                     "abstract": {
                         "pid": paragraph["pid"], "sid": paragraph["sid"],
                         "page": paragraph["page"], "sentence": abs_sentence,
@@ -407,6 +412,7 @@ def build_scan(index):
         "numbers": numbers,
         "limits": limits,
         "strength": strength,
+        "conflicts": conflicts,
         "abstract_conflicts": conflicts,
         "objects": objects,
         "questions": index.get("questions", []),
@@ -414,6 +420,7 @@ def build_scan(index):
             "numbers": len(numbers),
             "limits": len(limits),
             "strength": len(strength),
+            "conflicts": len(conflicts),
             "abstract_conflicts": len(conflicts),
             "objects": len(objects),
         },
@@ -431,7 +438,8 @@ def format_scan_summary(scan):
     lines.append("number candidates: %d" % len(scan["numbers"]))
     lines.append("limitation cues: %d" % len(scan["limits"]))
     lines.append("strength cues: %d" % len(scan["strength"]))
-    lines.append("abstract/body conflict candidates: %d" % len(scan["abstract_conflicts"]))
+    lines.append("abstract/body conflict candidates: %d" % len(
+        scan.get("conflicts", scan.get("abstract_conflicts", []))))
     lines.append("objects: %s" % ", ".join(
         "%s%s" % (o["id"], "" if o.get("readable") else "(unreadable)")
         for o in scan["objects"]) or "(none)")

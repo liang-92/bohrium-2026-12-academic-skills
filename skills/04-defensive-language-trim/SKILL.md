@@ -22,10 +22,14 @@ license: MIT
 
 ```bash
 python3 scripts/run.py --input /input --work /app/work --out /app/output
+# 批量：python3 scripts/run.py --input caseA caseB --work /app/work --out /app/output
 ```
 
 没有 `work/edits.json` 时，装配阶段会用 `suggest.py` 生成只删冗余 span 的保守改稿；
-要逐句人工/AI 判断时，按下面三步走，在 scan 后写 `work/edits.json`。
+如果输入目录自带 `edits.json`（示例/人工预标注），会先复制到 `work/edits.json`，
+按人工编辑复现，而不是静默退回自动建议。多输入时每例写 `work/<name>/` 与
+`out/<name>/`，单输入保持原路径不变。要逐句人工/AI 判断时，按下面三步走，在 scan 后
+写 `work/edits.json`。
 
 ## 0. 触发判断（先判，再动手）
 
@@ -151,7 +155,8 @@ python3 "$SKILL_DIR/scripts/suggest.py" --work /app/work   # 写 work/edits.json
 python3 "$SKILL_DIR/scripts/selfcheck.py" --result /app/output/result.json
 python3 "$SKILL_DIR/scripts/rewrite_guard.py" --selftest  # 3 例：普通删除 / PDF 断词引句 / 数字丢失
 python3 "$SKILL_DIR/scripts/suggest.py" --selftest       # 2 例：中英文句首删除不吞段、不切词
-python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 11 种输入形状回归
+python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 13 种输入形状回归
+python3 "$SKILL_DIR/scripts/verify_example.py"          # 长稿逐条 edit 重放 + 全等断言
 ```
 
 必须 `exit 0`。失败项逐条修，不删断言、不改示例。
@@ -196,13 +201,14 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" --selftest     # 11 种输入形状回
 `conservation` 八项全 ok；长度比例在区间内；`checks` 全 true；契约字段无缺失。
 `examples/example_result.json` 与 `examples_long/example_result.json` 都是**示例**
 （`"EXAMPLE": true`），不是正式案例结果。短示例 27/27；长稿 16 edits / 7 kept /
-ratio 0.725，同样 27/27。
+ratio 0.929，同样 27/27；`verify_example.py` 再把长稿逐条 edit 重放，与
+`example_result.result.text` 做全等断言。
 
 ## 7. 资源与文件
 
-`scripts/` 六个脚本（Python 3.8+ 标准库、离线、无需 pip install）：`run.py`（一键入口）、`defensive_scan.py`、
-`rewrite_guard.py`、`suggest.py`、`assemble.py`、`selfcheck.py`；`references/` 分类判据、改写规则、守恒规范、契约与清单；
-`examples/` 一份混合示例（输入 + 扫描 + 结果），`examples_long/` 一份 21 句长稿
+`scripts/` 八个脚本（Python 3.8+ 标准库、离线、无需 pip install）：`run.py`（一键入口）、`common.py`、`defensive_scan.py`、
+`rewrite_guard.py`、`suggest.py`、`assemble.py`、`selfcheck.py`、`verify_example.py`；`references/` 分类判据、改写规则、守恒规范、契约与清单；
+`examples/` 一份混合示例（输入 + 扫描 + 结果），`examples_long/` 一份 68 句、3026 字长稿
 （16 edits、7 kept、含双重否定与先扩界再否认各 2 例）。总文件数与体积符合
 ≤50 个文本文件 / 单文件 ≤500KB / 合计 ≤2MB / 无符号链接。
 

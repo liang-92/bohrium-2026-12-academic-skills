@@ -11,7 +11,7 @@
 - bbox 一律来自引擎/OCR；空单元格保留结构但 `bbox=null`，不估算坐标。
 - 表格与参考文献混排时，只把“单元格尺寸”的 span 归入单元格，长行回正文；无线框表允许跳过少量不匹配行。
 - 页眉页脚只在有跨页重复证据时剔除；≤2 页文档只剔页码行。
-- 单页/少页文档不强行猜章节层级；OCR 页的章节树不输出，写 `section_hierarchy_not_reconstructed`。
+- 单页/少页文档不强行猜章节层级；OCR 页只按“编号+已知标题词”恢复可验证的 level-1 章节，子章节仍写 `section_hierarchy_not_reconstructed`，不把 OCR 字号当层级。
 
 ## 本轮修复（实测发现并复测）
 
@@ -31,14 +31,14 @@
 
 - 合并表头重建：`pk_table.ruled_grids` 原来只接受贯穿整张表的竖线，导致合并表头的内部分隔线被丢掉，表被读成 2 列、`alpha 12.3` 粘成一格。现在候选 `xs` 接受与表高重叠 ≥20% 的竖线，逐行再用 `_has_v` 判断是否合并；demo 表 1 输出 `n_rows=4,n_cols=3`，首格 `(row=0,col=0,colspan=2,text=Group)`，数据行 `alpha/12.3/low` 三列，`html` 带 `colspan="2"`。
 - demo PDF 真正画出合并表头：表头行不画 x1 竖线，数据行保留；`examples/demo_case/demo.pdf` 与 `examples/demo.pdf` 同步，`example_result.json` 重建为 25 blocks / 4×3 表。
-- 文档扩写：`SKILL.md` 从 93 行增至 165 行，补触发场景表、输入契约、双栏/表格/OCR 照抄命令、单栏/双栏验收基线；新增 `references/table-reconstruction.md`；`README.md` 补 OCR 依赖安装与无 OCR 的降级路径。
+- 文档扩写：`SKILL.md` 从 93 行增至 166 行，补触发场景表、输入契约、双栏/表格/OCR 照抄命令、单栏/双栏验收基线；新增 `references/table-reconstruction.md`；`README.md` 补 OCR 依赖安装与无 OCR 的降级路径。
 - 复测：demo 与 single 示例 selfcheck 均通过；`scripts/selftest.py` 断言 demo `4×3`、首格 `colspan=2`、单栏 `3×2`/`y-order`；N01-C01/C02/C03 严格检查通过，表结构分别为 4×4、31×5、4×3。
 
 ## 本地实测（非平台分数）
 
 - N01-C01（双栏 2 页）：`success`。标题、3 位作者、11 个章节、表 1（4×4）、公式 (1)(2)、6 条参考文献均正确；此前版本曾出现“表头缺列、标题被当章节、参考文献第 6 条被表吞掉”，已修。
 - N01-C02（跨页续表）：`success`。表 1 合并为 31 行×5 列（表头 + 30 行数据），续页重复表头丢弃，题注从续页带回。
-- N01-C03（扫描件 2 页）：`partial`。OCR 重建正文成功；表 1 按几何重建为 4×3，第 1 列 3 个 Step 值 OCR 未检出 → 留空并记 `table_cells_empty`；不推断补写。`section_hierarchy_not_reconstructed` 仅指 OCR 页章节层级不重建，不代表表格骨架缺失。
+- N01-C03（扫描件 2 页）：`partial`。OCR 重建正文成功；表 1 按几何重建为 4×3，第 1 列 3 个 Step 值 OCR 未检出 → 留空并记 `table_cells_empty`；不推断补写。OCR 页按“编号+已知标题词”恢复 3 个 level-1 章节，子章节仍缺，`section_hierarchy_not_reconstructed` 只指这个缺口，不代表表格骨架缺失。
 - `examples/demo.pdf`（合成）：`partial`，验证双栏、有线框 4×3 表（表头首格 colspan=2、数据 3 行）、公式 (1)、第二页无文字层 + OCR。
 
 ## 第四轮自审（不依赖平台重测）
@@ -47,8 +47,24 @@
 - `check.py` 同步校验表网格：合并单元格跨度必须为正且不越界，合并占格不能重叠，`n_rows × n_cols` 不能缺格；demo/C01/C02/C03 均通过。
 - 修复扫描页 `document.pages[].no_text_layer` 被 OCR 文本覆盖的问题：现在优先取 OCR 元信息里的原始标记，demo 第 2 页保持 `true`，正文页为 `false`，不再与 `gap_report.no_text_layer` 自相矛盾。
 - `pk_table.ruled_grids` 的横向线段分组加入纵向邻接上限与“贯穿竖线”判据：同宽但中间隔正文的上下两张表不再合并；单表大行距仍有外框竖线支撑。用合成线段测了两张同宽表（2 个网格）和单表大行距（1 个网格）。
-- 口径修正：`csv` 保留表头行；示例表统一写 `4×3`（4 行 ×3 逻辑列）；OCR 页章节缺口改名为 `section_hierarchy_not_reconstructed`，避免把“章节层级不重建”误读成“表格骨架未重建”。
+- 口径修正：`csv` 保留表头行；示例表统一写 `4×3`（4 行 ×3 逻辑列）；OCR 页章节缺口改名为 `section_hierarchy_not_reconstructed`，并补回编号标题的 level-1 恢复，避免把“章节层级未完整重建”误读成“表格骨架未重建”。
 - `scripts/selftest.py` 增加 `main_result` 单元格级断言；`check.py --strict`、两套示例 `selfcheck` 和真实 N01-C01/C02/C03 严格检查均通过。
+
+## 第五轮（第 3 轮复测建议）
+
+- `markdown` 在合并表前加一行“合并单元格 row/col/colspan …；Markdown 不表达 colspan，完整网格见 html”，保留三列占位但明确说明空位是合并占格，不再被误读成漏字；demo 的 `markdown` 断言已加入 `selftest`。
+- 表题去重：`attach_captions` 在 block 构建前拿不到 block_id，导致 caption 块与 `[TABLE 1] …` 各出现一次。现在表格块文本只写 `[TABLE n]`，按表题原文回填 `caption_block`，caption 块反向带 `table_id`/`caption_for`，正文只保留一处表题且可互跳；跨页“Table 1.”残片降为 `role=table-caption-fragment` 的段落，避免同一表题按 caption 计数两次。
+- `GITHUB_URL.txt` 只保留一行仓库子目录地址，去掉第二行 `SKILL.md`，避免浏览器把两行粘成一个 404 URL。
+- 回归：demo/single 示例重建，`check.py --strict`、`selfcheck.py`、`selftest.py` 全部通过；N01-C01/C02/C03 重新跑过严格检查。
+
+## 第六轮（OCR 抽样核对）
+
+- 新增 `scripts/ocr_check.py`：只从 `document.pages[].no_text_layer=true` 的页面抽 10 个数字/专名，优先数字，再专名，最后普通词兜底；每个样本记录 `page/block_id/bbox/ocr_confidence/ocr_engine`，提供 PDF 时裁出 `crops/pNN_XX.png`。
+- `document.pages[]` 增加 `ocr_used/ocr_engine/ocr_confidence/ocr_lines`，OCR 页的平均置信度不再只藏在 `gap_report` 的一句话里；demo 第 2 页为 `rapidocr / 0.799 / 11 lines`。
+- 示例 `examples/ocr_check/` 固化了 demo 的抽样表与裁片；`ocr_check.json` 固定写 `status=sampled`，并对裁片再做一次独立 OCR 记录 `verdict/agreement`；出现 mismatch/unchecked 时 `manual_review_required=true`，不宣称逐字核对。
+- 真实样例 N01-C03 抽样到 `30.1/8.0/303/1173` 等数字，页面 conf 0.829/0.935；说明抽样能落到具体表和正文，而不是只打印整页均值。
+- 表题统一 `Table 1.` 的空格；`doc.md` 不再同时输出 caption 块和 table 分支的表题。修复 `caption_spacing` 引入的互链丢失：回填 `caption_block` 时两端都先做空格归一化，C03 的 `p1T1` 重新与 `p01-b005` 互链。
+- 回归：demo/single `check.py --strict`、`selfcheck.py`、`selftest.py` 均通过；N01-C01/C02/C03 严格检查通过。
 
 ## 已知边界
 
@@ -62,4 +78,5 @@
 - 表格单元格级 OCR 复核（对疑似空单元格裁剪重识别，仍不推断）。
 - `pdftotext` 后端补齐字号估计的置信度标注。
 - 增加跨页段落接续的自动合并选项（当前只提示，不改正文）。
+
 

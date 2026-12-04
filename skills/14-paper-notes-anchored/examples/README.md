@@ -7,7 +7,7 @@
 - 一个只被正文引用、没有表体的 Table 1；
 - 5 条作者自述局限 + 2 条复核者识别局限；
 - Table 2 的表行作为一等段落，可直接引用；
-- 无 PDF 页码，所有 `page` 必须写 `not_reported`。
+- A 样例（`example-case`）无 PDF 页码，所有 `page` 必须写 `not_reported`；B 样例（`pdf-case`）有 2 页文字层和真实页对象，页码写 `1` / `2`。
 
 ## 文件
 
@@ -19,6 +19,10 @@
 | `example_result.json` | `pack` 产物，`status=success`，带 `EXAMPLE=true` |
 | `example_result.md` | 人读预览 |
 | `example_result.csv` | 结果/局限/复用/章节/答案的扁平表 |
+| `pdf-case/paper.pdf` | 2 页合成文字层 PDF（B 样例；不是真实论文） |
+| `pdf-case/case.json` | PDF 样例的 case 输入 |
+| `pdf-case/anchors.json` | PDF 的 P0009/page=1、P0026/page=2 锚点记录 |
+| `pdf-case/README.md` | PDF 样例的 A/B 说明与复跑命令 |
 
 ## 复现
 
@@ -32,6 +36,15 @@ python scripts/selfcheck.py --selftest
 ```
 
 预期：`check` 输出 `errors: 0 | warnings: 0`；`pack` 输出 `status: success`；`selfcheck` exit 0。
+
+PDF 页码样例（B）单独复跑：
+
+```bash
+python scripts/notes.py prepare --input-dir examples/pdf-case --case examples/pdf-case/case.json
+python scripts/notes.py scan --index work/paragraph-index.json --out work/pdf-candidates.json
+```
+
+预期 `pages=2`、`page_mode=pdf_pages`、`P0009` 在第 1 页、`P0026` 在第 2 页，`scan` 的 `conflicts` 为 1 条。
 
 ## 读示例时看什么
 

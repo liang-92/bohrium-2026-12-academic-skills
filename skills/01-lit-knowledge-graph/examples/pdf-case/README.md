@@ -35,3 +35,11 @@ python scripts/pdf_check.py \
 预期：`index: 8 paragraphs from 2 source(s)`；`pack: 22 nodes / 15 edges / 5 queries`；`selfcheck: ok True`；`pdf_check: OK 2 PDFs / 2 pages each / 8 paragraphs / 22 nodes / 15 edges`。
 
 PDF 读取顺序为 PyMuPDF → pdfplumber → `pdftotext -layout`；三者都不可用时 `index` 直接报错，不静默产出空图。
+
+## 换成自己的 PDF 改哪些字段
+
+1. `case.json` 的 `input_files`：改成自己的 PDF 文件名；`source_id` 由索引根据文件名生成，若要固定为 `primary` / `secondary`，把文件名前缀写成 `primary-*` / `secondary-*`。
+2. `paragraph-index.json` 的 `sources[].meta.pdf_engine` / `pages`：重跑 `index` 后核对，不要手写页码。
+3. 节点/边的 `paragraph_id`：必须是新索引里真实存在的 `源-pNNN`；`quote` 必须是该 PDF 块文本的连续子串。重跑 `pack` 会拒绝不存在的段号。
+4. `page` 是**文件页序**，不是期刊页码；如果论文有印刷页码，另存到 `source_location` 或 `status_reason`，不要改写 `page`。
+5. 双栏页请用 `examples/two-column-case/` 的 `pdf_check.py --order` 固定顺序；扫描页没有文字层时标 `partial`，不要 OCR 猜字。

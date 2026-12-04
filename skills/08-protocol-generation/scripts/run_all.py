@@ -116,7 +116,11 @@ def baseline_fill(skeleton, has_power=False):
         "optimizations": [],
         "missing_info": missing,
         "confirmations": [],
-        "uncertainties": [],
+        "uncertainties": [{
+            "uncertainty": "基线模式未做模型判断，未生成设计依据、风险、优化点与确认项",
+            "why": "没有提供 fill.json，只搬运候选方案骨架",
+            "next": "按 case_brief.md 补齐 fill.json 后重跑",
+        }],
     }
 
 

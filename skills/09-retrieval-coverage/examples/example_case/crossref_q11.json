@@ -1,0 +1,493 @@
+{
+ "query_id": "Q11",
+ "query": "TI:\"ligand passivation\" AND perovskite AND stability",
+ "source": "crossref",
+ "message": {
+  "total-results": 21,
+  "items": [
+   {
+    "DOI": "10.0000/ex.2018.025",
+    "title": [
+     "Ligand passivation of CsPbBr3 nanocrystals with sulfonate salts"
+    ],
+    "author": [
+     {
+      "family": "Arima",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of Luminescence"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.026",
+    "title": [
+     "Zwitterionic ligands stabilize cesium lead iodide nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Bhandari",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Chemistry of Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2017.027",
+    "title": [
+     "Postsynthetic ligand exchange on perovskite nanocrystal surfaces"
+    ],
+    "author": [
+     {
+      "family": "Calderon",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "container-title": [
+     "ACS Applied Nano Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2020.028",
+    "title": [
+     "Thiol-free ligand shells for bright CsPbBr3 quantum dots"
+    ],
+    "author": [
+     {
+      "family": "Dutta",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "container-title": [
+     "Nanoscale"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2021.029",
+    "title": [
+     "Ligand-mediated phase stability of all-inorganic perovskite nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Eriksen",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of Physical Chemistry C"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2018.030",
+    "title": [
+     "Surface ligand density and photoluminescence quantum yield in CsPbI3 nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Fujita",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "container-title": [
+     "Applied Physics Letters"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2022.031",
+    "title": [
+     "Oleyl phosphate passivation improves the stability of perovskite nanocrystal films"
+    ],
+    "author": [
+     {
+      "family": "Garcia",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "container-title": [
+     "ACS Energy Letters"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2016.032",
+    "title": [
+     "Ligand exchange kinetics at cesium lead halide nanocrystal surfaces"
+    ],
+    "author": [
+     {
+      "family": "Hoshino",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of Chemical Physics"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.033",
+    "title": [
+     "Amine-free synthesis of stable CsPbBr3 nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Ibrahim",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Crystal Growth & Design"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2020.034",
+    "title": [
+     "Carboxylate ligands control the moisture resistance of perovskite nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Jensen",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "container-title": [
+     "Langmuir"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2021.035",
+    "title": [
+     "Ligand shell engineering for blue-emitting perovskite nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Kowalski",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "container-title": [
+     "Advanced Optical Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2017.036",
+    "title": [
+     "In situ passivation of perovskite nanocrystals during synthesis"
+    ],
+    "author": [
+     {
+      "family": "Lopez",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "container-title": [
+     "Chemistry of Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2018.037",
+    "title": [
+     "Phosphine oxide ligands for cesium lead bromide nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Meyer",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of Materials Chemistry C"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2020.038",
+    "title": [
+     "Ligand-assisted reprecipitation of stable formamidinium lead bromide nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Nakamura",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "container-title": [
+     "Nanoscale Advances"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2022.039",
+    "title": [
+     "Bidentate ligands enhance the thermal stability of CsPbBr3 nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Okafor",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "container-title": [
+     "ACS Applied Materials & Interfaces"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2019.040",
+    "title": [
+     "Ligand exchange with aromatic thiols on perovskite nanocrystal surfaces"
+    ],
+    "author": [
+     {
+      "family": "Petrov",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "container-title": [
+     "Journal of Colloid and Interface Science"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2021.041",
+    "title": [
+     "Halide vacancy passivation in cesium lead halide nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Quinn",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "container-title": [
+     "Physical Review Materials"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2016.042",
+    "title": [
+     "Ligand-controlled nucleation of perovskite nanocrystals"
+    ],
+    "author": [
+     {
+      "family": "Rahman",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "container-title": [
+     "Crystal Growth & Design"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2023.043",
+    "title": [
+     "Stability of ligand-capped CsPbI3 nanocrystals under ambient conditions"
+    ],
+    "author": [
+     {
+      "family": "Silva",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "container-title": [
+     "Solar RRL"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2024.044",
+    "title": [
+     "Ligand engineering for low-defect perovskite nanocrystal solids"
+    ],
+    "author": [
+     {
+      "family": "Tanaka",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "container-title": [
+     "Nature Communications"
+    ],
+    "type": "journal-article"
+   },
+   {
+    "DOI": "10.0000/ex.2024.045",
+    "title": [
+     "Machine learning for ligand selection in perovskite nanocrystal synthesis"
+    ],
+    "author": [
+     {
+      "family": "Ueda",
+      "given": "A."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "container-title": [
+     "Digital Discovery"
+    ],
+    "type": "journal-article"
+   }
+  ]
+ }
+}

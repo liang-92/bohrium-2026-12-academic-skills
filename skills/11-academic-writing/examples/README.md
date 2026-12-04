@@ -57,13 +57,14 @@ python3 scripts/selfcheck.py --result /tmp/c11/out/result.json --case /tmp/c11/i
 
 `examples_en/` 是同一条链路的英文样本：英文标题、APA 引用、893 词、8 条文献、13 条 claim、5 节。
 `examples_long/` 是 3024 词中文长稿，用于验证 `word_limit` 与 `sections_balanced`
-不误报；两套示例均以 `status=success`、`SUMMARY pass=28 fail=0` 收尾。
+不误报；中文与长稿以 `status=success`、`SUMMARY pass=28 fail=0` 收尾，英文为
+`SUMMARY pass=31 fail=0`（额外核验被动语态、冠词、术语一致）。
 `python3 scripts/run.py --input examples_en --work <work> --out <out> --example`
-得到 `status=success`、`SUMMARY pass=28 fail=0`、`references_style=apa`；
+得到 `status=success`、`SUMMARY pass=31 fail=0`、`references_style=apa`；
 APA 姓名往返（`Zhang, L., & Wang, H.` 不被逗号拆散）由 `refstyle.py --selftest` 的
 `apa-names` 用例守住。详见 `examples_en/README.md`。
 
-没有成稿时（如只跑了材料索引）自检输出 `pass=8 fail=1 skip=16`：内容类断言转 `SKIP`，
+没有成稿时（如只跑了材料索引）自检输出 `pass=6 fail=1 skip=19`：内容类断言转 `SKIP`，
 只留一条 `manuscript_present` 提示补稿，不再刷一屏 FAIL。
 
 ## 覆盖的分支
@@ -80,3 +81,4 @@ APA 姓名往返（`Zhang, L., & Wang, H.` 不被逗号拆散）由 `refstyle.py
 - 文献条目必须逐字来自 `/input/materials`，不得用本示例的合成条目。
 - 数值必须能在材料中逐字回查；派生值要写 `derived: true` 并列出 `inputs`。
 - 材料不足时输出 `partial` 或 `cannot_determine`，不补写“看起来合理”的数据。
+

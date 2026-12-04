@@ -47,7 +47,7 @@ python scripts/consistency.py export --result /app/output/result.json \
   --out /app/output/bilingual.md
 ```
 
-`fill.json` 就绪后可一条命令走完前五步（`--glossary` 省略时自动抽术语）：
+`fill.json` 就绪后可一条命令走完前五步。`--glossary` 可省略：`run_all` 会先自动抽术语，`consistency` 用规范化 key 匹配 `Catalyst` 与 `catalyst` 这类大小写差异，PDF 案例已实测不带 glossary 也能跑通。正式交付仍建议传入锁定 glossary，保证跨批术语完全复现；自动词表只作兜底。
 
 ```bash
 python scripts/run_all.py --input /input/paper.pdf --case /input/case.json \

@@ -470,7 +470,7 @@ def main():
     risks = [norm_risk(r, i) for i, r in enumerate(fill.get("risks", []) if isinstance(fill, dict) else [])]
     auto_r = auto_risks(plan_evals)
     for r in auto_r:
-        if r.get("source") == "auto:domain_audit" and "参数域定义无效" in r.get("risk", ""):
+        if r.get("source") == "auto:domain_audit":
             if not any(x.get("risk") == r["risk"] for x in risks):
                 risks.append(r)
     if len(risks) < 3:

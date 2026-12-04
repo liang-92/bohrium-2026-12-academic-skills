@@ -3,7 +3,7 @@ name: argument-logic-audit
 description: >-
   Audit a manuscript's argument structure and return evidence-anchored findings: claims and their evidence, reasoning gaps, overreach, citation support, section-to-section consistency, each with the exact sentence and a fix the author can apply. Use when a task asks for a logic/argument review, claim-evidence check, reviewer report on reasoning, or consistency audit between abstract, results and discussion.
   中文触发：论文逻辑与论证审查 / 主张与证据核对 / 推理链审查 / 章节一致性审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.4.4
+version: 1.4.6
 license: MIT
 ---
 
@@ -216,6 +216,8 @@ examples/example_case.json
 examples/example_agent_findings.json
 examples/example_result.json
 examples/example_case_format_clean.json
+examples/example_docx_case.docx     # DOCX 回归 fixture（5 段）
+examples/example_case_missing_methods.json  # 缺 Methods + Table 2 不存在的双缺陷反例
 GITHUB_URL.txt
 NOTES.md
 ```

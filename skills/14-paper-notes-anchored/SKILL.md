@@ -88,7 +88,7 @@ python scripts/notes.py scan --index /app/work/paragraph-index.json --out /app/w
 - `conflicts[]`：摘要与正文的候选冲突（同一指标、效应数字、单位交集，且排除时间单位等假阳性）。
 - `objects[]`：表格/图，含 `readable` 与 `referenced_only`。
 
-`scan` 只是候选，不是结论；冲突候选必须回到两段原文核对后再写入 `notes.conflicts`。
+`scan` 只是候选，不是结论；冲突候选必须回到两段原文核对后再写入 `notes.conflicts`。`scan` 输出的候选主键是 `conflicts`，`abstract_conflicts` 是兼容别名，两者内容一致。
 
 ### read：带锚点读章节
 
@@ -126,7 +126,7 @@ python scripts/notes.py check --draft /app/work/notes-draft.json --index /app/wo
 | `E-ANCHOR-PAGE` | 页码与段落不符或编造 | 改为实际页码或 `not_reported` |
 | `E-ANCHOR-SECTION` | 章节与段落不符 | 改成段落所属 `sid` |
 | `E-NUMBER-NOT-IN-QUOTE` | 结论数字不在引句 | 换含该数字的句子，或删数字 |
-| `E-VALUE-MISMATCH` | 数值结果的 `value` 与引句数字不一致（四舍五入/手填错） | 逐字复制点估计；不能改写成近似值 |
+| `E-VALUE-MISMATCH` | 数值结果的 `value` 与引句数字不一致（四舍五入/派生/手填错） | 逐字复制点估计；四舍五入或派生值写进 claim/uncertainty，不能替代 `value` |
 | `E-UNIT-MISSING` | 数值缺单位 | 补 `min/day`、`cm`、`%` 等 |
 | `E-DIRECTION-MISSING` | 缺方向 | `increase/decrease/no_change/mixed/not_applicable` |
 | `E-DIRECTION-MISMATCH` | `direction` 与数值、95% CI 或原文动词矛盾 | 按 CI 全正/全负或原文措辞改方向 |
@@ -173,9 +173,9 @@ python scripts/selfcheck.py --result /app/output/result.json
 python scripts/selfcheck.py --selftest
 ```
 
-检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/UTF-8/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter。
+检查：JSON 结构、四态、核心字段、结果数量与三件套、局限来源分离、冲突双边引句、图表可读性、问题覆盖、evidence 完整性与数字对账、示例 `EXAMPLE` 标记、包体文件数/大小/文本 UTF-8/可选 PDF/无本机绝对路径/无符号链接、`GITHUB_URL.txt` 两行格式、SKILL.md frontmatter；PDF 样例存在时还会核对页码、`anchors.json` 的 page/sid/quote 与 `conflicts` 候选数。
 
-`--selftest` 会构造十七个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与正/负 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），并断言冲突候选能命中摘要 31.0 vs 正文 −28.4、case 无 `questions` 时降级为 `partial`。
+`--selftest` 会构造十七个坏样本（改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与正/负 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问），并断言 `conflicts` 键命中摘要 31.0 vs 正文 −28.4、`conflicts` 与 `abstract_conflicts` 一致、case 无 `questions` 时降级为 `partial`。
 
 ## 笔记 schema
 
@@ -317,6 +317,7 @@ scripts/
   selfcheck.py           结果级 + 包体自检，含 --selftest
 examples/
   example-case/          合成示例论文与 case.json
+  pdf-case/              2 页合成文字层 PDF、page=1/2 锚点与 A/B 复跑说明
   example_draft.json     示例笔记草稿
   example_result.json    示例最终结果（带 EXAMPLE=true）
   example_result.md/.csv 人读预览

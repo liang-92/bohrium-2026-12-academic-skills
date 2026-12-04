@@ -1,0 +1,39 @@
+{
+  "case_id": "PDF-CASE",
+  "task": "阅读给定论文，产出与章节对齐的结构化笔记；回答下列问题，并让每条结论都能回到原文的具体段落与引句。",
+  "paper": {
+    "path": "paper.pdf",
+    "language": "en",
+    "note": "synthetic text-layer PDF fixture for page-anchor testing; not a real publication"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "这篇论文的研究问题是什么？作者试图检验的假设是什么？"
+    },
+    {
+      "id": "Q2",
+      "text": "主要结局是什么，如何测量？"
+    },
+    {
+      "id": "Q3",
+      "text": "12 周时久坐时间的组间差异是多少？请给出点估计、95% CI 与 p 值。"
+    },
+    {
+      "id": "Q4",
+      "text": "作者自述的主要局限有哪些？"
+    },
+    {
+      "id": "Q5",
+      "text": "本研究报告了样本量计算或检验效能分析吗？"
+    }
+  ],
+  "output_contract": [
+    "status",
+    "case_id",
+    "notes",
+    "evidence",
+    "uncertainty",
+    "change_log"
+  ]
+}

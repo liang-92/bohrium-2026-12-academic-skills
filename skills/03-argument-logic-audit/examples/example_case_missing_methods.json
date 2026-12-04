@@ -1,0 +1,5 @@
+{
+ "case_id": "MISSING-METHODS-TABLE-2",
+ "note": "Double-defect fixture: no Methods section and a cited Table 2 that does not exist. The auditor must still anchor the overclaim and the dangling table reference.",
+ "manuscript": "Abstract\n\nThis observational study proved that drug X cures pain in all patients.\n\nResults\n\nAs shown in Table 2, pain fell by 57% (p=0.03).\n\nDiscussion\n\nThe drug cures pain and should replace standard care.\n\nReferences\n\n1. Smith J. Pain treatment. Lancet. 2020;395(1):10-18.\n2. Lee K. Observational designs. BMJ. 2021;372(1):20-28.\n"
+}

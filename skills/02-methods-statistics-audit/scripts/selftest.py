@@ -9,7 +9,6 @@ import os
 import sys
 import json
 import tempfile
-import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_core  # noqa: E402
@@ -42,23 +41,36 @@ def main():
     short_cn = audit_core.segment([{"source": "t", "text": "摘要\n\n疼痛下降57%。\n"}])
     check("short cjk paragraph is kept", len(short_cn) == 1)
 
-    tmp = tempfile.mkdtemp(prefix="docx-case-")
-    docx_path = os.path.join(tmp, "manuscript.docx")
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
-           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-           '<w:body><w:p><w:r><w:t>Methods</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>We enrolled 120 patients and analysed 98.</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>Results</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>The effect was significant (p=0.03).</w:t></w:r></w:p>'
-           '</w:body></w:document>')
-    with zipfile.ZipFile(docx_path, "w") as zf:
-        zf.writestr("word/document.xml", xml)
-    case_path = os.path.join(tmp, "case.json")
-    with open(case_path, "w", encoding="utf-8") as fh:
-        json.dump({"manuscript": "manuscript.docx"}, fh)
-    docs = audit_core.discover_documents(case_path, tmp)[1]
-    check("docx manuscript is discovered and parsed",
-          any("120 patients" in d["text"] and "p=0.03" in d["text"] for d in docs))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fixture = os.path.join(root, "examples", "example_docx_case.docx")
+    check("docx fixture exists", os.path.exists(fixture))
+    if os.path.exists(fixture):
+        tmp = tempfile.mkdtemp(prefix="docx-case-")
+        case_path = os.path.join(tmp, "case.json")
+        with open(case_path, "w", encoding="utf-8") as fh:
+            json.dump({"manuscript": fixture}, fh)
+        docs = audit_core.discover_documents(case_path, tmp)[1]
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        check("docx fixture parses into sections",
+              len(blocks) >= 5 and len({b["section"] for b in blocks}) >= 4)
+        check("docx fixture yields a CI/p contradiction",
+              any("跨 1" in r["finding"] for r in check_stats.run(idx)))
+
+    multi = os.path.join(root, "examples", "multidoc", "case.json")
+    check("multi-document fixture exists", os.path.exists(multi))
+    if os.path.exists(multi):
+        case, docs = audit_core.discover_documents(multi, tempfile.mkdtemp(prefix="multi-"))
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        expected = json.load(open(os.path.join(os.path.dirname(multi), "expected.json"), encoding="utf-8"))
+        marker = expected["finding_markers"][0]
+        findings = [r for r in check_stats.run(idx) if marker in r["finding"]]
+        check("multi-document case loads both documents",
+              len(docs) >= expected["documents"] and len({d["source"] for d in docs}) >= expected["documents"])
+        check("multi-document merge keeps both CI/p findings",
+              len(findings) >= expected["min_findings"]
+              and len(findings[0].get("related_locations", [])) >= expected["min_related_locations"])
 
     declared = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "examples", "example_case_declared.json")

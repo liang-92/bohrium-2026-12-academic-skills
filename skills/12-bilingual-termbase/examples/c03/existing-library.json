@@ -12,7 +12,9 @@
       "definition": "单位质量固体的总表面积。",
       "boundary": "必须写“比”，否则可能被理解为总表面积。",
       "source": "S01",
-      "evidence_ids": ["E01"],
+      "evidence_ids": [
+        "E01"
+      ],
       "status": "collected"
     },
     {
@@ -23,7 +25,9 @@
       "domain": "孔结构",
       "definition": "单位质量固体的孔道体积。",
       "source": "S01",
-      "evidence_ids": ["E02"],
+      "evidence_ids": [
+        "E02"
+      ],
       "status": "collected"
     },
     {
@@ -34,7 +38,9 @@
       "domain": "孔结构",
       "definition": "",
       "source": "S01",
-      "evidence_ids": ["E03"],
+      "evidence_ids": [
+        "E03"
+      ],
       "status": "collected"
     },
     {
@@ -45,7 +51,9 @@
       "domain": "孔结构",
       "definition": "狭缝形孔两壁之间的距离。",
       "source": "S04",
-      "evidence_ids": ["E04"],
+      "evidence_ids": [
+        "E04"
+      ],
       "status": "collected"
     },
     {
@@ -68,7 +76,9 @@
       "domain": "孔结构",
       "definition": "孔体积随孔径变化的分布。",
       "source": "S02",
-      "evidence_ids": ["E05"],
+      "evidence_ids": [
+        "E05"
+      ],
       "status": "collected"
     },
     {
@@ -79,8 +89,48 @@
       "domain": "孔结构",
       "definition": "微孔贡献的孔容。",
       "source": "S01",
-      "evidence_ids": ["E06"],
+      "evidence_ids": [
+        "E06"
+      ],
       "status": "collected"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "source_id": "S01",
+      "quote": "BET 比表面积（BET specific surface area）按 p/p0 = 0.05–0.30 区间多点拟合，结果为 852 m2/g。",
+      "locator": "p.1 §1 ¶2"
+    },
+    {
+      "id": "E02",
+      "source_id": "S01",
+      "quote": "总孔容（total pore volume）由 p/p0 = 0.99 处吸附量换算为 0.62 cm3/g",
+      "locator": "p.1 §2 ¶1"
+    },
+    {
+      "id": "E03",
+      "source_id": "S01",
+      "quote": "总孔容（total pore volume）由 p/p0 = 0.99 处吸附量换算为 0.62 cm3/g",
+      "locator": "p.1 §2 ¶1"
+    },
+    {
+      "id": "E04",
+      "source_id": "S04",
+      "quote": "其孔宽（pore width）约 0.74 nm",
+      "locator": "p.1 §6 ¶1"
+    },
+    {
+      "id": "E05",
+      "source_id": "S02",
+      "quote": "孔径分布（pore size distribution）用 NLDFT（non-local density functional theory）计算，主峰位于 0.6 nm。",
+      "locator": "p.1 §3 ¶1"
+    },
+    {
+      "id": "E06",
+      "source_id": "S01",
+      "quote": "微孔孔容（micropore volume）由 t-图法（t-plot method）得到 0.41 cm3/g。",
+      "locator": "p.1 §2 ¶1"
     }
   ]
 }

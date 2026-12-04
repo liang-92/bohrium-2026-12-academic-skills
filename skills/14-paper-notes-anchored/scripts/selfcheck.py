@@ -34,11 +34,14 @@ REQUIRED_NOTES = ("question", "design", "sample", "methods", "results",
                   "conclusion", "limits", "reuse", "uncertainty", "structure",
                   "conflicts", "tables_figures", "answers")
 TEXT_EXT = {".md", ".py", ".json", ".txt", ".csv", ".html", ".yaml", ".yml"}
+BINARY_EXT = {".pdf"}
 FORBIDDEN = ("C:" + "\\Users\\", "C:" + "/Users" + "/", "/home/" + "user/",
              "/Users" + "/", "/mnt" + "/", "/private" + "/", "/tmp" + "/")
 REQUIRED_FILES = ("SKILL.md", "README.md", "NOTES.md", "GITHUB_URL.txt",
                   "scripts/notes.py", "scripts/selfcheck.py",
                   "examples/example_result.json", "examples/example_draft.json",
+                  "examples/pdf-case/paper.pdf", "examples/pdf-case/case.json",
+                  "examples/pdf-case/anchors.json",
                   "environment/resources.yaml")
 
 
@@ -261,7 +264,8 @@ def check_package(checker):
                 checker.fail("存在符号链接 %s" % rel)
                 continue
             ext = os.path.splitext(name)[1].lower()
-            checker.check(ext in TEXT_EXT, "非文本文件 %s" % rel)
+            checker.check(ext in TEXT_EXT or ext in BINARY_EXT,
+                          "非文本/非 PDF 文件 %s" % rel)
             size = os.path.getsize(path)
             count += 1
             total += size
@@ -277,7 +281,7 @@ def check_package(checker):
                 checker.check("file:" + "//" not in text, "%s 含有 file 协议路径" % rel)
             if rel.endswith(".py") and os.path.basename(base) == "scripts":
                 pass
-    checker.check(count <= 50, "文本文件数 %d > 50" % count)
+    checker.check(count <= 50, "文件数 %d > 50" % count)
     checker.check(total <= 2 * 1024 * 1024, "整包 %.2fMB > 2MB" % (total / 1024 / 1024))
 
     github = os.path.join(ROOT, "GITHUB_URL.txt")
@@ -308,6 +312,55 @@ def check_package(checker):
         checker.check("/app/output" in text,
                       "resources.yaml 未声明 /app/output")
 
+    pdf_case = os.path.join(ROOT, "examples", "pdf-case", "paper.pdf")
+    pdf_json = os.path.join(ROOT, "examples", "pdf-case", "case.json")
+    if os.path.isfile(pdf_case) and os.path.isfile(pdf_json):
+        try:
+            pdf_index, _ = ingest.build_index(pdf_json, os.path.dirname(pdf_json))
+        except Exception as exc:
+            checker.warn("PDF 样例未验证（可选 PDF 依赖不可用）：%s" % exc)
+        else:
+            pages_read = (pdf_index.get("stats") or {}).get("pages") or 0
+            if not pages_read:
+                checker.warn("PDF 样例未验证（当前环境没有可用的 PDF 解析器）")
+            else:
+                checker.check(pdf_index.get("page_mode") == "pdf_pages",
+                              "PDF 样例未进入 pdf_pages 模式")
+                checker.check(pages_read == 2, "PDF 样例页数不是 2")
+                paragraphs = pdf_index.get("paragraphs") or []
+                checker.check(any(p.get("page") == 1 and "31.0 min/day" in (p.get("text") or "")
+                                  for p in paragraphs),
+                              "PDF 摘要 31.0 不在第 1 页")
+                checker.check(any(p.get("page") == 2 and "-28.4 min/day" in (p.get("text") or "")
+                                  for p in paragraphs),
+                              "PDF 正文 -28.4 不在第 2 页")
+                pdf_scan = S.build_scan(pdf_index)
+                checker.check(len(pdf_scan.get("conflicts") or []) == 1,
+                              "PDF 样例应得到 1 条 conflicts 候选")
+                anchors_path = os.path.join(ROOT, "examples", "pdf-case", "anchors.json")
+                if os.path.isfile(anchors_path):
+                    try:
+                        anchors = C.load_json(anchors_path)
+                    except Exception as exc:
+                        checker.fail("PDF 锚点文件不是合法 JSON：%s" % exc)
+                    else:
+                        for item in anchors.get("anchors") or []:
+                            quote = item.get("quote") or ""
+                            page = item.get("page")
+                            sid = item.get("sid") or item.get("section")
+                            found = [p for p in paragraphs
+                                     if p.get("page") == page
+                                     and quote
+                                     and quote in (p.get("text") or "")]
+                            checker.check(bool(found), "PDF 锚点引句不在第 %s 页：%s" % (
+                                page, quote[:45]))
+                            checker.check(any(p.get("sid") == sid for p in found),
+                                          "PDF 锚点章节不是 %s：%s" % (sid, quote[:45]))
+                        checker.check(
+                            (anchors.get("conflict") or {}).get("expected_candidates")
+                            == len(pdf_scan.get("conflicts") or []),
+                            "PDF anchors.json 的 expected_candidates 与 scan 不一致")
+
 
 def check_selftest(checker):
     case_path = os.path.join(ROOT, "examples", "example-case", "case.json")
@@ -320,9 +373,12 @@ def check_selftest(checker):
     report = audit.validate_draft(copy.deepcopy(draft), index, case)
     checker.check(not report["errors"], "基线 draft 存在错误：%s" % [e["code"] for e in report["errors"]])
 
-    conflicts = S.scan_abstract_conflicts(index)
+    scan = S.build_scan(index)
+    conflicts = scan.get("conflicts") or []
     checker.check(len(conflicts) == 1,
                   "示例应只有 1 条冲突候选，实际 %d 条" % len(conflicts))
+    checker.check(scan.get("abstract_conflicts") == conflicts,
+                  "scan 输出的 conflicts 与 abstract_conflicts 不一致")
     checker.check(any(c["abstract"]["pid"] == "P0008" and c["body"]["pid"] == "P0025"
                       and "31.0" in c["abstract"]["numbers"]
                       and "-28.4" in c["body"]["numbers"] for c in conflicts),

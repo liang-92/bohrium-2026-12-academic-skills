@@ -44,7 +44,24 @@
 3. 只采纳不改变事实与限定的建议；有疑问保留原句，在 `uncertainties` 说明。
 4. 改完再跑一次 `draft_check.py`。
 
-## 5. 边界
+## 5. 英文论文的硬/软口径
+
+`style_lint.py` 的中文规则不直接套英文；英文论文在 `selfcheck.py` 里额外跑三项硬断言，
+`style_lint.py` 仍只给建议，不阻塞 `success`：
+
+| 检查 | 口径 | 违例 | 处理 |
+|---|---|---|---|
+| `english_passive_ratio` | 被动句 / 总句数 ≤ 0.40 | 连续 “was measured / were assigned / was observed” 堆叠 | 能明确施动者就改主动；方法段保留必要被动 |
+| `english_articles` | 只抓高置信度 `a + 元音词` / `an + 辅音词` | “a increase”“an study”“a important outcome” | 改为 “an increase”“a study”“an important outcome” |
+| `english_terms` | 同一术语不混用两种写法 | “IL-6” 与 “IL6” 同稿混用；“TNF-α” 与 “TNF-alpha” 同稿混用 | 全文选一种；首次出现可写全称（interleukin-6），其后用缩写 |
+
+一致使用 `IL6` 或一致使用 `IL-6` 都不报；只有同一稿件里两种写法并存才算混用。`TNF-alpha` 与 `TNF-α` 同理。
+
+英文改写顺序：先 `draft_check.py` 核事实/引用/数值，再人工看被动与冠词，最后
+`selfcheck.py` 跑三项英文断言。三项是**明确可复算的窄规则**，不声称覆盖所有英文语法；
+冠词只抓高置信度错误，避免把 “a usual-care group” 这类发音例外误判。
+
+## 6. 边界
 
 - 不做语法树分析，正则可能误伤专有名词或引用句。
 - 不判断论证质量；逻辑跳跃、机制解释不严谨不在本检查范围。

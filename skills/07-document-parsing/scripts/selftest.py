@@ -50,6 +50,15 @@ def main():
                    and mt.get("data_rows") == 3))
     checks.append(("scanned page 2 no_text_layer true",
                    bool(((d.get("document") or {}).get("pages") or [{}, {}])[1].get("no_text_layer"))))
+    caps = [b for b in (d.get("blocks") or [])
+            if b.get("type") == "caption" and "Table 1" in (b.get("text") or "")]
+    checks.append(("table 1 caption appears once", len(caps) == 1))
+    table_blocks = [b for b in (d.get("blocks") or []) if b.get("type") == "table"]
+    checks.append(("table block has no duplicated caption",
+                   len(table_blocks) == 1 and table_blocks[0].get("text") == "[TABLE 1]"))
+    checks.append(("markdown merged-cell note", "colspan=2" in (t.get("markdown") or "")))
+    doc_md = open(os.path.join(demo, "doc.md"), encoding="utf-8").read()
+    checks.append(("doc.md table caption once", doc_md.count("**Table 1.") == 1))
     checks.append(("single status success", s.get("status") == "success"))
     checks.append(("single blocks 10", len(s.get("blocks") or []) == 10))
     st = (s.get("tables") or [{}])[0]

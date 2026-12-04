@@ -1947,19 +1947,19 @@
       "step": "index",
       "action": "build_index",
       "detail": "1 sources, 41 paragraphs, 16 sections, page_mode=none",
-      "at": "2026-12-04T14:20:39+00:00"
+      "at": "2026-12-04T14:49:44+00:00"
     },
     {
       "step": "validate",
       "action": "validate_notes",
       "detail": "0 error(s), 0 warning(s)",
-      "at": "2026-12-04T14:20:39+00:00"
+      "at": "2026-12-04T14:49:44+00:00"
     },
     {
       "step": "pack",
       "action": "assemble_result",
       "detail": "status=success; evidence=39",
-      "at": "2026-12-04T14:20:39+00:00"
+      "at": "2026-12-04T14:49:44+00:00"
     }
   ],
   "checks": {
@@ -1988,7 +1988,7 @@
       "sections": 16,
       "page_mode": "none"
     },
-    "generated_at": "2026-12-04T14:20:39+00:00"
+    "generated_at": "2026-12-04T14:49:44+00:00"
   },
   "validation": {
     "errors": [],

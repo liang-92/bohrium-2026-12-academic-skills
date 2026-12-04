@@ -331,3 +331,5 @@ python scripts/consistency.py export --result /app/output/result.json \
 - 核心流程只依赖 Python 标准库；PDF 抽取按 PyMuPDF → pdfplumber → `pdftotext` 顺序探测，都没有时明确报错，由调用方提供文本。
 - 所有脚本只读写 `/app/work` 与 `/app/output`，不联网。
 - 输出文件为 UTF-8；字段名英文，正文中文；示例产物必须带 `"EXAMPLE": true`。
+- `examples/formula-fixture/`：9 段公式/表行夹具，`fill.json` + `expected.json` 用 `selfcheck.py --expected` 断言 `S0003` 公式原样、`S0006/S0007` 表行结构不丢。
+- `examples/pdf-case/` 与 `examples/example-case/fill-batches/`：PDF 整链与分批回填夹具；PDF 默认不带 `--glossary` 的路径已实测可跑，正式交付仍建议显式锁定 glossary。

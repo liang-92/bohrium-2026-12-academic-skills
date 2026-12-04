@@ -85,7 +85,7 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 5. **冲突双边记录**：摘要与正文不一致时保留双方，`unresolved` 是合法状态，不强行选一个。
 6. **章节覆盖 + 答案缺口**：实质章节未覆盖、问题未答，都会阻断 success。
 7. **图表降级**：`unable_to_read` + `reason` + `impact`，`major` 自动拉低状态。
-8. **包体自检**：文件数/大小/UTF-8/无本机路径/无符号链接/`GITHUB_URL.txt` 格式，一次跑完。
+8. **包体自检**：文件数/大小/文本 UTF-8/可选 PDF/无本机路径/无符号链接/`GITHUB_URL.txt` 格式，一次跑完。
 
 这些机制不是“多写几个字段”，而是把阅读质量变成可执行约束。
 
@@ -94,8 +94,8 @@ python -c "import json;r=json.load(open('examples/example_result.json'));print(r
 证据：
 
 - 示例 `check` 0 errors / 0 warnings；`pack` 一次成功；`selfcheck` exit 0。
-- `selfcheck --selftest` 用 17 个坏样本验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问，全部命中预期错误码/警告码；另断言冲突候选命中摘要 31.0 vs 正文 −28.4、case 无 `questions` 时降级为 `partial`。
-- 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762）解析出 28 个章节、594 段、6 个表/图对象，页码 1–15 与段落对应；4 个表格通过坐标合并恢复为可读表行。
+- `selfcheck --selftest` 用 17 个坏样本（含两类 direction 矛盾）验证校验器：改引句、多写数字、非法局限来源、漏章节、编造页码、缺单位、缺方向、value 与引句不一致、direction 与 CI 矛盾、漏答、缺依据、未报告命中不符、scope 不存在、未知图表、qid 重复、答案答非所问，全部命中预期错误码/警告码；另断言冲突候选命中摘要 31.0 vs 正文 −28.4、`conflicts` 与 `abstract_conflicts` 一致、case 无 `questions` 时降级为 `partial`。
+- PDF 样例：`examples/pdf-case/paper.pdf` 为 2 页合成文字层 PDF，解析为 35 段、16 个 section、5,385 字符，`page_mode=pdf_pages`，摘要 Results 在 `P0009/page=1`、正文 Primary outcome 在 `P0026/page=2`；`scan` 的 `conflicts` 键得到 1 条候选，`selfcheck` 同时校验 `anchors.json` 的 page/sid/quote 与预期候选数。该样例是测试夹具，不是真实论文。
 - 无外网依赖；不调用模型；纯 Python 标准库 + 可选 PDF 库。
 - 错误码稳定、可搜索；`hint` 给修法。
 - 失败不会静默：`pack` 拒绝、`status=partial`、`validation.errors`、`uncertainty` 三处留痕。
@@ -137,7 +137,7 @@ SKILL.md
 
 ## 8 评测边界
 
-- 示例是合成论文，不能证明对真实 PDF 的解析质量；需要另找 2–3 篇公开论文做盲测（记录章节识别率、锚点通过率、耗时）。
+- PDF 样例证明“从页对象到 page 锚点、再到 conflicts 候选”的链路，不证明双栏/扫描件等真实版式的解析鲁棒性；需要另找 2–3 篇公开论文做盲测（记录章节识别率、锚点通过率、耗时）。
 - 没有做多人标注一致性（inter-rater reliability）；`results/limits` 的选择仍有主观性。
 - 没有做统计重分析；不能评价论文内部效度以外的偏倚。
 - 分数是评审判断，本文件只提供证据与复现路径，不声称必然得分。

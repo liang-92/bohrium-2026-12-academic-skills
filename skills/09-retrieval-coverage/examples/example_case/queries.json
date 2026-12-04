@@ -98,5 +98,16 @@
   "hits": 0,
   "iteration": 3,
   "purpose": "第三轮：边际收益为 0，验证停止规则（不伪装成新命中）"
+ },
+ {
+  "id": "Q11",
+  "query_string": "TI:\"ligand passivation\" AND perovskite AND stability",
+  "source": "crossref",
+  "executed": true,
+  "hits": 21,
+  "iteration": 2,
+  "purpose": "规模扩展：用同一主题的扩展参考集验证批量记录与矩阵绑定",
+  "year_from": 2010,
+  "year_to": 2024
  }
 ]

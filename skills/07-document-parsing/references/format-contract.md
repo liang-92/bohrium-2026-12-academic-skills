@@ -7,9 +7,9 @@
 | `case_id` | str | 取自 `case.json`；没有则 `unknown` |
 | `status` | str | `success` / `partial` / `cannot_determine` / `refused`（交付前按 case 的 `status_enum` 映射，`cannot_determine` 与 `refused` 映射为 `unable`） |
 | `status_reason` | str | 人可读的一句话，写清为什么不是 success |
-| `document` | obj | `page_count`、`title`、`authors`、`authors_uncertain`、`pages[]`（每页 `page/width/height/rotation/no_text_layer`；`no_text_layer` 指原始页无文字层，OCR 成功后仍为 `true`） |
-| `blocks` | arr | 统一阅读单元，见下 |
-| `structure` | obj | `sections[]`：`title/level/start_block/end_block/start_page/end_page` |
+| `document` | obj | `page_count`、`title`、`authors`、`authors_uncertain`、`pages[]`（每页 `page/width/height/rotation/no_text_layer`；`no_text_layer` 指原始页无文字层，OCR 成功后仍为 `true`。OCR 页另带 `ocr_used/ocr_engine/ocr_confidence/ocr_lines`，供抽样核对） |
+| `blocks` | arr | 统一阅读单元，见下；表格块 `text="[TABLE n]"` 且 `caption_block` 回指，caption 块带 `table_id`/`caption_for`，表题只保留一处文本 |
+| `structure` | obj | `sections[]`：`title/level/start_block/end_block/start_page/end_page`；OCR 页补回的编号标题另带 `source="ocr_heuristic"` 与 `confidence`，不冒充字体层级 |
 | `tables` | arr | `table_id/table_no/page/pages/bbox/n_rows/n_cols/cells[]/caption/detection/confidence` |
 | `formulas` | arr | `formula_id/number/page/bbox/latex/raw_text/latex_confidence/dropped_chars` |
 | `references` | arr | `ref_id/marker/year/has_doi/block_id` |
@@ -54,7 +54,7 @@
 ## 四态判定
 
 - `success`：没有 high/medium 缺口，且所有页覆盖率 ≥ 0.95（OCR 页覆盖率记 null，不算达标分母）。
-- `partial`：有 high/medium 缺口（低覆盖、无文字层、OCR 重建、表格空格、OCR 页章节层级未重建等），但已有可用文本。
+- `partial`：有 high/medium 缺口（低覆盖、无文字层、OCR 重建、表格空格、OCR 页章节层级未完整重建等），但已有可用文本。
 - `cannot_determine`：一个文本块都没有；或全部页面无文字层且 OCR 未产出。
 - `refused`：输入不满足前提（加密、文件损坏、脚本异常）。
 

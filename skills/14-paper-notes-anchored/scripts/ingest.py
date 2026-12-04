@@ -18,6 +18,7 @@ import os
 import re
 import statistics
 import subprocess
+import warnings
 import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
@@ -261,7 +262,9 @@ def _looks_heading(text, size, bold, body_size):
 
 def _pdf_pages_fitz(path):
     try:
-        import fitz  # type: ignore
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", FutureWarning)
+            import fitz  # type: ignore
     except Exception:
         return None
     try:

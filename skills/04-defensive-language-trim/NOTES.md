@@ -20,10 +20,16 @@
    评审不用翻到"调用（三步）"才知道怎么跑。
 4. 示例随数据更新：19 句 / 9 句 protected / 22 处候选 / 6 条 edit / 8 条 kept / ratio 0.777，
    自检仍 27 项全过。
+5. **PDF 断词自检一致**：`assemble` 能应用跨行断词引句，但 `selfcheck` 原来仍用普通空白
+   正则回查 `source_snapshot`，会误报 `before 不是原文子串`。现统一走
+   `common.find_fragment`；新增 `materials/draft.md` 含 `inflam-\nmatory` 的端到端自测。
+6. **超长保护句不再被截断**：`suggest.kept_from_scan` 原先把 kept 文本截到 200 字，
+   超过 200 字的受保护句会因“原文找不到”被 `assemble` 当成已变句丢掉；现在保留完整句，
+   并已用 254 字保护句实测 `text` 完整往返。
 
 ## 本轮加固（预审后自查）
 
-5. 新增 `scripts/run.py`：扫描 → 装配 → 自检一条命令，平台冷启动验证 27/27；没有 `edits.json` 时仍走 `suggest.py` 保守改稿。
+5. 新增 `scripts/run.py`：扫描 → 装配 → 自检一条命令，平台冷启动验证 27/27；输入目录自带 `edits.json` 时优先采用（示例可复现人工编辑），否则走 `suggest.py` 保守改稿；支持多输入批量。
 6. `examples/example_result.json` 重新生成，补上 `candidates[]`、`protected[]`、`kept_counterexamples[]` 与 `edits_source`，与 `references/output-contract.md` 一致。
 
 1. **句首删除不再吞整段**：`suggest.py` 原来用 `\s*(\S+)` 取句首锚点，中文没有空格时
@@ -81,7 +87,10 @@ python scripts/assemble.py --case examples/case_mixed.json --work /tmp/c04work -
 python scripts/selfcheck.py --result /tmp/c04out/result.json --case examples/case_mixed.json
 ```
 
-一键等价命令：`python scripts/run.py --input examples --work /tmp/c04work --out /tmp/c04out`（无 `edits.json` 时自动保守改稿；示例的 6 条人工编辑仍按上面三步复现）。
+一键等价命令：`python scripts/run.py --input examples --work /tmp/c04work --out /tmp/c04out`
+（优先采用输入目录自带的 `edits.json`，因此 examples 的 6 条人工编辑会直接复现；没有
+edits 时才自动保守改稿）。批量：`python scripts/run.py --input examples examples_long
+--work /tmp/c04work --out /tmp/c04out`，每例写 `<name>/result.json`。
 
 输出摘要：
 
@@ -94,6 +103,14 @@ SCAN_OK sentences=19 protected=9 candidates=22 trim=12
 ASSEMBLE success | edits=6 kept=8 ratio=0.777 issues=0
 SUMMARY pass=27 fail=0 warn=0
 exit 0
+```
+
+长稿回归（68 句 / 3026 字）在同一条 `run.py` 命令下走输入自带的 `edits.json`：
+
+```
+ASSEMBLE success | edits=16 kept=7 ratio=0.929 issues=0
+SUMMARY pass=27 fail=0 warn=0
+EXAMPLE_DIFF pass edits=16 kept=7 draft_chars=3025 revised_chars=2810
 ```
 
 扫描输出里的 `kept_counterexamples` 记录"看着像冗余、其实必留"的句子。示例中 P7.S1
@@ -126,7 +143,7 @@ all_pass = False
 - 超长：扫描按段落分块判定，守卫对全文一次性跑；
 - 重复运行：脚本无随机性，同一输入 `result.text` 与 `conservation` 一致。
 
-对抗输入（11 例，`selfcheck.py --selftest` 一条命令可复跑，全部 rc=0、无 traceback）：
+对抗输入（13 例，`selfcheck.py --selftest` 一条命令可复跑，全部 rc=0、无 traceback）：
 
 | 输入 | 结果 |
 |---|---|
@@ -140,6 +157,8 @@ all_pass = False
 | 原稿放在 `materials/draft.json`（嵌套 `text`） | success（取最长文本字段） |
 | 同名 JSON 只有 `id/lang` 元数据 | `cannot_determine`（不把元数据当正文） |
 | `materials/manuscript.md` 项目符号稿 | success |
+| `materials/draft.md` 含 PDF 断词 `inflam-\nmatory`，edit 引连续词 | success（应用、守恒、自检一致） |
+| `edits` 字段为对象而非数组 | `partial`（忽略不合规项并记录，不崩溃） |
 | 显式 `edits.json` 为 `{"edits":[]}` | success（`edits_source=none`，不被 auto-suggest 覆盖） |
 
 `--selftest` 的判定不只是"没崩"：它还比对 `status` 是否符合该形状应得的终态，
@@ -169,12 +188,14 @@ ratio 0.7768、issues 0、自检 27 项全过。
 
 ## 第 2 轮预审后的增量（2026-12-04）
 
-1. **长稿回归 `examples_long/`**：21 句、8 段，16 条 edits、7 条 kept、ratio 0.725；
+1. **长稿回归 `examples_long/`**：68 句、22 段、3026 字，16 条 edits、7 条 kept、ratio 0.929；
    含双重否定 2 例（e03、e15）与先扩界再否认 2 例（e04、e16）。
-   `ASSEMBLE success | edits=16 kept=7 ratio=0.725 issues=0`，`SUMMARY pass=27 fail=0`；
+   `ASSEMBLE success | edits=16 kept=7 ratio=0.929 issues=0`，`SUMMARY pass=27 fail=0`；
    `task.md` 只留任务要求，正文只在 `materials/draft.md`，避免把稿件混进任务。
-2. **A/B 守卫基线**：同一长稿上，34 个候选 span 直接全删会触及 2/8 个 protected 句
-   （P6.S1、P7.S1，25%）；本 Skill 的 16 条 edits 对 7 条 kept 的删除数为 0，自检 27/27。
+2. **A/B 守卫基线**：同一长稿上，36 个候选 span 直接全删会触及 3/28 个 protected 句
+   （P6.S1、P7.S1 及新增的测量不确定性句）；本 Skill 的 16 条 edits 对 7 条 kept
+   的删除数为 0，自检 27/27。`verify_example.py` 断言逐条 edit 的 before/after 与
+   `example_result.result.text` 完全一致。
    README 明确写"不伪造裸模型分"，模型 A/B 需同一稿跑两遍后人工计数。
 3. **`references/taxonomy.md` 增加 F 节**：六类冗余各配正例（可删）与反例（必留），
    覆盖双重否定、情态堆叠、空泛免责、无信息范围、先扩界再否认、模板化局限。

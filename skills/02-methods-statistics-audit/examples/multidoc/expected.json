@@ -1,0 +1,13 @@
+{
+ "case_id": "MULTIDOC-02",
+ "documents": 2,
+ "rule_ids": [
+  "S2"
+ ],
+ "finding_markers": [
+  "区间与显著性结论矛盾"
+ ],
+ "min_findings": 1,
+ "min_related_locations": 1,
+ "note": "Both short manuscripts contain the same ratio CI crossing 1 with p=0.03; the merged audit must report the finding from each document."
+}

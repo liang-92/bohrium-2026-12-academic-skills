@@ -29,8 +29,29 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 | 干净稿（双盲 RCT，功效分析 62/组、ANOVA + Holm、效应量带 95% CI、多重插补敏感性分析、局限性写明不可推断因果） | **0 条** | 无缺陷稿件不产生噪声 |
 | 缺陷稿（10 处植入缺陷） | **11 条**（critical 1 / major 7 / minor 2 / info 1） | 植入项全部命中 |
 | 反例：作者已声明"未做功效分析、便利样本、underpowered"（`examples/example_case_declared.json`） | **S4 0 条** | 已声明的局限不重复当缺陷；其余规则照常 |
+| DOCX 回归（`examples/example_docx_case.docx`） | **5 段，四节，S2 命中** | 仓库内 fixture，selftest 跑 docx→index→findings 全链 |
+| 多文档（`examples/multidoc/`） | **2 篇合并，同型 CI/p 冲突合并为 1 条 + related** | materials 指向两篇 txt；expected.json 断言来源数与关联位置 |
 
 第一版在干净稿上误报 1 条（128 = 2 × 64 被判"n 不一致"），改为样本量角色化判定后归零。这条误报留在 `references/severity.md` 作为守卫示例。
+
+## 规则清单（S1–S14，含误报边界）
+
+| 规则 | 检查内容 | 不报/边界 |
+|---|---|---|
+| S1 | p 值没有对应检验名或统计量 | 全篇任何位置出现检验名即不报 |
+| S2 | CI 与 p 矛盾、上下界颠倒、零宽 | 比值型 CI 看是否跨 1，均值差看是否跨 0；同一句多个 CI 逐条配对 |
+| S3 | ≥3 组用两两 t 检验或未校正 | 已写 Bonferroni/Holm/Tukey/FDR 即不报；探索性标签不能消除两两 t 的结构性缺陷 |
+| S4 | 样本量没有依据 | 已声明功效分析或样本量局限即不报；观察性研究只报 info |
+| S5 | 检验与设计/分布错配 | 已做变换、稳健检验或敏感性分析即不报 |
+| S6 | 同一口径的 n 不一致 | 组间不等分配、入组 vs 分析、明确失访不报 |
+| S7 | 百分比与分母算不平 | 只有分子且全文 n 等于分子时跳过；明确亚组不报 |
+| S8 | 观察性/无对照设计使用因果措辞 | 引述他人研究、已声明不能推断因果、hedge 句不报；RCT 按摘要/方法段判定 |
+| S9 | 只报 p，无效应量/CI | 量表总分等无效应量惯例的情形由模型复核 |
+| S10 | 缺失值/失访处理未报告 | 已写完整数据、无缺失或插补方法即不报 |
+| S11 | 切点/阈值没有依据 | 通用诊断标准（如 BMI 25）不报 |
+| S12 | 只报 p<0.05 阈值 | 同句已给精确 p 即不报 |
+| S13 | 多结局/亚组未校正 | 已声明探索性且给出校正或限制即降级 |
+| S14 | p 值越界（<0 或 >1） | `p<`、`p≤` 前缀不参与越界判断 |
 
 ## 组成
 
@@ -40,11 +61,11 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 | `scripts/run_all.py` | 交付单入口：按序跑索引→规则→对齐→合并，参数只有 `--case/--work/--out`（可选 `--agent`） |
 | `scripts/build_index.py` | 入口；`--text` 可接平台 `pdf-text-tool` 导出的纯文本 |
 | `scripts/check_stats.py` | 14 条确定性规则（S1–S14），只报机械可判问题 |
-| `scripts/selftest.py` | 离线不变量自测（标题/引句/docx/规则），输出 PASS n/n |
+| `scripts/selftest.py` | 离线不变量自测（标题/引句/docx fixture/多文档/规则），输出 PASS n/n |
 | `scripts/claim_seed.py` | 主张↔统计量对齐兜底；模型没写 `claim_stat_matrix` 时自动接管 |
 | `scripts/compose.py` | 合并规则与模型结论、去重、按契约落 `result.json`；引句回查失败的一律丢弃并记录 |
 | `scripts/selfcheck.py` | 契约字段、引句回查、严重度分布、空泛建议、对齐表合法性、status 自洽 |
-| `references/` | 五面检查清单、严重度判据、误报防护、输出 schema |
+| `references/` | 五面检查清单、严重度判据、误报防护、输出 schema；`severity.md` 内含 S1–S14 覆盖表（每条规则查什么、默认严重度、不覆盖边界） |
 
 ## 输出里的四态
 
@@ -80,5 +101,5 @@ python3 scripts/selfcheck.py --result /app/output/result.json --index /app/work/
 
 ## 示例
 
-`examples/example_case.json` 是一篇**虚构**的缺陷样例（横断面宣称因果、CI 与 p 矛盾、n 不一致、百分比分母不符），`examples/example_result.json` 是对应的示意输出；`examples/example_agent_findings.json` 给出模型 findings 的填写形状；`examples/example_case_declared.json` 是已声明样本量局限的反例。均标注 `EXAMPLE`，不是正式案例结果。
+`examples/example_case.json` 是一篇**虚构**的缺陷样例（横断面宣称因果、CI 与 p 矛盾、n 不一致、百分比分母不符），`examples/example_result.json` 是对应的示意输出；`examples/example_agent_findings.json` 给出模型 findings 的填写形状；`examples/example_case_declared.json` 是已声明样本量局限的反例；`examples/example_docx_case.docx` 是仓库内 DOCX 回归 fixture；`examples/multidoc/` 是两篇 txt 合并审查案例（`case.json` + `paper_a.txt` + `paper_b.txt` + `expected.json`）。均标注 `EXAMPLE`，不是正式案例结果。
 

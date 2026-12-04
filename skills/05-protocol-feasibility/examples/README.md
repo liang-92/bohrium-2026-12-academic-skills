@@ -33,7 +33,7 @@ python3 "$SKILL_DIR/scripts/selfcheck.py" \
     --result /tmp/ex05/out/result.json
 ```
 
-期望：`selfcheck.py` 输出 `{"passed": 229, "failed": 0, "warned": 0}`，exit 0；示例标记由 `example_notice` 断言覆盖。
+期望：`selfcheck.py` 输出 `{"passed": 230, "failed": 0, "warned": 0}`，exit 0；示例标记由 `example_notice` 断言覆盖。
 
 ## 示例覆盖的分支
 
@@ -65,3 +65,4 @@ python3 scripts/run_all.py \
 - 不要把 `example_result.json` 当作正式提交结果；
 - 不要把示例价格写进任何真实案例；
 - 不要为了通过自检改 `result.json` 而不改 `example_fill.json`（会被引句回验与 checks 诚实性检查抓住）。
+

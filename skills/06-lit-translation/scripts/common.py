@@ -367,10 +367,11 @@ def result_checks(result, segments, tolerance=0):
     for seg_id in silent_gaps:
         problems.append("%s: no target_text and not listed in untranslated" % seg_id)
 
-    known_terms = {e.get("source_term") for e in glossary}
+    known_terms = {norm_key(e.get("source_term", "")) for e in glossary
+                   if norm_key(e.get("source_term", ""))}
     for item in translation:
         for term in item.get("locked_terms", []) or []:
-            if term not in known_terms:
+            if norm_key(term) not in known_terms:
                 problems.append("%s: locked term %r not in glossary" % (item.get("seg_id"), term))
 
     return {"ok": not problems, "problems": problems,

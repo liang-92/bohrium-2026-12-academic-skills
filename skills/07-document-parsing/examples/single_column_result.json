@@ -35,6 +35,10 @@
           "p01-b010"
         ],
         "no_text_layer": false,
+        "ocr_used": false,
+        "ocr_engine": null,
+        "ocr_confidence": null,
+        "ocr_lines": null,
         "body_size": 10.0
       }
     ]
@@ -279,6 +283,8 @@
       "break_at": null,
       "hyphen_merged": [],
       "global_order": 9,
+      "table_id": "p1T1",
+      "caption_for": "p1T1",
       "section_path": [
         "1 Method"
       ]
@@ -292,13 +298,14 @@
         540.0,
         390.0
       ],
-      "text": "[TABLE 1] Table 1. Single-column control values (synthetic).",
+      "text": "[TABLE 1]",
       "type": "table",
       "role": "table",
       "font_size": 0,
       "bold": false,
       "n_lines": 3,
       "table_id": "p1T1",
+      "caption_block": "p01-b009",
       "order": 10,
       "column": 0,
       "global_order": 10,
@@ -421,7 +428,7 @@
       "page_height": 842.0,
       "page_width": 595.0,
       "caption": "Table 1. Single-column control values (synthetic).",
-      "caption_block": null,
+      "caption_block": "p01-b009",
       "caption_bbox": [
         50.0,
         397.4,
@@ -539,7 +546,7 @@
         540.0,
         390.0
       ],
-      "quote": "[TABLE 1] Table 1. Single-column control values (synthetic)."
+      "quote": "[TABLE 1]"
     }
   },
   "checks": {
@@ -700,7 +707,7 @@
   "run": {
     "version": "1.0.0",
     "backend": "pymupdf",
-    "elapsed_s": 0.4,
+    "elapsed_s": 0.48,
     "events": [],
     "pages_requested": null,
     "ocr": "auto"
@@ -753,7 +760,9 @@
         "title": "1 Method",
         "page": 1,
         "start_block": "p01-b006",
-        "end_block": "p01-b010"
+        "end_block": "p01-b010",
+        "source": null,
+        "confidence": null
       }
     ],
     "section_count": 1,

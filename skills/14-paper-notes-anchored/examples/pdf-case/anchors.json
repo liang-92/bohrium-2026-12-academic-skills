@@ -1,0 +1,37 @@
+{
+  "case_id": "PDF-CASE",
+  "source": "examples/pdf-case/paper.pdf",
+  "page_mode": "pdf_pages",
+  "pages": 2,
+  "note": "Synthetic text-layer PDF fixture; not a real publication. The PDF has 2 pages and real page objects, so location.page uses 1/2 instead of not_reported.",
+  "anchors": [
+    {
+      "field": "notes.results[0] abstract claim",
+      "paragraph": "P0009",
+      "page": 1,
+      "section": "S02",
+      "quote": "At 12 weeks, the intervention group reduced sitting time by 31.0 min/day compared with the control group (95% CI -43.8 to -18.2; p=0.001)."
+    },
+    {
+      "field": "notes.results[0] body claim",
+      "paragraph": "P0026",
+      "page": 2,
+      "section": "S11",
+      "quote": "At 12 weeks, sitting time decreased by 30.5 min/day in the intervention group and decreased by 2.1 min/day in the control group, corresponding to a between-group difference of -28.4 min/day (95% CI -41.2 to -15.6; p=0.002) (Table 2)."
+    },
+    {
+      "field": "notes.limits author-stated example",
+      "paragraph": "P0033",
+      "page": 2,
+      "section": "S15",
+      "quote": "This study has several limitations. First, it was conducted at a single university campus, which limits generalizability to other occupational settings."
+    }
+  ],
+  "conflict": {
+    "abstract_value": "31.0",
+    "body_value": "-28.4",
+    "unit": "min/day",
+    "expected_scan_key": "conflicts",
+    "expected_candidates": 1
+  }
+}

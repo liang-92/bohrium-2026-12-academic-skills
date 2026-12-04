@@ -84,6 +84,8 @@ Linux 用 `python3`；Windows 用 `python`。所有命令都可加 `--help`。Li
 
 `examples/example_result.json` 是完整结果：`status=success`、43 个锚点逐字通过、5 条结果、7 条局限、1 条冲突、5 个问题全部处理（4 答 + 1 未报告）。可直接当填写范本。
 
+`examples/pdf-case/` 是页码样例（B）：2 页合成文字层 PDF，摘要结果在 `P0009/page=1`，正文 Primary outcome 在 `P0026/page=2`，`scan` 应得到 1 条 `conflicts` 候选（31.0 vs −28.4；`abstract_conflicts` 是兼容别名）。A 是 Markdown 样例（`page=not_reported`），B 是 PDF 样例（真实页对象）；两者都保留双边冲突。`examples/pdf-case/anchors.json` 记录锚点，`examples/pdf-case/README.md` 给出复跑命令。
+
 ```bash
 python scripts/selfcheck.py --result examples/example_result.json
 python scripts/selfcheck.py --selftest
@@ -105,7 +107,7 @@ README.md
 NOTES.md
 GITHUB_URL.txt
 scripts/       common / ingest / scan / audit / pack / render / notes / selfcheck
-examples/      example-case / draft / result / md / csv
+examples/      example-case / pdf-case / draft / result / md / csv
 references/    schema / evidence-rules / workflow / evaluation
 environment/   resources.yaml（容器运行声明；无凭据）
 ```

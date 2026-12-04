@@ -58,6 +58,40 @@ TYPE_BY_CAUSE = {
 }
 
 
+def normalize_evidence(ev):
+    """把证据分成 quote（原文）与 derived（派生统计）两类。
+
+    derived 不带 quote 键，避免调用方把 evidence_note 误读成原文引句。
+    """
+    out = []
+    seen = set()
+    for e in ev or []:
+        if not isinstance(e, dict):
+            continue
+        e = dict(e)
+        if e.get("evidence_note"):
+            q = e.pop("quote", None)
+            note = e.get("note")
+            if q:
+                out.append({"anchor": e.get("anchor"), "type": "quote",
+                            "quote": q, "note": note})
+            out.append({"anchor": e.get("anchor"), "type": "derived",
+                        "evidence_note": e.get("evidence_note"),
+                        "note": note})
+            continue
+        e["type"] = "quote" if e.get("quote") else "derived"
+        out.append(e)
+    deduped = []
+    for e in out:
+        key = (e.get("type"), e.get("anchor"), e.get("quote"),
+               e.get("evidence_note"), e.get("note"))
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(e)
+    return deduped
+
+
 # ------------------------------------------------------------------ 工具
 
 def wilson_interval(k, n, z=1.96):
@@ -735,10 +769,12 @@ def build_gaps(refs, misses, records, matrix, sources_available, publisher_venue
                           .get("query_ids") or [])
             }),
             "detail": f"{len(ver)} 条参考记录以预印本/正式版形式命中，DOI 与参考集不一致",
-            "evidence": ev,
+            "evidence": normalize_evidence(ev),
             "severity": "medium",
             "actionable": _action_for("version"),
         })
+    for g in gaps:
+        g["evidence"] = normalize_evidence(g.get("evidence"))
     return gaps
 
 
@@ -761,6 +797,112 @@ def _action_for(cause):
     }.get(cause, "人工复核")
 
 
+REWRITE_TEMPLATES = {
+    "query_term_gap": '("{term1}" OR "{term2}" OR "{term3}") AND (perovskite OR nanocrystal)',
+    "field_scope_narrow": 'TI/AB:("{term1}" OR "{term2}")',
+    "time_window": '("{term}") AND PUB_YEAR:[{year_min} TO {year_max}]',
+    "language": '"{title}" AND (TITLE OR ABSTRACT)',
+    "metadata_missing": '"{title}" OR DOI("{doi}")',
+    "local_import_lag": '"{title}" AND (preprint OR "in press")',
+    "publisher_only": '"{title}" AND SITE:publisher',
+    "version": '"{title}" AND (preprint OR published)',
+    "source_not_queried": 'SRC:{source} AND ({base})',
+    "query_syntax_or_truncation": '"{title}"',
+    "unexplained": '"{title}"',
+}
+
+
+def _rewrite_basis(g, refs_by_id, records_by_id):
+    out = []
+    for rid in g.get("refs") or []:
+        r = refs_by_id.get(rid) or {}
+        out.append({"id": rid, "title": r.get("title"), "doi": r.get("doi"),
+                    "year": r.get("year")})
+    for rid in g.get("records") or []:
+        r = records_by_id.get(rid) or {}
+        out.append({"id": rid, "title": r.get("title"), "doi": r.get("doi"),
+                    "year": r.get("year")})
+    return out
+
+
+def attach_gap_rewrites(gaps, refs, records):
+    """给每条 gap 生成一条可执行的检索式改写建议（只生成，不假装执行）。"""
+    refs_by_id = {r["ref_id"]: r for r in refs}
+    records_by_id = {r["record_id"]: r for r in records}
+    for g in gaps:
+        cause = g.get("cause") or "unexplained"
+        basis = _rewrite_basis(g, refs_by_id, records_by_id)
+        titles = [b.get("title") for b in basis if b.get("title")]
+        toks = []
+        for t in titles:
+            for tok in N.title_tokens(t):
+                if tok not in toks:
+                    toks.append(tok)
+        title = (titles[0] if titles else (g.get("detail") or "未命名缺口")).strip()
+        doi = next((b.get("doi") for b in basis if b.get("doi")), "")
+        years = [b.get("year") for b in basis if isinstance(b.get("year"), int)]
+        y0, y1 = (min(years), max(years)) if years else ("<year_from>", "<year_to>")
+        base = ' OR '.join(f'"{t}"' for t in (toks[:4] or ["<term>"]))
+        template = REWRITE_TEMPLATES.get(cause, '"{title}"')
+        if cause == "query_term_gap":
+            q = f'({base}) AND (perovskite OR nanocrystal)'
+            source, strategy = "crossref", "query_term_expansion"
+            why = "用参考标题实词构造自由文本式，补同义词/术语表达"
+        elif cause == "field_scope_narrow":
+            q = f'TI/AB:({base})'
+            source, strategy = "crossref", "field_scope_relax"
+            why = "从过窄字段放宽到标题+摘要"
+        elif cause == "time_window":
+            q = f'({base}) AND PUB_YEAR:[{y0} TO {y1}]'
+            source, strategy = "europepmc", "time_window_relax"
+            why = "把时间窗扩到参考记录年份范围"
+        elif cause == "language":
+            q = f'"{title}"'
+            source, strategy = "europepmc", "language_expansion"
+            why = "补该语言的精确标题检索，或声明语言边界"
+        elif cause == "metadata_missing":
+            q = f'"{title}"' + (f' OR DOI("{doi}")' if doi else "")
+            source, strategy = "crossref", "metadata_lookup"
+            why = "先用精确标题/DOI 补全元数据，再判定是否命中"
+        elif cause == "local_import_lag":
+            q = f'"{title}" AND (preprint OR "in press")'
+            source, strategy = "crossref", "import_lag_wait"
+            why = "命中已在响应池但本地索引未导入；补查预印本/在印版本并等待导入"
+        elif cause == "publisher_only":
+            q = f'"{title}" AND SITE:publisher'
+            source, strategy = "publisher", "publisher_site_search"
+            why = "只在该出版社站点做精确标题检索，补 Crossref/EuropePMC 的覆盖边界"
+        elif cause == "version":
+            q = f'"{title}" AND (preprint OR published)'
+            source, strategy = "crossref", "version_check"
+            why = "按标题同时找预印本与正式版，记录两个 DOI 的对应关系"
+        elif cause == "source_not_queried":
+            q = f'SRC:{g.get("source") or "publisher"} AND ({base})'
+            source, strategy = "publisher", "source_backfill"
+            why = "该来源本次无响应；先补响应，不能把未检索写成 0 覆盖"
+        elif cause == "query_syntax_or_truncation":
+            q = f'"{title}"'
+            source, strategy = "crossref", "syntax_check"
+            why = "检查引号、布尔优先级与条数上限后重跑"
+        else:
+            q = f'"{title}"'
+            source, strategy = "crossref", "known_item_lookup"
+            why = "按精确标题做已知项检索，确认是否只是查询式未覆盖"
+        g["rewrite_template"] = template
+        g["planned_query"] = q
+        g["rewrite"] = {
+            "strategy": strategy,
+            "planned_query": q,
+            "source": source,
+            "basis_refs": [b["id"] for b in basis],
+            "why": why,
+            "template": template,
+            "executed": False,
+            "executed_note": "仅生成改写式，未在本次快照中执行；不得计入命中",
+        }
+    return gaps
+
+
 # ------------------------------------------------------------------ 主流程封装
 
 def analyze(refs, records, queries, import_state=None, sources_available=None,
@@ -781,13 +923,14 @@ def analyze(refs, records, queries, import_state=None, sources_available=None,
             ref, records, queries, import_state=import_state,
             sources_available=sources_available, publisher_venues=publisher_venues)
         ref["miss"] = {"type": gtype, "cause": cause, "detail": detail,
-                       "evidence": ev, "implicated_queries": qids}
+                       "evidence": normalize_evidence(ev), "implicated_queries": qids}
 
     matrix = build_matrix(queries, records)
     recall = compute_recall(refs, [r["match"] for r in refs], records,
                             sources_available=sources_available)
     recall["by_iteration"] = recall_by_iteration(refs, records, queries)
     gaps = build_gaps(refs, misses, records, matrix, sources_available, publisher_venues)
+    gaps = attach_gap_rewrites(gaps, refs, records)
 
     omissions = []
     for ref in refs:

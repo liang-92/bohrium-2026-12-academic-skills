@@ -1,0 +1,185 @@
+{
+  "generated_at": "2026-12-04T22:43:13",
+  "case": "case.json",
+  "sources": [
+    {
+      "source_id": "paper",
+      "file": "paper.pdf",
+      "paragraph_count": 12,
+      "meta": {
+        "pdf_engine": "pymupdf",
+        "pages": 2
+      }
+    }
+  ],
+  "paragraphs": [
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p001",
+      "order": 1,
+      "section": null,
+      "text": "Synthetic two-column reading-order fixture",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p002",
+      "order": 2,
+      "section": null,
+      "text": "LEFT-L1: first left block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p003",
+      "order": 3,
+      "section": null,
+      "text": "LEFT-L2: second left block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p004",
+      "order": 4,
+      "section": null,
+      "text": "LEFT-L3: third left block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p005",
+      "order": 5,
+      "section": null,
+      "text": "RIGHT-R1: first right block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p006",
+      "order": 6,
+      "section": null,
+      "text": "RIGHT-R2: second right block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p007",
+      "order": 7,
+      "section": null,
+      "text": "RIGHT-R3: third right block",
+      "page": 1,
+      "pages": [
+        1
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p008",
+      "order": 8,
+      "section": null,
+      "text": "Synthetic two-column page two",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p009",
+      "order": 9,
+      "section": null,
+      "text": "LEFT-L4: first left block",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p010",
+      "order": 10,
+      "section": null,
+      "text": "LEFT-L5: second left block",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p011",
+      "order": 11,
+      "section": null,
+      "text": "RIGHT-R4: first right block",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    },
+    {
+      "source_id": "paper",
+      "paragraph_id": "paper-p012",
+      "order": 12,
+      "section": null,
+      "text": "RIGHT-R5: second right block",
+      "page": 2,
+      "pages": [
+        2
+      ],
+      "json_path": "C:\\Users\\王亮\\Doubao\\chats\\2026-12-04\\new-chat\\submissions\\product-arena-10-760d1a0b\\examples\\two-column-case\\paper.pdf",
+      "synthetic_id": true
+    }
+  ],
+  "warnings": [],
+  "detected": {
+    "text_keys": [],
+    "other_keys_sample": []
+  },
+  "contract_fields": [
+    "graph",
+    "queries",
+    "merges",
+    "coverage",
+    "status"
+  ]
+}

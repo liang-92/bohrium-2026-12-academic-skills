@@ -173,8 +173,15 @@ def discover_documents(case_path, workdir):
         if is_grader_file(jpath) or NEVER_TEXT_KEY.search(jpath):
             continue
         stripped = value.strip()
+        cand = stripped
+        if not os.path.isabs(cand):
+            alt = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(case_path)), cand))
+            if os.path.exists(alt):
+                cand = alt
+        file_like = os.path.isfile(cand) and cand.lower().endswith(
+            (".pdf", ".txt", ".md", ".json", ".xml", ".csv", ".docx"))
         named = bool(MANUSCRIPT_KEY.search(jpath))
-        if named and len(stripped) >= 40:
+        if named and len(stripped) >= 40 and not file_like:
             docs.append({"source": jpath, "text": value})
             continue
         if len(stripped) >= LONG_TEXT_MIN and "\n" in stripped:
@@ -184,11 +191,6 @@ def discover_documents(case_path, workdir):
             (".pdf", ".txt", ".md", ".json", ".xml", ".docx")):
             docs.append({"source": jpath, "text": value})
             continue
-        cand = stripped
-        if not os.path.isabs(cand):
-            alt = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(case_path)), cand))
-            if os.path.exists(alt):
-                cand = alt
         if cand.lower().endswith((".txt", ".md", ".json", ".xml", ".csv")) and os.path.exists(cand):
             if cand in seen_files or is_grader_file(cand):
                 continue
@@ -207,30 +209,33 @@ def discover_documents(case_path, workdir):
                 continue
             seen_files.add(cand)
             docs.append({"source": cand, "text": try_pdf(cand, workdir)})
-    # fallback: walk the case directory and /input (depth-limited), text formats only
+    # fallback: only when nothing was named explicitly, walk the case directory and /input
+    # (depth-limited), text formats only. Walking after an explicit manuscript would pull
+    # unrelated .docx/.txt fixtures from the same examples directory into the audit.
     roots = [os.path.dirname(os.path.abspath(case_path)), "/input"]
-    for root in roots:
-        if not os.path.isdir(root):
-            continue
-        found = 0
-        for dirpath, _dirnames, filenames in os.walk(root):
-            if found >= 40:
-                break
-            rel_depth = dirpath[len(root):].count(os.sep)
-            if rel_depth > 3:
+    if not docs:
+        for root in roots:
+            if not os.path.isdir(root):
                 continue
-            for name in sorted(filenames):
-                p = os.path.join(dirpath, name)
-                if p in seen_files or not os.path.isfile(p) or is_grader_file(p):
+            found = 0
+            for dirpath, _dirnames, filenames in os.walk(root):
+                if found >= 40:
+                    break
+                rel_depth = dirpath[len(root):].count(os.sep)
+                if rel_depth > 3:
                     continue
-                low = name.lower()
-                if low.startswith("pdf_text") or "case.from-document" in low:
-                    continue
-                if low.endswith((".txt", ".md", ".docx")) and os.path.getsize(p) > 1000:
-                    seen_files.add(p)
-                    docs.append({"source": p,
-                                 "text": try_docx(p) if low.endswith(".docx") else read_text(p)})
-                    found += 1
+                for name in sorted(filenames):
+                    p = os.path.join(dirpath, name)
+                    if p in seen_files or not os.path.isfile(p) or is_grader_file(p):
+                        continue
+                    low = name.lower()
+                    if low.startswith("pdf_text") or "case.from-document" in low:
+                        continue
+                    if low.endswith((".txt", ".md", ".docx")) and os.path.getsize(p) > 1000:
+                        seen_files.add(p)
+                        docs.append({"source": p,
+                                     "text": try_docx(p) if low.endswith(".docx") else read_text(p)})
+                        found += 1
     if not docs:
         raise RuntimeError("no manuscript text found in %s (inline strings or .txt/.md/.pdf files)" % case_path)
     # deduplicate identical bodies

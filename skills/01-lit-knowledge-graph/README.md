@@ -107,9 +107,9 @@ python3 scripts/run_all.py --case /input/case.json --input-dir /input \
 | `build_graph.py export` | Mermaid `.mmd` + 节点/边 CSV | 只读，不改 `result.json` |
 | `query_graph.py` | 类型/来源/关键词过滤、1–2 跳路径、邻域查询 | 输出可直接并入 `queries[]` |
 | `selfcheck.py` | 契约 + 证据 + 查询 + 合并 + 冲突组校验 | exit 0 才算通过；`--selftest` 跑 8 个边界夹具 |
-| `coverage_audit.py` | 量化覆盖：实体/关系类型、段落、引句绑定、来源平衡、查询、合并 `basis` | 只报实际计数，不把“没出现”当“漏抽”；`--strict` 才因未绑定/漏段失败 |
+| `coverage_audit.py` | 量化覆盖：实体/关系类型、段落、引句绑定、来源平衡、查询、合并 `basis` | 只报实际计数，不把“没出现”当“漏抽”；`--strict` 才因未绑定/漏段失败；`--expected` 逐对断言合并决策 |
 | `run_all.py` | 单入口：index → align → pack → export → coverage_audit | 任一子步非 0 立即退出；示例一条命令重跑并打印覆盖计数 |
-| `pdf_check.py` | 校验 PDF 示例的页数、段落页码与节点/边锚点 | 缺 PDF 引擎、页序错或锚点丢失都 exit 1 |
+| `pdf_check.py` | 校验 PDF 示例的页数、段落页码与节点/边锚点 | 缺 PDF 引擎、页序错或锚点丢失都 exit 1；`--order` 断言双栏阅读顺序 |
 
 ## 自检
 
@@ -118,6 +118,10 @@ python3 scripts/selfcheck.py --result examples/example_result.json   # 期望 ex
 python3 scripts/selfcheck.py --selftest                              # 期望 all 8 fixtures pass
 python3 scripts/coverage_audit.py --result examples/example_result.json \
   --index examples/example-case/paragraph-index.json                 # 覆盖计数，不判语义
+python3 scripts/coverage_audit.py --result examples/three-way-align/example_result.json \
+  --expected examples/three-way-align/expected.json                   # 合并决策逐对断言
+python3 scripts/pdf_check.py --index examples/two-column-case/paragraph-index.json \
+  --pages 2 --order paper-p001,paper-p002,paper-p003,paper-p004,paper-p005,paper-p006,paper-p007,paper-p008,paper-p009,paper-p010,paper-p011,paper-p012
 ```
 
 示例目录中的 `paragraph-index.json` 会自动被发现；正式运行时请显式传 `--index`。

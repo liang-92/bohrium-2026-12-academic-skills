@@ -80,6 +80,64 @@ REFS = [
         ["Rossi P"], "Langmuir"),
 ]
 
+# 扩展示例规模：仍然全部是合成数据（DOI 均以 10.0000/ex 开头，case.EXAMPLE=true），
+# 不是为了冒充真实文献；其中 25–45 有响应，46–50 分别用于时间窗/语言/检索词缺口。
+EXTRA_REFS = [
+    ref(25, "Ligand passivation of CsPbBr3 nanocrystals with sulfonate salts", 2018,
+        ["Arima K"], "Journal of Luminescence"),
+    ref(26, "Zwitterionic ligands stabilize cesium lead iodide nanocrystals", 2019,
+        ["Bhandari S"], "Chemistry of Materials"),
+    ref(27, "Postsynthetic ligand exchange on perovskite nanocrystal surfaces", 2017,
+        ["Calderon M"], "ACS Applied Nano Materials"),
+    ref(28, "Thiol-free ligand shells for bright CsPbBr3 quantum dots", 2020,
+        ["Dutta R"], "Nanoscale"),
+    ref(29, "Ligand-mediated phase stability of all-inorganic perovskite nanocrystals", 2021,
+        ["Eriksen L"], "Journal of Physical Chemistry C"),
+    ref(30, "Surface ligand density and photoluminescence quantum yield in CsPbI3 nanocrystals", 2018,
+        ["Fujita H"], "Applied Physics Letters"),
+    ref(31, "Oleyl phosphate passivation improves the stability of perovskite nanocrystal films", 2022,
+        ["Garcia P"], "ACS Energy Letters"),
+    ref(32, "Ligand exchange kinetics at cesium lead halide nanocrystal surfaces", 2016,
+        ["Hoshino T"], "Journal of Chemical Physics"),
+    ref(33, "Amine-free synthesis of stable CsPbBr3 nanocrystals", 2019,
+        ["Ibrahim N"], "Crystal Growth & Design"),
+    ref(34, "Carboxylate ligands control the moisture resistance of perovskite nanocrystals", 2020,
+        ["Jensen K"], "Langmuir"),
+    ref(35, "Ligand shell engineering for blue-emitting perovskite nanocrystals", 2021,
+        ["Kowalski A"], "Advanced Optical Materials"),
+    ref(36, "In situ passivation of perovskite nanocrystals during synthesis", 2017,
+        ["Lopez D"], "Chemistry of Materials"),
+    ref(37, "Phosphine oxide ligands for cesium lead bromide nanocrystals", 2018,
+        ["Meyer R"], "Journal of Materials Chemistry C"),
+    ref(38, "Ligand-assisted reprecipitation of stable formamidinium lead bromide nanocrystals", 2020,
+        ["Nakamura S"], "Nanoscale Advances"),
+    ref(39, "Bidentate ligands enhance the thermal stability of CsPbBr3 nanocrystals", 2022,
+        ["Okafor C"], "ACS Applied Materials & Interfaces"),
+    ref(40, "Ligand exchange with aromatic thiols on perovskite nanocrystal surfaces", 2019,
+        ["Petrov V"], "Journal of Colloid and Interface Science"),
+    ref(41, "Halide vacancy passivation in cesium lead halide nanocrystals", 2021,
+        ["Quinn E"], "Physical Review Materials"),
+    ref(42, "Ligand-controlled nucleation of perovskite nanocrystals", 2016,
+        ["Rahman F"], "Crystal Growth & Design"),
+    ref(43, "Stability of ligand-capped CsPbI3 nanocrystals under ambient conditions", 2023,
+        ["Silva M"], "Solar RRL"),
+    ref(44, "Ligand engineering for low-defect perovskite nanocrystal solids", 2024,
+        ["Tanaka Y"], "Nature Communications"),
+    ref(45, "Machine learning for ligand selection in perovskite nanocrystal synthesis", 2024,
+        ["Ueda K"], "Digital Discovery"),
+    ref(46, "Stable perovskite nanocrystals under ambient humidity", 2023,
+        ["Varga Z"], "Journal of Materials Chemistry A"),
+    ref(47, "Stable perovskite nanocrystals in polar solvents", 2024,
+        ["Watanabe N"], "Chemical Communications"),
+    ref(48, "钙钛矿纳米晶的配体交换与发光稳定性", 2021,
+        ["周敏"], "无机化学学报", lang="zh"),
+    ref(49, "Ligandenpassivierung von Caesiumbleihalogenid-Nanokristallen", 2020,
+        ["Schulz A"], "Angewandte Chemie", lang="de"),
+    ref(50, "Chiral perovskite nanocrystal superlattices with circular dichroism", 2022,
+        ["Xu L"], "ACS Nano"),
+]
+REFS.extend(EXTRA_REFS)
+
 
 def by_id(n):
     return next(r for r in REFS if r["ref_id"] == f"REF{n:03d}")
@@ -173,6 +231,9 @@ QUERIES = [
     {"id": "Q10", "query_string": '"perovskite nanocrystal stability" AND "long-term"',
      "source": "crossref", "executed": True, "hits": 0, "iteration": 3,
      "purpose": "第三轮：边际收益为 0，验证停止规则（不伪装成新命中）"},
+    {"id": "Q11", "query_string": 'TI:"ligand passivation" AND perovskite AND stability',
+     "source": "crossref", "executed": True, "hits": 21, "iteration": 2,
+     "purpose": "规模扩展：用同一主题的扩展参考集验证批量记录与矩阵绑定", "year_from": 2010, "year_to": 2024},
 ]
 
 RESPONSES = {
@@ -217,6 +278,12 @@ RESPONSES = {
     "crossref_q7.json": {
         "query_id": "Q7", "query": QUERIES[6]["query_string"], "source": "crossref",
         "message": {"total-results": 1, "items": [crossref_record(by_id(14))]},
+    },
+    "crossref_q11.json": {
+        "query_id": "Q11", "query": QUERIES[10]["query_string"], "source": "crossref",
+        "message": {"total-results": 21, "items": [
+            crossref_record(by_id(n)) for n in range(25, 46)
+        ]},
     },
     "europepmc_q8.json": {
         "query_id": "Q8", "query": QUERIES[7]["query_string"], "source": "europepmc",

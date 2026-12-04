@@ -61,7 +61,7 @@ license: MIT
 | `coverage.seed_set` | 去重后的参考记录（ref_id/doi/title/year/cited_by/status/inclusion_reason） | 分母可逐条回查 |
 | `coverage.matrix` | 检索式 × 来源 × 报告命中/绑定记录/独有记录 | 不把报告命中数当已核验命中 |
 | `coverage.recall_estimate` | 分子、分母、覆盖率、strict 口径、Wilson 95% CI、分来源、分轮次 | 分子 ≤ 分母，口径写明 |
-| `coverage.gaps` | 五类缺口，每条含 `type`、`cause`、`detail`、`evidence`、`actionable` | 每条至少 1 条原文锚点；`quote` 只放输入原文，日志写 `note` |
+| `coverage.gaps` | 五类缺口，每条含 `type`、`cause`、`detail`、`evidence`、`actionable`、`planned_query`、`rewrite` | 每条至少 1 条 `type=quote` 原文锚点；派生统计用 `type=derived` + `evidence_note`，不带 `quote`；每条 gap 必须有一条未执行的改写式 |
 | `coverage.omissions` | 逐条参考记录的 hit/review/miss 与归因 | 与 `seed_set` 一一对应 |
 | `citation_graph` | 节点、边、连通分量、割点、桥、孤立节点、图外记录 | 边端点必须存在 |
 | `iterations` | 每轮触发原因、新增命中、累计覆盖率、决策 | 边际收益为 0 时明确停止 |
@@ -84,9 +84,9 @@ license: MIT
 3. 规范化：DOI 去 `https://doi.org/`、`doi:` 前缀与尾随标点；标题去 HTML/JATS 标签、NFKC、小写；作者取姓氏（支持 `Family, Given`、`Family Initial`、复姓与 Jr./III）；年份支持 `issued.date-parts`、`pubYear`。
 4. 去重：同 DOI 直接合并；标题相似度 ≥0.97 且同作者或同年合并；≥0.90 且同作者同年合并。字段冲突写入 `conflict_fields`（doi/year/title/first_author/venue，带取值与来源），不静默取一个。
 5. 覆盖判定：分母 = 参考集去重后的可匹配记录（有 DOI，或标题实词 ≥3，且状态不是撤稿/不可得）；逐条按 DOI 精确 → 标题+第一作者+年份 → 模糊标题（sim≥0.88 + 同作者 + 年 ±1）→ 待裁决（sim≥0.80）判定。预印本/正式版 DOI 不同记 `version_match`，计入分子但单列；撤稿/不可得保留在参考集与 strict 口径，不计入可匹配分母。
-6. 遗漏归因：按固定顺序，先排除“不该算漏”的情况：撤稿/不可得 → 元数据缺失 → 命中未入库集合差 → 本地导入时差 → 语言 → 年份窗 → 来源缺失/仅出版社 → 版本 → 最相关检索式未执行 → 检索词覆盖 <0.34 → 字段作用域 → 区分性术语从未出现 → 词覆盖 ≥0.75 疑语法/截断 → 未归因。每步都产出 `anchor + quote + note`；`not_indexed` 的“命中未入库”先比较响应 DOI 集合与 `imported_dois`，不靠日志推断。
+6. 遗漏归因：按固定顺序，先排除“不该算漏”的情况：撤稿/不可得 → 元数据缺失 → 命中未入库集合差 → 本地导入时差 → 语言 → 年份窗 → 来源缺失/仅出版社 → 版本 → 最相关检索式未执行 → 检索词覆盖 <0.34 → 字段作用域 → 区分性术语从未出现 → 词覆盖 ≥0.75 疑语法/截断 → 未归因。每步都产出 `type=quote` 的原文锚点；时间窗/覆盖率/导入计数等派生量用 `type=derived` + `evidence_note`，不混进 `quote`。`not_indexed` 的“命中未入库”先比较响应 DOI 集合与 `imported_dois`，不靠日志推断。
 7. 引用图：只用输入明确给出的引用关系，不推断。输出连通分量、入度（图内被引）、割点、桥、孤立节点、图外记录。
-8. 迭代：按 `iteration` / `round` / `stage` / `batch` / `-R2` 分轮；轮次归一成从 1 开始的连续编号；算每轮新增命中与累计覆盖率；边际收益为 0 时停止。对残余遗漏生成 `supplement_plan`，只写计划检索式，不假装执行。
+8. 迭代：按 `iteration` / `round` / `stage` / `batch` / `-R2` 分轮；轮次归一成从 1 开始的连续编号；算每轮新增命中与累计覆盖率；边际收益为 0 时停止。对残余遗漏生成 `supplement_plan`，只写计划检索式，不假装执行；每条 `coverage.gaps` 另由 `attach_gap_rewrites` 自动生成一条 `planned_query` 与 `rewrite{strategy, source, basis_refs, executed=false}`，并写入 `gap-report.md`。
 9. 质量与契约：算每条记录的元数据完整度与核验状态；按 `output_contract.required_fields` 逐字段检查，缺少的已知字段用语义块补齐，陌生字段映射到覆盖小结并在 `field_status` 记录来源。
 
 ## 5. 判定与归因规则（要点）
@@ -95,7 +95,7 @@ license: MIT
 
 - 分母只来自参考集，绝不用检索结果反推。
 - 同时给 `strict`（全部去重参考）与可匹配口径（有 DOI 或标题实词 ≥3），并说明被排除项。
-- 给 Wilson 95% 区间，避免小样本上把 16/23 说成“70%”。
+- 给 Wilson 95% 区间，避免小样本上把 37/49 说成“75%”。
 
 五类缺口（`type`，契约字段）：
 
@@ -130,7 +130,7 @@ license: MIT
 
 ## 7. 自检
 
-`python3 scripts/selfcheck.py --result examples/example_result.json` 必须 exit 0。检查项：
+`python3 scripts/selfcheck.py --result examples/example_result.json --input examples/example_case` 必须 exit 0。检查项：
 
 - 顶层字段齐全，`status` 合法，`status_reason` 非空。
 - 每条检索式有 id、原文、来源、`executed` 布尔值；未执行有说明。
@@ -138,7 +138,7 @@ license: MIT
 - 矩阵行数 = 检索式数；`reported_hits` 与绑定记录分开。
 - 覆盖率分子 ≤ 分母；`value` 与分子/分母一致；Wilson 区间合法。
 - `omissions` 与 `seed_set` 一一对应；miss 必须有 `miss_type` 与 `miss_cause`。
-- 每条 gap 有 `type` ∈ 五类、`detail`、`actionable`、至少一条 `anchor + quote`。
+- 每条 gap 有 `type` ∈ 五类、`detail`、`actionable`、至少一条 `type=quote` 的 `anchor + quote`；`type=derived` 必须有 `evidence_note` 且不带 `quote`；每条 gap 有非空 `planned_query`，`rewrite.strategy` 存在、`rewrite.planned_query` 与之一致、`rewrite.executed=false`。
 - 图边端点存在；分量规模之和 = 节点数。
 - 轮次连续；覆盖率不下降；`marginal_gain` 非负。
 - `quality.records` 与 `records` 数量一致，核验状态合法。
@@ -148,7 +148,7 @@ license: MIT
 ## 8. 快速开始
 
 ```bash
-SKILL_DIR=/skills/weekly-skill
+SKILL_DIR="$(pwd)"
 [ -f "$SKILL_DIR/SKILL.md" ] || SKILL_DIR="$(find /skills /app /workspace /opt -maxdepth 5 -name SKILL.md 2>/dev/null | head -1 | xargs -r dirname)"
 cd "$SKILL_DIR" || exit 1
 
@@ -157,7 +157,7 @@ python3 scripts/run.py --input /input --out /app/output
 python3 scripts/run.py --input /input --out /app/output --no-derived
 # 交付前自检：
 python3 scripts/selfcheck.py --result /app/output/result.json --dir /app/output --input /input
-python3 scripts/selftest.py   # 断言“命中未入库”独立规则
+python3 scripts/selftest.py   # 断言“命中未入库”独立规则与 gap 改写式
 ```
 
 `selfcheck.py` 退出码 0 才算可交付，`FAIL` 项必须回去修，不要绕过。示例可跑：
@@ -177,3 +177,4 @@ python3 scripts/selftest.py   # 断言“命中未入库”独立规则
 - 引用图只反映输入给出的边；缺失的引用关系不会被推断补全。
 - `publisher_only` 的判定依赖 `publisher_venues` 或“记录只出现在 publisher 来源”；两者都没有时只能记为未归因。
 - 示例是合成数据，DOI 以 `10.0000/` 开头，仅用于演示接口与分支，不是真实文献或真实检索结果。
+

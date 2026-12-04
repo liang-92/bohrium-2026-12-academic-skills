@@ -62,27 +62,53 @@ def _dedupe_issues(issues):
     return out
 
 
+def _sentence_for_citation(c):
+    quote = c.get("quote") or ""
+    raw = c.get("raw") or ""
+    pos = quote.find(raw)
+    if pos < 0:
+        return quote
+    left = quote[:pos]
+    start = max(left.rfind(". "), left.rfind("? "), left.rfind("! "),
+                left.rfind("。"), left.rfind("？"), left.rfind("！"))
+    start = start + 1 if start >= 0 else 0
+    right = quote[pos + len(raw):]
+    m = re.search(r"[.!?。！？]", right)
+    end = pos + len(raw) + (m.end() if m else len(right))
+    return quote[start:end].strip()
+
+
 def _claim_citation_issues(cites, entries):
     by_no = {e.get("ref_no"): e for e in entries if e.get("ref_no") is not None}
+    by_author_year = {}
+    for e in entries:
+        surname = common.first_author_surname((e.get("fields") or {}).get("authors") or [])
+        year = str((e.get("fields") or {}).get("year") or "")
+        if surname and year:
+            by_author_year[(surname.lower(), year)] = e
     out = []
     for c in cites:
-        text = c.get("quote") or ""
-        for n in c.get("numbers", []):
-            e = by_no.get(n)
-            if e is None:
-                continue
-            ctype, why = special._claim_consistency(text, e)
+        text = _sentence_for_citation(c)
+        targets = []
+        if c.get("numbers"):
+            targets = [(by_no.get(n), "[%s]" % n) for n in c["numbers"] if by_no.get(n)]
+        elif c.get("surname") and c.get("year"):
+            target = by_author_year.get((str(c["surname"]).lower(), str(c["year"])))
+            if target is not None:
+                targets = [(target, "(%s, %s)" % (c.get("surname"), c.get("year")))]
+        for target, label in targets:
+            ctype, why = special._claim_consistency(text, target)
             if not ctype:
                 continue
             out.append({
                 "type": ctype,
                 "severity": "major",
-                "location": {"paragraph": c.get("paragraph"), "ref_no": n,
+                "location": {"paragraph": c.get("paragraph"), "ref_no": target.get("ref_no"),
                              "quote": common.exact_quote(text) or common.short(text, 180)},
-                "problem": "引用 [%d] 的论断与条目内容不一致：%s" % (n, why),
+                "problem": "引用 %s 的论断与条目内容不一致：%s" % (label, why),
                 "fix": "改用与论断研究设计/数字一致的文献，或把论断限定到条目实际证据范围。",
                 "basis": "claim 文本与条目题名/原文片段逐项比对；%s" % why,
-                "refs": [n],
+                "refs": [target.get("ref_no")] if target.get("ref_no") is not None else [],
                 "confidence": "medium",
             })
     return out
@@ -271,9 +297,19 @@ def _contract_adapter(result, contract, out_dir=None):
     if required_files and out_dir:
         _materialize_required_files(result, out_dir, contract)
     if required_files:
-        have = {a["path"] for a in result.get("artifacts", [])}
+        have = {a["path"] for a in result.get("artifacts", [])
+                if out_dir and os.path.isfile(os.path.join(out_dir, a["path"]))}
         missing = [f for f in required_files if f not in have and f != "result.json"]
         result["required_files"] = {"declared": required_files, "present": sorted(have), "missing": missing}
+        if missing and result.get("status") == "success":
+            result["status"] = "partial"
+            result.setdefault("uncertainty", []).append({
+                "item": "required_files",
+                "why": "契约声明的交付物未全部生成：%s" % "、".join(missing),
+                "next": "核对 output_contract.required_files 与 specialized pipeline 选择；缺失文件不能按 success 交付。",
+            })
+            result["summary"] = ("%s；契约缺文件：%s" % (
+                str(result.get("summary", "")).rstrip("。；; "), "、".join(missing)))
     return result
 
 
@@ -484,7 +520,7 @@ def main(argv=None):
         issues.extend(claim_issues)
         checks_run.append("claim.support")
 
-    dup_issues, deduped, removed, merge_map = dedupe.dedupe_entries(entries)
+    dup_issues, deduped, removed, merge_map, merge_year_map = dedupe.dedupe_entries(entries)
     issues.extend(dup_issues)
     checks_run.append("dedupe")
 
@@ -525,7 +561,7 @@ def main(argv=None):
         artifacts, changes, rewrite_unc = rewrite.build_artifacts(
             args.out, paras, cites, deduped, style, target,
             renumber=do_renumber, renumber_ok=renumber_ok, merge_removed=removed,
-            merge_map=merge_map,
+            merge_map=merge_map, merge_year_map=merge_year_map,
         )
         # Human-readable report is generated after the final status and
         # uncertainty are known; see below.

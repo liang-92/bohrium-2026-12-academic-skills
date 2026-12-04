@@ -46,6 +46,7 @@
 
 - `ingest` input：manuscript=manuscript.md; bibliography=references.txt
 - `check` manuscript + references：alignment.numeric；format.fields；source.fabrication；dedupe
-- `replace_citations` manuscript_fixed.md：改写 1 处引用标记；重复条目编号映射 7→2
+- `renumber` citations：按首次出现顺序重排 10 个编号
+- `replace_citations` manuscript_fixed.md：改写 7 处引用标记；重复条目编号映射 7→2；合并重复条目后压缩编号
 - `format_references` references_fixed.txt：按 gb7714 输出 11 条；字段缺失的条目保留原文
 - `merge_duplicates` references_fixed.txt：合并 1 条重复著录

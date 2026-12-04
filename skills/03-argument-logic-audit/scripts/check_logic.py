@@ -24,6 +24,8 @@ CAUSAL = re.compile(r"\b(caus(?:e|es|ed|ing)|caused by|lead(?:s|ing)? to|led to|
                     r"导致|引起|造成|决定了|使得|降低|提高|预防", re.I)
 ABS = re.compile(r"\b(always|never|all patients|every patient|universally|definitively)\b|"
                  r"所有患者|全部患者|无一例外", re.I)
+CURE = re.compile(r"\b(cures|cured|eliminat(?:e|es|ed|ing))\b"
+                  r"(?!\s+(?:rate|rates|fraction|proportion))|治愈", re.I)
 OBS = re.compile(r"\b(cross[- ]sectional|observational|retrospective|prospective cohort|cohort|survey|"
                  r"case[- ]control|uncontrolled|single[- ]arm|no comparator)\b|横断面|观察性|回顾性|前瞻性队列|"
                  r"队列研究|病例对照|单臂|无对照", re.I)
@@ -105,14 +107,16 @@ def rule_overreach(index):
         return []
     out = []
     for it in index["items"]:
-        if not (CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])):
+        if not (CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"])
+                or STRONG_VERB.search(it["sentence"]) or CURE.search(it["sentence"])):
             continue
         if HEDGE.search(it["sentence"]) and not ABS.search(it["sentence"]):
             # a hedged claim is not an overreach
             continue
         if re.search(r"\b(completed|were enrolled|received|underwent|were included|followed up|attended)\b|"
                      r"完成|接受|纳入|随访", it["sentence"], re.I) and not (
-                CAUSAL.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])):
+                CAUSAL.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])
+                or CURE.search(it["sentence"])):
             # "all patients completed follow-up" is a procedural fact, not an absolute claim
             continue
         if re.search(r"(et al\.|\[\d+\]|\(\d{4}\))", it["sentence"]) and not re.search(
@@ -124,7 +128,8 @@ def rule_overreach(index):
         b = find_block(index, it["pid"])
         if not b:
             continue
-        word = CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"]) or STRONG_VERB.search(it["sentence"])
+        word = (CAUSAL.search(it["sentence"]) or ABS.search(it["sentence"])
+                or STRONG_VERB.search(it["sentence"]) or CURE.search(it["sentence"]))
         out.append(mk("R-L1", "claim_overreach", "error", "major", b, it["sentence"],
                       "观察性/无对照设计却使用「%s」这类强断言，结论强度超出设计。" % word.group(0),
                       "规则 L1：设计类型（observation）与主张强度不匹配",
@@ -156,6 +161,8 @@ def rule_citation_range(index):
     max_cited = 0
     where = None
     for it in index["items"]:
+        if section_kind(it["section"]) == "refs":
+            continue
         for m in CITE.finditer(it["sentence"]):
             v = max(int(x) for x in re.findall(r"\d+", m.group(0)) or [0])
             if v > max_cited:

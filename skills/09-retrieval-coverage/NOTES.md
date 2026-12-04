@@ -16,6 +16,18 @@
 - 示例增加第 3 轮零新增命中的检索式（Q10），验证 `iterations[2].decision=stop` 与边际收益递减；示例仍为 `success`、24 refs、19 records、7 gaps、覆盖率 0.6957，`result.json` 约 90KB。
 - 用空输入、只有参考集、无参考集、DOI-only、单来源零命中五组临时案例跑过 `run.py + selfcheck`，均可正常落盘并给出状态；示例仍为 `success` / 24 refs / 19 records / 7 gaps / 0.6957。
 
+## 第五轮（第 3 轮复测建议）
+
+- 证据对象增加 `type`：`type=quote` 才带 `quote`；时间窗等派生统计单列为 `type=derived` + `evidence_note`，不带 `quote`，避免“统计串混在引句里”。`normalize_evidence` 统一落地，`selfcheck` 与 `selftest` 均断言该约束；示例证据为 30 条 quote + 2 条 derived。
+- `gap-report.md` 对派生证据单独标注“派生证据”，不再打印空引句。
+- `GITHUB_URL.txt` 只保留一行仓库子目录地址，去掉第二行 `SKILL.md`，避免粘到浏览器变成 404。
+- 示例仍为 24 refs / 19 records / 10 queries / 3 iterations / 7 gaps / 0.6957；`result.json` 约 90KB。
+
+## 第六轮（第 3 轮复测建议：规模、改写式）
+
+- 示例扩到 50 refs / 40 records / 11 queries（新增 Q11 的 21 条独立记录，REF025–REF045 全部有独立 DOI/标题；不是复制同一记录凑数）。新增 REF046–REF050 分别落在字段范围、时间窗、中文/德文语言、检索词缺口，时间窗计数 3、语言计数 3。
+- 扩后仍为 `status=success`：参考集 50 条（49 条可匹配）、命中 37 条，覆盖率 37/49=0.7551，严格 37/50=0.74，缺口 8 组；`result.json` 约 150KB，仍低于单文件上限。
+- 每条 gap 增加 `planned_query`、`rewrite_template`、`rewrite{strategy, source, basis_refs, why, executed=false}`；`format-contract`、`gap-taxonomy`、`output-schema`、`SKILL` 同步。`selfcheck` 与 `selftest` 断言每条 gap 都有改写式且未执行。
 
 ## 环境
 
@@ -28,13 +40,13 @@ python scripts/make_example.py --out examples/example_case --run
 python scripts/run.py --input examples/example_case --out <tmp>/ex09
 ```
 
-输出：参考集 24 条（23 条可匹配）、记录 19 条、检索式 10 条（3 轮），覆盖率 16/23 = 0.6957，严格口径 16/24 = 0.6667，缺口 7 组，`status=success`；第 3 轮边际收益为 0，`iterations[2].decision=stop`。`result.json` 约 90KB（紧凑 JSON；顶层保留完整字段，`result` 只放轻量封装，内部规范化字段不再重复输出）。
+输出：参考集 50 条（49 条可匹配）、记录 40 条、检索式 11 条（3 轮），覆盖率 37/49 = 0.7551，严格口径 37/50 = 0.74，缺口 8 组，`status=success`；第 3 轮边际收益为 0，`iterations[2].decision=stop`。`result.json` 约 150KB（紧凑 JSON；顶层保留完整字段，`result` 只放轻量封装，内部规范化字段不再重复输出）。
 
 ## 自测 2：selfcheck
 
 ```bash
-python scripts/selfcheck.py --result examples/example_result.json
-# 自检通过：status=success，refs=24，records=19，gaps=7，0 项告警
+python scripts/selfcheck.py --result examples/example_result.json --input examples/example_case
+# 自检通过：status=success，refs=50，records=40，gaps=8，0 项告警
 
 python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
 # 自检通过，同时校验 7 个派生文件存在且非空
@@ -91,7 +103,7 @@ python scripts/selfcheck.py --result <tmp>/ex09/result.json --dir <tmp>/ex09
 - `responses` 为 `{Q1: {...}}`、`{crossref_q1: {...}}`、`{Q1-R2: {...}}`：qid 归一、轮次可推断。
 - 出版社 HTML `<meta name="citation_*">`、`queries.csv`、`records.csv`、`reference_set.csv`：均能读取。
 - `--input` 直接指向单个 `case.json`：可运行。
-- `result.json` 由 206KB 压到约 90KB（紧凑 JSON、裁剪内部字段、`result` 轻量封装），低于 100KB；单文件仍低于 500KB，当前文件数 34 低于 50。
+- `result.json` 先由 206KB 压到约 90KB（紧凑 JSON、裁剪内部字段、`result` 轻量封装）；第六轮扩到 50 条参考/40 条记录后约 150KB，仍低于单文件上限；当前文件数低于 50。
 
 ## 已修缺陷（本轮实测发现）
 

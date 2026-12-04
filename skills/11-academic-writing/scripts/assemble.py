@@ -314,19 +314,24 @@ def main(argv=None):
     task = read_task(args.input)
 
     mats = common.read_json(os.path.join(args.work, "materials.json"), {}) or {}
+    mats = mats if isinstance(mats, dict) else {}
     outl = common.read_json(os.path.join(args.work, "outline.json"), {}) or {}
+    outl = outl if isinstance(outl, dict) else {}
     ms = common.normalize_manuscript(
         common.read_json(os.path.join(args.work, "manuscript.json"), {}) or {})
     arg = common.read_json(os.path.join(args.work, "argument.json"), {}) or {}
     arg = arg if isinstance(arg, dict) else {}
     meta = common.read_json(os.path.join(args.work, "task_meta.json"), {}) or {}
+    meta = meta if isinstance(meta, dict) else {}
     targets = meta.get("target_sections") or []
     case = common.read_json(args.case, {}) if os.path.isfile(args.case) else {}
+    case = case if isinstance(case, dict) else {}
     case_id = str(ms.get("case_id") or find_case_id(case)
                   or case.get("case_id") or case.get("id")
                   or mats.get("case_id") or "unknown")
 
     refusal = common.read_json(os.path.join(args.work, "refusal.json"), {}) or {}
+    refusal = refusal if isinstance(refusal, dict) else {}
     if refusal.get("reason"):
         empty_ms = {"title": "", "abstract": "", "sections": [], "figures": [],
                     "tables": [], "references": [], "limitations": []}
@@ -443,7 +448,7 @@ def main(argv=None):
         return 0
 
     fact = common.read_json(os.path.join(args.work, "fact_check.json"), None)
-    if fact is None:
+    if not isinstance(fact, dict):
         fact = draft_check.check(ms, arg, mats, outl, targets=targets)
         common.write_json(os.path.join(args.work, "fact_check.json"), fact)
 

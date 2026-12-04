@@ -12,7 +12,9 @@
       "definition": "单位质量固体的总表面积。",
       "boundary": "必须写“比”，否则可能被理解为总表面积。",
       "source": "S01",
-      "evidence_ids": ["E01"],
+      "evidence_ids": [
+        "E01"
+      ],
       "status": "collected"
     },
     {
@@ -23,7 +25,9 @@
       "domain": "孔结构",
       "definition": "单位质量固体的孔道体积。",
       "source": "S01",
-      "evidence_ids": ["E02"],
+      "evidence_ids": [
+        "E02"
+      ],
       "status": "collected"
     },
     {
@@ -34,7 +38,9 @@
       "domain": "孔结构",
       "definition": "",
       "source": "S01",
-      "evidence_ids": ["E03"],
+      "evidence_ids": [
+        "E03"
+      ],
       "status": "collected"
     },
     {
@@ -45,7 +51,9 @@
       "domain": "孔结构",
       "definition": "狭缝形孔两壁之间的距离。",
       "source": "S04",
-      "evidence_ids": ["E04"],
+      "evidence_ids": [
+        "E04"
+      ],
       "status": "collected"
     },
     {
@@ -68,7 +76,9 @@
       "domain": "孔结构",
       "definition": "孔体积随孔径变化的分布。",
       "source": "S02",
-      "evidence_ids": ["E05"],
+      "evidence_ids": [
+        "E05"
+      ],
       "status": "collected"
     },
     {
@@ -79,7 +89,9 @@
       "domain": "孔结构",
       "definition": "微孔贡献的孔容。",
       "source": "S01",
-      "evidence_ids": ["E06"],
+      "evidence_ids": [
+        "E06"
+      ],
       "status": "collected"
     }
   ]

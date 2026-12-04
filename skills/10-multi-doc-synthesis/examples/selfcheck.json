@@ -3340,37 +3340,13 @@
       "warn": true
     },
     {
-      "name": "doc_D4_row",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "doc_D6_row",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "doc_D8_row",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
       "name": "doc_D1_row",
       "ok": true,
       "detail": "",
       "warn": false
     },
     {
-      "name": "doc_D5_row",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "doc_D3_row",
+      "name": "doc_D4_row",
       "ok": true,
       "detail": "",
       "warn": false
@@ -3382,37 +3358,31 @@
       "warn": false
     },
     {
+      "name": "doc_D8_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D6_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "doc_D5_row",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
       "name": "doc_D7_row",
       "ok": true,
       "detail": "",
       "warn": false
     },
     {
-      "name": "dim_conditions_col",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "dim_research_question_col",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "dim_material_col",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "dim_evaluation_metric_col",
-      "ok": true,
-      "detail": "",
-      "warn": false
-    },
-    {
-      "name": "dim_method_setting_col",
+      "name": "doc_D3_row",
       "ok": true,
       "detail": "",
       "warn": false
@@ -3424,13 +3394,43 @@
       "warn": false
     },
     {
-      "name": "dim_limitations_col",
+      "name": "dim_evaluation_metric_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_conditions_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_method_setting_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_research_question_col",
       "ok": true,
       "detail": "",
       "warn": false
     },
     {
       "name": "dim_main_conclusion_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_material_col",
+      "ok": true,
+      "detail": "",
+      "warn": false
+    },
+    {
+      "name": "dim_limitations_col",
       "ok": true,
       "detail": "",
       "warn": false

@@ -1,0 +1,29 @@
+{
+  "segments_total": 9,
+  "must_be_translated": [
+    "S0001",
+    "S0002",
+    "S0003",
+    "S0004",
+    "S0005",
+    "S0006",
+    "S0007",
+    "S0008",
+    "S0009"
+  ],
+  "equation_segments": [
+    "S0003"
+  ],
+  "formula_tokens": [
+    "k",
+    "A",
+    "Ea",
+    "RT",
+    "(2)"
+  ],
+  "equation_target": "k = A exp(-Ea/(RT)) (2)",
+  "table_rows": [
+    "S0006",
+    "S0007"
+  ]
+}

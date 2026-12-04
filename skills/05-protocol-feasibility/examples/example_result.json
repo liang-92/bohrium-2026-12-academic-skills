@@ -1703,7 +1703,7 @@
     "domains_used": 3,
     "materials": {
       "files": 8,
-      "chars": 9694,
+      "chars": 9787,
       "note": "输入材料已汇总为 source_pool，用于引句逐字回验；不把材料当合同数值来源"
     }
   },
@@ -1743,6 +1743,15 @@
       "likelihood": "medium",
       "impact": "validity",
       "source": "fill"
+    },
+    {
+      "risk": "v1 参数越界：incubation_temp_c",
+      "trigger": "42 高于上限 39",
+      "mitigation": "把参数改到参数域内并记录依据，或先做预实验验证边界",
+      "residual": "越界条件下设备/试剂是否可承受仍待确认",
+      "likelihood": "high",
+      "impact": "validity",
+      "source": "auto:domain_audit"
     }
   ],
   "confirmations": [
@@ -2198,7 +2207,7 @@
       "selfcheck.py"
     ],
     "skill_version": "1.0.0",
-    "generated_at": "2026-12-04T13:53:36+00:00",
+    "generated_at": "2026-12-04T14:47:22+00:00",
     "note": "示例输入为合成数据，价格/样本量/审批状态均不代表真实实验室"
   },
   "EXAMPLE": true,
@@ -2206,7 +2215,7 @@
   "change_log": [
     {
       "change": "由 fill.json 装配为 result.json；机器自动核对与参数域审计结果一并写入",
-      "at": "2026-12-04T13:53:36+00:00"
+      "at": "2026-12-04T14:47:22+00:00"
     }
   ],
   "contract_gaps": [],
@@ -3966,6 +3975,15 @@
         "likelihood": "medium",
         "impact": "validity",
         "source": "fill"
+      },
+      {
+        "risk": "v1 参数越界：incubation_temp_c",
+        "trigger": "42 高于上限 39",
+        "mitigation": "把参数改到参数域内并记录依据，或先做预实验验证边界",
+        "residual": "越界条件下设备/试剂是否可承受仍待确认",
+        "likelihood": "high",
+        "impact": "validity",
+        "source": "auto:domain_audit"
       }
     ],
     "confirmations": [

@@ -99,6 +99,8 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 - 再把指标词从“数字前 7 个词”改成整句，并把 `standing desk` 这类干预术语从指标集合剔除；摘要 31.0 与 Results 正文段的 −28.4 命中，摘要 standing 19.7 不再误配讨论段的 sitting 28.4。
 - 候选评分对 `kind=body` 的 Results 段落加分，优先选正文叙述而不是 Table 2 表行或讨论段复述；示例候选落在 P0025。
 
+候选写入 `conflicts`（同时保留 `abstract_conflicts` 兼容别名），评测和下游按 `conflicts` 读取。
+
 ### 4.3 校验
 
 `audit.py` 的 `_check_location` 是核心：
@@ -109,7 +111,7 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 4. 页码与段落实际页码一致，或 `not_reported`；
 5. section 与段落归属一致；
 6. 数字账本无缺失（结果/结论/答案/局限等强字段报错，其余告警）；
-7. 数值结果的 `value` 必须逐字出现在同一引句，否则 `E-VALUE-MISMATCH`；
+7. 数值结果的 `value` 必须逐字出现在同一引句，否则 `E-VALUE-MISMATCH`；hint 会区分“接近但不等（四舍五入）”与“可由引句数字派生”，提醒模型把派生计算写进 claim/uncertainty；
 8. `direction` 与 CI 全正/全负、原文动词交叉核对，矛盾时 `E-DIRECTION-MISMATCH`（CI 跨 0 不误报 `no_change`）。
 
 `validate_draft` 再检查核心字段、结果三件套、局限来源、章节覆盖、问题覆盖、冲突、图表、答案缺口、`absence_check`。
@@ -123,8 +125,8 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 `selfcheck.py` 做两层：
 
 - **结果级**：结构、四态、核心字段、结果三件套、局限分离、冲突双边、图表、问题覆盖、evidence 完整性与数字对账、`EXAMPLE` 规则、本机路径。
-- **包体级**：≤50 个文本文件、单文件 ≤500KB、整包 ≤2MB、UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为公开 URL + `SKILL.md` 两行（未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
-- **`--selftest`**：构造十七个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码、value 与引句不一致、direction 与正/负 CI 矛盾；另检查冲突候选命中摘要 31.0 vs 正文 −28.4，以及 case 无 `questions` 时降级为 `partial`。
+- **包体级**：≤50 个文件（文本 + 可选 PDF）、单文件 ≤500KB、整包 ≤2MB、文本 UTF-8、无符号链接、无本机绝对路径、`GITHUB_URL.txt` 为公开 URL + `SKILL.md` 两行（未公开时用 `REPO_URL_PENDING`）、SKILL.md frontmatter。
+- **`--selftest`**：构造十七个坏样本，确认校验器能拦住改引句、多写数字、非法局限来源、漏章节、编造页码、value 与引句不一致、direction 与正/负 CI 矛盾；另检查冲突候选命中摘要 31.0 vs 正文 −28.4、`conflicts` 与 `abstract_conflicts` 一致，以及 case 无 `questions` 时降级为 `partial`、pack 写 uncertainty。
 
 ## 5 示例与测试记录
 
@@ -137,8 +139,8 @@ PDF 页码在跨栏、附录、预印本中经常不稳定；Markdown/TXT 根本
 - `check`：0 errors / 0 warnings。
 - `pack`：`status=success`，5 条结果、7 条局限（5 作者 + 2 复核者）、5/5 问题（4 答 + 1 未报告）、12/12 章节、43/43 锚点、39 条去重证据、78 个数字检查、0 缺失。
 - `selfcheck --result`：exit 0。
-- `selfcheck --selftest`：17 个坏样本全部命中预期错误码，另 6 个结构断言通过（冲突候选唯一性/命中、无 questions 两次降级、pack 的 partial 与 uncertainty）。
-- 真实 PDF 冒烟：15 页 arXiv 论文（1706.03762），38,278 字符、594 段、28 个识别章节；页码 1–15 与段落对应，识别到 6 个表/图对象（4 个表格可读）；复杂双栏论文的子节识别仍有限，正文段落与页码锚定可用。
+- `selfcheck --selftest`：17 个坏样本全部命中预期错误码，另 7 个结构断言通过（冲突候选唯一性/命中/`conflicts` 别名一致、无 questions 两次降级、pack 的 partial 与 uncertainty）。
+- PDF 样例：`examples/pdf-case/paper.pdf` 为 2 页合成文字层 PDF；`pages=2`、`page_mode=pdf_pages`、35 段、16 个 section、5,385 字符；本机 PyMuPDF 解析下摘要 Results 在 `P0009/page=1`，正文 Primary outcome 在 `P0026/page=2`，`scan` 得到 1 条 `conflicts` 候选（换解析器时段落编号可能变化，以 quote/page 为准）。该样例是测试夹具，不是真实论文；`selfcheck` 会同时校验 `anchors.json` 的 page/sid/quote 与预期候选数。
 
 构建过程中修过的真实问题：
 

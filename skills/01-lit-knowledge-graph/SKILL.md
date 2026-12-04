@@ -214,7 +214,15 @@ python3 scripts/pdf_check.py \
   --result examples/pdf-case/example_result.json
 ```
 
-必须输出 `pdf_check: OK`：2 个 PDF、各 2 页、8 个段落、节点/边锚点全部存在。把覆盖率、命中数、失败项写进 `NOTES.md` 或 `status_reason`。
+必须输出 `pdf_check: OK`：2 个 PDF、各 2 页、8 个段落、节点/边锚点全部存在。双栏 PDF 另用固定顺序夹具断言左右栏，不靠目测：
+
+```bash
+python3 scripts/pdf_check.py \
+  --index examples/two-column-case/paragraph-index.json --pages 2 \
+  --order paper-p001,paper-p002,paper-p003,paper-p004,paper-p005,paper-p006,paper-p007,paper-p008,paper-p009,paper-p010,paper-p011,paper-p012
+```
+
+`--order` 只在顺序完全一致时 exit 0；正式任务不需要传，正常检查 `--result` 的锚点即可。把覆盖率、命中数、失败项写进 `NOTES.md` 或 `status_reason`。
 
 再跑覆盖审计，把“实际覆盖了什么”量化成可复核计数：
 
@@ -223,7 +231,13 @@ python3 scripts/coverage_audit.py --result /app/output/result.json \
   --index /app/work/paragraph-index.json --out /app/output/coverage-audit.json
 ```
 
-审计输出 `entity_types.active/expected`、`relation_types.active/expected`、段落覆盖、引句绑定率、来源平衡、查询命中与 `merges.basis` 计数。`missing` 类型要回材料核对：材料确实没出现就写 `uncertainties`，不能为了让覆盖率好看而补造节点；`--strict` 只在引句未绑定或段落漏覆盖时失败。
+审计输出 `entity_types.active/expected`、`relation_types.active/expected`、段落覆盖、引句绑定率、来源平衡、查询命中与 `merges.basis` 计数。`missing` 类型要回材料核对：材料确实没出现就写 `uncertainties`，不能为了让覆盖率好看而补造节点；`--strict` 只在引句未绑定或段落漏覆盖时失败。合并决策有明确期望时传 `--expected` 逐对断言：
+
+```bash
+python3 scripts/coverage_audit.py \
+  --result examples/three-way-align/example_result.json \
+  --expected examples/three-way-align/expected.json
+```
 
 ## 4. 异常与降级（四态判定）
 
@@ -324,5 +338,7 @@ python scripts/pdf_check.py --index examples/pdf-case/paragraph-index.json \
 - `references/merge-policy.md`：合并/不合并规则、证据门槛、冲突裁定。
 - `references/query-templates.md`：8 个可复用查询模板与预期返回形态。
 - `references/output-schema.md`：result.json 字段、示例、常见失败。
-- `scripts/build_graph.py`、`scripts/query_graph.py`、`scripts/selfcheck.py`、`scripts/coverage_audit.py`、`scripts/common.py`。
+- `scripts/build_graph.py`、`scripts/query_graph.py`、`scripts/selfcheck.py`、`scripts/pdf_check.py`、`scripts/coverage_audit.py`、`scripts/common.py`。
 - `examples/example-case/`：合成的两篇虚拟材料；`examples/example_result.json`：示意结果（**示例，不是正式案例结果**）。
+- `examples/pdf-case/`：两个 2 页 PDF 的整链样例；`examples/two-column-case/`：双栏阅读顺序夹具（`pdf_check.py --order`）。
+- `examples/three-way-align/`：三材料合并决策反例；`expected.json` 供 `coverage_audit.py --expected` 断言 1 merge / 2 keep。

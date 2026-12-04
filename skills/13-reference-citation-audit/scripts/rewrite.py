@@ -167,6 +167,31 @@ def to_author_year(cites_by_para, paras, entries):
     return out, changed
 
 
+def apply_author_year_merge(cites_by_para, paras, merge_year_map):
+    """Replace a removed entry's year suffix in author-year citations."""
+    changed = 0
+    out = {}
+    for para in paras:
+        items = cites_by_para.get(para["id"], [])
+        if not items:
+            out[para["id"]] = para["text"]
+            continue
+
+        def resolver(c):
+            nonlocal changed
+            if c.get("kind") != "author_year":
+                return None
+            old = str(c.get("year") or "")
+            new = merge_year_map.get(old)
+            if not new or old not in (c.get("raw") or ""):
+                return None
+            changed += 1
+            return c["raw"].replace(old, new)
+
+        out[para["id"]] = _replace_paragraph(para["text"], items, resolver)
+    return out, changed
+
+
 def to_numeric(cites_by_para, paras, entries):
     """Assign numbers by first appearance and replace author-year markers."""
     order = []
@@ -356,7 +381,7 @@ def _cell(text):
 
 def build_artifacts(out_dir, paras, cites, entries, style, target_style,
                     renumber=False, renumber_ok=True, merge_removed=None,
-                    merge_map=None):
+                    merge_map=None, merge_year_map=None):
     """Write manuscript_fixed.md / references_fixed.txt / renumber_map.json.
 
     Returns (artifacts, change_log, uncertainty).
@@ -368,6 +393,7 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
     uncertainty = []
     cites_by_para = _para_map(cites)
     merge_map = merge_map or {}
+    merge_year_map = merge_year_map or {}
 
     mapping = None
     proposed, _order = renumber_map_from_citations(cites) if style == "numeric" else ({}, [])
@@ -384,20 +410,32 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
         else:
             mapping = proposed
 
-    if style == "numeric" and proposed and (mapping or any(k != v for k, v in proposed.items())):
+    effective_mapping = mapping
+    if style == "numeric" and merge_removed:
+        refs = sorted(e.get("ref_no") for e in entries if e.get("ref_no") is not None)
+        if refs:
+            effective_mapping = {r: i + 1 for i, r in enumerate(refs)}
+            changes_note = "合并重复条目后压缩编号"
+        else:
+            changes_note = ""
+    else:
+        changes_note = ""
+
+    if style == "numeric" and (proposed or (merge_removed and effective_mapping)):
+        applied_map = effective_mapping if merge_removed else mapping
         common.dump_json(os.path.join(out_dir, "renumber_map.json"), {
-            "applied": bool(mapping),
+            "applied": bool(applied_map),
             "style": style,
-            "by_number": {str(k): v for k, v in mapping.items()} if mapping else {},
+            "by_number": {str(k): v for k, v in applied_map.items()} if applied_map else {},
             "proposed_by_number": {str(k): v for k, v in proposed.items()},
             "note": "按正文首次出现顺序重排；未引用条目排在已引用条目之后。",
         }, indent=2)
         artifacts.append({"path": "renumber_map.json", "kind": "mapping", "format": "json"})
-        if mapping:
+        if applied_map:
             changes.append({
                 "action": "renumber",
                 "target": "citations",
-                "detail": "按首次出现顺序重排 %d 个编号" % len(mapping),
+                "detail": "按首次出现顺序重排 %d 个编号" % len(applied_map),
             })
 
     needs_citation_norm = any(
@@ -409,17 +447,23 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
         re.search(r"\[[0-9][^\]]*\]\s*(?:[;；,，、]\s*)?\[[0-9]", p.get("text", ""))
         for p in paras
     )
-    if style == "numeric" and target_style in ("apa", "apa7"):
+    if style == "author_year" and merge_year_map and target_style in ("apa", "apa7"):
+        texts, changed = apply_author_year_merge(cites_by_para, paras, merge_year_map)
+        changes.append({"action": "replace_citations", "target": "manuscript_fixed.md",
+                        "detail": "合并重复条目后改写 %d 处著者-年份引用" % changed})
+    elif style == "numeric" and target_style in ("apa", "apa7"):
         texts, changed = to_author_year(cites_by_para, paras, entries)
         changes.append({"action": "convert_style", "target": "manuscript_fixed.md",
                         "detail": "顺序编码制 → 著者-出版年，改写 %d 处" % changed})
-    elif style == "numeric" and (mapping or merge_map or needs_citation_norm or
+    elif style == "numeric" and (effective_mapping or merge_map or needs_citation_norm or
                                  any(c.get("was_latex") for c in cites)):
-        texts, changed = apply_numeric(mapping or {}, cites_by_para, paras, merge_map)
+        texts, changed = apply_numeric(effective_mapping or {}, cites_by_para, paras, merge_map)
         detail = "改写 %d 处引用标记" % changed
         if merge_map:
             detail += "；重复条目编号映射 %s" % ", ".join(
                 "%s→%s" % (k, v) for k, v in sorted(merge_map.items()))
+        if changes_note:
+            detail += "；" + changes_note
         changes.append({"action": "replace_citations", "target": "manuscript_fixed.md",
                         "detail": detail})
     elif style == "footnote" and target_style == "gb7714":
@@ -441,9 +485,9 @@ def build_artifacts(out_dir, paras, cites, entries, style, target_style,
 
     # Reference list order: preserve the manuscript's numbers unless a full
     # renumber was applied; otherwise the list and the citations would diverge.
-    if style == "numeric" and mapping:
-        ordered = sorted(entries, key=lambda e: (mapping.get(e.get("ref_no"), 10 ** 6), e.get("ref_no") or 0))
-        numbers = {id(e): mapping.get(e.get("ref_no")) for e in ordered}
+    if style == "numeric" and effective_mapping:
+        ordered = sorted(entries, key=lambda e: (effective_mapping.get(e.get("ref_no"), 10 ** 6), e.get("ref_no") or 0))
+        numbers = {id(e): effective_mapping.get(e.get("ref_no")) for e in ordered}
     elif target_style == "gb7714":
         ordered = sorted(entries, key=lambda e: (e.get("ref_no") is None, e.get("ref_no") or 0))
         numbers = {id(e): e.get("ref_no") for e in ordered}

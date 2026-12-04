@@ -720,6 +720,30 @@ def check_author_year(cites, entries):
                         ename == cname or ename.startswith(cname + " ") or cname.startswith(ename + " ")):
                     group.append(e)
         if not group:
+            fuzzy = None
+            for e in entries:
+                ename = common.norm_ws(
+                    common.first_author_surname(e["fields"].get("authors")) or "").lower()
+                if not (ename and cname and common.similarity(cname, ename) >= 0.85):
+                    continue
+                ey = str(e["fields"].get("year") or "")[:4]
+                cy = str(c.get("year") or "")[:4]
+                if cy and ey and cy != ey:
+                    continue
+                fuzzy = e
+                break
+            if fuzzy is not None:
+                issues.append(_issue(
+                    "author_mismatch", "major", c["paragraph"], c["quote"],
+                    "正文作者“%s”与文献表首作者“%s”只差拼写，疑为同一文献。" % (
+                        c.get("surname"), common.first_author_surname(fuzzy["fields"].get("authors"))),
+                    "核对后把正文作者改为文献表写法；若确为不同作者，补入新条目。",
+                    "作者姓氏相似度 ≥0.85，且正文年份 %s 与条目年份 %s 可对应。" % (
+                        c.get("year"), fuzzy["fields"].get("year") or "缺失"),
+                    ref_no=fuzzy.get("ref_no"),
+                ))
+                cited_ids.add(id(fuzzy))
+                continue
             issues.append(_issue(
                 "dangling_citation", "critical", c["paragraph"], c["quote"],
                 "正文引用 (%s, %s) 在文献表中找不到对应条目。" % (c.get("surname"), c.get("year")),

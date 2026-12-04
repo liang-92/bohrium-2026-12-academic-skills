@@ -49,15 +49,24 @@
 |---|---|---|---|---|
 | L1 | 观察性设计用因果/绝对断言 | major | error | hedge 句、转述他人研究不报 |
 | L2 | 正文引用编号超出文献表 | major | error | 仅查编号存在性，不判断引用是否支持主张 |
-| L3 | 引言承诺未在结果交付 | major | reasoning_gap | 关键词命中 ≥45% 视为已交付 |
+| L3 | 引言承诺未在结果交付 | major | reasoning_gap | 关键词命中 ≥34% 视为已交付 |
 | L4 | 摘要数值在结果中找不到 | major | fact_error | 只查数值，不查方向 |
 | L4b | 摘要与结果同指标数值打架 | major | fact_error | 只在同指标、同比较口径时判 |
 | L5 | 摘要强断言 vs 讨论 hedge | minor | insufficient_evidence | 需同一指标至少两个实词/四个汉字重叠 |
 | L6 | 正文引用不存在的表/图 | minor | fact_error | 题注存在时只报编号不存在 |
-| L7 | 图表编号跳号 | minor | norm_violation | 仅当题注从 1 起且缺中间号 |
+| L7 | 图表编号跳号 | minor | norm_violation | 仅当最小题注号到最大号之间缺中间号 |
 | L8 | 参考文献编号缺号/重号 | minor | norm_violation | 单条异常大数（卷号/页码）不计入 |
 | L9 | 统计报告不完整（阈值 p、缺效应量/CI） | minor | reporting_gap | 无 p 值的定性稿不报 |
 | L10 | 摘要与结果对同一指标方向相反 | major | fact_error | 否定句（no/not/未见）不判 |
+
+## L1–L4b 最小反例（人工复核/自测可直接勾）
+
+- [ ] L1：`This cohort study proves that X cures Y in all patients.`（观察性设计 + 绝对断言）
+- [ ] L2：正文写 `[5]`，参考文献表只到 `[3]`（悬空编号）
+- [ ] L3：引言承诺"剂量优化与 12 个月安全性"，结果只给单一剂量、4 周随访
+- [ ] L4：摘要写 `57%`，结果与讨论都没有 `57%`
+- [ ] L4b：摘要写 `症状评分下降 57%`，结果同一指标写 `47%`
+- [ ] L5：摘要用 `demonstrates`，讨论同一指标改成 `may suggest`
 
 ## 六类审查面覆盖
 

@@ -27,7 +27,7 @@ python3 scripts/run_all.py \
   --work /tmp/w05 --out /tmp/o05 --fill examples/example_fill.json
 ```
 
-期望输出：`status=success plans=3 arithmetic=16 evidence(exact/near/missing)=20/0/0 checks_fail=0`；自检 `{"passed": 229, "failed": 0, "warned": 0}`，exit 0。
+期望输出：`status=success plans=3 arithmetic=16 evidence(exact/near/missing)=20/0/0 checks_fail=0`；自检 `{"passed": 230, "failed": 0, "warned": 0}`，exit 0。
 
 任务书格式回归：`python3 scripts/test_task_formats.py`。临时生成 DOCX 与带文本层 PDF，先断言 `read_material` 能取到「温度上限」与 `n=6`，再跑 `parse_case.py` 断言 `task_chars>0` 且识别出 3 个方案；无 PyMuPDF 时 PDF 项跳过，DOCX 仍必须通过。
 
@@ -75,7 +75,7 @@ verdict：硬违反且无 fix 或分数 <55 → `infeasible`；存在未满足�
 SKILL.md                 技能说明、输入输出、流程、降级策略
 README.md                本文件
 NOTES.md                 构建记录、已验证能力、已知限制
-GITHUB_URL.txt           公开仓库本题目录链接（第二行指定 SKILL.md）
+GITHUB_URL.txt           公开仓库本题目录链接（单行，仅 URL，不带说明行）
 references/
   review-protocol.md     审查流程与证据规则
   scoring-rubric.md      权重、惩罚、verdict、校准示例
@@ -88,7 +88,7 @@ scripts/
   arithmetic.py          Decimal 算术、操作数来源回验、单位检查、功效反推
   feasibility.py         七类归一、机器核对、评分与 verdict
   build_result.py        装配 result.json 与报告
-  selfcheck.py           229 项独立断言
+  selfcheck.py           230 项独立断言
   test_task_formats.py   DOCX/PDF 任务书文本层回归
   run_all.py             一键入口（full / baseline）
 examples/
@@ -105,6 +105,7 @@ examples/
 - 没有 `fill.json`：`run_all.py` 进入 baseline，输出结构完整但 `status=partial`、`provisional=true`，七类按 `not_stated` 处理并在 `limits` 说明，不伪造可行/不可行结论。
 - 案例缺参数域、合同数值或方案：`case_brief.md` 给 WARN，结果写 `missing_info`/`limits`，不默认满足。
 - 引句回验不过：该约束证据标 `missing`，进入 `uncertainties`，`status` 至少 `partial`。
+- 参数越界/离格：`out_of_range` / `off_grid` 自动生成 `auto:domain_audit` 风险并保留 `parameter_range` 证据，不静默放过。
 - 参数域自身矛盾或物理越界：`malformed_domain` / `invalid_domain` 直接进 `domain_audit` 与自动风险，`parameter_range` 降为 `not_stated`，不按域内处理。
 - 材料是 PDF：只提取文本层做逐字回验，扫描页/图表不猜；抽取失败写 `needs_ocr`。
 - 材料是 DOCX：用标准库读 `word/document.xml` 的 `w:t` 文本层，保留段落、制表与换行；不解析批注/修订，抽取失败按空材料降级。
@@ -120,4 +121,6 @@ Python 3.9+，标准库即可；DOCX 用标准库解压读取，PDF 文本提取
 2. 证据回验是逐字子串/近似匹配，不判断引句是否被断章取义；语义判断仍由模型给出并在 `judgement` 说明。
 3. 合同资源四态依赖原文状态词；原文没写状态时归「未说明」，不推断已具备。
 4. 评分是审查辅助，不是实验室安全或伦理审批的替代；`feasible` 仍需完成 `confirmations`。
+
+
 

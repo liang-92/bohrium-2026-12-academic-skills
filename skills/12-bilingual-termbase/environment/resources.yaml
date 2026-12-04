@@ -11,4 +11,4 @@ bundled:
   - examples/         # synthetic C01/C02/C03 inputs and example result
 limits:
   network: not required
-  files: "49 files, 1 MB each, 2 MB total, no symlinks"
+  files: "45 files, 1 MB each, 2 MB total, no symlinks"

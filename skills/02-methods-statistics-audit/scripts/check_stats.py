@@ -131,7 +131,7 @@ RATIO_WORD = re.compile(r"odds ratio|risk ratio|hazard ratio|rate ratio|比值�
 
 
 CI_ONE = re.compile(
-    r"95%\s*(?:CI|confidence interval)\s*[:=]?\s*[\[\(]?\s*"
+    r"95%\s*(?:CI|confidence interval)\s*[:=]?\s*[,;]?\s*[\[\(]?\s*"
     r"([-−]?\d+(?:\.\d+)?)\s*(?:to|–|—|-|,)\s*([-−]?\d+(?:\.\d+)?)", re.I)
 
 

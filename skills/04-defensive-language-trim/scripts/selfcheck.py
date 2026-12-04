@@ -27,6 +27,14 @@ REQUIRED_CHECKS = ["draft_found", "edits_traceable", "numbers_preserved",
                    "conservation_all_pass"]
 
 
+def _dict(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _list(value):
+    return value if isinstance(value, list) else []
+
+
 ZH_A = ("本研究共纳入42例患者，采用单中心非随机对照设计。"
         "值得注意的是，结果可能具有一定的抗炎作用。")
 ZH_B = "所有受试者均完成随访，未发生严重不良事件。上述结论尚需更大样本验证。"
@@ -55,6 +63,13 @@ SELFTEST_CASES = [
       "materials/manuscript.md": "* " + ZH_A + "\n* " + ZH_B + "\n"}),
     ("zero_edits", "success",
      {"case.json": {"case_id": "S11", "draft": ZH_A + ZH_B}}),
+    ("pdf_wrap", "success",
+     {"case.json": {"case_id": "S12"},
+      "materials/draft.md": (
+          "The results were inflam-\nmatory, and notably, the effect was "
+          "small (n = 42).")}),
+    ("bad_edits", "partial",
+     {"case.json": {"case_id": "S13", "draft": ZH_A + ZH_B}}),
 ]
 
 
@@ -82,6 +97,20 @@ def selftest():
             # "missing edits, run auto-suggest".
             common.write_json(os.path.join(work, "edits.json"),
                               {"edits": [], "kept": []})
+        elif name == "pdf_wrap":
+            # PDF extraction wraps "inflam-\nmatory"; the hand-written quote is
+            # continuous.  apply, guard and result selfcheck must all agree.
+            common.write_json(os.path.join(work, "edits.json"), {
+                "edits": [{
+                    "id": "e01", "kind": "redundant_defensive",
+                    "before": "inflammatory, and notably, the effect",
+                    "after": "inflammatory; the effect",
+                    "reason": "删去 notably 引导语，保留命题与样本量"}]})
+        elif name == "bad_edits":
+            # Wrong JSON shape must degrade to partial with a reason, never
+            # AttributeError inside the guard.
+            common.write_json(os.path.join(work, "edits.json"),
+                              {"edits": {"not": "a list"}})
         for script, extra in (("defensive_scan.py", ["--input", inp, "--work", work,
                                                     "--out", out]),
                               ("assemble.py", ["--case", os.path.join(inp, "case.json"),
@@ -151,7 +180,10 @@ def main(argv=None):
     except Exception as exc:  # noqa: BLE001
         print("FAIL json_parse: %s" % exc)
         return 1
-    check("result_is_object", isinstance(res, dict))
+    if not isinstance(res, dict):
+        print("FAIL result_is_object: result.json 顶层不是对象")
+        return 1
+    check("result_is_object", True)
     check("case_id", bool(str(res.get("case_id") or "").strip()),
           "case_id 为空")
     check("status_enum", res.get("status") in STATUS,
@@ -159,13 +191,16 @@ def main(argv=None):
     check("status_reason", bool(str(res.get("status_reason") or "").strip()),
           "status_reason 为空")
 
-    result = res.get("result") or {}
+    result = _dict(res.get("result"))
     text = result.get("text", "") if isinstance(result, dict) else ""
+    if not isinstance(text, str):
+        text = str(text)
     # cannot_determine / refused are legitimate terminal states: there is no
     # revised text to conserve, so content assertions downgrade to N/A instead
     # of reporting a defect the skill never promised to avoid.
     no_content = res.get("status") in ("cannot_determine", "refused")
-    snap_len = len(str((res.get("source_snapshot") or {}).get("text") or "").strip())
+    snapshot_obj = _dict(res.get("source_snapshot"))
+    snap_len = len(str(snapshot_obj.get("text") or "").strip())
     # A short original legitimately yields a short revision: judge by share of
     # the original, not by an absolute floor meant for full manuscripts.
     floor = max(10, int(snap_len * 0.4)) if snap_len else 80
@@ -173,12 +208,15 @@ def main(argv=None):
           "result.text 为空或过短 (%d chars, 原稿 %d)"
           % (len(text.strip()), snap_len), warn=no_content)
 
-    snapshot = (res.get("source_snapshot") or {}).get("text", "")
+    snapshot = snapshot_obj.get("text", "")
+    if not isinstance(snapshot, str):
+        snapshot = str(snapshot)
     check("source_snapshot_present", bool(snapshot.strip()),
           "缺 source_snapshot.text，无法回查 before 是否为原文", warn=True)
 
-    edits = res.get("edits") or []
-    check("edits_is_list", isinstance(edits, list))
+    raw_edits = res.get("edits")
+    check("edits_is_list", isinstance(raw_edits, list))
+    edits = _list(raw_edits)
     seen_ids = set()
     edit_problems = []
     for ed in edits:
@@ -199,18 +237,24 @@ def main(argv=None):
         if not before:
             edit_problems.append("%s: before 为空" % eid)
         elif snapshot:
-            if not common.flexible_pattern(before).search(snapshot):
+            if not common.find_fragment(snapshot, before):
                 edit_problems.append("%s: before 不是原文子串" % eid)
     check("edits_schema", not edit_problems, "；".join(edit_problems[:6]))
     missing_after = [ed.get("id") for ed in edits
                      if isinstance(ed, dict) and (ed.get("after") or "").strip()
-                     and not common.flexible_pattern(ed["after"]).search(text)]
+                     and not common.find_fragment(text, ed["after"])]
     check("edits_applied", not missing_after,
           "after 未出现在最终文本: %s" % missing_after[:6])
 
-    kept = res.get("kept") or []
+    raw_kept = res.get("kept")
+    kept = _list(raw_kept)
     kept_problems = []
+    if not isinstance(raw_kept, list):
+        kept_problems.append("kept 不是列表")
     for k in kept:
+        if not isinstance(k, dict):
+            kept_problems.append("kept 记录不是对象")
+            continue
         if k.get("criterion") not in rewrite_guard.KEPT_CRITERIA:
             kept_problems.append("%s: criterion=%r" % (k.get("location"),
                                                        k.get("criterion")))
@@ -218,32 +262,34 @@ def main(argv=None):
             kept_problems.append("%s: basis 为空" % k.get("location"))
     check("kept_schema", not kept_problems, "；".join(kept_problems[:6]))
 
-    cons = res.get("conservation") or {}
+    cons = _dict(res.get("conservation"))
     sub = ["numbers", "units", "citations", "figure_table_refs",
            "negation_modal", "causal_scope", "edits_traceable", "length"]
     missing_sub = [k for k in sub if k not in cons]
     check("conservation_present", not missing_sub, "缺 %s" % missing_sub,
           warn=no_content)
     check("conservation_all_pass", cons.get("all_pass") is True,
-          "守恒校验未全通过: %s" % [i.get("code") for i in cons.get("issues", [])][:6],
+          "守恒校验未全通过: %s" % [i.get("code") for i in _list(cons.get("issues"))][:6],
           warn=no_content)
     for k in sub:
         if k in cons:
-            check("conservation_%s" % k, cons[k].get("ok") is True,
+            section = _dict(cons.get(k))
+            check("conservation_%s" % k, section.get("ok") is True,
                   "%s 未通过" % k, warn=no_content)
 
-    ratio = (cons.get("length") or {}).get("ratio", 0)
-    lo = (cons.get("length") or {}).get("min_ratio", 0.75)
+    length = _dict(cons.get("length"))
+    ratio = length.get("ratio", 0)
+    lo = length.get("min_ratio", 0.75)
     check("length_ratio", lo <= ratio <= 1.05,
           "改动比例 %.3f 超出 %.2f–1.05" % (ratio, lo), warn=no_content)
 
-    checks = res.get("checks") or {}
-    check("checks_object", isinstance(checks, dict), "checks 不是对象")
+    checks = _dict(res.get("checks"))
+    check("checks_object", isinstance(res.get("checks"), dict), "checks 不是对象")
     missing_checks = [c for c in REQUIRED_CHECKS if not checks.get(c)]
     check("checks_all_true", not missing_checks, "未通过/缺失: %s" % missing_checks,
           warn=no_content)
 
-    coverage = res.get("contract_coverage") or {}
+    coverage = _dict(res.get("contract_coverage"))
     check("contract_coverage", not coverage.get("missing"),
           "未覆盖字段: %s" % coverage.get("missing"))
 
@@ -255,7 +301,7 @@ def main(argv=None):
         check("non_success_reason", bool(res.get("status_reason")), "非成功态缺原因")
 
     if args.case and os.path.isfile(args.case):
-        case = common.read_json(args.case, {}) or {}
+        case = _dict(common.read_json(args.case, {}))
         fields = []
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

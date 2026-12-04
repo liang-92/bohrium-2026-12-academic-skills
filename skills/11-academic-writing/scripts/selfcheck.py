@@ -20,6 +20,16 @@ import common  # noqa: E402
 import draft_check  # noqa: E402
 
 STATUS = {"success", "partial", "cannot_determine", "refused"}
+
+
+def _as_dict(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _as_list(value):
+    return value if isinstance(value, list) else []
+
+
 REQUIRED_CHECKS = ["sections_complete", "sections_nonempty", "title_present",
                    "abstract_present", "citations_bidirectional",
                    "figures_consistent", "tables_consistent", "numbers_sourced",
@@ -31,6 +41,25 @@ SPECIFIC = re.compile(r"样本|例数|设计|随访|剂量|浓度|条件|人群|
                       r"非随机|测量|统计|偏倚|混杂|外推|cohort|sample|dose|"
                       r"follow-?up|single-?cent|non-?random|安慰剂|盲法|对照|"
                       r"周期|终点|依从性|placebo|blind", re.I)
+
+
+def english_term_conflicts(body):
+    """Return gene-name spelling pairs that are mixed within one manuscript.
+
+    Consistent use of either side is fine: ``IL6`` alone is a valid journal
+    style, and ``TNF-alpha`` alone is a valid spelling.  Only the coexistence
+    of two forms is a real consistency defect.
+    """
+    il6_hyphen = len(re.findall(r"\bIL-6\b", body, re.I))
+    il6_plain = len(re.findall(r"\bIL6\b", body, re.I))
+    tnf_alpha = len(re.findall(r"\bTNF[-\s]?alpha\b", body, re.I))
+    tnf_symbol = len(re.findall(r"\bTNF[-\s]?α\b", body, re.I))
+    mixed = []
+    if il6_hyphen and il6_plain:
+        mixed.append("IL-6/IL6")
+    if tnf_alpha and tnf_symbol:
+        mixed.append("TNF-alpha/TNF-α")
+    return mixed
 
 
 SELF_PROTOCOL = """# 研究方案
@@ -209,6 +238,17 @@ def selftest():
     rows.append(("section_target", (res.get("target_sections") or []) == ["discussion"],
                  "target_sections=%r" % (res.get("target_sections"),)))
 
+    # Gene-name consistency is independent of the end-to-end fixtures: a
+    # consistently plain spelling must pass, a mixed manuscript must fail.
+    rows.append(("english_terms_plain_ok",
+                 not english_term_conflicts(
+                     "IL6 and TNF-alpha were measured at baseline."),
+                 "一致写法被误报"))
+    rows.append(("english_terms_mixed",
+                 bool(english_term_conflicts(
+                     "IL-6 and IL6 were both reported; TNF-α and TNF-alpha too.")),
+                 "混用未被识别"))
+
     failed = [r for r in rows if not r[1]]
     for name, ok, detail in rows:
         print("%s %-16s %s" % ("PASS" if ok else "FAIL", name, "" if ok else detail))
@@ -240,7 +280,8 @@ def main(argv=None):
         "figures_consistent", "tables_consistent", "argument_map",
         "evidence_schema", "fact_check_present", "fact_check_all_pass",
         "limitations_specific", "checks_all_true", "success_consistent",
-        "no_critical", "contract_coverage",
+        "no_critical", "contract_coverage", "english_passive_ratio",
+        "english_articles", "english_terms",
     }
 
     def check(name, ok, detail="", warn=False):
@@ -258,8 +299,11 @@ def main(argv=None):
     except Exception as exc:  # noqa: BLE001
         print("FAIL json_parse: %s" % exc)
         return 1
+    if not isinstance(res, dict):
+        print("FAIL result_is_object: result.json 顶层不是对象")
+        return 1
 
-    check("result_is_object", isinstance(res, dict))
+    check("result_is_object", True)
     check("case_id", bool(str(res.get("case_id") or "").strip()), "case_id 为空")
     check("status_enum", res.get("status") in STATUS, "status=%r" % res.get("status"))
     check("status_reason", bool(str(res.get("status_reason") or "").strip()),
@@ -274,10 +318,10 @@ def main(argv=None):
               "有条目为空")
         style = res_obj.get("references_style") or res.get("references_style")
         check("refs_style", bool(style), "references_style 为空")
-        checks = res.get("checks") or {}
+        checks = _as_dict(res.get("checks"))
         check("references_only", checks.get("references_only") is True,
               "checks.references_only 不为 true")
-        coverage = res.get("contract_coverage") or {}
+        coverage = _as_dict(res.get("contract_coverage"))
         check("contract_coverage", not coverage.get("missing"),
               "未覆盖字段: %s" % coverage.get("missing"))
         if args.case and os.path.isfile(args.case):
@@ -294,7 +338,7 @@ def main(argv=None):
                       "缺 %s" % [f for f in fields if f not in out])
         return report(rows, args)
 
-    ms = res.get("manuscript") or (res.get("result") or {}).get("manuscript") or {}
+    ms = res.get("manuscript") or _as_dict(res.get("result")).get("manuscript") or {}
     ms = common.normalize_manuscript(ms)
     sections = ms.get("sections") or []
     abstract = str(ms.get("abstract") or "")
@@ -313,6 +357,36 @@ def main(argv=None):
                or not (s.get("paragraphs") or [])
                or not any(str(p).strip() for p in s.get("paragraphs") or [])]
     check("sections_nonempty", not bad_sec, "空章节: %s" % bad_sec[:4])
+
+    # English-specific prose assertions.  They are skipped for Chinese
+    # manuscripts; keeping them here (not only in the English example) means
+    # a future English case gets the same hard checks, not just schema checks.
+    body = "\n".join("\n".join(sec.get("paragraphs") or []) for sec in sections)
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", body))
+    case_obj = common.read_json(args.case, {}) if (args.case and os.path.isfile(args.case)) else {}
+    lang = str(case_obj.get("language") or "").lower()
+    if not lang:
+        lang = "zh" if cjk >= 20 else "en"
+    if lang == "en":
+        sents = [s for s in common.split_sentences(body) if s.strip()]
+        passive = sum(1 for s in sents if re.search(
+            r"\b(?:is|are|was|were|be|been|being)\s+(?:\w+ly\s+)?\w+(?:ed|en)\b",
+            s, re.I))
+        ratio = passive / max(1, len(sents))
+        check("english_passive_ratio", ratio <= 0.40,
+              "被动句 %d/%d = %.2f > 0.40" % (passive, len(sents), ratio))
+        # Only high-confidence article slips: no attempt to judge uncountable
+        # nouns or pronunciation-based "a/an" cases.
+        article_bad = re.findall(
+            r"\ba\s+(?:apple|effect|increase|important|analysis|article|open|"
+            r"outcome|argument|estimate|association)\b|"
+            r"\ban\s+(?:study|patient|group|trial|result|model|table|figure)\b",
+            body, re.I)
+        check("english_articles", not article_bad,
+              "明显冠词误用: %s" % article_bad[:4])
+        mixed = english_term_conflicts(body)
+        check("english_terms", not mixed,
+              "术语混用: %s" % mixed)
     check("limitations", bool(ms.get("limitations") or res.get("limitations"))
           or (section_mode and "discussion" not in targets),
           "limitations 为空")
@@ -355,7 +429,7 @@ def main(argv=None):
         check("%s_consistent" % key, not (mentions - got),
               "正文引用不存在的%s: %s" % (label, sorted(mentions - got)))
 
-    claims = res.get("argument_map") or (res.get("result") or {}).get("argument_map") or []
+    claims = _as_list(res.get("argument_map") or _as_dict(res.get("result")).get("argument_map") or [])
     claim_bad = []
     for c in claims:
         if c.get("status") not in ("supported", "weak", "unsupported"):
@@ -366,7 +440,7 @@ def main(argv=None):
             claim_bad.append("%s:no-support" % c.get("claim_id"))
     check("argument_map", not claim_bad, "问题 claim: %s" % claim_bad[:6])
 
-    evidence = res.get("evidence") or (res.get("result") or {}).get("evidence") or []
+    evidence = _as_list(res.get("evidence") or _as_dict(res.get("result")).get("evidence") or [])
     ev_bad = []
     mats = common.read_json(args.materials, {}) if args.materials else None
     files = {f["rel"]: f for f in (mats or {}).get("files", [])}
@@ -391,16 +465,16 @@ def main(argv=None):
                 ev_bad.append(i)
     check("evidence_schema", not ev_bad, "evidence 不合规: %s" % ev_bad[:6])
 
-    fact = res.get("fact_check") or (res.get("result") or {}).get("fact_check") or {}
+    fact = _as_dict(res.get("fact_check") or _as_dict(res.get("result")).get("fact_check") or {})
     check("fact_check_present", isinstance(fact, dict) and bool(fact),
           "fact_check 缺失")
     check("fact_check_all_pass", fact.get("all_pass") is True,
           "事实核验未通过: %s" % [i.get("code") for i in fact.get("issues") or []][:6])
-    checks = res.get("checks") or {}
+    checks = _as_dict(res.get("checks"))
     missing = [c for c in REQUIRED_CHECKS if not checks.get(c)]
     check("checks_all_true", not missing, "未通过/缺失: %s" % missing,
           warn=(res.get("status") != "success"))
-    coverage = res.get("contract_coverage") or {}
+    coverage = _as_dict(res.get("contract_coverage"))
     check("contract_coverage", not coverage.get("missing"),
           "未覆盖字段: %s" % coverage.get("missing"))
     check("limitations_specific", any(SPECIFIC.search(str(x))

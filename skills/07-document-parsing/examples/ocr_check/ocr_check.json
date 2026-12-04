@@ -1,0 +1,178 @@
+{
+  "status": "sampled",
+  "method": "从 OCR 页抽取数字/专名，保留 bbox、OCR conf；提供 PDF 时输出对应像素裁片，并用独立裁片 OCR 核对 token",
+  "ocr_pages": [
+    2
+  ],
+  "sample_count": 10,
+  "checked_count": 10,
+  "matched_count": 10,
+  "agreement": 1.0,
+  "crop_ocr_engine": "RapidOCR",
+  "crop_ocr_error": null,
+  "limited_to": 10,
+  "manual_review_required": false,
+  "samples": [
+    {
+      "token": "2",
+      "page": 2,
+      "block_id": "p02-b004",
+      "bbox": [
+        59.5,
+        181.14,
+        214.25,
+        190.26
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "Table 2. A tiny table inside the scan.",
+      "crop": "crops\\p02_01.png"
+    },
+    {
+      "token": "12.3",
+      "page": 2,
+      "block_id": "p02-b008",
+      "bbox": [
+        150.43,
+        233.92,
+        172.74,
+        246.16
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "12.3",
+      "crop": "crops\\p02_02.png"
+    },
+    {
+      "token": "421",
+      "page": 2,
+      "block_id": "p02-b009",
+      "bbox": [
+        94.53,
+        234.16,
+        113.72,
+        245.68
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "421",
+      "crop": "crops\\p02_03.png"
+    },
+    {
+      "token": "693",
+      "page": 2,
+      "block_id": "p02-b010",
+      "bbox": [
+        94.77,
+        254.07,
+        114.2,
+        265.59
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "693",
+      "crop": "crops\\p02_04.png"
+    },
+    {
+      "token": "19.2",
+      "page": 2,
+      "block_id": "p02-b011",
+      "bbox": [
+        150.67,
+        254.55,
+        172.5,
+        265.83
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "19.2",
+      "crop": "crops\\p02_05.png"
+    },
+    {
+      "token": "EXAMPLE",
+      "page": 2,
+      "block_id": "p02-b001",
+      "bbox": [
+        59.74,
+        68.14,
+        348.84,
+        84.21
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "EXAMPLE - Scanned page e (no text layer)",
+      "crop": "crops\\p02_06.png"
+    },
+    {
+      "token": "Scanned",
+      "page": 2,
+      "block_id": "p02-b001",
+      "bbox": [
+        59.74,
+        68.14,
+        348.84,
+        84.21
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "EXAMPLE - Scanned page e (no text layer)",
+      "crop": "crops\\p02_07.png"
+    },
+    {
+      "token": "OCR",
+      "page": 2,
+      "block_id": "p02-b002",
+      "bbox": [
+        59.02,
+        126.2,
+        424.66,
+        139.39
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "layer, either OCR it or say clearly that it cannot read it. It must never invent rharartorcthataronntvieihlointhonivalc",
+      "crop": "crops\\p02_08.png"
+    },
+    {
+      "token": "Table",
+      "page": 2,
+      "block_id": "p02-b004",
+      "bbox": [
+        59.5,
+        181.14,
+        214.25,
+        190.26
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "Table 2. A tiny table inside the scan.",
+      "crop": "crops\\p02_09.png"
+    },
+    {
+      "token": "Step",
+      "page": 2,
+      "block_id": "p02-b005",
+      "bbox": [
+        58.3,
+        214.25,
+        82.77,
+        227.44
+      ],
+      "ocr_confidence": 0.799,
+      "ocr_engine": "rapidocr",
+      "verdict": "match",
+      "crop_ocr_text": "Step",
+      "crop": "crops\\p02_10.png"
+    }
+  ],
+  "limits": "采样只覆盖被抽到的 token；裁片 OCR 只核对 token 是否能在像素块中复现，未抽到的字符仍可能有 OCR 错误。"
+}

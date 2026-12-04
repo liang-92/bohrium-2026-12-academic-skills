@@ -59,6 +59,28 @@ def _year_number(value):
     return int(m.group(0)) if m else None
 
 
+def _same_biblio(a, b):
+    """Same container/year/volume/issue/pages, allowing one missing DOI."""
+    checked = 0
+    for field in ("container", "volume", "issue", "pages", "year"):
+        if field == "year":
+            ya, yb = _year_number(a["fields"].get("year")), _year_number(b["fields"].get("year"))
+            if ya is None or yb is None:
+                continue
+            checked += 1
+            if ya != yb:
+                return False
+            continue
+        va = common.norm_title(a["fields"].get(field) or "")
+        vb = common.norm_title(b["fields"].get(field) or "")
+        if not va or not vb:
+            continue
+        checked += 1
+        if va != vb:
+            return False
+    return checked >= 3
+
+
 def _same_author(a, b):
     sa = common.first_author_surname(a.get("fields", {}).get("authors"))
     sb = common.first_author_surname(b.get("fields", {}).get("authors"))
@@ -72,17 +94,21 @@ def _doi_kind(doi, entry=None):
     if "10.48550" in d or "arxiv" in d:
         return "preprint"
     if entry:
+        if entry.get("type") == "preprint":
+            return "preprint"
         f = entry.get("fields", {})
         blob = " ".join(str(f.get(k, "")) for k in ("container", "note", "url", "publisher")).lower()
-        if "arxiv" in blob or "biorxiv" in blob or "preprint" in blob:
+        if ("arxiv" in blob or "biorxiv" in blob or "medrxiv" in blob
+                or "chemrxiv" in blob or "preprint" in blob):
             return "preprint"
     return "published"
 
 
-def find_duplicates(entries):
+def find_duplicates(entries, merge_missing_doi=True):
     """Return (issues, merge_groups).  Each group is a list of entries."""
     issues = []
     merge_groups = []
+    version_primaries = []
     used = set()
 
     # 1) Exact DOI.
@@ -129,6 +155,36 @@ def find_duplicates(entries):
         for key, bucket in buckets.items():
             if len(bucket) < 2:
                 continue
+            # A database export often drops the DOI while keeping every other
+            # bibliographic field.  That is a true duplicate, not merely a
+            # DOI conflict; merge it before reporting the remaining conflict.
+            no_doi = [x for x in bucket if not common.norm_doi(x["fields"].get("doi"))]
+            handled = set()
+            for other in no_doi:
+                match = next((x for x in bucket
+                              if id(x) != id(other)
+                              and common.norm_doi(x["fields"].get("doi"))
+                              and _same_biblio(x, other)), None)
+                if match is None:
+                    continue
+                issues.append(_issue(
+                    "duplicate_entry", "major", match, other,
+                    "%s 与 %s 题名、年卷期页一致，但后者缺少 DOI，是同一记录的重复导出。" % (
+                        _no(match), _no(other)),
+                    "合并为一条，保留字段更全的%s，删除重复导出。" % _no(match),
+                    "题名归一化一致，刊名/年/卷期/页码一致；仅 DOI 缺失。",
+                    extra={"merge_basis": "same_biblio_missing_doi",
+                           "primary_ref_no": match.get("ref_no"),
+                           "secondary_ref_no": other.get("ref_no")},
+                ))
+                if merge_missing_doi:
+                    merge_groups.append([match, other])
+                    used.update([id(match), id(other)])
+                    handled.add(id(other))
+            bucket = [x for x in bucket if id(x) not in handled]
+            if len(bucket) < 2:
+                continue
+            version_primaries.append(max(bucket, key=_completeness))
             dois = {common.norm_doi(x["fields"].get("doi")) for x in bucket if x["fields"].get("doi")}
             if len(dois) > 1:
                 primary = max(bucket, key=_completeness)
@@ -166,6 +222,7 @@ def find_duplicates(entries):
 
     # 3) Near-duplicates and version candidates (report only).
     remaining = [e for e in entries if id(e) not in used]
+    version_seen, bilingual_seen = set(), set()
     for i in range(len(remaining)):
         for j in range(i + 1, len(remaining)):
             a, b = remaining[i], remaining[j]
@@ -180,16 +237,19 @@ def find_duplicates(entries):
             db = common.norm_doi(b["fields"].get("doi"))
             if da and db and da == db:
                 continue
-            if common.has_cjk(ta) != common.has_cjk(tb) and ya == yb:
+            if common.has_cjk(ta) != common.has_cjk(tb) and ya == yb and same_author:
                 ca = (a["fields"].get("container") or "").lower()
                 cb = (b["fields"].get("container") or "").lower()
-                if ca and ca == cb:
+                if ca or cb:
+                    if a.get("ref_no") in bilingual_seen or b.get("ref_no") in bilingual_seen:
+                        continue
+                    bilingual_seen.update([a.get("ref_no"), b.get("ref_no")])
                     issues.append(_issue(
                         "bilingual_duplicate_candidate", "info", a, b,
-                        "条目 %s 与 %s 年份相同、来源相同，但题名一中文一英文，可能是同篇文献的中英文著录。" % (
+                        "条目 %s 与 %s 年份相同、首作者一致，但题名一中文一英文，可能是同篇文献的中英文著录。" % (
                             _no(a), _no(b)),
                         "核对是否为同一文献的中英文版本；若是，保留与正文语种一致的题名，另一题名放入 variants。",
-                        "年份 %s 相同，来源“%s”相同，题名语种不同。" % (ya, ca),
+                        "年份 %s 相同，首作者一致，题名语种不同；来源分别为“%s”/“%s”。" % (ya, ca, cb),
                         confidence="low",
                         extra={"merge_basis": "bilingual_title"},
                     ))
@@ -198,6 +258,9 @@ def find_duplicates(entries):
                 continue
             kind_a, kind_b = _doi_kind(da, a), _doi_kind(db, b)
             if same_author and {kind_a, kind_b} == {"preprint", "published"}:
+                if a.get("ref_no") in version_seen or b.get("ref_no") in version_seen:
+                    continue
+                version_seen.update([a.get("ref_no"), b.get("ref_no")])
                 issues.append(_issue(
                     "preprint_version", "info", a, b,
                     "条目 %s 与 %s 题名相似度 %.2f，一条像预印本、一条像正式版。" % (
@@ -210,6 +273,8 @@ def find_duplicates(entries):
                 continue
             ya_num, yb_num = _year_number(ya), _year_number(yb)
             if same_author and ya_num is not None and yb_num is not None and abs(ya_num - yb_num) <= 1 and sim >= 0.95:
+                if sim >= 0.999:
+                    continue
                 issues.append(_issue(
                     "possible_duplicate", "info", a, b,
                     "条目 %s 与 %s 题名相似度 %.2f、首作者相同、年份接近，疑为重复。" % (
@@ -219,6 +284,62 @@ def find_duplicates(entries):
                     confidence="medium",
                     extra={"similarity": round(sim, 3), "merge_basis": "title_fuzzy_author_year"},
                 ))
+    # A version/bilingual variant often sits outside the exact-title group.
+    # Compare each ungrouped entry with group primaries once, so the report
+    # does not lose the preprint or Chinese/English counterpart.
+    group_primaries = [max(g, key=_completeness) for g in merge_groups if g]
+    for p in version_primaries:
+        if all(id(p) != id(q) for q in group_primaries):
+            group_primaries.append(p)
+    grouped = {id(x) for g in merge_groups for x in g}
+    reported_pairs = {frozenset(it.get("refs", [])) for it in issues
+                      if it.get("type") in ("preprint_version", "bilingual_duplicate_candidate")}
+    for e in entries:
+        if id(e) in grouped:
+            continue
+        for primary in group_primaries:
+            if not _same_author(e, primary):
+                continue
+            if _year_number(e["fields"].get("year")) != _year_number(primary["fields"].get("year")):
+                continue
+            te, tp = e["fields"].get("title") or "", primary["fields"].get("title") or ""
+            if not te or not tp:
+                continue
+            pair = frozenset(x for x in (e.get("ref_no"), primary.get("ref_no")) if x is not None)
+            if pair in reported_pairs:
+                break
+            if common.has_cjk(te) != common.has_cjk(tp):
+                if e.get("ref_no") in bilingual_seen or primary.get("ref_no") in bilingual_seen:
+                    break
+                bilingual_seen.update([e.get("ref_no"), primary.get("ref_no")])
+                issues.append(_issue(
+                    "bilingual_duplicate_candidate", "info", primary, e,
+                    "条目 %s 与 %s 年份相同、首作者一致，但题名一中文一英文，可能是同篇文献的中英文著录。" % (
+                        _no(primary), _no(e)),
+                    "核对是否为同一文献的中英文版本；若是，保留与正文语种一致的题名，另一题名放入 variants。",
+                    "年份 %s 相同，首作者一致，题名语种不同。" % e["fields"].get("year"),
+                    confidence="low",
+                    extra={"merge_basis": "bilingual_title"},
+                ))
+                break
+            da = common.norm_doi(e["fields"].get("doi"))
+            dp = common.norm_doi(primary["fields"].get("doi"))
+            if _doi_kind(da, e) == "preprint" and _doi_kind(dp, primary) == "published":
+                if e.get("ref_no") in version_seen or primary.get("ref_no") in version_seen:
+                    break
+                version_seen.update([e.get("ref_no"), primary.get("ref_no")])
+                issues.append(_issue(
+                    "preprint_version", "info", primary, e,
+                    "条目 %s 与 %s 题名相似、首作者一致，一条像预印本、一条像正式版。" % (
+                        _no(primary), _no(e)),
+                    "确认是否同一工作的两个版本；若正文只引正式版，可删除预印本，反之标注版本。",
+                    "题名相似度 %.2f；DOI 类型分别为 %s / %s。" % (
+                        common.similarity(te, tp), "published", "preprint"),
+                    confidence="medium",
+                    extra={"similarity": round(common.similarity(te, tp), 3),
+                           "merge_basis": "preprint_version"},
+                ))
+                break
     return issues, merge_groups
 
 
@@ -255,17 +376,19 @@ def merge_group(group):
 
 
 def dedupe_entries(entries):
-    """Return (issues, deduped_entries, removed, merge_no_map).
+    """Return (issues, deduped_entries, removed, merge_no_map, merge_year_map).
 
     merge_no_map maps a removed entry's old number to the kept entry's number;
     the caller uses it to rewrite citations so the merged list stays aligned.
+    merge_year_map does the same for author-year suffixes (2020e -> 2020a).
     """
     issues, groups = find_duplicates(entries)
     if not groups:
-        return issues, list(entries), [], {}
+        return issues, list(entries), [], {}, {}
     removed = set()
     replacements = {}
     merge_no_map = {}
+    merge_year_map = {}
     for group in groups:
         merged = merge_group(group)
         primary = max(group, key=_completeness)
@@ -276,9 +399,13 @@ def dedupe_entries(entries):
                 if (e.get("ref_no") is not None and primary.get("ref_no") is not None
                         and e["ref_no"] != primary["ref_no"]):
                     merge_no_map[e["ref_no"]] = primary["ref_no"]
+                old_year = e.get("fields", {}).get("year")
+                new_year = primary.get("fields", {}).get("year")
+                if old_year and new_year and old_year != new_year:
+                    merge_year_map[str(old_year)] = str(new_year)
     out = []
     for e in entries:
         if id(e) in removed:
             continue
         out.append(replacements.get(id(e), e))
-    return issues, out, [e for e in entries if id(e) in removed], merge_no_map
+    return issues, out, [e for e in entries if id(e) in removed], merge_no_map, merge_year_map

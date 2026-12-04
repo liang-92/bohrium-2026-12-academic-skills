@@ -1,0 +1,20 @@
+{
+ "case_id": "MULTIDOC-02",
+ "note": "Two short manuscripts in one materials directory; the auditor must merge both before applying rules.",
+ "materials": [
+  "paper_a.txt",
+  "paper_b.txt"
+ ],
+ "output_contract": {
+  "result_json": {
+   "required_fields": [
+    "case_id",
+    "status",
+    "main_result",
+    "evidence",
+    "uncertainty",
+    "change_log"
+   ]
+  }
+ }
+}

@@ -24,6 +24,9 @@
 | `graph.mmd` / `graph.nodes.csv` / `graph.edges.csv` | `export` 生成的可读图与表格视图 |
 | `query-records.json` | 5 条查询的原始执行记录（含 1 条无命中） |
 | `three-way-align/` | 三篇同名材料的对齐夹具：1 组候选、1 merge / 2 keep_separate |
+| `three-way-align/expected.json` | 合并决策期望：3 条、1 merge / 2 keep、每对含 decision |
+| `three-way-align/example_result.json` | 用 `pack` 组出的夹具结果，供 `coverage_audit --expected` 断言 |
+| `two-column-case/` | 1 份 2 页双栏合成 PDF + 固定顺序断言，验证全宽标题分 band、左栏先于右栏 |
 | `README.md` | 本说明 |
 
 ## 复现
@@ -71,3 +74,4 @@ python3 scripts/coverage_audit.py --result examples/example_result.json \
 6. `export` 生成的可读视图：Mermaid 图可直接渲染，CSV 可进 Excel 复核每个节点/边的 `paragraph_id` 与引句。
 7. `three-way-align/` 单独演示三篇同名材料：候选只有一组，决定是 1 条 `merge` + 2 条 `keep_separate`，证明“同名 ≠ 合并”。
 8. `pdf-case/` 用两个 2 页 PDF 走通同一条链：`index: 8 paragraphs`、`page` 1/2、`pack: 22 nodes / 15 edges / 5 queries`，并由 `pdf_check.py` 断言页码与锚点；详见 `pdf-case/README.md`。
+9. `two-column-case/` 用 1 份 2 页双栏 PDF 固定 12 段阅读顺序：全宽标题切 band、左栏优先，`pdf_check.py --order` 只在顺序完全一致时 exit 0。

@@ -458,6 +458,55 @@ def _join_spans_text(spans):
 
 # ------------------------------------------------------------------ 组装
 
+def _ocr_heading_sections(blocks, ocr_pages):
+    """OCR 页的保守章节恢复：只认“编号 + 常见标题词”，不按字号猜层级。"""
+    pat = re.compile(
+        r"(?<![\d.])(\d+(?:\.\d+){0,2})[.)]?\s+"
+        r"(Introduction|Background|Related Work|Methods?|Methodology|Materials and Methods|"
+        r"Results(?: and Discussion)?|Discussion|Conclusions?|References|Experimental(?: Section)?)\b",
+        re.I,
+    )
+    out, seen = [], set()
+    for b in blocks:
+        if b.get("page") not in ocr_pages or b.get("role") == "heading":
+            continue
+        m = pat.search(b.get("text") or "")
+        if not m or b["block_id"] in seen:
+            continue
+        seen.add(b["block_id"])
+        num, word = m.group(1), m.group(2)
+        level = min(3, num.count(".") + 1)
+        out.append({
+            "section_id": f'{b["block_id"]}-ocr-heading',
+            "title": f"{num} {word.title()}",
+            "level": level,
+            "start_block": b["block_id"],
+            "start_page": b["page"],
+            "start_order": b["order"],
+            "end_block": b["block_id"],
+            "end_page": b["page"],
+            "end_order": b["order"],
+            "heading_block": b["block_id"],
+            "n_blocks": 1,
+            "source": "ocr_heuristic",
+            "confidence": 0.55,
+            "note": "OCR 编号标题恢复；未用字体层级核验",
+        })
+    # 每个 OCR 标题的正文延伸到下一个 OCR 标题之前；否则 body.md 会漏掉标题后的段落
+    for i, s in enumerate(out):
+        start = s["start_order"]
+        nxt = out[i + 1]["start_order"] if i + 1 < len(out) else 10 ** 9
+        cand = [b for b in blocks
+                if b.get("page") == s["start_page"] and start <= (b.get("order") or 0) < nxt]
+        if cand:
+            end = max(cand, key=lambda b: b.get("order") or 0)
+            s["end_block"] = end["block_id"]
+            s["end_page"] = end["page"]
+            s["end_order"] = end["order"]
+            s["n_blocks"] = len(cand)
+    return out
+
+
 def build_result(case, case_path, pdf_path, parsed, opts):
     pages = parsed["pages"]
     blocks_all = []
@@ -604,13 +653,14 @@ def build_result(case, case_path, pdf_path, parsed, opts):
                 "block_id": f"p{pno:02d}-t{t['table_id']}",
                 "page": pno,
                 "bbox": t["bbox"],
-                "text": f"[TABLE {t.get('table_no') or t['table_id']}] " + (t.get("caption") or ""),
+                "text": f"[TABLE {t.get('table_no') or t['table_id']}]",
                 "type": "table",
                 "role": "table",
                 "font_size": 0,
                 "bold": False,
                 "n_lines": t["n_rows"],
                 "table_id": t["table_id"],
+                "caption_block": t.get("caption_block"),
                 "order": None,
                 "column": None,
             })
@@ -637,6 +687,10 @@ def build_result(case, case_path, pdf_path, parsed, opts):
                            "rule": route["rule"], "blocks": [b["block_id"] for b in page_blocks],
                            "no_text_layer": bool((pg.get("_ocr") or {}).get(
                                "no_text_layer", len(T.squeeze(pg["raw"])) == 0)),
+                           "ocr_used": bool((pg.get("_ocr") or {}).get("ocr_used")),
+                           "ocr_engine": (pg.get("_ocr") or {}).get("ocr_engine"),
+                           "ocr_confidence": (pg.get("_ocr") or {}).get("ocr_confidence"),
+                           "ocr_lines": (pg.get("_ocr") or {}).get("ocr_lines"),
                            "body_size": body_size})
         for b in page_blocks:
             blocks_all.append(b)
@@ -731,11 +785,48 @@ def build_result(case, case_path, pdf_path, parsed, opts):
             t["pages"] = t.get("pages") or [t["page"]]
     for t in tables_all:
         t["data_rows"] = max(0, t["n_rows"] - 1)
+    # attach_captions 发生在 block 构建之前，当时拿不到 block_id；这里按题注原文回填互链
+    for t in tables_all:
+        if t.get("caption_block") or not t.get("caption"):
+            continue
+        cap_key = T.norm_key(TB.caption_spacing(t["caption"]))
+        cap = next((b for b in blocks_all
+                    if b.get("page") in (t.get("pages") or [t.get("page")])
+                    and b.get("type") == "caption"
+                    and T.norm_key(TB.caption_spacing(b.get("text") or "")) == cap_key), None)
+        if cap:
+            t["caption_block"] = cap["block_id"]
     for b in blocks_all:
         if b.get("table_id"):
             t = next((x for x in tables_all if x["table_id"] == b["table_id"]), None)
             if t:
-                b["text"] = f"[TABLE {t.get('table_no')}] " + (t.get("caption") or "")
+                b["text"] = f"[TABLE {t.get('table_no')}]"
+                b["caption_block"] = t.get("caption_block")
+    # 表题只保留 caption 块一处；caption 块反向指向 table_id，表块指向 caption_block
+    for t in tables_all:
+        cb = t.get("caption_block")
+        if not cb:
+            continue
+        cap = next((b for b in blocks_all if b.get("block_id") == cb), None)
+        if cap:
+            cap["table_id"] = t["table_id"]
+            cap["caption_for"] = t["table_id"]
+    # 跨页表题常出现“Table 1.”残片 + 下一页完整题注；残片降为段落并标记来源
+    for t in tables_all:
+        cap_text = T.norm_key(TB.caption_spacing(t.get("caption") or ""))
+        if not cap_text:
+            continue
+        for b in blocks_all:
+            if b.get("type") != "caption" or b.get("block_id") == t.get("caption_block"):
+                continue
+            tpages = t.get("pages") or [t.get("page")]
+            if b.get("page") > max(tpages) or b.get("page") < min(tpages) - 1:
+                continue
+            frag = T.norm_key(TB.caption_spacing(b.get("text") or ""))
+            if frag and frag != cap_text and cap_text.startswith(frag):
+                b["type"] = "paragraph"
+                b["role"] = "table-caption-fragment"
+                b["caption_fragment_of"] = t["table_id"]
     # 去掉被合并掉的表块后重排全局序号（阅读顺序不变，只补连续性）
     blocks_all.sort(key=lambda b: (b["page"], b.get("order") or 0))
     for i, b in enumerate(blocks_all, 1):
@@ -785,6 +876,10 @@ def build_result(case, case_path, pdf_path, parsed, opts):
         sections = [s for s in sections
                     if s.get("start_page") not in ocr_pages
                     or (s.get("title") or "").strip().lower().startswith("references")]
+        # OCR 页补回“编号 + 已知标题词”的 level-1 章节；这不是字体层级还原，
+        # 只恢复可验证的编号标题，避免把整页结构留空。
+        ocr_sections = _ocr_heading_sections(blocks_all, ocr_pages)
+        sections.extend(ocr_sections)
         text_pages = [pg["page"] for pg in pages if pg["page"] not in ocr_pages]
         if text_pages:
             last_pid = max(text_pages)
@@ -798,9 +893,12 @@ def build_result(case, case_path, pdf_path, parsed, opts):
                         s["end_block"] = tail_last["block_id"]
                         s["end_clamped_to_text_layer"] = True
         gaps.append({"page": ocr_pages[0], "kind": "section_hierarchy_not_reconstructed", "severity": "medium",
-                     "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-                     "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-                     "next": "需要章节结构时对照原页图像人工标注"})
+                     "detail": (f"OCR 页只按编号+已知标题词恢复 {len(ocr_sections)} 个 level-1 章节，"
+                                "未做字体层级核验，子章节仍缺失"),
+                     "impact": "structure.md 给可验证的编号标题；不把 OCR 字号当标题层级",
+                     "next": "需要完整层级时对照原页图像人工标注"})
+
+    sections.sort(key=lambda s: (s.get("start_page") or 0, s.get("start_order") or 0))
 
     # --- 参考文献 ---
     refs = S.split_references(blocks_all)
@@ -1260,7 +1358,8 @@ def compose_main_result(result):
                  "page": f["page"], "block_id": f["block_id"], "raw_text": f["raw_text"]}
                 for f in result.get("formulas", [])]
     sections = [{"level": s["level"], "title": s["title"], "page": s["start_page"],
-                 "start_block": s["start_block"], "end_block": s["end_block"]}
+                 "start_block": s["start_block"], "end_block": s["end_block"],
+                 "source": s.get("source"), "confidence": s.get("confidence")}
                 for s in result["structure"]["sections"]]
     return {
         "document": {k: result["document"].get(k) for k in
@@ -1351,6 +1450,9 @@ def write_document_md(result, path):
                     lines.append("")
                     lines.append(t["markdown"])
                     lines.append("")
+                continue
+            if b["type"] == "caption" and (b.get("table_id") or b.get("caption_for")):
+                # 表题由 table 分支统一渲染；这里跳过 caption 块，避免 doc.md 表题出现两次
                 continue
             if b["type"] == "formula":
                 lines.append("```")

@@ -17,7 +17,7 @@
 
 ## 公式与表格夹具
 
-`formula-fixture/source.txt` 是另一个合成小样本，只测分段：独立公式行 → `equation`，表头后的 `| A | ... |` → `table_row`。预期 9 段、`equation: 1`、`table_row: 2`，复现命令见 `formula-fixture/README.md`。它不参与 `example_result.json`，避免把两个案例的段号混在一起；主示例自己的公式覆盖见 `S0009` 与 `coverage.equations`。
+`formula-fixture/source.txt` 是另一个合成小样本，只测分段：独立公式行 → `equation`，表头后的 `| A | ... |` → `table_row`。预期 9 段、`equation: 1`、`table_row: 2`；`fill.json` + `expected.json` 再走一遍 `run_all` 与 `selfcheck --expected`，断言 `S0003` 公式原样、`S0006/S0007` 表行结构不丢。复现命令见 `formula-fixture/README.md`。它不参与 `example_result.json`，避免把两个案例的段号混在一起；主示例自己的公式覆盖见 `S0009` 与 `coverage.equations`。
 
 ## 复现
 

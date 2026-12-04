@@ -58,7 +58,7 @@ python scripts/selfcheck.py --result /app/output/result.json --formal  # 正式�
 - `sources.json`：`source_id` / `title` / `year` / `doi` / `file` / `access`
 - `source-cards/*.md`：短引文 + 位置，frontmatter 可写 `source_id`、`title`、`year`
 - `existing-library.json`：旧表（C01/C03）
-- `existing-evidence.json`：旧证据（C01/C03）
+- `existing-evidence.json`：旧证据（C01/C03，也可内嵌在 `existing-library.json` 的 `evidence` 中）
 - `change-requests.json`：变更请求（C03）
 - `brief.json`：领域、主题清单、数量目标（C02）
 
@@ -108,7 +108,7 @@ style_rules.md   译名取舍规则
 
 | 案例 | 入口 | 主要动作 | 关键产物 |
 | --- | --- | --- | --- |
-| C01 旧表审核 | `existing-library.json` + `existing-evidence.json` | 查重复、错译、缺证据、悬空证据、引文不可回查、定义/边界缺失 | `issues` + 修订后的 `terms` + `pending` + `changes` |
+| C01 旧表审核 | `existing-library.json`（含 `evidence`，也兼容独立 `existing-evidence.json`） | 查重复、错译、缺证据、悬空证据、引文不可回查、定义/边界缺失 | `issues` + 修订后的 `terms` + `pending` + `changes` |
 | C02 公开建表 | `brief.json` + `source-cards/` | 抽词、定译名、写定义与边界、挂证据 | `terms` + `pending` + `evidence` |
 | C03 维护 | 旧表 + `change-requests.json` | 孔容对应、重复词形、删除条目、同一论文入口、孔宽边界、新增回滞环、未取得全文 | 新版本 `terms` + `changes` + `uncertainty` |
 

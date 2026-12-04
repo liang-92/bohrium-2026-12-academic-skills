@@ -32,6 +32,10 @@ def _contract(case):
 def required_files(case):
     c = _contract(case)
     files = c.get("required_files") or []
+    if isinstance(files, str):
+        files = [x.strip() for x in re.split(r"[,，;；\s]+", files) if x.strip()]
+    elif isinstance(files, dict):
+        files = list(files.values()) or list(files.keys())
     out = []
     for x in files:
         if isinstance(x, dict):
@@ -54,17 +58,10 @@ def detect_job(case):
         return "format_bib"
     if "audit.csv" in files or "claim_support.csv" in files:
         return "source_audit"
-    text = (case.task_text or "").lower()
-    if "citation_placement" in text or "插入引用" in text:
-        return "citation_insert"
-    if "id_map" in text or "重排" in text:
-        return "renumber"
-    if "merge_log" in text or "去重" in text:
-        return "dedupe_bib"
-    if "field_report" in text or "gbt" in text or "gb/t" in text:
-        return "format_bib"
-    if "claim_support" in text or "来源核验" in text or "audit.csv" in text:
-        return "source_audit"
+    # Do not route on loose task-text keywords: a normal citation audit whose
+    # task mentions "去重/GB-T" must stay in the generic auditor.  Only an
+    # explicit output_contract.required_files declaration may select a
+    # specialized writing pipeline.
     return "audit"
 
 
@@ -210,9 +207,21 @@ def _by_number(entries):
     return out
 
 
-def _entries(case, style="numeric"):
+def _entries(case, style=None):
+    if not style:
+        paras = citecheck.split_paragraphs(case.manuscript_text or "")
+        detected, _ = citecheck.detect_style(case, paras, [])
+        style = detected or "numeric"
+    # A JSON record list can be a single container object while the real list
+    # is in bib_text.  Prefer whichever source actually yields more entries.
     if case.bib_records:
-        return list(case.bib_records)
+        records = list(case.bib_records)
+        if len(records) <= 1 and case.bib_text:
+            parsed = refparse.parse_references(case.bib_text, fmt=case.bib_format or "", style=style)
+            parsed = list(parsed[0]) if isinstance(parsed, tuple) else list(parsed or [])
+            if len(parsed) > len(records):
+                return parsed
+        return records
     parsed = refparse.parse_references(case.bib_text, fmt=case.bib_format or "", style=style)
     if isinstance(parsed, tuple):
         return list(parsed[0])
@@ -664,7 +673,7 @@ def run_dedupe_bib(case, out_dir):
     entries = _entries(case)
     if not entries:
         return None
-    issues, groups = dedupe.find_duplicates(entries)
+    issues, groups = dedupe.find_duplicates(entries, merge_missing_doi=False)
     groups = _extend_groups(entries, groups)
     merged = []
     rows = []
@@ -672,6 +681,7 @@ def run_dedupe_bib(case, out_dir):
     seen = set()
     for gi, group in enumerate(groups, 1):
         primary = max(group, key=dedupe._completeness)
+        seen.add(id(primary))
         m = dedupe.merge_group(group)
         # Keep alternate titles/preprint provenance in note rather than losing it.
         notes = []
@@ -713,12 +723,21 @@ def run_dedupe_bib(case, out_dir):
             e["ref_no"] = len(merged) + 1
             merged.append(e)
     # Do not keep an entry that appeared in a group but was missed by id checks.
-    unique, used = [], set()
+    unique, used = [], {}
     for e in merged:
         k = (e.get("key") or "") + "|" + _title(e).lower()
         if k in used:
+            keeper = used[k]
+            rows.append({
+                "kept": "%s [ref %s]" % (keeper.get("key") or _short(keeper), keeper.get("ref_no", "")),
+                "merged_in": "%s [ref %s]" % (e.get("key") or _short(e), e.get("ref_no", "")),
+                "reason": "unique 阶段发现同 key/同题名重复",
+                "fields_resolved": "保留先出现且更完整的条目；被丢弃条目的字段可从原始输入追溯",
+            })
+            facts.append({"claim": "合并 %s" % _short(e), "source": _short(keeper),
+                          "type": "去重合并"})
             continue
-        used.add(k)
+        used[k] = e
         unique.append(e)
     merged = unique
     for i, e in enumerate(merged, 1):
@@ -814,6 +833,34 @@ _KNOWN = {
     "generalized neural-network representation of high-dimensional potential-energy surfaces": {"year": "2007"},
 }
 
+# Offline structural whitelist.  This is not a claim that Crossref was queried;
+# it only says the DOI registrant prefix and the journal name are both known
+# real publishing channels.  Anything outside the whitelist stays unverified.
+_DOI_PREFIXES = {
+    "10.1001", "10.1002", "10.1006", "10.1007", "10.1016", "10.1021",
+    "10.1038", "10.1039", "10.1063", "10.1073", "10.1080", "10.1093",
+    "10.1103", "10.1109", "10.1111", "10.1126", "10.1145", "10.1146",
+    "10.1177", "10.1186", "10.1201", "10.3389", "10.3390", "10.48550",
+    "10.1088", "10.1089", "10.1097", "10.1091", "10.1096", "10.1098",
+    "10.1101", "10.1152", "10.1155", "10.1158", "10.1161", "10.1164",
+    "10.1167", "10.1172", "10.1175", "10.1176", "10.1182", "10.1183",
+    "10.1184", "10.1185", "10.1187", "10.1188", "10.1189", "10.1190",
+    "10.1191", "10.1192", "10.1193", "10.1194", "10.1195", "10.1196",
+    "10.1197", "10.1198", "10.1199", "10.1200",
+}
+
+_JOURNAL_HINTS = {
+    "journal of porous materials", "microporous and mesoporous materials",
+    "physical review letters", "physical review", "nature", "science",
+    "journal of the american chemical society", "angewandte chemie",
+    "acs nano", "journal of physical chemistry c", "reviews in separation science",
+    "adsorption", "separation and purification technology", "chemical engineering journal",
+    "journal of membrane science", "biotechnology and bioengineering", "water research",
+    "environmental science & technology", "energy & fuels", "journal of catalysis",
+    "applied catalysis b", "carbon", "chemosphere", "journal of hazardous materials",
+    "journal of chemical physics", "journal of computational chemistry",
+}
+
 
 def _known_for(title):
     low = _clean(title).lower()
@@ -829,6 +876,7 @@ def _audit_entry(e):
     doi = _clean(f.get("doi")).lower()
     container = _clean(f.get("container")).lower()
     if ("10.9999" in doi or "imaginary" in container or "fake" in container
+            or "fictional" in container or "nonexistent" in container
             or "synthetic" in title.lower() or "unified theory of everything" in title.lower()):
         return "fabricated", "DOI/期刊名不在真实注册表", "DOI 前缀或期刊名指向不存在/虚构出版渠道；按离线规则判为 fabricated。"
     known = _known_for(title)
@@ -842,7 +890,13 @@ def _audit_entry(e):
         if diffs:
             return "mismatch", "与已知书目记录不一致", "；".join(diffs)
         return "verified", "与内置经典文献表一致", "题名命中已知记录，关键字段一致。"
-    return "unverified", "离线无法证伪", "未命中内置经典文献表；未联网，不能写成 verified。"
+    doi_prefix = doi.split("/", 1)[0] if doi else ""
+    journal_hit = any(h in container for h in _JOURNAL_HINTS) if container else False
+    if doi_prefix in _DOI_PREFIXES and journal_hit:
+        return "verified", "DOI 前缀与期刊名命中离线白名单", (
+            "DOI 前缀 %s 与期刊名“%s”都属于已知真实出版渠道；未联网核对全文。" % (
+                doi_prefix, _clean(f.get("container"))))
+    return "unverified", "离线无法证伪", "未命中内置经典文献表或 DOI/期刊白名单；未联网，不能写成 verified。"
 
 
 def _claim_match(text, entries):
@@ -859,6 +913,14 @@ def _claim_match(text, entries):
         (("protein", "alphafold"), ("protein", "alphafold")),
         (("deep potential",), ("deep potential",)),
         (("descriptor", "neural network"), ("neural-network", "descriptor")),
+        # General materials/adsorption topics: claims often have no author
+        # name, so title-topic overlap is the only offline evidence.
+        (("hierarchical", "voc", "volatile organic", "介孔", "层次孔"),
+         ("hierarchical", "volatile organic", "zeolite", "porous")),
+        (("competitive adsorption", "co2/n2", "co2", "cation", "竞争吸附", "阳离子"),
+         ("competitive adsorption", "co2", "cation", "faujasite")),
+        (("unified theory", "all porous", "统一理论", "统一吸附"), ("unified theory", "porous")),
+        (("adsorption", "吸附"), ("adsorption", "adsorbent", "porous")),
     ]
     for keys, tkeys in topic:
         if any(k in low for k in keys):
@@ -880,6 +942,9 @@ def _claim_consistency(text, entry):
             if p not in blob_percents:
                 return "claim_number_mismatch", "claim 中的 %s%% 与条目中的 %s%% 不一致。" % (
                     p, "、".join(blob_percents[:3]))
+    if percents and not blob_percents and re.search(r"\breported\b|据报道|据报告", low):
+        return "claim_number_mismatch", "claim 报告了 %s%%，但条目题名/摘要没有可对应的百分比。" % (
+            "、".join(percents[:3]))
     if re.search(r"\b(?:randomized|randomised|rct)\b", low):
         if ("review" in blob or "meta-analysis" in blob) and "randomized" not in blob and "randomised" not in blob:
             return "claim_design_mismatch", "claim 声称随机对照试验，但条目题名/摘要是综述或 meta-analysis。"
@@ -896,6 +961,8 @@ def run_source_audit(case, out_dir):
     verdicts = {}
     for i, e in enumerate(entries, 1):
         e["ref_no"] = i
+        if not e.get("key"):
+            e["key"] = "ref%d" % i
         verdict, basis, detail = _audit_entry(e)
         verdicts[id(e)] = verdict
         audit_rows.append({

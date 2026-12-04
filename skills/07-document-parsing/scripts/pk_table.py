@@ -22,6 +22,13 @@ def _clean(s):
     return T.norm_space(s)
 
 
+def caption_spacing(text):
+    """统一 'Table 1.Onset' → 'Table 1. Onset'；不改题注正文。"""
+    t = _clean(text)
+    return re.sub(r"^(Table|Tab\.|Figure)\s*([0-9]+(?:\.[0-9]+)?|[IVXLC]+)\.\s*",
+                  lambda m: f"{m.group(1)} {m.group(2)}. ", t, flags=re.I)
+
+
 def caption_table_no(text):
     m = CAPTION_RE.match(_clean(text))
     if not m:
@@ -422,7 +429,7 @@ def attach_captions(tables, lines, page_no):
                 if best is None or score < best[0]:
                     best = (score, ln)
         if best:
-            t["caption"] = _clean(best[1]["text"])
+            t["caption"] = caption_spacing(best[1]["text"])
             t["caption_block"] = best[1].get("block_id")
             t["caption_bbox"] = [best[1]["x0"], best[1]["y0"], best[1]["x1"], best[1]["y1"]]
             t["table_no"] = caption_table_no(best[1]["text"])
@@ -518,8 +525,17 @@ def to_markdown(table):
     if not mat:
         return ""
     esc = lambda s: (s or "").replace("|", "\\|")
-    lines = ["| " + " | ".join(esc(c) for c in mat[0]) + " |",
-             "| " + " | ".join("---" for _ in mat[0]) + " |"]
+    lines = []
+    merged = [c for c in table.get("cells") or []
+              if c.get("rowspan", 1) > 1 or c.get("colspan", 1) > 1]
+    if merged:
+        desc = "; ".join(
+            f"row={c.get('row')} col={c.get('col')} rowspan={c.get('rowspan', 1)} "
+            f"colspan={c.get('colspan', 1)} text={c.get('text', '')!r}"
+            for c in merged)
+        lines.append(f"> 合并单元格：{desc}；Markdown 不表达 colspan，完整网格见 html")
+    lines += ["| " + " | ".join(esc(c) for c in mat[0]) + " |",
+              "| " + " | ".join("---" for _ in mat[0]) + " |"]
     for row in mat[1:]:
         lines.append("| " + " | ".join(esc(c) for c in row) + " |")
     return "\n".join(lines)

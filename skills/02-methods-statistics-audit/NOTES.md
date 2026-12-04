@@ -13,7 +13,7 @@
 
 1. 新增规则 S13（多结局/亚组未校正）：结果段 ≥3 处结局或亚组各报一个 p 值、全篇无 Bonferroni/Holm/Tukey/FDR 等校正词、也未标探索性时，报 minor。与 S3（多组两两比较）互补：S3 抓设计层，S13 抓“同一篇里比较数堆起来但没管族错误率”。示例稿只有 3 个 p 值且分布在不同段落，未触发；单测用 4 处 p 值的结果段可稳定命中。
 
-## 精度实测（v1.3.6）
+## 精度实测（v1.3.7）
 
 两组互补材料，都跑同一套规则：
 
@@ -69,7 +69,7 @@ clean02 第一版曾报 1 条（把 128 = 2 × 64 判成"n 不一致"），改�
 ### 第 2 轮评分建议落地
 
 - 新增 `scripts/run_all.py`：`--case/--work/--out`（可选 `--agent`）一条命令串起索引→规则→主张兜底→合并，失败即非零退出；无模型 findings 时产出 `partial` 规则版，便于冒烟。
-- 新增 docx 实测用例：`selftest.py` 用 stdlib zip 现场生成最小 `.docx`，经 `discover_documents` 读回正文；不再只有代码分支没有跑过的案例。
+- 新增 docx 实测用例：`selftest.py` 用 stdlib zip 生成最小 `.docx` 的临时验证已升级为仓库内 `examples/example_docx_case.docx` fixture，经 `discover_documents` 读回并跑完整规则。
 - `references/severity.md` 增加 S1–S14「缺陷类型 × 规则 × 严重度 × 不覆盖情形」覆盖表。
 - 新增 `examples/example_case_declared.json` 与自测：作者已声明样本量不足/便利样本时，S4 不再重复报缺陷；同时修正 S4 把“未做功效分析”误当依据的逻辑（POWER 否定句守卫）。
 
@@ -80,4 +80,18 @@ clean02 第一版曾报 1 条（把 128 = 2 × 64 判成"n 不一致"），改�
 - 中文短段保留门槛从“汉字 ≥6”放宽为“汉字 ≥4 且含数字”，`疼痛下降57%` 这类结果句不再消失；英文短碎片仍过滤。
 - S7 在句内只有分子 n、且全文 n 等于该分子时跳过，避免拿分子当分母重算。
 - S2 支持 Unicode 负号 `−` 的 CI；S4/S6/S8 的引述/参考文献守卫均有自测锁定。
-- 自测 23 项；干净稿 0 条误报，缺陷示例仍 11 条。
+- 自测 28 项；干净稿 0 条误报，缺陷示例仍 11 条。
+
+### 第 4 轮评分建议落地（fixture 与多文档）
+
+- 新增 `examples/example_docx_case.docx`：仓库内 DOCX fixture，selftest 走 docx→index→findings，断言 5 段、Abstract/Methods/Results/Discussion 四节与 S2 命中。
+- 新增 `examples/multidoc/`：`case.json` 的 `materials` 指向两篇 txt，`expected.json` 断言 2 个来源、至少 1 条 S2 且 related_locations 覆盖第二篇。
+- `GITHUB_URL.txt` 去掉第二行裸 `SKILL.md`，只留一行可访问 URL。
+- `audit_core.discover_documents` 的目录兜底改为“仅在没有任何显式文档时”执行，避免 `examples/` 里的 docx fixture 被其他案例误收。
+- 自测由 23 项增至 28 项；干净稿仍 0 条误报。
+
+### 第 5 轮自查（CI 格式与文档一致性）
+
+- `CI_ONE` 在 `95% CI` 后允许逗号/分号，`95% CI, 0.90 to 2.70` 这类期刊写法不再漏配 p 值；原有冒号、括号、空格写法保持不变。
+- README 的 DOCX/多文档实测数字与 selftest 的实际 fixture 对齐；版本升到 1.3.8。
+

@@ -59,8 +59,11 @@
 每条 gap 的 `evidence[]` 至少一条，格式：
 
 ```json
-{"anchor": "REF.../title", "quote": "参考记录标题原文", "note": "为什么这条证据支持该归因"}
+{"anchor": "REF.../title", "type": "quote", "quote": "参考记录标题原文", "note": "为什么这条证据支持该归因"}
+{"anchor": "query:Q1", "type": "derived", "evidence_note": "该式时间窗 2020–2024", "note": "窗口截断的派生统计，没有原文引句"}
 ```
+
+`type=quote` 必须带 `quote`；`type=derived` 只带 `evidence_note`，**不带 `quote` 键**，避免调用方把统计串误读成原文。派生证据至少要和一条 quote 证据配合，不能整条 gap 只有派生统计。
 
 `anchor` 取值约定：
 
@@ -68,7 +71,7 @@
 - `query:Q3`、`query:Q3/field_scope`、`query:Q3/syntax`、`query:Q3/terms`
 - `record:R...`、`import_state/pending`、`import_state/imported`、`source:crossref`
 
-`quote` 必须是输入里能检索到的原文（标题、检索式、状态值、DOI、来源名），不能写“数据库覆盖不足”这类无法核对的判断。统计量、覆盖率和“pending/imported”等运行日志写进 `note`，不要混进 `quote`；截断原文时不加省略号，保证仍是连续子串。
+`quote` 必须是输入里能检索到的原文（标题、检索式、状态值、DOI、来源名），不能写“数据库覆盖不足”这类无法核对的判断。统计量、覆盖率和“pending/imported”等运行日志写进 `note`（或作为 `type=derived` 的 `evidence_note`），不要混进 `quote`；截断原文时不加省略号，保证仍是连续子串。
 
 ## 5. 处置动作
 
@@ -88,6 +91,45 @@
 | `local_import_lag` | 等待增量导入完成或手动触发导入后重跑，不要记为数据库缺失 |
 | `retracted_or_unavailable` | 在参考集中保留并标注状态，不计入“应检未检” |
 | `unexplained` | 人工复核该条：对照原式与记录，补充归因或承认无法归因 |
+
+## 5.1 检索式改写模板（每条 gap 一条）
+
+`attach_gap_rewrites` 在 `build_gaps` 之后运行，给每条 gap 写 `planned_query`、`rewrite_template` 和 `rewrite{}`。模板只提供结构，实际式用该 gap 的 `refs`/`records` 标题词、年份、DOI 填充；`executed=false`，不把建议式写成已执行命中。
+
+| cause | strategy | 模板 | 主要来源 |
+| --- | --- | --- | --- |
+| `query_term_gap` | `query_term_expansion` | `("{term1}" OR "{term2}" OR "{term3}") AND (perovskite OR nanocrystal)` | crossref |
+| `field_scope_narrow` | `field_scope_relax` | `TI/AB:("{term1}" OR "{term2}")` | crossref |
+| `time_window` | `time_window_relax` | `("{term}") AND PUB_YEAR:[{year_min} TO {year_max}]` | europepmc |
+| `language` | `language_expansion` | `"{title}" AND (TITLE OR ABSTRACT)` | europepmc |
+| `metadata_missing` | `metadata_lookup` | `"{title}" OR DOI("{doi}")` | crossref |
+| `local_import_lag` | `import_lag_wait` | `"{title}" AND (preprint OR "in press")` | crossref |
+| `publisher_only` | `publisher_site_search` | `"{title}" AND SITE:publisher` | publisher |
+| `version` | `version_check` | `"{title}" AND (preprint OR published)` | crossref |
+| `source_not_queried` | `source_backfill` | `SRC:{source} AND ({base})` | 对应来源 |
+| `query_syntax_or_truncation` | `syntax_check` | `"{title}"` | crossref |
+| `unexplained` | `known_item_lookup` | `"{title}"` | crossref |
+
+缺口对象里的形状：
+
+```json
+{
+  "gap_id": "G1",
+  "planned_query": "(\"tuning\" OR \"optical\") AND (perovskite OR nanocrystal)",
+  "rewrite_template": "(\"{term1}\" OR \"{term2}\" OR \"{term3}\") AND (perovskite OR nanocrystal)",
+  "rewrite": {
+    "strategy": "query_term_expansion",
+    "planned_query": "…",
+    "source": "crossref",
+    "basis_refs": ["REF006", "REF007"],
+    "why": "用参考标题实词构造自由文本式，补同义词/术语表达",
+    "executed": false,
+    "executed_note": "仅生成改写式，未在本次快照中执行；不得计入命中"
+  }
+}
+```
+
+`checks.every_gap_has_planned_query` 必须为 `true`；`selfcheck.py` 会检查每条 gap 同时有 `planned_query`、`rewrite.strategy`、一致的 `rewrite.planned_query` 和 `executed=false`。
 
 ## 6. 不许做的事
 

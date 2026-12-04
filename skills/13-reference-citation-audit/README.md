@@ -21,8 +21,10 @@ python scripts/run.py --input /input --out /app/output
 - 文献表：GB/T 7714 纯文本、APA 纯文本、BibTeX、RIS、EndNote、CSL-JSON、CSV；支持 `- [1]`、`- Smith, J. (2020)...` 等 Markdown 列表，以及无编号但逐行带 `[J]/[M]` 的 GB/T 列表；无类型标识的 TeX/纯文本条目会按题名、刊名、年份、卷期页码推断。
 - 正文：Markdown、TXT、DOCX、带文字层 PDF、TeX、HTML；正文与文献表可同文件。
 - 输出：`result.json`、`manuscript_fixed.md`、`references_fixed.txt`、`report.md`、`renumber_map.json`；格式类问题在 `result.json` 中附 `fixed_entry`（仅重排已有字段，不补造）。
-- 契约型写作交付：按 `output_contract.required_files` 识别五类作业并直接生成 `citation_placement.csv`、`id_map.csv`、`refs_dedup.bib`、`merge_log.csv`、`references_gbt.md`、`field_report.csv`、`audit.csv`、`claim_support.csv` 及对应正文文件。
-- 契约适配：`output_contract` 可为对象或字段/文件列表；`required_files` 支持字符串、列表、字典，自动生成 `manuscript.md`、`references.txt`、`audit.md` 等同名副本。
+- 契约型写作交付：仅当 `output_contract.required_files` 显式点名专用产物时，才进入五类写作管线并直接生成 `citation_placement.csv`、`id_map.csv`、`refs_dedup.bib`、`merge_log.csv`、`references_gbt.md`、`field_report.csv`、`audit.csv`、`claim_support.csv` 及对应正文文件；仅凭 `task.md` 出现“去重/GB-T”等词不会切换管线。
+- 契约适配：`output_contract` 可为对象或字段/文件列表；`required_files` 支持字符串、列表、字典，自动生成 `manuscript.md`、`references.txt`、`audit.md` 等同名副本。声明文件若未真实生成，状态强制降为 `partial`，并在 `required_files.missing` 与 `uncertainty` 中列明。
+- 去重日志：`merge_log.csv` 记录强合并与 `unique` 阶段丢弃的重复项；`summary` 的合并次数与日志行数保持一致。
+- 著者-出版年文献表：先按正文/案例检测体例，再按实际体例解析全部条目；APA 列表不会再只审计首条。
 
 ## 检查项
 
@@ -102,7 +104,7 @@ python scripts/run.py --input /input --out /app/output
 - 扫描 PDF 无文字层时无法抽取，返回 `cannot_determine`。
 - 纯文本英文作者列表存在“Family, Given”与“多作者”歧义；有 `&`/`and`/分号时优先按分隔符解析。
 - 中文文献表按字符排序，不自动转拼音；APA 中文条目保留中文字符。
-- 不验证文献是否真实存在；离线环境无法查 DOI/数据库，相关不确定性会写入 `uncertainty`。
+- 不联网核对全文：来源审计只依据 DOI 前缀、期刊名白名单、内置经典文献表和虚构词做离线结构判断；“verified”表示未发现明显虚构信号，不等同于联网确认文献存在或全文支持该论断。
 - 不处理加密文档、损坏压缩包、超长表格。
 
 ## 自检

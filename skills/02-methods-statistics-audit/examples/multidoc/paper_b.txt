@@ -1,0 +1,17 @@
+# Manuscript B
+
+Abstract
+
+We replicated the same association in a second clinic sample.
+
+Methods
+
+We enrolled 120 participants and measured sedentary time at baseline.
+
+Results
+
+Sedentary time was associated with pain (OR 1.42, 95% CI 0.90 to 2.70, p=0.03).
+
+Discussion
+
+The direction was unchanged in the replication sample.

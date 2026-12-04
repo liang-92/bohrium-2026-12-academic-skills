@@ -3,7 +3,7 @@ name: methods-statistics-audit
 description: >-
   Audit a manuscript's research design and statistics and return evidence-anchored findings: design, variables, statistical method, sample size and result reporting, each finding quoting the exact sentence and giving a fix the author can apply. Use when a task asks for a methods/statistics review, statistical consistency check, sample-size justification review, or reviewer report on quantitative claims.
   中文触发：研究方法与统计审查 / 统计报告核查 / 样本量与检验方法审查 / 审稿意见；输出逐条问题、严重度、原文锚点与可执行改法。
-version: 1.3.6
+version: 1.3.8
 license: MIT
 ---
 
@@ -226,6 +226,8 @@ examples/example_case.json       # 最小输入（示例，非正式案例）
 examples/example_agent_findings.json  # 模型 findings 形状示例
 examples/example_result.json     # 示意输出（示例，非正式案例）
 examples/example_case_declared.json   # 已声明样本量局限的反例
+examples/example_docx_case.docx       # DOCX 回归 fixture（5 段）
+examples/multidoc/                    # 两篇 txt 的多文档案例与 expected.json
 GITHUB_URL.txt
 NOTES.md
 ```

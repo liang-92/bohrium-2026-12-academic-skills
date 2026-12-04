@@ -9,7 +9,6 @@ import os
 import sys
 import json
 import tempfile
-import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import audit_core  # noqa: E402
@@ -36,23 +35,34 @@ def main():
     check("reference line is not a heading",
           audit_core.is_heading("1. Smith J. A study of things. 2020.") is None)
 
-    tmp = tempfile.mkdtemp(prefix="docx-case-")
-    docx_path = os.path.join(tmp, "manuscript.docx")
-    xml = ('<?xml version="1.0" encoding="UTF-8"?>'
-           '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-           '<w:body><w:p><w:r><w:t>Methods</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>We enrolled 40 patients and used a cohort design.</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>Results</w:t></w:r></w:p>'
-           '<w:p><w:r><w:t>The outcome was significant (p=0.03).</w:t></w:r></w:p>'
-           '</w:body></w:document>')
-    with zipfile.ZipFile(docx_path, "w") as zf:
-        zf.writestr("word/document.xml", xml)
-    case_path = os.path.join(tmp, "case.json")
-    with open(case_path, "w", encoding="utf-8") as fh:
-        json.dump({"manuscript": "manuscript.docx"}, fh)
-    docs = audit_core.discover_documents(case_path, tmp)[1]
-    check("docx manuscript is discovered and parsed",
-          any("40 patients" in d["text"] and "p=0.03" in d["text"] for d in docs))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fixture = os.path.join(root, "examples", "example_docx_case.docx")
+    check("docx fixture exists", os.path.exists(fixture))
+    if os.path.exists(fixture):
+        tmp = tempfile.mkdtemp(prefix="docx-case-")
+        case_path = os.path.join(tmp, "case.json")
+        with open(case_path, "w", encoding="utf-8") as fh:
+            json.dump({"manuscript": fixture}, fh)
+        docs = audit_core.discover_documents(case_path, tmp)[1]
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        check("docx fixture parses into sections",
+              len(blocks) >= 5 and len({b["section"] for b in blocks}) >= 4)
+        check("docx fixture yields the abstract/result number clash",
+              any("数值不一致" in r["finding"] for r in check_logic.run(idx)))
+
+    double = os.path.join(root, "examples", "example_case_missing_methods.json")
+    check("double-defect fixture exists", os.path.exists(double))
+    if os.path.exists(double):
+        case, docs = audit_core.discover_documents(double, tempfile.mkdtemp(prefix="double-"))
+        blocks = audit_core.segment(docs)
+        idx = {"blocks": blocks, "items": audit_core.index_blocks(blocks), "sections": [], "stats": {}}
+        findings = check_logic.run(idx)
+        check("double-defect case without Methods still flags the overclaim",
+              any("强断言" in r["finding"] for r in findings))
+        check("double-defect case still flags the missing Table 2",
+              any("Table 2" in r["finding"] and ("不存在" in r["finding"] or "没有检出" in r["finding"])
+                  for r in findings))
 
     clean = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "examples", "example_case_format_clean.json")

@@ -70,7 +70,7 @@
 ### 第 2 轮评分建议落地
 
 - 新增 `scripts/run_all.py`：`--case/--work/--out`（可选 `--agent`）串起索引→规则→主张兜底→合并，失败即非零退出；无模型 findings 时产出 `partial` 规则版。
-- 新增 docx 实测用例：`selftest.py` 用 stdlib zip 现场生成最小 `.docx` 并读回正文，覆盖 `discover_documents` 的 docx 分支。
+- 新增 docx 实测用例：`selftest.py` 的临时 `.docx` 已升级为仓库内 `examples/example_docx_case.docx` fixture，读回正文后跑完整规则。
 - `references/checklist.md` 增加 L1–L10「论证缺陷 × 规则 × 严重度 × 不覆盖情形」覆盖表。
 - 新增 `examples/example_case_format_clean.json` 与自测：标题、统计量、参考文献全部规范的稿子仍因“队列设计写 causes”触发 L1，证明判断不靠格式。
 
@@ -82,4 +82,19 @@
 - L1/L5 的引述守卫改为“含 `et al.`/编号/年份且不含 we/our”一律跳过，修复“Smith et al. found X causes Y”被当成作者越级的问题。
 - L6/L7 扫描图表题注与正文引用时跳过参考文献段；L9 的 p 值与效应量/CI 守卫也排除 refs。
 - 规则清单补 L4b，脚本头注释由 L1–L8 改为 L1–L10；SKILL 的 success 条件改为“六个核心检查面全 checked”。
-- 自测 23 项；示例仍 10 条（critical 1 / major 6 / minor 3）。
+- 自测 28 项；示例仍 10 条（critical 1 / major 6 / minor 3）。
+
+### 第 4 轮评分建议落地（fixture 与双缺陷）
+
+- 新增 `examples/example_docx_case.docx`：仓库内 DOCX fixture，selftest 断言 5 段、四节与 L4b「数值不一致」命中。
+- 新增 `examples/example_case_missing_methods.json`：没有 Methods 章节、引用不存在的 Table 2；selftest 断言仍命中强断言与 Table 2。
+- `GITHUB_URL.txt` 去掉第二行裸 `SKILL.md`，只留一行可访问 URL。
+- 自测由 23 项增至 28 项；主示例仍 10 条。
+
+### 第 5 轮自查（引用、绝对措辞与文档一致性）
+
+- L2 统计引用编号时跳过参考文献段，避免参考文献自身的 `[n]` 把真正的悬空引用“补”成有效编号；正文越界仍会报。
+- L1 的绝对措辞补上 `cures/cured`、`eliminate/eliminates/eliminated/eliminating` 与中文“治愈”，与 README 的档位表对齐；带 may/might 的 hedge 句仍不报。
+- `references/checklist.md` 的 L3 阈值改为与代码一致的 34%，L7 改为“最小号到最大号之间缺中间号”。
+- 版本升到 1.4.6。
+

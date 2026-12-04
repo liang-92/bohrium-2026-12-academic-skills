@@ -15,11 +15,12 @@
 2. `build_result.py` 装配出 3×7=21 条约束、16 条算术（7 条模型规格 + 9 条契约自动核对）、4 条风险、4 条确认项、6 条缺口、12 条版本差异。
 3. 参数域审计抓到 v1 的 42 ℃ 越界；预算核对抓到 v2 的 10500 > 6000；伦理状态判定 v1 未提交、v2 进行中、v3 已批准。
 4. 20 条引句 `exact` 回验、0 near、0 missing；另有 2 条 `not_stated` 约束的缺口说明记为 `declared_gap`（不是引句，不参与回验）。
-5. `selfcheck.py`：`{"passed": 229, "failed": 0, "warned": 0}`，exit 0；示例标记不再计 WARN。
+5. `selfcheck.py`：`{"passed": 230, "failed": 0, "warned": 0}`，exit 0；示例标记不再计 WARN。
 6. 三个方案结论拉开：v1 18.6 / v2 15.6 → `infeasible`；v3 83.2 → `conditional`。
 8. 参数域矛盾负例：`examples/example_malformed_case.json` 把 `incubation_temp_c` 改成 `min=999 > max=0`，运行后 `status=partial`、`domain_definitions_valid=false`、`domain_audit` 记 `malformed_domain`，`parameter_range` 降为 `not_stated` 并进风险/缺口；自检 218/0/2（WARN 为负例预期），摘要见 `examples/example_malformed_expected.json`。
 9. 参数域物理越界自动检测：pH 域超出 0–14 或百分比域超出 0–100 时，`domain_audit` 记 `invalid_domain`，`parameter_range` 降级，`domain_definitions_valid=false`，并自动生成 `auto:domain_audit` 风险；已用合成 pH=-1..15 案例实测。
-10. 任务书格式实测：同一案例分别用 `--task` 指向 DOCX 与带文本层 PDF，均 `success`、自检 229/0/0；DOCX 用标准库读 `word/document.xml`，PDF 走文本层提取。回归脚本 `scripts/test_task_formats.py` 自动生成最小 DOCX/PDF 并断言 `read_material` 取到「39」与 `n=6`。
+10. 任务书格式实测：同一案例分别用 `--task` 指向 DOCX 与带文本层 PDF，均 `success`、自检 230/0/0；DOCX 用标准库读 `word/document.xml`，PDF 走文本层提取。回归脚本 `scripts/test_task_formats.py` 自动生成最小 DOCX/PDF 并断言 `read_material` 取到「39」与 `n=6`。
+11. 参数域越界自动告警实测：示例 v1 的 42 ℃ 高于上限 39，`domain_audit` 记 `out_of_range`，`build_result` 无条件并入 `v1 参数越界：incubation_temp_c`（不再依赖风险数不足才补），自检 230/0/0。
 
 ## 自测命令与输出
 
@@ -33,7 +34,7 @@ python3 scripts/build_result.py --case examples/example_case.json \
 # status=success plans=3 arithmetic=16 evidence(exact/near/missing)=20/0/0 checks_fail=0
 
 python3 scripts/selfcheck.py --result /tmp/ex05/out/result.json
-# {"passed": 229, "failed": 0, "warned": 0}  exit 0
+# {"passed": 230, "failed": 0, "warned": 0}  exit 0
 ```
 
 ## 一键入口
@@ -68,6 +69,7 @@ python3 scripts/selfcheck.py --result /tmp/ex05/out/result.json
 ## 版本
 
 `1.0.0`（2026-12-04）。评分口径、七类权重、惩罚值如需调整，必须同步改 `references/scoring-rubric.md` 与 `scripts/feasibility.py`。
+
 
 
 

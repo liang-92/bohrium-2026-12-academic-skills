@@ -48,6 +48,10 @@
           "p01-b014"
         ],
         "no_text_layer": false,
+        "ocr_used": false,
+        "ocr_engine": null,
+        "ocr_confidence": null,
+        "ocr_lines": null,
         "body_size": 10.0
       },
       {
@@ -71,6 +75,10 @@
           "p02-b011"
         ],
         "no_text_layer": true,
+        "ocr_used": true,
+        "ocr_engine": "rapidocr",
+        "ocr_confidence": 0.799,
+        "ocr_lines": 11,
         "body_size": 10.3
       }
     ]
@@ -439,6 +447,8 @@
       "break_at": null,
       "hyphen_merged": [],
       "global_order": 13,
+      "table_id": "p1T1",
+      "caption_for": "p1T1",
       "section_path": [
         "1 Introduction"
       ]
@@ -452,13 +462,14 @@
         538.0,
         478.0
       ],
-      "text": "[TABLE 1] Table 1. Example measurements (synthetic).",
+      "text": "[TABLE 1]",
       "type": "table",
       "role": "table",
       "font_size": 0,
       "bold": false,
       "n_lines": 4,
       "table_id": "p1T1",
+      "caption_block": "p01-b013",
       "order": 14,
       "column": 1,
       "global_order": 14,
@@ -979,7 +990,7 @@
       "page_height": 842.0,
       "page_width": 595.0,
       "caption": "Table 1. Example measurements (synthetic).",
-      "caption_block": null,
+      "caption_block": "p01-b013",
       "caption_bbox": [
         310.0,
         485.4,
@@ -987,7 +998,7 @@
         496.39
       ],
       "table_no": "1",
-      "markdown": "| Group |  | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
+      "markdown": "> 合并单元格：row=0 col=0 rowspan=1 colspan=2 text='Group'；Markdown 不表达 colspan，完整网格见 html\n| Group |  | Value |\n| --- | --- | --- |\n| alpha | 12.3 | low |\n| beta | 19.2 | mid |\n| gamma | 30.1 | high |",
       "html": "<table>\n<tr>\n<th colspan=\"2\">Group</th>\n<th>Value</th>\n</tr>\n<tr>\n<td>alpha</td>\n<td>12.3</td>\n<td>low</td>\n</tr>\n<tr>\n<td>beta</td>\n<td>19.2</td>\n<td>mid</td>\n</tr>\n<tr>\n<td>gamma</td>\n<td>30.1</td>\n<td>high</td>\n</tr>\n</table>",
       "csv": "Group,,Value\nalpha,12.3,low\nbeta,19.2,mid\ngamma,30.1,high\n",
       "table_no_source": "caption",
@@ -1156,7 +1167,7 @@
         538.0,
         478.0
       ],
-      "quote": "[TABLE 1] Table 1. Example measurements (synthetic)."
+      "quote": "[TABLE 1]"
     },
     "p02-b001": {
       "page": 2,
@@ -1619,9 +1630,9 @@
     {
       "item": "section_hierarchy_not_reconstructed",
       "page": 2,
-      "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-      "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-      "next": "需要章节结构时对照原页图像人工标注"
+      "why": "OCR 页只按编号+已知标题词恢复 0 个 level-1 章节，未做字体层级核验，子章节仍缺失",
+      "impact": "structure.md 给可验证的编号标题；不把 OCR 字号当标题层级",
+      "next": "需要完整层级时对照原页图像人工标注"
     }
   ],
   "gap_report": [
@@ -1638,9 +1649,9 @@
       "page": 2,
       "kind": "section_hierarchy_not_reconstructed",
       "severity": "medium",
-      "detail": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-      "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-      "next": "需要章节结构时对照原页图像人工标注"
+      "detail": "OCR 页只按编号+已知标题词恢复 0 个 level-1 章节，未做字体层级核验，子章节仍缺失",
+      "impact": "structure.md 给可验证的编号标题；不把 OCR 字号当标题层级",
+      "next": "需要完整层级时对照原页图像人工标注"
     }
   ],
   "continuity": [],
@@ -1666,14 +1677,18 @@
           "title": "Abstract",
           "page": 1,
           "start_block": "p01-b004",
-          "end_block": "p01-b006"
+          "end_block": "p01-b006",
+          "source": null,
+          "confidence": null
         },
         {
           "level": 1,
           "title": "1 Introduction",
           "page": 1,
           "start_block": "p01-b006",
-          "end_block": "p01-b014"
+          "end_block": "p01-b014",
+          "source": null,
+          "confidence": null
         }
       ],
       "section_count": 2,
@@ -1949,9 +1964,9 @@
       {
         "item": "section_hierarchy_not_reconstructed",
         "page": 2,
-        "why": "OCR 页按 OCR 行重建，标题层级无法可靠还原，未输出该页推断出的章节",
-        "impact": "structure.md 只保留可验证章节（如 References），不用猜测补层级",
-        "next": "需要章节结构时对照原页图像人工标注"
+        "why": "OCR 页只按编号+已知标题词恢复 0 个 level-1 章节，未做字体层级核验，子章节仍缺失",
+        "impact": "structure.md 给可验证的编号标题；不把 OCR 字号当标题层级",
+        "next": "需要完整层级时对照原页图像人工标注"
       }
     ],
     "change_log": [
@@ -1994,7 +2009,7 @@
   "run": {
     "version": "1.0.0",
     "backend": "pymupdf",
-    "elapsed_s": 5.92,
+    "elapsed_s": 6.22,
     "events": [
       "OCR page 2 via rapidocr conf=0.799"
     ],
@@ -2087,14 +2102,18 @@
         "title": "Abstract",
         "page": 1,
         "start_block": "p01-b004",
-        "end_block": "p01-b006"
+        "end_block": "p01-b006",
+        "source": null,
+        "confidence": null
       },
       {
         "level": 1,
         "title": "1 Introduction",
         "page": 1,
         "start_block": "p01-b006",
-        "end_block": "p01-b014"
+        "end_block": "p01-b014",
+        "source": null,
+        "confidence": null
       }
     ],
     "section_count": 2,

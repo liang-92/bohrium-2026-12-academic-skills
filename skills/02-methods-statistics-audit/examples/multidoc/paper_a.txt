@@ -1,0 +1,17 @@
+# Manuscript A
+
+Abstract
+
+We examined sedentary time and pain in office workers.
+
+Methods
+
+We enrolled 120 participants and measured sedentary time at baseline.
+
+Results
+
+Sedentary time was associated with pain (OR 1.42, 95% CI 0.90 to 2.70, p=0.03).
+
+Discussion
+
+The association was consistent after adjustment for age and sex.

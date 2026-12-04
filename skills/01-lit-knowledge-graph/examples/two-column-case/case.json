@@ -1,0 +1,15 @@
+{
+  "case_id": "EXAMPLE-KG-TWO-COL",
+  "synthetic": true,
+  "note": "FICTIONAL two-column PDF reading-order fixture; synthetic text only, never cite as a real paper.",
+  "input_files": [
+    "paper.pdf"
+  ],
+  "output_contract": {
+    "graph": "nodes[] and edges[] with evidence fields",
+    "queries": "at least 3 executed queries",
+    "merges": "cross-paper decisions with basis",
+    "coverage": "entity/relation type counts",
+    "status": "success|partial|cannot_determine|refused"
+  }
+}

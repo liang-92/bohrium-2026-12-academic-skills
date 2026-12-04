@@ -212,15 +212,23 @@ def _strip_number(raw):
 
 
 def infer_type(text, hint=""):
+    raw = text or ""
+    low = raw.lower()
     if hint:
         h = TYPE_MAP.get(str(hint).lower().strip(), "")
-        if h:
+        if h and not any(x in low for x in ("arxiv", "chemrxiv", "medrxiv", "biorxiv",
+                                            "research square", "ssrn", "preprints.org",
+                                            "10.48550", "10.26434")):
             return h
-    raw = text or ""
+    # A preprint server is often exported as “[J]” by databases; the venue
+    # name is the stronger signal than the marker.
+    if any(x in low for x in ("arxiv", "chemrxiv", "medrxiv", "biorxiv",
+                              "research square", "ssrn", "preprints.org",
+                              "10.48550", "10.26434")):
+        return "preprint"
     m = re.search(r"\[(EB|DB|J|M|D|C|N|R|S|P|A|Z|G)(?:/OL)?\]", raw, re.I)
     if m:
         return MARKER_MAP.get(m.group(1).upper(), "unknown")
-    low = raw.lower()
     if "arxiv" in low or "10.48550" in low or "preprint" in low:
         return "preprint"
     if re.search(r"(ph\.?d\.?\s+(thesis|dissertation)|doctoral dissertation|master'?s thesis|硕士学位论文|博士学位论文|学位论文)", low):
@@ -332,7 +340,7 @@ def _tail_fields(tail, etype):
     if re.fullmatch(r"(?:18|19|20)\d{2}[.。]?", t.strip()):
         return out
 
-    if etype in ("journal", "newspaper"):
+    if etype in ("journal", "newspaper", "preprint"):
         # GB/T shape: Journal, Year, Volume(Issue): Pages.  Split on commas
         # first so a non-greedy volume group cannot stop at "3" of "37(4)".
         parts = [p.strip() for p in re.split(r"[,，]", t) if p.strip()]
@@ -569,6 +577,11 @@ def extract_plain_fields(raw, ref_no=None):
         m_start, m_end, etype = marker
         head = body[:m_start].strip()
         tail = body[m_end:].strip()
+        low_body = body.lower()
+        if any(x in low_body for x in ("arxiv", "chemrxiv", "medrxiv", "biorxiv",
+                                       "research square", "ssrn", "preprints.org",
+                                       "10.48550", "10.26434")):
+            etype = "preprint"
     else:
         apa = _guess_apa(body)
         if apa:

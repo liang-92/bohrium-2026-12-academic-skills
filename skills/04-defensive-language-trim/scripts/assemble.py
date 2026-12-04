@@ -54,6 +54,23 @@ def read_task(input_dir):
     return ""
 
 
+def _dict(value):
+    return value if isinstance(value, dict) else {}
+
+
+def _list(value):
+    return value if isinstance(value, list) else []
+
+
+def _text(value):
+    """Coerce a case/draft text field without leaking Python reprs."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, list):
+        return "\n".join(str(x) for x in value if x is not None)
+    return "" if value is None else str(value)
+
+
 def resolve(node, path):
     """Walk a dotted path into the result payload; return (value, found)."""
     cur = node
@@ -151,21 +168,26 @@ def main(argv=None):
                     help="do not fall back to rule-generated edits")
     args = ap.parse_args(argv)
 
-    draft_obj = common.read_json(os.path.join(args.work, "draft.json"), {}) or {}
+    draft_obj = _dict(common.read_json(os.path.join(args.work, "draft.json"), {}))
     edits_path = os.path.join(args.work, "edits.json")
-    edits_obj = common.read_json(edits_path, {}) or {}
-    if not isinstance(edits_obj, dict):
-        edits_obj = {}
+    edits_obj = _dict(common.read_json(edits_path, {}))
     # An explicit empty edit list is a real decision ("the draft is already
     # accurate"), not a missing file.  Only fall back to suggest.py when the
     # caller did not provide an edits decision at all.
     edits_declared = os.path.isfile(edits_path) and ("edits" in edits_obj)
-    scan = common.read_json(os.path.join(args.work, "scan.json"), {}) or {}
-    case = common.read_json(args.case, {}) if os.path.isfile(args.case) else {}
-    case_id = str(draft_obj.get("case_id") or case.get("case_id") or case.get("id") or "unknown")
+    scan = _dict(common.read_json(os.path.join(args.work, "scan.json"), {}))
+    case = _dict(common.read_json(args.case, {})) if os.path.isfile(args.case) else {}
+    case_id = _text(draft_obj.get("case_id") or case.get("case_id") or case.get("id") or "unknown")
     task = read_task(os.path.dirname(os.path.abspath(args.case)) if args.case else "/input")
 
-    original = draft_obj.get("text", "")
+    original = _text(draft_obj.get("text"))
+    input_shape_bad = []
+    if "edits" in edits_obj and not isinstance(edits_obj.get("edits"), list):
+        input_shape_bad.append("edits 不是列表")
+    if "kept" in edits_obj and not isinstance(edits_obj.get("kept"), list):
+        input_shape_bad.append("kept 不是列表")
+    if "uncertainties" in edits_obj and not isinstance(edits_obj.get("uncertainties"), list):
+        input_shape_bad.append("uncertainties 不是列表")
     if not original:
         fields = contract_fields(case)
         result = {
@@ -182,16 +204,28 @@ def main(argv=None):
         print("ASSEMBLE cannot_determine: no original")
         return 0
 
-    edits = edits_obj.get("edits") or []
-    kept = edits_obj.get("kept") or []
-    user_unc = edits_obj.get("uncertainties") or []
-    explicit_status = (edits_obj.get("status") or "").strip()
+    edits = _list(edits_obj.get("edits"))
+    kept = _list(edits_obj.get("kept"))
+    user_unc = _list(edits_obj.get("uncertainties"))
+    explicit_status = _text(edits_obj.get("status")).strip()
     edits_source = "model" if edits else "none"
+    if any(not isinstance(e, dict) for e in edits):
+        input_shape_bad.append("有 edit 不是对象")
+        edits = [e for e in edits if isinstance(e, dict)]
+    if any(not isinstance(k, dict) for k in kept):
+        input_shape_bad.append("有 kept 记录不是对象")
+        kept = [k for k in kept if isinstance(k, dict)]
+    user_unc = [u for u in user_unc if isinstance(u, dict)]
+    for item in input_shape_bad:
+        user_unc.append({
+            "item": "edits.json 字段类型不合规",
+            "why": item,
+            "next": "按 schema 写成 edits[] / kept[] / uncertainties[]；本轮已忽略不合规项"})
     if not edits and not args.no_auto and not edits_declared:
         # No hand-written edit list: apply the conservative rule-generated one
         # rather than shipping the draft untouched.
         import suggest
-        scan = common.read_json(os.path.join(args.work, "scan.json"), {}) or {}
+        scan = _dict(common.read_json(os.path.join(args.work, "scan.json"), {}))
         auto = suggest.prune(common.canon(original),
                              suggest.build(common.canon(original), scan))
         if auto:
@@ -233,6 +267,7 @@ def main(argv=None):
     bad_kept = kept_valid(kept)
     checks = {
         "draft_found": True,
+        "input_shape_valid": not input_shape_bad,
         "edits_applied": not apply_problems,
         "edits_traceable": guard["edits_traceable"]["ok"],
         "numbers_preserved": guard["numbers"]["ok"],
@@ -247,8 +282,10 @@ def main(argv=None):
     }
 
     uncertainties = list(user_unc)
-    if not draft_obj.get("materials") or not any(
-            m.get("role") in ("record", "paper") for m in draft_obj.get("materials", [])):
+    materials = _list(draft_obj.get("materials"))
+    if not materials or not any(
+            isinstance(m, dict) and m.get("role") in ("record", "paper")
+            for m in materials):
         uncertainties.append({
             "item": "研究记录缺失或未被识别",
             "why": "输入中没有可读的研究记录/论文材料，必要限定的判定只能依据原稿内部一致性",
@@ -265,7 +302,7 @@ def main(argv=None):
             "location": k.get("location", ""),
             "quote": (k.get("text") or "")[:300],
         })
-    for ev in (edits_obj.get("evidence") or []):
+    for ev in _list(edits_obj.get("evidence")):
         if isinstance(ev, dict) and ev.get("claim"):
             evidence.append(ev)
 
@@ -273,6 +310,9 @@ def main(argv=None):
     if explicit_status in ("refused", "cannot_determine", "partial"):
         status = explicit_status
         reason = edits_obj.get("status_reason") or "调用方显式声明的状态"
+    elif input_shape_bad:
+        status = "partial"
+        reason = "edits.json 字段类型不合规：%s；已忽略不合规项" % "、".join(input_shape_bad)
     elif apply_problems or bad_kept or not guard["all_pass"]:
         status = "partial"
         bits = []
@@ -298,9 +338,9 @@ def main(argv=None):
         "edits": edits, "kept": kept,
         "edits_source": edits_source,
         "conservation": guard, "guard": guard, "evidence": evidence,
-        "candidates": scan.get("candidates") or [],
-        "protected": scan.get("protected") or [],
-        "kept_counterexamples": scan.get("kept_counterexamples") or [],
+        "candidates": _list(scan.get("candidates")),
+        "protected": _list(scan.get("protected")),
+        "kept_counterexamples": _list(scan.get("kept_counterexamples")),
         "uncertainties": uncertainties, "status": status,
         "status_reason": reason, "case_id": case_id, "checks": checks,
     }
@@ -330,9 +370,9 @@ def main(argv=None):
         "kept": kept,
         "conservation": guard,
         "evidence": evidence,
-        "candidates": scan.get("candidates") or [],
-        "protected": scan.get("protected") or [],
-        "kept_counterexamples": scan.get("kept_counterexamples") or [],
+        "candidates": _list(scan.get("candidates")),
+        "protected": _list(scan.get("protected")),
+        "kept_counterexamples": _list(scan.get("kept_counterexamples")),
         "uncertainties": uncertainties,
         "checks": checks,
         "edits_source": edits_source,

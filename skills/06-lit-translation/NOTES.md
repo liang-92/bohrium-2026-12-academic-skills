@@ -242,7 +242,20 @@ pdf ：22 段 21 译；pdf_check OK 22 segments / page 1-2 boundary / equation 1
 A/B：仅文档口径，无编造基线分数
 ```
 
-## 15. 交付统计（打包时）
+## 16. 默认路径修复与公式端到端断言（第十轮）
 
-- 文本文件 48 个，合计约 393.0 KB，最大单文件约 48.1 KB（`examples/example_result.json`）。
+1. **不带 `--glossary` 的 PDF 案例修复**：根因不是缺词，而是 `result_checks`/`selfcheck` 用原始大小写比较 locked_terms；自动词表给出 `Catalyst`、`Semi-Hydrogenation`，fill 写 `catalyst`、`semi-hydrogenation`，被误判为“不在 glossary”。两处改为 `common.norm_key()` 归一化比较，PDF 默认命令现在 `run_all` exit 0、`selfcheck` exit 0；仍保留“调用方显式传 glossary 更可复现”的建议。
+2. **公式夹具端到端**：`examples/formula-fixture/fill.json` 给 9 段完整译文，`expected.json` 断言 9 段全译、`S0003` 为 `equation` 且公式原样、`S0006/S0007` 为带竖线 `table_row`；`selfcheck.py --expected` 逐项检查，任一公式 token 丢失或表行丢结构即 exit 1。
+3. **测试**：主示例、PDF 示例、公式夹具在不带 `--glossary` 时均 exit 0；PDF 默认 `selfcheck` 为 0；公式 `selfcheck --expected` 为 0，`formula_expected` 检查通过。
+
+实测（第十轮）：
+
+```text
+PDF default：run_all exit 0，selfcheck ok；term locks 44 对 0 违例
+formula：9 段 9 译；coverage equations 1/1；term locks 2 对 0 违例
+```
+
+## 17. 交付统计（打包时）
+
+- 文本文件 50 个，合计约 400.2 KB，最大单文件约 48.1 KB（`examples/example_result.json`）。
 - 满足 ≤50 个文本文件、单文件 ≤500KB、合计 ≤2MB；无符号链接。

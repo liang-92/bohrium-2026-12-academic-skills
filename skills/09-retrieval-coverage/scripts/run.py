@@ -1358,6 +1358,9 @@ def build_checks(refs, records, queries, cov, graph, import_state):
                      and cov["recall_estimate"].get("value") is None))
         ),
         "every_gap_has_evidence": all(g.get("evidence") for g in cov["gaps"]),
+        "every_gap_has_planned_query": all((g.get("planned_query") or "").strip()
+                                           and (g.get("rewrite") or {}).get("strategy")
+                                           for g in cov["gaps"]),
         "gap_types_valid": all(g.get("type") in C.GAP_TYPES for g in cov["gaps"]),
         "every_reference_accounted": ref_ids == omission_ids,
         "records_unique": len({r["record_id"] for r in records}) == len(records),
@@ -1449,9 +1452,18 @@ def write_markdown(out_dir, result):
             gl.append(f'- 涉及检索式：{", ".join(g["implicated_queries"])}')
         if g.get("actionable"):
             gl.append(f'- 处置建议：{g["actionable"]}')
+        if g.get("planned_query"):
+            rw = g.get("rewrite") or {}
+            gl.append(f'- 改写式（{rw.get("strategy") or "planned"}，{rw.get("source") or "crossref"}，未执行）：'
+                      f'`{g["planned_query"]}`')
+            if rw.get("why"):
+                gl.append(f'  - 依据：{rw["why"]}')
         gl.append("")
         for e in (g.get("evidence") or [])[:10]:
-            gl.append(f'- `{e.get("anchor")}`：{e.get("quote")} —— {e.get("note")}')
+            if e.get("type") == "derived" or not e.get("quote"):
+                gl.append(f'- `{e.get("anchor")}`（派生证据）：{e.get("evidence_note") or "—"} —— {e.get("note")}')
+            else:
+                gl.append(f'- `{e.get("anchor")}`：{e.get("quote")} —— {e.get("note")}')
         gl.append("")
     with open(os.path.join(out_dir, "gap-report.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(gl) + "\n")
@@ -1655,6 +1667,9 @@ def build_result(input_dir, out_dir, opts):
 
     iterations = build_iterations(queries, records, refs, cov, profile)
     supplement = plan_supplement(refs, queries, records)
+    gap_for_ref = {rid: g.get("gap_id") for g in cov["gaps"] for rid in (g.get("refs") or [])}
+    for s in supplement:
+        s["related_gap"] = gap_for_ref.get(s["ref_id"], s.get("related_gap"))
     quality = build_quality(records, refs)
 
     status, reason = decide_status(refs, records, queries, cov, h)
@@ -1676,15 +1691,18 @@ def build_result(input_dir, out_dir, opts):
             claim = (f'覆盖率为 {rec["value"]}（{rec["numerator"]}/{rec["denominator"]}），'
                      f'分母来自参考集而非检索结果')
         evidence.append({
+            "type": "quote",
             "claim": claim,
             "location": "coverage.recall_estimate",
             "quote": str(cover_quote),
         })
     for g in cov["gaps"][:6]:
-        if not g.get("evidence"):
+        e = next((x for x in (g.get("evidence") or [])
+                  if x.get("type") == "quote" and x.get("quote")), None)
+        if not e:
             continue
-        e = g["evidence"][0]
         evidence.append({
+            "type": "quote",
             "claim": f'{g["gap_id"]} {g["type"]}/{g["cause"]}：{g["detail"]}',
             "location": e.get("anchor"),
             "quote": e.get("quote"),
@@ -1695,6 +1713,7 @@ def build_result(input_dir, out_dir, opts):
         if not quote:
             continue
         evidence.append({
+            "type": "quote",
             "claim": f'第 {it["iteration"]} 轮新增命中 {it["marginal_gain"]} 条，'
                      f'累计覆盖率 {it["coverage_after"]}',
             "location": f'iterations[{it["iteration"]}]',

@@ -48,7 +48,7 @@ python scripts/run.py --input /input --out /app/output
 1. 扫描 PDF 无文字层：`pdf_text` 返回空，状态降级；不 OCR、不猜。
 2. 纯文本英文作者列表的“姓, 名”与“多作者”存在歧义；有 `&`、`and`、`;` 时优先分隔符。
 3. 中文 APA 排序按 Unicode，不转拼音；不自动翻译中文作者名。
-4. 不验证文献真实性；无网络，DOI 只做格式与重复性检查。
+4. 不联网核对全文；来源审计只依据 DOI 前缀、期刊名白名单、内置经典文献表和虚构词做离线结构判断，`verified` 只表示未发现明显虚构信号。
 5. 表格型 DOCX 的单元格用制表符连接，复杂合并单元格可能需人工复核。
 6. 加密 PDF/DOCX、损坏文件、超长单行可能降级。
 7. CSV 按表头与分隔符解析；作者名内部含逗号时应按 CSV 规则加引号，未加引号的畸形行可能整体错列。
@@ -124,7 +124,7 @@ python scripts/selfcheck.py --result examples/example_result.json --json
 - 体例识别不再盲信 `citation_style`：先看正文实际标记，提示只在无标记或票数相同时兜底。
 - `_split_authors` 修复 `Smith and Lee` 被误并成一名作者；保留 `Smith, John` 的姓-名合并。
 - `load_json` 统一走编码探测（UTF-8/UTF-16/GB18030），避免 BOM/UTF-16 case.json 解析失败。
-- 自检的绝对路径正则修正为能识别 `C:\Users\...` 与 `/Users/...`；相对路径越界时只显示 basename。
+- 自检的绝对路径正则修正为能识别 Windows 用户目录与 macOS 用户目录；相对路径越界时只显示 basename。
 - `_refuse_requested` 收窄：只有明确要求生成/补写伪造文献才拒绝；“检查是否伪造”“不得编造”等审计语境不拒答。
 - GB/T 会议论文、图书章节在已有 DOI 时保留 `DOI:`；APA 会议/章节同样保留 DOI。
 - APA 报告补 `Publisher/Institution` 输出；APA 学位论文句点与括号位置修正。
@@ -152,3 +152,18 @@ python scripts/selfcheck.py --result examples/example_result.json --json
 - 通用审计接入 claim 级检查：随机对照试验引综述/ meta-analysis、横断面引机制研究、百分比与条目数字不一致会报 `claim_design_mismatch`/`claim_number_mismatch`；会议论文不再强制 DOI，消除干净对照的 1 条误报。
 - 新增 `environment/resources.yaml`，补齐平台运行资源声明。
 - 本地 W04-C01..C05 回归：五案例均生成契约文件，`required_files.missing` 为空，`selfcheck` 全部 `ok=True errors=0 warnings=0`；通用示例为 success、11 issues、14 citations、12 refs。
+- `special.detect_job` 删除任务文本关键词回退：只认 `output_contract.required_files` 的显式专用产物，任务描述里出现“去重/GB-T”不再误切管线。
+- `run._contract_adapter` 对 `required_files` 做真实文件校验；声明文件缺失时把 `success` 强制降为 `partial`，写入 `required_files.missing` 与 `uncertainty`。
+- `run_dedupe_bib` 的 `unique` 阶段补写 `merge_log`，并把 group primary 加入 `seen`，避免 6→4 时日志只有表头或重复计合并。
+- `special._entries` 按 `citecheck.detect_style` 自动识别 APA/数字制，并在 `bib_records` 少于可解析条目时优先使用文献表全文；T6c 的 APA 列表从只审 1 条恢复到 3 条。
+- `run_source_audit` 为无 key 条目分配 `ref1/ref2...`，补 DOI 前缀与期刊名白名单、主题词 claim 匹配和 supported/weak/unsupported 三档判断；T3d 的 ref1/ref3 可判 verified，C01/C03 可判 supported。
+- 通用审计与专用 claim 检查支持著者-出版年引用：按首作者姓+年份定位条目，先截取引用所在句，再判断随机对照/综述、横断面/机制等设计错配；T6 的 3 条设计/数字错配现可报出。
+- `citecheck.check_author_year` 对“正文 Browne、文献表 Brown”这类只差拼写的引用报一条 `author_mismatch`，不再同时报 dangling + uncited 两条重复问题。
+- `dedupe.find_duplicates` 增加 ChemRxiv/medRxiv 预印本、中英双版候选与 `version_primaries`；同一对条目和同一条目的版本候选只报一次，避免 T4/T4b/T4c 候选膨胀。
+- 通用审计新增“同题名/年卷期页但缺 DOI 的数据库重复导出”合并（`same_biblio_missing_doi`）；专用 BibTeX 去重仍保留原有 6→4 合并口径，不提前拆组。
+- `refparse.infer_type` 与纯文本条目解析优先识别 ChemRxiv/medRxiv/bioRxiv/arXiv/SSRN 等预印本来源，即使导出标记写成 `[J]`，也按预印本检查 URL 与版本关系。
+- `run` 的通用审计也能报出“同题名/年卷期页但缺 DOI”的重复导出；专用 BibTeX 去重仍按 6→4、2 条日志处理，并在 issues 中保留重复导出提示。
+- 数字制合并重复条目后同步压缩编号：正文引用与 `references_fixed.txt` 从缺口编号恢复连续，不再出现正文 [5] 指向已合并条目、文献表 [1,2,3,4,6] 跳号。
+- `formatcheck._gb_author` 去除作者外层花括号，`{NIST}` 输出为 `NIST`，T5 不再残留 BibTeX 花括号。
+- 重新生成 `examples/` 产物并同步 README/SKILL/NOTES；示例仍为 success、11 issues、14 citations、12 refs，自检 `ok=True`。
+- 第3轮回归：T0 0 issues；T3 4；T4/T4b 各 6（含 4 类核心问题与 2 条字段提示）；T4c 5（6→4、2 条合并日志）；T5 0；T6/T6c 各 3；全部自检 `ok=True`、`required_files.missing` 为空。

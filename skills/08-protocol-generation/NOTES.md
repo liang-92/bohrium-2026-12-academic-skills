@@ -24,9 +24,10 @@
 5. `assemble.py`：成功示例 status=success，契约覆盖 1.0，证据 3 exact；负向示例 status=partial，9 项失败原样保留。
 6. `selfcheck.py`：成功示例 162 项、0 失败；负向示例 `{"passed":128,"failed":7}`，7 项（缺对照/对照分组/定量判据/依据数/风险数/缺口/变量完整性）均为负例故意削项，exit 1；能抓 `status=success` 但有失败项的不诚实情况。
 7. 端到端链路：parse → design_builder → power → consistency → assemble → selfcheck 全部跑通，单次总耗时 < 3 s。
-8. `run_all.py` 一键入口：full 模式（示例）`status=success`、consistency 188/0、selfcheck 162/0/0；baseline 模式（不给 fill）`status=partial`、`baseline_auto=true`，`missing_info` 明列 rationale/risks/optimizations/confirmations 四项待补；内容类一致性失败移入 `checks.consistency_warnings`，`checks.consistency_failures` 只留真实控制映射与参数越界 2 项，selfcheck 94/0/6（6 条 WARN 为基线无模型判断预期），摘要见 `examples/example_baseline_expected.json`。
+8. `run_all.py` 一键入口：full 模式（示例）`status=success`、consistency 188/0、selfcheck 162/0/0；baseline 模式（不给 fill）`status=partial`、`baseline_auto=true`，`missing_info` 明列 rationale/risks/optimizations/confirmations 四项待补；内容类一致性失败移入 `checks.consistency_warnings`，`checks.consistency_failures` 只留真实控制映射与参数越界 2 项，selfcheck 95/0/5（5 条 WARN 为基线无模型判断预期），摘要见 `examples/example_baseline_expected.json`。
 9. 中文键案例（`研究目标` / `材料` / `约束` / `候选方案` / `参数域`）与纯文字方案（`plans: ["…"]`）实测：可识别为文本方案，核心缺失时 `status=cannot_determine`（不再用 `failed`，且 `limits`/`missing_info` 写明缺什么）。
 10. 优化点自动量化：`assemble.py` 支持 `before/after`、`baseline/target`、`delta`；带 `parameter` 时按 `case_index.domains` 夹边界并记 `domain_cap`。实测 `light_intensity` 目标 260 被夹到 200，自动写 `Δ=-20`，不再只靠 fill 手写收益。
+11. 三套示例自动回归：`scripts/test_examples.py` 一次跑 full/negative/baseline，共 25 项断言；full `162/0/0` 且 power 对齐 `example_power.json`，negative `128/7` + 9 个失败键，baseline `95/0/5` + 2 硬失败/4 WARN，全部通过。
 
 ## 未验证
 
@@ -55,3 +56,5 @@
 
 - v1：初版，成功/负向示例、7 个脚本、5 份 references。
 - 后续若拿到正式案例：优先补 schema 映射与真实参数域；不改检查器的严格性。
+
+

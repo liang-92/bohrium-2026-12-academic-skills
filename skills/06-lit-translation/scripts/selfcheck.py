@@ -188,11 +188,12 @@ def validate(result, segments=None, require_example=None, path=""):
     if conflicts and not recorded:
         errors.append("multi-target glossary conflicts exist but are not recorded")
 
-    known = {e.get("source_term") for e in glossary}
+    known = {common.norm_key(e.get("source_term", "")) for e in glossary
+             if common.norm_key(e.get("source_term", ""))}
     locked_bad = False
     for item in translation:
         for term in item.get("locked_terms") or []:
-            if term not in known:
+            if common.norm_key(term) not in known:
                 errors.append("%s: locked term %r not in glossary" % (item.get("seg_id"), term))
                 locked_bad = True
     mark("locked_terms_valid", not locked_bad)
@@ -451,6 +452,40 @@ def selftest():
     return 0
 
 
+def expected_formula_problems(result, expected):
+    """Assert a small fixture's formula/table preservation end to end."""
+    problems = []
+    translation = [item for item in result.get("translation", [])
+                   if isinstance(item, dict)]
+    by_id = {item.get("seg_id"): item for item in translation}
+    if expected.get("segments_total") is not None and len(translation) != expected["segments_total"]:
+        problems.append("segments_total: expected %r, got %d" % (
+            expected["segments_total"], len(translation)))
+    for seg_id in expected.get("must_be_translated") or []:
+        item = by_id.get(seg_id)
+        if not item:
+            problems.append("missing segment %s" % seg_id)
+        elif not str(item.get("target_text") or "").strip():
+            problems.append("%s: target_text is empty" % seg_id)
+    for seg_id in expected.get("equation_segments") or []:
+        item = by_id.get(seg_id) or {}
+        if item.get("type") != "equation":
+            problems.append("%s: expected equation type, got %r" % (seg_id, item.get("type")))
+        target = str(item.get("target_text") or "")
+        for token in expected.get("formula_tokens") or []:
+            if token not in target:
+                problems.append("%s: formula token %r missing from target" % (seg_id, token))
+        if expected.get("equation_target") and target.strip() != expected["equation_target"]:
+            problems.append("%s: equation target changed" % seg_id)
+    for seg_id in expected.get("table_rows") or []:
+        item = by_id.get(seg_id) or {}
+        if item.get("type") != "table_row":
+            problems.append("%s: expected table_row, got %r" % (seg_id, item.get("type")))
+        elif "|" not in str(item.get("target_text") or ""):
+            problems.append("%s: table row lost its pipe structure" % seg_id)
+    return problems
+
+
 def main():
     common.setup_stdout()
     parser = argparse.ArgumentParser(description=__doc__,
@@ -458,6 +493,8 @@ def main():
     parser.add_argument("--result", default="")
     parser.add_argument("--segments", default="")
     parser.add_argument("--report", default="")
+    parser.add_argument("--expected", default="",
+                        help="optional fixture expectation JSON for formula/table checks")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--strict-example", action="store_true")
     args = parser.parse_args()
@@ -472,6 +509,15 @@ def main():
     segments = common.load_json(seg_path) if seg_path else None
     require = True if args.strict_example else None
     report = validate(result, segments=segments, require_example=require, path=args.result)
+    if args.expected:
+        problems = expected_formula_problems(result, common.load_json(args.expected))
+        report["checks"]["formula_expected"] = {
+            "pass": not problems,
+            "detail": "expected fixture checks: %d problem(s)" % len(problems),
+        }
+        if problems:
+            report["errors"].extend(problems)
+            report["ok"] = False
 
     print("== %s ==" % os.path.basename(args.result))
     print("ok:", report["ok"])
